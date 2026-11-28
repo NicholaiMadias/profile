@@ -65,7 +65,7 @@ const experience = [
     company: "HCLTech · Client: Verizon",
     role: "EDN Technical Support Engineer II",
     dates: "Jan 2025 – Apr 2026",
-    summary: "Supported Microsoft 365 to Google Workspace migration and endpoint and identity platforms across 70,000+ users and devices with Intune, Workspace ONE UEM, and Entra ID. Integrated Copilot APIs into remote support workflows to automate diagnostics.",
+    summary: "Supported Microsoft 365 to Google Workspace migration and endpoint and identity platforms across 70,000+ users and devices with Intune, Workspace ONE UEM, and Entra ID. Built diagnostic and remediation tools with PowerShell, Copilot, and REST APIs, and led P1/P2 incident triage and root cause analysis.",
   },
   {
     company: "Amazing Grace Home Living",
@@ -178,7 +178,10 @@ export function ProfilePage() {
       </section>
 
       <section className={`${styles.wrap} ${styles.credentials}`} id="education" aria-labelledby="education-heading">
-        <h2 id="education-heading">Education</h2>
+        <h2 id="education-heading">Education and certification</h2>
+        <div>
+          <h3>Google Cloud Certified: Google Workspace Administrator</h3>
+        </div>
         <div>
           <h3>B.S. Business Studies · Computer Information Technology</h3>
           <p>Southern New Hampshire University · January 2014</p>
@@ -190,7 +193,7 @@ export function ProfilePage() {
       </section>
 
       <section className={styles.contact} id="contact" aria-labelledby="contact-heading">
-        <div className={`${styles.wrap} ${styles.contactInner}`}><p className={styles.eyebrow}>Let’s connect</p><h2 id="contact-heading">Contact Nicholai</h2><p>For platform engineering, endpoint, infrastructure, or security operations opportunities, reach out by email or connect on LinkedIn.</p><div className={styles.actions}><a className={styles.primary} href="mailto:nicholaimadias@gmail.com">Email Nicholai</a><a className={styles.secondary} href="https://www.linkedin.com/in/nicholaimadias/" target="_blank" rel="noreferrer">LinkedIn</a><a className={styles.secondary} href="tel:+17276213516">(727) 621-3516</a></div></div>
+        <div className={`${styles.wrap} ${styles.contactInner}`}><p className={styles.eyebrow}>Let’s connect</p><h2 id="contact-heading">Contact Nicholai</h2><p>For Google Workspace migration, platform engineering, endpoint, infrastructure, or security operations opportunities, reach out by email or connect on LinkedIn.</p><div className={styles.actions}><a className={styles.primary} href="mailto:nicholaimadias@gmail.com">Email Nicholai</a><a className={styles.secondary} href="https://www.linkedin.com/in/nicholaimadias/" target="_blank" rel="noreferrer">LinkedIn</a><a className={styles.secondary} href="tel:+17276213516">(727) 621-3516</a></div></div>
       </section>
     </div>
   );
