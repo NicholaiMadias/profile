@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 
 const GRID_SIZE = 7;
 const INITIAL_MOVES = 20;
@@ -122,7 +122,11 @@ function findHintPair(grid: Grid): [string, string] | null {
 }
 
 export default function Match3() {
-  const [grid, setGrid] = useState<Grid>(() => createInitialGrid());
+  const [grid, setGrid] = useState<Grid>([]);
+
+  // Generate the random board only in the browser so the exported HTML and
+  // first render agree during hydration.
+  useEffect(() => { setGrid(createInitialGrid()); }, []);
   const [selected, setSelected] = useState<[number, number] | null>(null);
   const [score, setScore] = useState(0);
   const [moves, setMoves] = useState(INITIAL_MOVES);
@@ -139,7 +143,7 @@ export default function Match3() {
   }, []);
 
   const handleCellClick = (r: number, c: number) => {
-    if (moves <= 0) return;
+    if (!grid.length || moves <= 0) return;
     setHint(new Set());
 
     if (!selected) {
@@ -188,12 +192,15 @@ export default function Match3() {
   };
 
   const showHint = () => {
+    if (!grid.length || moves <= 0) return;
     const pair = findHintPair(grid);
     if (pair) {
       setHint(new Set(pair));
       setStatus('Hint highlighted on the board.');
     } else {
       setGrid(createInitialGrid());
+      setSelected(null);
+      setHint(new Set());
       setStatus('No valid moves left — shuffled a fresh board!');
     }
   };
@@ -224,11 +231,12 @@ export default function Match3() {
       </div>
 
       <div
-        role="grid"
+        role="group"
+        aria-busy={grid.length === 0}
         aria-label="Match-3 game board"
         style={{
           display: 'grid',
-          gridTemplateColumns: `repeat(${GRID_SIZE}, 1fr)`,
+          gridTemplateColumns: `repeat(${GRID_SIZE}, minmax(0, 1fr))`,
           gap: '6px',
           background: '#090f1d',
           padding: '10px',
@@ -246,9 +254,14 @@ export default function Match3() {
                 key={`${r}:${c}`}
                 type="button"
                 aria-label={`${gem.name} at row ${r + 1} column ${c + 1}`}
+                aria-pressed={isSelected}
+                disabled={moves <= 0}
+                data-hinted={isHint || undefined}
                 onClick={() => handleCellClick(r, c)}
                 style={{
                   aspectRatio: '1',
+                  minWidth: 0,
+                  padding: 0,
                   borderRadius: '10px',
                   border: isSelected
                     ? '2px solid #ffffff'
@@ -257,7 +270,7 @@ export default function Match3() {
                       : '1px solid rgba(148, 163, 184, 0.25)',
                   background: isSelected ? 'rgba(56, 189, 248, 0.25)' : '#131d33',
                   color: gem.color,
-                  fontSize: '1.5rem',
+                  fontSize: 'clamp(0.85rem, 4vw, 1.5rem)',
                   fontWeight: 700,
                   cursor: 'pointer',
                   display: 'grid',
@@ -278,6 +291,7 @@ export default function Match3() {
       <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
         <button
           type="button"
+          disabled={!grid.length || moves <= 0}
           onClick={showHint}
           style={{
             padding: '0.55rem 1rem',

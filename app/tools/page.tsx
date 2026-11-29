@@ -37,7 +37,7 @@ export default function ToolsPage() {
           <Link href="/agent">Agent Nexus</Link>
           <Link href="/academy">Certification Academy</Link>
           <a href="#nexus-assistant">Nexus Assist 1.0</a>
-          <a href="/tools/nexus-os.html">Nexus OS Preview</a>
+          <a href="/nexus-preview/nexus-os.html">Nexus OS Preview</a>
           <a href="#review-studio">Review Studio</a>
           <a href="#install">Install</a>
           <a href="#ssh">SSH access</a>

@@ -33,14 +33,16 @@ async function packageNexusOs() {
     Buffer.from(zipSync(entries, { level: 9 }))
   );
 
-  const publicTools = path.join(projectRoot, 'public', 'tools');
+  // Keep generated files outside the tracked legacy Tools directory,
+  // without creating a case-only twin on Windows or macOS.
+  const publicTools = path.join(projectRoot, 'public', 'nexus-preview');
   const assets = path.join(publicTools, 'nexus-os-assets');
   await fs.mkdir(assets, { recursive: true });
   const html = await fs.readFile(path.join(source, 'extension', 'index.html'), 'utf8');
   await fs.writeFile(
     path.join(publicTools, 'nexus-os.html'),
-    html.replace('href="style.css"', 'href="/tools/nexus-os-assets/style.css"')
-      .replace('src="client.js"', 'src="/tools/nexus-os-assets/client.js"')
+    html.replace('href="style.css"', 'href="/nexus-preview/nexus-os-assets/style.css"')
+      .replace('src="client.js"', 'src="/nexus-preview/nexus-os-assets/client.js"')
   );
   for (const file of ['style.css', 'client.js']) {
     await fs.copyFile(path.join(source, 'extension', file), path.join(assets, file));

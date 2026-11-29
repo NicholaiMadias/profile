@@ -5,6 +5,11 @@
     "trailingSlash": false,
     "redirects": [
       {
+        "source": "/tools/nexus-os.html",
+        "destination": "/nexus-preview/nexus-os.html",
+        "type": 302
+      },
+      {
         "source": "/connections",
         "destination": "https://voiceofjesusnet.blogspot.com/",
         "type": 302

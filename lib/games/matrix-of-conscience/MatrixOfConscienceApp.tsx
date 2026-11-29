@@ -25,7 +25,7 @@ export default function MatrixOfConscienceApp({ initialLevel = 0 }: { initialLev
 function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: number; level: number; setLevel: (level: number) => void }) {
   const { userLevel, setUserLevel, cosmicLogs, sectorControl, factions } = useConscience();
   const [selectedSector, setSelectedSector] = useState(initialLevel || 1);
-  const [unlockedLevel, setUnlockedLevel] = useState<number>(SECTORS.length);
+  const [checkpointLevel, setCheckpointLevel] = useState<number>(1);
   const selectedSectorData = SECTORS.find((sector) => sector.id === selectedSector) ?? SECTORS[0];
   const selectedMissionLevel = selectedSectorData.id;
 
@@ -33,19 +33,18 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
     try {
       const savedProgress = localStorage.getItem('moc-progress');
       const progress = parseMatrixProgress(savedProgress, SECTORS.length);
-      const effectiveUnlocked = Math.max(progress.unlockedLevel, SECTORS.length);
-      setUnlockedLevel(effectiveUnlocked);
-      if (!initialLevel) setSelectedSector(1);
-      setUserLevel(effectiveUnlocked);
-      localStorage.setItem('moc-progress', serializeMatrixProgress(effectiveUnlocked));
+      // Checkpoint reflects completed missions, not sector access.
+      setCheckpointLevel(progress.unlockedLevel);
+      if (!initialLevel) setSelectedSector(progress.unlockedLevel);
+      setUserLevel(progress.unlockedLevel);
     } catch (e) {
       console.error('Failed to load level progress:', e);
     }
   }, [initialLevel]);
 
   const saveProgress = (nextLevel: number) => {
-    if (nextLevel > unlockedLevel && nextLevel <= SECTORS.length) {
-      setUnlockedLevel(nextLevel);
+    if (nextLevel > checkpointLevel && nextLevel <= SECTORS.length) {
+      setCheckpointLevel(nextLevel);
       try {
         localStorage.setItem('moc-progress', serializeMatrixProgress(nextLevel));
       } catch (e) {
@@ -56,7 +55,7 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
 
   const resetProgress = () => {
     if (window.confirm('Are you sure you want to reset all game progress?')) {
-      setUnlockedLevel(1);
+      setCheckpointLevel(1);
       setUserLevel(1);
       setSelectedSector(1);
       setLevel(0);
@@ -93,7 +92,7 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
           <div className="campaign-status">
             <div className="campaign-status-copy">
               <span>ALL {SECTORS.length} SECTORS OPEN</span>
-              <strong>Saved checkpoint · {CAMPAIGN_ACTS[unlockedLevel - 1]}</strong>
+              <strong>Saved checkpoint · {CAMPAIGN_ACTS[checkpointLevel - 1]}</strong>
             </div>
             <div className="overlord-level">
               <span>OVERLORD LEVEL</span>

@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WordSprint } from '../../../components/WordSprint';
+import Match3 from '../../../lib/games/match3/Match3';
 import styles from '../arcade.module.css';
-
-const matchThreeUrl = 'https://www.amazinggracehl.org/arcade/code-matrix/';
 
 export const metadata: Metadata = {
   title: 'Code Matrix | Nicholai.Online',
@@ -18,10 +17,7 @@ export default function CodeMatrixPage() {
       <p><a className={styles.gameLink} href="#typing-challenge">Jump to Typing Challenge</a></p>
       <section aria-labelledby="match-three">
         <h2 id="match-three">Match-3 Puzzle</h2>
-        <a className={styles.gameLink} href={matchThreeUrl}>
-          Open Match-3 on Amazing Grace
-        </a>
-        <iframe className={styles.gameFrame} src={matchThreeUrl} title="Code Matrix Match-3 Puzzle" loading="lazy" />
+        <Match3 />
       </section>
       <section className={styles.sideGame} aria-labelledby="typing-challenge">
         <h2 id="typing-challenge">Typing Challenge</h2>
