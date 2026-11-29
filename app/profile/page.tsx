@@ -65,7 +65,7 @@ const experience = [
     company: "HCLTech · Client: Verizon",
     role: "EDN Technical Support Engineer II",
     dates: "Jan 2025 – Apr 2026",
-    summary: "Supported Microsoft 365 to Google Workspace migration and endpoint and identity platforms across approximately 70,000 devices with Intune, Workspace ONE UEM, and Entra ID. Built diagnostic and remediation tools with PowerShell, Copilot, and REST APIs, and led P1/P2 incident triage and root cause analysis.",
+    summary: "Supported Microsoft 365 to Google Workspace migration and endpoint and identity platforms across approximately 70,000 employees with Intune, Workspace ONE UEM, and Entra ID. Built diagnostic and remediation tools with PowerShell, Copilot, and REST APIs, and led P1/P2 incident triage and root cause analysis.",
   },
   {
     company: "Freelance Consulting · Palm Harbor, FL",
@@ -152,7 +152,7 @@ export function ProfilePage() {
       <div className={styles.strip}>
         <dl className={`${styles.wrap} ${styles.metrics}`}>
           <div><dt>Experience</dt><dd>15+ years in enterprise IT</dd></div>
-          <div><dt>HCLTech · Verizon</dt><dd>approximately 70,000 devices</dd></div>
+          <div><dt>HCLTech · Verizon</dt><dd>approximately 70,000 employees</dd></div>
           <div><dt>Infosys · Google</dt><dd>350,000+ users supported</dd></div>
           <div><dt>Automation</dt><dd>PowerShell · Python · APIs</dd></div>
         </dl>
