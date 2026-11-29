@@ -88,7 +88,7 @@ const experience = [
   {
     company: "Allied Universal and predecessor companies",
     role: "Security Professional",
-    dates: "Oct 2016 – Dec 2021",
+    dates: "Oct 2016 – Feb 2021",
     summary: "Supported security operations and the U.S. Security Associates transition to Allied Universal, including CCTV and access control.",
   },
   {

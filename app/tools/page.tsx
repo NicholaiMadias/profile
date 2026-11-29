@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { StudyWorkspace } from "../../components/StudyWorkspace";
 import { TextStudyTool } from "../../components/TextStudyTool";
+import { JsonWorkbench } from "../../components/JsonWorkbench";
 
 export const metadata: Metadata = {
   title: "Tools | Nicholai Maro Madias",
   description:
-    "Nexus Assist 1.0, a local-first Chrome side panel for AI chat, coding tasks, and PDF marks, plus a private study workspace.",
+    "Browser-based JSON and text tools, local study notes, the Enterprise Endpoint Toolkit, and Nexus Assist for Chrome.",
 };
 
 const capabilities = [
@@ -31,7 +32,7 @@ export default function ToolsPage() {
         <p className="eyebrow">TOOLS / LOCAL-FIRST</p>
         <h1>Tools that stay on your machine.</h1>
         <p className="lede">
-          A Chrome side panel for your own AI models, coding agents, and PDFs, and a private place to keep study notes. Save drafts locally or back them up to Drive or Firebase.
+          Format JSON, analyze text, or keep study notes in your browser. Browse engineering demos and download Nexus Assist when you need its local companion.
         </p>
         <nav className="tools-jump" aria-label="On this page">
           <Link href="/agent">Agent Nexus</Link>
@@ -43,9 +44,38 @@ export default function ToolsPage() {
           <a href="#ssh">SSH access</a>
           <a href="#safety">Safety</a>
           <a href="#workspace">Study workspace</a>
-          <a href="#text-study">Text analyzer</a>
+          <a href="#text-analysis">Text analyzer</a>
+          <a href="#json-workbench">JSON Workbench</a>
         </nav>
       </header>
+
+      <section className="tools-directory" aria-labelledby="tools-directory-title">
+        <h2 id="tools-directory-title">Find the right tool</h2>
+        <div className="card-grid three">
+          <article className="feature-card">
+            <p className="eyebrow">IN YOUR BROWSER</p>
+            <h3><a className="text-link" href="#json-workbench">JSON Workbench</a></h3>
+            <p>Validate, format, and minify JSON without rounding long numeric identifiers.</p>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">IN YOUR BROWSER</p>
+            <h3><a className="text-link" href="#workspace">Study Workspace</a></h3>
+            <p>Save notes on this browser, download a copy, or check your draft with the text analyzer.</p>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">ENGINEERING DEMO</p>
+            <h3><Link className="text-link" href="/tools/enterprise-endpoint">Enterprise Endpoint Toolkit</Link></h3>
+            <p>Explore read-only endpoint reporting, sample data, and scripts.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="json-workbench" className="tools-section" aria-labelledby="json-workbench-title">
+        <p className="eyebrow">DEVELOPER UTILITY / BROWSER ONLY</p>
+        <h2 id="json-workbench-title">JSON Workbench</h2>
+        <p>Check API response samples or configuration snippets, then copy or download the result.</p>
+        <JsonWorkbench />
+      </section>
 
       <section id="nexus-assistant" className="tools-feature" aria-labelledby="nexus-title">
         <div>
@@ -137,8 +167,8 @@ export default function ToolsPage() {
             </p>
           </div>
           <div className="feature-card">
-            <h3>Optional backups</h3>
-            <p>Drive and Firebase backups are sent only when you choose a backup destination and submit the draft.</p>
+            <h3>Browser workspace</h3>
+            <p>Study notes are saved in this browser profile only. Download a copy for backup. The JSON Workbench does not save its input.</p>
           </div>
         </div>
         <p className="tools-fineprint">
@@ -155,7 +185,7 @@ export default function ToolsPage() {
         <StudyWorkspace />
       </section>
 
-      <section id="text-study" className="tools-section" aria-labelledby="text-study-title">
+      <section id="text-analysis" className="tools-section" aria-labelledby="text-study-title">
         <p className="eyebrow">A SIMPLE WRITING TOOL</p>
         <h2 id="text-study-title">Text &amp; study analyzer</h2>
         <p>Check word and sentence counts, character length, and an estimated reading time. Analysis happens in your browser.</p>

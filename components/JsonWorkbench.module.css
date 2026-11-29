@@ -1,0 +1,52 @@
+.panel {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  background: var(--sage);
+  border-radius: var(--radius);
+}
+
+.editors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.editors textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  color: var(--ink);
+  background: var(--cream);
+  font: 0.87rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.editors textarea[aria-invalid="true"] {
+  border-color: #ffb2a5;
+}
+
+.actions {
+  display: flex;
+  gap: 0.25rem 0.85rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.actions button { min-height: 44px; }
+.status { min-height: 1.65em; margin: 0.5rem 0 0; }
+
+@media (max-width: 620px) {
+  .editors { grid-template-columns: minmax(0, 1fr); }
+}
+
+.actions button:first-child {
+  color: #04160e;
+  background: var(--accent);
+}
+
+.actions button:first-child:hover {
+  background: var(--accent-hover);
+}

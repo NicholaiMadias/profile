@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import MatrixSoundtrack from './MatrixSoundtrack';
 import Level1NexusDefense from './Level1NexusDefense';
 import Level2SyndicateSiege from './Level2SyndicateSiege';
@@ -7,7 +7,8 @@ import UniverseMap, { SECTORS } from './UniverseMap';
 import SectorCampaignMission from './SectorCampaignMission';
 import { isCampaignMissionLevel } from './campaignMissionData';
 import { useConscience } from './ConscienceProvider';
-import { parseMatrixProgress, serializeMatrixProgress } from './progress';
+import { freshMatrixProgress, parseMatrixProgress, recordMatrixVictory, serializeMatrixProgress } from './progress';
+import type { MatrixCampaignProgress } from './progress';
 import './cosmic-strategy.css';
 
 const CAMPAIGN_ACTS = SECTORS.map((sector) => sector.name);
@@ -25,45 +26,39 @@ export default function MatrixOfConscienceApp({ initialLevel = 0 }: { initialLev
 function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: number; level: number; setLevel: (level: number) => void }) {
   const { userLevel, setUserLevel, cosmicLogs, sectorControl, factions } = useConscience();
   const [selectedSector, setSelectedSector] = useState(initialLevel || 1);
-  const [checkpointLevel, setCheckpointLevel] = useState<number>(1);
+  const [progress, setProgress] = useState(freshMatrixProgress);
+  const briefingTitle = useRef<HTMLHeadingElement>(null);
+  const { checkpointLevel, completedLevels } = progress;
   const selectedSectorData = SECTORS.find((sector) => sector.id === selectedSector) ?? SECTORS[0];
   const selectedMissionLevel = selectedSectorData.id;
 
   useEffect(() => {
     try {
       const savedProgress = localStorage.getItem('moc-progress');
-      const progress = parseMatrixProgress(savedProgress, SECTORS.length);
-      // Checkpoint reflects completed missions, not sector access.
-      setCheckpointLevel(progress.unlockedLevel);
-      if (!initialLevel) setSelectedSector(progress.unlockedLevel);
-      setUserLevel(progress.unlockedLevel);
+      const saved = parseMatrixProgress(savedProgress, SECTORS.length);
+      setProgress(saved);
+      if (!initialLevel) setSelectedSector(saved.checkpointLevel);
+      setUserLevel(Math.min(saved.completedLevels.length + 1, SECTORS.length));
     } catch (e) {
       console.error('Failed to load level progress:', e);
     }
   }, [initialLevel]);
 
-  const saveProgress = (nextLevel: number) => {
-    if (nextLevel > checkpointLevel && nextLevel <= SECTORS.length) {
-      setCheckpointLevel(nextLevel);
-      try {
-        localStorage.setItem('moc-progress', serializeMatrixProgress(nextLevel));
-      } catch (e) {
-        console.error('Failed to save level progress:', e);
-      }
+  const saveProgress = (next: MatrixCampaignProgress) => {
+    setProgress(next);
+    try {
+      localStorage.setItem('moc-progress', serializeMatrixProgress(next));
+    } catch (e) {
+      console.error('Failed to save level progress:', e);
     }
   };
 
   const resetProgress = () => {
-    if (window.confirm('Are you sure you want to reset all game progress?')) {
-      setCheckpointLevel(1);
+    if (window.confirm('Reset the campaign journal and checkpoint? Sector access, scores, and badges will not change.')) {
+      saveProgress(freshMatrixProgress());
       setUserLevel(1);
       setSelectedSector(1);
       setLevel(0);
-      try {
-        localStorage.setItem('moc-progress', serializeMatrixProgress(1));
-      } catch (e) {
-        console.error('Failed to reset level progress:', e);
-      }
     }
   };
 
@@ -72,10 +67,10 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
   };
 
   const completeLevel = (completedLevel: number) => {
-    const nextLevel = Math.min(completedLevel + 1, SECTORS.length);
-    saveProgress(nextLevel);
-    setUserLevel((currentLevel: number) => Math.max(currentLevel, nextLevel));
-    setSelectedSector(nextLevel);
+    const next = recordMatrixVictory(progress, completedLevel, SECTORS.length);
+    saveProgress(next);
+    setUserLevel(Math.min(next.completedLevels.length + 1, SECTORS.length));
+    setSelectedSector(next.checkpointLevel);
     setLevel(0);
   };
 
@@ -117,7 +112,7 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
                 <span>{selectedSectorData.chapter}</span>
                 {selectedSectorData.isBoss && <span className="boss-tag">SOVEREIGN</span>}
               </div>
-              <h2 id="mission-briefing-title">{selectedSectorData.name}</h2>
+              <h2 id="mission-briefing-title" tabIndex={-1} ref={briefingTitle}>{selectedSectorData.name}</h2>
               <p>{selectedSectorData.transmission}</p>
               <div className="mission-objective">
                 <span>OBJECTIVE</span>
@@ -131,6 +126,27 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
                 {`Deploy to level ${selectedMissionLevel}`}
                 <span aria-hidden="true">→</span>
               </button>
+            </section>
+
+            <section className="campaign-journal" aria-labelledby="campaign-journal-title">
+              <h2 id="campaign-journal-title">Campaign journal</h2>
+              <p aria-live="polite">{completedLevels.length} of {SECTORS.length} sectors cleared</p>
+              <p>Victories are recorded here. Every sector stays open for exploration and replay.</p>
+              <ol>
+                {SECTORS.map(sector => {
+                  const cleared = completedLevels.includes(sector.id);
+                  return (
+                    <li key={sector.id}>
+                      <button type="button" aria-pressed={selectedSector === sector.id} onClick={() => {
+                        handleSelectSector(sector.id);
+                        briefingTitle.current?.focus();
+                      }}>
+                        <span>{sector.name}</span><small>{cleared ? 'Cleared' : 'Open'}</small>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
             </section>
 
             <div className="faction-section">
@@ -166,8 +182,10 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
               <a className="arcade-hub-link" href="/arcade/cert-arena">Optional CompTIA quiz</a>
               <a className="arcade-hub-link" href="/arcade/bible-quiz">Optional Bible quiz</a>
               <button className="reset-progress-button" type="button" onClick={resetProgress}>
-                Reset Level Progress
+                Reset campaign journal
               </button>
+              <a className="arcade-hub-link" href="/arcade/classics/multiverse">Standalone Multiverse Arcade</a>
+              <a className="arcade-hub-link" href="/arcade/classics/matrix-lore">Matrix Story Archive</a>
               <a className="arcade-hub-link" href="/arcade">Back to Arcade Hub</a>
             </div>
           </aside>
