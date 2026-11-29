@@ -86,10 +86,10 @@ const experience = [
     summary: "Configured mail routing and domains for a migration of more than 400,000 accounts from Microsoft 365 to Google Workspace. Built a training portal that supported a team effort to reduce the support backlog by 85%.",
   },
   {
-    company: "Allied Universal",
+    company: "Allied Universal and predecessor companies",
     role: "Security Professional",
     dates: "Oct 2016 – Dec 2021",
-    summary: "Managed Milestone CCTV and access control integrations. Documented incidents and procedures, reviewed facility access, and coordinated maintenance with vendors.",
+    summary: "Supported security operations and the U.S. Security Associates transition to Allied Universal, including CCTV and access control.",
   },
   {
     company: "Nielsen Media Research · Oldsmar, FL",
