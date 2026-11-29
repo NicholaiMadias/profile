@@ -182,11 +182,7 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
     return (
       <Level1NexusDefense
         onBack={() => setLevel(0)}
-<<<<<<< HEAD
         onVictory={() => completeLevel(1)}
-=======
-        onVictory={() => completeLevel(1, false)}
->>>>>>> db2350f (Restore direct access and routes for arcade games without quiz gating)
       />
     );
   }
@@ -196,11 +192,7 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
     return (
       <Level2SyndicateSiege
         onBack={() => setLevel(0)}
-<<<<<<< HEAD
         onVictory={() => completeLevel(2)}
-=======
-        onVictory={() => completeLevel(2, false)}
->>>>>>> db2350f (Restore direct access and routes for arcade games without quiz gating)
         sectorId={selectedSector}
       />
     );
