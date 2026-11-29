@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function ToolkitArticle() {
   return (
-    <main className="container page">
+    <div className="container page">
       <article className="blog-article">
         <p className="eyebrow">ENGINEERING NOTES / ENDPOINT AUTOMATION</p>
         <h1>Building a Reusable Enterprise Endpoint Automation Toolkit</h1>
@@ -23,6 +23,6 @@ export default function ToolkitArticle() {
         <p>Expand Pester coverage, add contract tests for Workspace ONE responses, and validate role-based Graph permissions before using these modules operationally.</p>
         <p><Link className="text-link" href="/tools/enterprise-endpoint">Explore the toolkit and source</Link></p>
       </article>
-    </main>
+    </div>
   );
 }

@@ -4,6 +4,7 @@ import './globals.css';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ProgressProvider } from '../components/ProgressProvider';
+import { SiteNavigation } from '../components/SiteNavigation';
 
 export const metadata: Metadata = {
   title: 'Nicholai Maro Madias | Senior Platform Engineer',
@@ -29,22 +30,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
               <Link className="nav-brand" href="/" aria-label="Nicholai.Online home">
                 <Image src="/nicholai-online-logo.webp" alt="" width={560} height={76} loading="eager" unoptimized />
               </Link>
-              <nav className="nav-links" aria-label="Main navigation">
-                <Link href="/#work">Work</Link>
-                <Link href="/#experience">Experience</Link>
-                <Link href="/blog" prefetch={false}>Writing</Link>
-                <Link href="/arcade" prefetch={false}>Arcade</Link>
-                <details className="tools-dropdown">
-                  <summary>Tools</summary>
-                  <ul>
-                    <li><Link prefetch={false} href="/tools">All tools</Link></li>
-                    <li><Link prefetch={false} href="/agent">Agent Nexus</Link></li>
-                    <li><Link prefetch={false} href="/tools#nexus-assistant">Nexus Assistant</Link></li>
-                    <li><Link prefetch={false} href="/tools/enterprise-endpoint">Endpoint Automation Toolkit</Link></li>
-                    <li><Link prefetch={false} href="/academy">Certification Academy</Link></li>
-                  </ul>
-                </details>
-              </nav>
+              <SiteNavigation />
             </div>
           </header>
           <main id="main" tabIndex={-1}>{children}</main>

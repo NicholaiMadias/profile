@@ -19,9 +19,9 @@ export default function NexusLayout({ children }: { children: ReactNode }) {
           <Link href='/nexus-os/stories'><span className={styles.navLabel}>STORIES</span></Link>
           <Link href='/'><span className={styles.navLabel}>EXIT NEXUS</span></Link>
         </nav>
-        <main className={styles.viewport}>
+        <div className={styles.viewport}>
           {children}
-        </main>
+        </div>
       </div>
       <footer className={styles.statusBar}>
         <div className={styles.meterContainer}>CONSCIENCE: <span style={{ color: 'var(--matrix-green)' }}>[████████░░] 78%</span></div>

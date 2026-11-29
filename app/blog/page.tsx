@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { FeaturedArticles } from '../../components/FeaturedArticles';
+import { ArticleIndex } from '../../components/ArticleIndex';
 
 export const metadata: Metadata = {
   title: 'Nicholai’s Blog | Technology, tools & practical engineering',
@@ -57,16 +57,13 @@ export default function BlogPage() {
       <h1>Nicholai’s Blog</h1>
       <p>Endpoint engineering, identity, infrastructure security, automation, and the developer tools behind the work.</p>
       <nav aria-label="Blog navigation">
-        <Link href="/">About Nicholai</Link>
-        <Link href="#antigravity-dev-stack">Antigravity Dev Stack</Link>
+        <Link href="#article-index">Browse articles</Link>
         <Link href="#featured-story">Featured Novelette</Link>
         <Link href="#why-i-replaced-chrome-and-edge">Workflow Notes</Link>
-        <Link href="/blog/nexus-assist-deployment">Nexus Assist Deployment</Link>
-        <Link href="/blog/ssh-extension-access">SSH Access Guide</Link>
         <Link href="/tools">Tools</Link>
       </nav>
     </header>
-      <FeaturedArticles />
+      <ArticleIndex />
 
     <article className="blog-article blog-featured-card" aria-labelledby="noopept-title">
       <header>
