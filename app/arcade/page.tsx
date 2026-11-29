@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const games = [
   { title: 'Nexus Defense', type: 'Tower Defense', copy: 'Place turrets and defend the Core across all three tactical stages.', href: '/arcade/tower-defense' },
-  { title: 'Code Matrix', type: 'Puzzle & Typing', copy: 'Play a 7×7 match-3 puzzle or a 30-second typing challenge.', href: '/arcade/code-matrix' },
+  { title: 'Code Matrix', type: 'Puzzle & Typing', copy: 'Play a 7×7 match-3 puzzle or a typing challenge with timed and practice modes.', href: '/arcade/code-matrix' },
   { title: 'Relay Protocol', type: 'Arcade Shooter', copy: 'Defend the relay or warm up with a 20-second Quick Click round.', href: '/arcade/relay-protocol' },
   { title: 'Noah & Norea: Cleansing the Gloom', type: 'Standalone Game', copy: 'Play the original Cleansing the Gloom.', href: '/arcade/classics/noah-and-norea' },
 ];
