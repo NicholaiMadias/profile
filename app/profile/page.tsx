@@ -65,25 +65,25 @@ const experience = [
     company: "HCLTech · Client: Verizon",
     role: "EDN Technical Support Engineer II",
     dates: "Jan 2025 – Apr 2026",
-    summary: "Supported Microsoft 365 to Google Workspace migration and endpoint and identity platforms across 70,000+ users and devices with Intune, Workspace ONE UEM, and Entra ID. Built diagnostic and remediation tools with PowerShell, Copilot, and REST APIs, and led P1/P2 incident triage and root cause analysis.",
+    summary: "Supported Microsoft 365 to Google Workspace migration and endpoint and identity platforms across approximately 70,000 devices with Intune, Workspace ONE UEM, and Entra ID. Built diagnostic and remediation tools with PowerShell, Copilot, and REST APIs, and led P1/P2 incident triage and root cause analysis.",
   },
   {
-    company: "Amazing Grace Home Living",
-    role: "Registered Agent and System Administrator",
-    dates: "Aug 2023 – Jan 2025",
+    company: "Freelance Consulting · Palm Harbor, FL",
+    role: "Web Developer and Network Administrator",
+    dates: "Oct 2023 – Jan 2025",
     summary: "Managed permissions in Active Directory and Google Workspace, enforced Windows configuration standards through Group Policy, and automated recurring administration with PowerShell and Python.",
   },
   {
     company: "Tandym Group LLC · Client: Pansophic Learning",
     role: "Technical Support Engineer",
     dates: "Aug 2022 – Oct 2023",
-    summary: "Managed zero-touch provisioning with Windows Autopilot and Apple Business Manager. Automated support tasks with PowerShell, reducing downtime by 42%.",
+    summary: "Managed zero-touch provisioning with Windows Autopilot and Apple Business Manager. Automated support tasks with PowerShell as part of a team effort that reduced downtime by 42%.",
   },
   {
     company: "Infosys Limited · Client: Google",
     role: "Technology Analyst",
     dates: "Feb 2021 – Jun 2022",
-    summary: "Configured mail routing and domains for a migration of more than 400,000 accounts from Microsoft 365 to Google Workspace. Built a training portal that helped reduce the engineering backlog by 85%.",
+    summary: "Configured mail routing and domains for a migration of more than 400,000 accounts from Microsoft 365 to Google Workspace. Built a training portal that supported a team effort to reduce the support backlog by 85%.",
   },
   {
     company: "Allied Universal",
@@ -152,7 +152,7 @@ export function ProfilePage() {
       <div className={styles.strip}>
         <dl className={`${styles.wrap} ${styles.metrics}`}>
           <div><dt>Experience</dt><dd>15+ years in enterprise IT</dd></div>
-          <div><dt>HCLTech · Verizon</dt><dd>70,000+ users and devices</dd></div>
+          <div><dt>HCLTech · Verizon</dt><dd>approximately 70,000 devices</dd></div>
           <div><dt>Infosys · Google</dt><dd>350,000+ users supported</dd></div>
           <div><dt>Automation</dt><dd>PowerShell · Python · APIs</dd></div>
         </dl>
@@ -178,17 +178,14 @@ export function ProfilePage() {
       </section>
 
       <section className={`${styles.wrap} ${styles.credentials}`} id="education" aria-labelledby="education-heading">
-        <h2 id="education-heading">Education and certification</h2>
-        <div>
-          <h3>Google Cloud Certified: Google Workspace Administrator</h3>
-        </div>
+        <h2 id="education-heading">Education</h2>
         <div>
           <h3>B.S. Business Studies · Computer Information Technology</h3>
           <p>Southern New Hampshire University · January 2014</p>
         </div>
         <div>
           <h3>A.S. Computer Information Sciences and Support Services</h3>
-          <p>Everest University · April 2008</p>
+          <p>Everest University · 2008</p>
         </div>
       </section>
 
