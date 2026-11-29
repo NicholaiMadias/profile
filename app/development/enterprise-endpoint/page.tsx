@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function DevelopmentToolkit() {
   return (
-    <main className="container page tools-page">
+    <div className="container page tools-page">
       <header className="tools-hero">
         <p className="eyebrow">DEVELOPMENT / NOT PRODUCTION READY</p>
         <h1>Enterprise Endpoint Automation Toolkit</h1>
@@ -25,6 +25,6 @@ export default function DevelopmentToolkit() {
         <p>Tenant-specific Workspace ONE authentication and pagination, Microsoft Graph delegated permissions and throttling, Windows PowerShell module behavior, and production-scale reporting all require further verification.</p>
         <p>This development page is intentionally omitted from the site's navigation and search indexing.</p>
       </section>
-    </main>
+    </div>
   );
 }

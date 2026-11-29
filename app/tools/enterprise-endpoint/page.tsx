@@ -17,7 +17,7 @@ const modules = [
 
 export default function EnterpriseEndpointPage() {
   return (
-    <main className="container page tools-page">
+    <div className="container page tools-page">
       <header className="tools-hero">
         <p className="eyebrow">ENGINEERING PORTFOLIO / REFERENCE IMPLEMENTATION</p>
         <h1>Enterprise Endpoint Automation Toolkit</h1>
@@ -58,6 +58,6 @@ export default function EnterpriseEndpointPage() {
         <p>These are portfolio reference implementations, not certified production integrations. Test against synthetic data and authorized environments before use. Never commit tokens, tenant secrets, device identifiers, or exported user data.</p>
         <p>Workspace ONE and Microsoft Graph examples require environment-specific permissions, authentication, and API validation. Review least-privilege scopes and operational impact before deployment.</p>
       </section>
-    </main>
+    </div>
   );
 }

@@ -332,7 +332,7 @@ export default function SectorCampaignMission({ level, sector, onBack, onVictory
   };
 
   return (
-    <main className="sector-mission" style={missionStyle}>
+    <div className="sector-mission" style={missionStyle}>
       <header className="sector-mission-header">
         <button className="mission-back-button" type="button" onClick={onBack}>← Sector map</button>
         <div className="mission-title-block">
@@ -474,6 +474,6 @@ export default function SectorCampaignMission({ level, sector, onBack, onVictory
           </section>
         </div>
       )}
-    </main>
+    </div>
   );
 }

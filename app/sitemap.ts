@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { articles } from '../lib/blog-index.js';
 
 // Required for Next.js static HTML export.
 export const dynamic = 'force-static';
@@ -10,17 +11,7 @@ const publicRoutes = [
   '/tools',
   '/tools/enterprise-endpoint',
   '/blog',
-  '/blog/antigravity-dev-stack',
-  '/blog/enterprise-endpoint-toolkit',
-  '/blog/finding-renewed-strength',
-  '/blog/hybrid-endpoint-automation',
-  '/blog/matrix-of-conscience',
-  '/blog/nexus-assist-deployment',
-  '/blog/noopept-hif-1-brain-cell-protection-research',
-  '/blog/phi-redaction-proxy',
-  '/blog/ssh-extension-access',
-  '/blog/validated-gpu-infrastructure',
-  '/blog/windows-11-intune-cis-powershell-hardening',
+  ...articles.map(article => `/blog/${article.slug}`),
   '/academy',
   '/academy/md-102',
   '/agent',

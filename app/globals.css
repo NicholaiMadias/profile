@@ -974,7 +974,9 @@ textarea {
 @media (max-width: 620px) { .professional-profile { padding-top: 24px; } }
 /* Blog typography shares the same restrained visual language. */
 .blog-shell { max-width: 850px; margin: 0 auto; padding: 48px 24px 80px; }
-.blog-intro { padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+.blog-intro { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.blog-intro nav { flex-wrap: wrap; gap: 0 1.15rem; }
+.blog-intro nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .blog-intro h1 { font-family: inherit; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.2; }
 .blog-article { margin-top: 40px; overflow-wrap: anywhere; }
 .blog-article h2 { font-family: inherit; font-size: clamp(1.6rem, 4vw, 2.35rem); line-height: 1.25; letter-spacing: -.025em; }
@@ -1329,6 +1331,10 @@ a.tools-button.secondary {
   flex: none;
   border-radius: 50%;
 }
+@media (min-width: 641px) and (max-width: 900px) {
+  .site-header .header-inner { flex-wrap: nowrap; }
+  .site-header .header-inner > .nav-links { order: 0; width: auto; gap: 0 1rem; }
+}
 @media (max-width: 640px) {
   .site-header .header-inner {
     align-items: flex-start;
@@ -1336,9 +1342,16 @@ a.tools-button.secondary {
     gap: 4px;
     padding: 8px 18px;
   }
-  .nav-links {
+  .site-header .header-inner > .nav-links {
     width: 100%;
-    gap: 0 12px;
+    min-width: 0;
+    justify-content: space-between;
+    gap: 0 0.45rem;
+  }
+  .nav-links > a,
+  .tools-dropdown > summary {
+    font-size: clamp(.8rem, 2.5vw, .9rem);
+    min-height: 44px;
   }
   .tools-dropdown {
     position: static;

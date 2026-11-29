@@ -346,7 +346,7 @@ export default function Level2SyndicateSiege({ onBack, onVictory, sectorId }: Le
         <div style={{ color: 'var(--neon-gold)', fontWeight: 800, fontSize: '0.8rem', letterSpacing: '1px' }}>WAVE: {state.wave}/5</div>
       </header>
 
-      <main className="game-wrapper">
+      <div className="game-wrapper">
         <div className="game-header">
           <div id="hud">
             <div className="hud-item"><span className="hud-label">Credits</span><span className="hud-value text-emerald-400">{state.credits}</span></div>
@@ -497,7 +497,7 @@ export default function Level2SyndicateSiege({ onBack, onVictory, sectorId }: Le
             <span className="btn-text">Ops</span>
           </button>
         </div>
-      </main>
+      </div>
 
       {isLevelWon && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(9, 13, 22, 0.95)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2rem', fontFamily: 'monospace' }}>

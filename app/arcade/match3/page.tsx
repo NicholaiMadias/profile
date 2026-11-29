@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Match3Page() {
   return (
-    <main style={{ minHeight: '100vh', background: '#050814', color: '#f1f5f9', padding: '1.5rem 1rem' }}>
+    <div style={{ minHeight: '100vh', background: '#050814', color: '#f1f5f9', padding: '1.5rem 1rem' }}>
       <div style={{ maxWidth: '520px', margin: '0 auto 0.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Link href="/arcade/code-matrix" style={{ color: '#38bdf8', textDecoration: 'none', fontWeight: 700 }}>
           ← Code Matrix
@@ -18,6 +18,6 @@ export default function Match3Page() {
       </div>
       <h1 style={{ textAlign: 'center', margin: '0 0 0.5rem' }}>Match-3: Code Matrix</h1>
       <Match3 />
-    </main>
+    </div>
   );
 }
