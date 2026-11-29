@@ -1,31 +1,28 @@
-# Deploying the curated ministry application
+# Deploying Nicholai.online
 
-This repository is a runnable Next.js application. GitHub is source control and runs quality checks; production deployment is managed by Vercel rather than GitHub Actions. No payments, auth service, database, or external provider credentials are needed for the guest release.
+The [portfolio repository](https://github.com/NicholaiMadias/profile) deploys through the **amazinggrace/profile** Vercel project. The domain is **nicholai.online**. Voice of Jesus Ministry and Amazing Grace Home Living have their own repositories and deployments.
 
 ## Local verification
 
-Use Node 22.18 or newer (CI uses Node 22):
+Use Node.js 22.18 or newer:
 
 ```sh
 npm ci
 npm run check
-npm start
+npm run dev
 ```
 
-## Vercel deployment
+`npm run check` type-checks, runs the Node tests, produces the Next.js static export in `out/`, and checks that essential pages, arcade routes, downloads, and Nexus preview assets exist. Use `npm run dev` for an interactive local session. To serve the built files instead, use a static file server such as `npx serve out`; `next start` does not serve a static export. A plain static server does not apply Vercel redirects or headers.
 
-The original project README identifies Vercel as its intended host. Verify the correct Vercel account/project first; an existing project may already manage the ministry domain.
+## Vercel preview and production
 
-1. Connect Vercel and select the project for `Voice-of-Jesus-Ministry/website`, or import this repository if no project exists.
-2. Use the Next.js preset, root directory `.`, install command `npm ci`, build command `npm run build`, and Node 22.x. Leave the output directory at the framework default.
-3. Deploy this branch as a preview. No environment variables or provider secrets are required.
-4. Check the homepage, both games, progress after reload, workspace download, and mobile navigation.
-5. Promote the reviewed version using the project's normal production flow. Preserve any existing domain configuration. Verify the production URL and status before announcing it live.
+1. Open the **profile** Vercel project and verify the Git remote is `NicholaiMadias/profile`.
+2. Use the Next.js preset, repo root, and Node 22.x or newer. Use the checked-in `npm run check` build command in `vercel.json`. The guest portfolio and games do not require provider secrets.
+3. Push a review branch. In its preview, check `/profile`, `/blog`, `/arcade`, Code Matrix and Relay Protocol. Confirm the Matrix campaign, standalone game, and story archive all open directly. Test keyboard play, touch controls, and whether progress survives reload where supported. Check the legacy game redirects on Vercel.
+4. Merge only after review. Confirm the production domain points to the expected commit and open the public routes. If a release fails, use the previous verified deployment rather than retrying a known-broken commit.
 
-## Later integrations
+The Vercel build is independent of GitHub Actions. A green Vercel build does not imply that third-party scans or subproject-specific checks ran. Do not re-enable billing-blocked workflows just to obtain a green status.
 
-OAuth callback URLs, encrypted server storage, session protections, request limits, and server-owned rewards are required before enabling accounts, BYO AI credentials, or storage connections. Do not use `NEXT_PUBLIC_*` variables for provider secrets. Do not add payment setup until the product has demonstrated value.
+## Configuration
 
-## Rollback
-
-Restore the previous successful Vercel deployment or revert the migration merge. Guest data has its own versioned localStorage keys; it does not alter the source site's progress or housing assets.
+Vercel applies public redirects and headers from `vercel.json`. The optional Firebase host uses its own `firebase.json`; change both configurations when intentionally updating shared routes. Keep credentials in the appropriate host's configuration, never in the repo or in a public environment variable.

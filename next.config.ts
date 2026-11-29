@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 import path from "path";
 
-// Redirects and security headers are served by Firebase Hosting (firebase.json)
-// because static exports do not support Next.js redirects() or headers().
+// The active Vercel host uses vercel.json for redirects and headers.
+// firebase.json retains equivalents for the optional Firebase Hosting target.
 const nextConfig: NextConfig = {
   output: "export",
   turbopack: {

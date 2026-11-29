@@ -11,8 +11,8 @@ export default function Match3Page() {
   return (
     <main style={{ minHeight: '100vh', background: '#050814', color: '#f1f5f9', padding: '1.5rem 1rem' }}>
       <div style={{ maxWidth: '520px', margin: '0 auto 0.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Link href="/arcade" style={{ color: '#38bdf8', textDecoration: 'none', fontWeight: 700 }}>
-          ← Arcade Hub
+        <Link href="/arcade/code-matrix" style={{ color: '#38bdf8', textDecoration: 'none', fontWeight: 700 }}>
+          ← Code Matrix
         </Link>
         <span style={{ color: '#94a3b8', fontSize: '0.85rem' }}>Match-3 Puzzle</span>
       </div>

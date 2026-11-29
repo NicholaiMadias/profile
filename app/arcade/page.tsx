@@ -9,8 +9,7 @@ export const metadata: Metadata = {
 
 const games = [
   { title: 'Nexus Defense', type: 'Tower Defense', copy: 'Place turrets and defend the Core across all three tactical stages.', href: '/arcade/tower-defense' },
-  { title: 'Match-3: Code Matrix', type: 'Puzzle · 7×7 Cascade', copy: 'Swap neighboring tiles to build 3+ matches and hit the target score.', href: '/arcade/match3' },
-  { title: 'Code Matrix', type: 'Puzzle & Typing', copy: 'Match tiles or see how many words you can type accurately in 30 seconds.', href: '/arcade/code-matrix' },
+  { title: 'Code Matrix', type: 'Puzzle & Typing', copy: 'Play a 7×7 match-3 puzzle or a 30-second typing challenge.', href: '/arcade/code-matrix' },
   { title: 'Relay Protocol', type: 'Arcade Shooter', copy: 'Defend the relay or warm up with a 20-second Quick Click round.', href: '/arcade/relay-protocol' },
   { title: 'Noah & Norea: Cleansing the Gloom', type: 'Standalone Game', copy: 'Play the original Cleansing the Gloom.', href: '/arcade/classics/noah-and-norea' },
 ];
@@ -37,11 +36,11 @@ export default function ArcadePage() {
               <p>Choose any of the ten unlocked sectors on the campaign map.</p>
             </li>
             <li>
-              <Link href="/arcade/classics/multiverse" className={styles.gameLink}>Multiverse Arcade</Link>
+              <Link href="/arcade/classics/multiverse" className={styles.gameLink}>Standalone Game: Multiverse Arcade</Link>
               <p>Play six levels and save your best score on this device.</p>
             </li>
             <li>
-              <Link href="/arcade/classics/matrix-lore" className={styles.gameLink}>Matrix Lore Expanded</Link>
+              <Link href="/arcade/classics/matrix-lore" className={styles.gameLink}>Story Archive: Matrix Lore Expanded</Link>
               <p>Read the original story archive.</p>
             </li>
           </ul>

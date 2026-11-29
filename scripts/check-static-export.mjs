@@ -1,0 +1,67 @@
+import { readFile, stat } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const pages = [
+  "/", "/profile", "/blog", "/tools", "/gallery", "/arcade",
+  "/arcade/code-matrix", "/arcade/relay-protocol", "/arcade/match3",
+  "/arcade/tower-defense", "/arcade/classics/multiverse",
+  "/arcade/classics/matrix-lore", "/arcade/classics/noah-and-norea",
+  "/nexus-os/matrix-of-conscience",
+];
+
+const files = [
+  "sitemap.xml", "matrix-lore-expanded.html",
+  "IMG_20241115_190011777 1.jpg", "IMG_5419.MOV", "IMG_5507.MOV", "IMG_5515.MOV",
+  "nexus-preview/nexus-os.html", "nexus-preview/nexus-os-assets/style.css",
+  "nexus-preview/nexus-os-assets/client.js",
+  "downloads/nexus-assistant-preview.zip", "downloads/nexus-os-preview.zip",
+];
+
+export async function checkStaticExport(directory) {
+  const entries = [
+    ...pages.map((page) => [
+      page,
+      page === "/" ? ["index.html"] : [`${page.slice(1)}.html`, `${page.slice(1)}/index.html`],
+    ]),
+    ...files.map((file) => [`/${file}`, [file]]),
+  ];
+  const missing = [];
+  for (const [name, candidates] of entries) {
+    let found = false;
+    for (const candidate of candidates) {
+      try {
+        const info = await stat(join(directory, candidate));
+        if (info.isFile() && info.size > 0) {
+          found = true;
+          break;
+        }
+      } catch (error) {
+        if (error.code !== "ENOENT" && error.code !== "ENOTDIR") throw error;
+      }
+    }
+    if (!found) missing.push(name);
+  }
+
+  if (!missing.includes("/nexus-preview/nexus-os.html")) {
+    const preview = await readFile(join(directory, "nexus-preview/nexus-os.html"), "utf8");
+    for (const asset of ["style.css", "client.js"]) {
+      if (!preview.includes(`"/nexus-preview/nexus-os-assets/${asset}"`)) {
+        missing.push(`/nexus-preview/nexus-os.html link to ${asset}`);
+      }
+    }
+  }
+  return { checked: entries.length, missing };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const { checked, missing } = await checkStaticExport(
+    resolve(process.argv[2] ?? join(import.meta.dirname, "..", "out"))
+  );
+  if (missing.length) {
+    console.error(`Static export is missing or has invalid references:\n- ${missing.join("\n- ")}`);
+    process.exitCode = 1;
+  } else {
+    console.log(`Verified ${checked} static export pages and assets.`);
+  }
+}
