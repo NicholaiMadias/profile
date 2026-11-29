@@ -38,6 +38,7 @@ export function QuickClick() {
   }, [complete]);
   useEffect(() => {
     if (status !== "playing") return;
+    let timer: number;
     const tick = () => {
       const now = performance.now();
       const state = run.current;
@@ -62,18 +63,22 @@ export function QuickClick() {
         state.spawnAt = state.target.expiresAt + nextSpawnDelayMs();
         setTarget(state.target);
       }
+      // Wake only for a countdown, spawn, expiry, or round-end boundary.
+      const seconds = Math.ceil((state.end - now) / 1000);
+      const nextSecond = state.end - (seconds - 1) * 1000;
+      const nextTarget = state.target?.expiresAt ?? state.spawnAt;
+      timer = window.setTimeout(tick, Math.max(1, Math.min(nextSecond, nextTarget, state.end) - now));
     };
     tick();
-    const interval = window.setInterval(tick, 40);
     const visibility = () => {
       if (document.hidden) finish();
     };
     document.addEventListener("visibilitychange", visibility);
     return () => {
-      window.clearInterval(interval);
+      window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", visibility);
     };
-  }, [status, finish]);
+  }, [status, finish, score]);
   useEffect(() => {
     if (target && keyboard.current) targetButton.current?.focus();
   }, [target]);

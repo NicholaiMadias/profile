@@ -9,6 +9,7 @@ import {
 } from "react";
 import {
   emptyProgress,
+  mergeProgress,
   parseProgress,
   PROGRESS_KEY,
   recordAttempt,
@@ -51,7 +52,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       let latest = current.current;
       try {
         const stored = localStorage.getItem(PROGRESS_KEY);
-        if (stored !== null) latest = parseProgress(stored);
+        if (stored !== null) latest = mergeProgress(latest, parseProgress(stored));
       } catch {
         /* Session-only mode. */
       }

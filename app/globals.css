@@ -671,7 +671,7 @@ textarea {
   padding: 20px;
   border: 1px solid #c9d4cb;
   border-radius: 10px;
-  background: #fcfcf8;
+  background: #080d0b;
   color: var(--ink);
   font-size: 0.95rem;
   line-height: 1.8;
@@ -1183,6 +1183,15 @@ a.tools-button.secondary {
   color: var(--muted);
   font-size: 0.9rem;
 }
+.tools-code {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 16px;
+  background: #101914;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.tools-page textarea::placeholder { color: var(--muted); opacity: 1; }
 .tools-section {
   margin-top: 64px;
   scroll-margin-top: 24px;

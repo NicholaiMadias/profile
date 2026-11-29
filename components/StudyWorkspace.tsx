@@ -1,26 +1,47 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 const KEY = "voj-study-notes-v1";
 export function StudyWorkspace() {
   const [notes, setNotes] = useState("");
   const [loaded, setLoaded] = useState(false);
-  const [saved, setSaved] = useState(true);
+  const [saveStatus, setSaveStatus] = useState<"saved" | "pending" | "error">("saved");
+  const draft = useRef("");
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const flush = useCallback(() => {
+    if (timer.current === null) return;
+    clearTimeout(timer.current);
+    timer.current = null;
+    try {
+      localStorage.setItem(KEY, draft.current);
+      setSaveStatus("saved");
+    } catch {
+      setSaveStatus("error");
+    }
+  }, []);
   useEffect(() => {
     try {
-      setNotes((localStorage.getItem(KEY) ?? "").slice(0, 100_000));
+      draft.current = (localStorage.getItem(KEY) ?? "").slice(0, 100_000);
+      setNotes(draft.current);
     } catch {
-      setSaved(false);
+      setSaveStatus("error");
     }
     setLoaded(true);
-  }, []);
+    // Flush on route changes and backgrounding as well as after a typing burst.
+    const background = () => { if (document.hidden) flush(); };
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", background);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", background);
+      flush();
+    };
+  }, [flush]);
   const update = (value: string) => {
+    draft.current = value;
     setNotes(value);
-    try {
-      localStorage.setItem(KEY, value);
-      setSaved(true);
-    } catch {
-      setSaved(false);
-    }
+    setSaveStatus("pending");
+    if (timer.current !== null) clearTimeout(timer.current);
+    timer.current = setTimeout(flush, 300);
   };
   const download = () => {
     const url = URL.createObjectURL(
@@ -44,15 +65,18 @@ export function StudyWorkspace() {
         maxLength={100_000}
         disabled={!loaded}
         onChange={(event) => update(event.target.value)}
+        onBlur={flush}
         placeholder="A verse to revisit. A question to explore. Something you’re grateful for…"
       />
       <div className="workspace-footer">
         <span role="status">
           {!loaded
             ? "Opening notes…"
-            : saved
-              ? "Saved on this browser"
-              : "Couldn’t save locally. Download a copy before leaving."}
+            : saveStatus === "pending"
+              ? "Saving notes…"
+              : saveStatus === "saved"
+                ? "Saved on this browser"
+                : "Couldn’t save locally. Download a copy before leaving."}
         </span>
         <button className="button" onClick={download} disabled={!notes}>
           Download notes
@@ -71,8 +95,10 @@ export function StudyWorkspace() {
             confirm(
               "Clear these notes from this browser? Download a copy first if you want to keep them.",
             )
-          )
+          ) {
             update("");
+            flush();
+          }
         }}
       >
         Clear notes
