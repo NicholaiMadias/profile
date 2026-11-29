@@ -1348,3 +1348,27 @@ a.tools-button.secondary {
     max-width: calc(100% - 36px);
   }
 }
+
+/* Keep the local utilities discoverable ahead of the downloadable tools. */
+.tools-directory {
+  margin-bottom: 2.5rem;
+}
+
+#json-workbench {
+  margin: 2.5rem 0;
+}
+
+.tools-directory .feature-card h3 a {
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.tools-directory .feature-card h3 a:hover {
+  color: var(--accent);
+}
+
+.tools-page .tools-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

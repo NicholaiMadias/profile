@@ -1070,3 +1070,36 @@
     flex-direction: column;
   }
 }
+
+.campaign-journal {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  background: #101b2c;
+  color: #e2e8f0;
+}
+
+.campaign-journal h2 { margin: 0; font-size: 1.125rem; }
+.campaign-journal p { margin: 0.45rem 0; color: #b8c8dc; font-size: 0.875rem; }
+.campaign-journal ol { margin: 0.75rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.375rem; }
+.campaign-journal button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  border: 1px solid #41546b;
+  border-radius: 0.4rem;
+  background: #16263a;
+  color: #edf5fb;
+  cursor: pointer;
+}
+
+.campaign-journal button[aria-pressed='true'] { border-color: #67e8f9; }
+.campaign-journal button:hover { background: #213956; }
+.campaign-journal button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+.campaign-journal small { color: #a5f3fc; font-weight: 700; }
