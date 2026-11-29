@@ -26,3 +26,9 @@ Scope: the production source for `nicholai.online` in `NicholaiMadias/profile`: 
 ## Boundaries
 
 No hosting headers or account permissions are loosened. Extension/companion execution, model providers, cloud backups, and complete playthroughs of all campaigns were not tested. Local best scores are practice records, not verified credentials. Existing historical quiz bests are not rewritten. Production verification follows merge/deployment through the existing Vercel workflow.
+
+## Gameplay hardening follow-up
+
+- Extracted the Match-3 engine into a DOM-independent module. Board generation uses finite candidate selection and guarantees a legal move; cascades stop after 20 rounds and refresh to a playable board. Tests include constant/invalid random sources, repeated matches, dead boards, hint correctness, and input immutability.
+- Puzzle navigation has one Tab stop, bounded arrows, row Home/End and Ctrl+Home/End. Enter/Space still selects tiles. Round completion focuses a clear result message instead of offering to continue with zero moves.
+- Latest `npm run check`: TypeScript, 35 tests, production build, and 25 export checks passed. Chromium completed all 20 moves using hinted keyboard swaps with `Math.random` fixed at zero, confirmed keyboard exit/bounds, and restarted at 390 px without exceptions or overflow.

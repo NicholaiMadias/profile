@@ -1,125 +1,12 @@
 'use client';
 
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 
-const GRID_SIZE = 7;
+import { gridFocusIndex } from '../grid-navigation';
+import { createInitialGrid, findMatches, findHintPair, resolveCascades, GEMS, GRID_SIZE, type Grid } from './engine';
+
 const INITIAL_MOVES = 20;
 const TARGET_SCORE = 1200;
-
-const GEMS = [
-  { id: 'cyan', label: '◆', color: '#38bdf8', name: 'Signal' },
-  { id: 'gold', label: '★', color: '#facc15', name: 'Star' },
-  { id: 'rose', label: '♥', color: '#fb7185', name: 'Heart' },
-  { id: 'emerald', label: '✦', color: '#34d399', name: 'Grace' },
-  { id: 'violet', label: '⬡', color: '#c084fc', name: 'Core' },
-] as const;
-
-type GemId = (typeof GEMS)[number]['id'];
-type Grid = GemId[][];
-
-function randomGem(): GemId {
-  return GEMS[Math.floor(Math.random() * GEMS.length)].id;
-}
-
-function createInitialGrid(): Grid {
-  const grid: Grid = [];
-  for (let r = 0; r < GRID_SIZE; r++) {
-    grid[r] = [];
-    for (let c = 0; c < GRID_SIZE; c++) {
-      let gem = randomGem();
-      while (
-        (c >= 2 && grid[r][c - 1] === gem && grid[r][c - 2] === gem) ||
-        (r >= 2 && grid[r - 1][c] === gem && grid[r - 2][c] === gem)
-      ) {
-        gem = randomGem();
-      }
-      grid[r][c] = gem;
-    }
-  }
-  return grid;
-}
-
-function findMatches(grid: Grid): Set<string> {
-  const matched = new Set<string>();
-  for (let r = 0; r < GRID_SIZE; r++) {
-    for (let c = 0; c < GRID_SIZE - 2; c++) {
-      const g = grid[r][c];
-      if (g && g === grid[r][c + 1] && g === grid[r][c + 2]) {
-        matched.add(`${r}:${c}`);
-        matched.add(`${r}:${c + 1}`);
-        matched.add(`${r}:${c + 2}`);
-      }
-    }
-  }
-  for (let c = 0; c < GRID_SIZE; c++) {
-    for (let r = 0; r < GRID_SIZE - 2; r++) {
-      const g = grid[r][c];
-      if (g && g === grid[r + 1][c] && g === grid[r + 2][c]) {
-        matched.add(`${r}:${c}`);
-        matched.add(`${r + 1}:${c}`);
-        matched.add(`${r + 2}:${c}`);
-      }
-    }
-  }
-  return matched;
-}
-
-function resolveCascades(startGrid: Grid): { grid: Grid; points: number } {
-  let current = startGrid.map((row) => [...row]);
-  let totalPoints = 0;
-  let combo = 1;
-
-  while (true) {
-    const matches = findMatches(current);
-    if (matches.size === 0) break;
-    totalPoints += matches.size * 30 * combo;
-
-    for (const key of matches) {
-      const [r, c] = key.split(':').map(Number);
-      (current[r][c] as GemId | null) = null;
-    }
-
-    for (let c = 0; c < GRID_SIZE; c++) {
-      const col: GemId[] = [];
-      for (let r = GRID_SIZE - 1; r >= 0; r--) {
-        if (current[r][c]) col.push(current[r][c]);
-      }
-      while (col.length < GRID_SIZE) {
-        col.push(randomGem());
-      }
-      for (let r = GRID_SIZE - 1, idx = 0; r >= 0; r--, idx++) {
-        current[r][c] = col[idx];
-      }
-    }
-    combo++;
-  }
-
-  return { grid: current, points: totalPoints };
-}
-
-function findHintPair(grid: Grid): [string, string] | null {
-  const dirs = [
-    [0, 1],
-    [1, 0],
-  ];
-  for (let r = 0; r < GRID_SIZE; r++) {
-    for (let c = 0; c < GRID_SIZE; c++) {
-      for (const [dr, dc] of dirs) {
-        const nr = r + dr;
-        const nc = c + dc;
-        if (nr >= GRID_SIZE || nc >= GRID_SIZE) continue;
-        const copy = grid.map((row) => [...row]);
-        const tmp = copy[r][c];
-        copy[r][c] = copy[nr][nc];
-        copy[nr][nc] = tmp;
-        if (findMatches(copy).size > 0) {
-          return [`${r}:${c}`, `${nr}:${nc}`];
-        }
-      }
-    }
-  }
-  return null;
-}
 
 export default function Match3() {
   const [grid, setGrid] = useState<Grid>([]);
@@ -127,14 +14,20 @@ export default function Match3() {
   // Generate the random board only in the browser so the exported HTML and
   // first render agree during hydration.
   useEffect(() => { setGrid(createInitialGrid()); }, []);
+  const result = useRef<HTMLParagraphElement>(null);
+  const cells = useRef<Array<HTMLButtonElement | null>>([]);
+  const [activeCell, setActiveCell] = useState(0);
   const [selected, setSelected] = useState<[number, number] | null>(null);
   const [score, setScore] = useState(0);
   const [moves, setMoves] = useState(INITIAL_MOVES);
   const [status, setStatus] = useState('Swap two neighboring tiles to match 3 or more.');
   const [hint, setHint] = useState<Set<string>>(new Set());
 
+  useEffect(() => { if (moves === 0) result.current?.focus(); }, [moves]);
+
   const resetGame = useCallback(() => {
     setGrid(createInitialGrid());
+    setActiveCell(0);
     setSelected(null);
     setScore(0);
     setMoves(INITIAL_MOVES);
@@ -174,7 +67,7 @@ export default function Match3() {
       return;
     }
 
-    const { grid: settled, points } = resolveCascades(swapped);
+    const { grid: settled, points, refreshed } = resolveCascades(swapped);
     const nextScore = score + points;
     const nextMoves = moves - 1;
     setGrid(settled);
@@ -182,12 +75,12 @@ export default function Match3() {
     setScore(nextScore);
     setMoves(nextMoves);
 
-    if (nextScore >= TARGET_SCORE) {
+    if (nextMoves === 0) {
+      setStatus(`Round complete! Final score: ${nextScore}.${nextScore >= TARGET_SCORE ? ' Target reached!' : ''} Start a new board to play again.`);
+    } else if (nextScore >= TARGET_SCORE) {
       setStatus(`Target reached (${nextScore} pts)! Keep playing or start a new board.`);
-    } else if (nextMoves === 0) {
-      setStatus(`Out of moves! Final score: ${nextScore}.`);
     } else {
-      setStatus(`+${points} pts!`);
+      setStatus(`+${points} pts!${refreshed ? ' Board refreshed to keep a legal move available.' : ''}`);
     }
   };
 
@@ -196,7 +89,7 @@ export default function Match3() {
     const pair = findHintPair(grid);
     if (pair) {
       setHint(new Set(pair));
-      setStatus('Hint highlighted on the board.');
+      setStatus(`Swap row ${Number(pair[0][0]) + 1}, column ${Number(pair[0][2]) + 1} with row ${Number(pair[1][0]) + 1}, column ${Number(pair[1][2]) + 1}.`);
     } else {
       setGrid(createInitialGrid());
       setSelected(null);
@@ -230,7 +123,9 @@ export default function Match3() {
         </div>
       </div>
 
+      <p id="match3-keyboard">Use arrow keys to move between tiles; Enter or Space selects. Home and End move to the row edges. Tab leaves the board.</p>
       <div
+        aria-describedby="match3-keyboard"
         role="group"
         aria-busy={grid.length === 0}
         aria-label="Match-3 game board"
@@ -253,6 +148,16 @@ export default function Match3() {
               <button
                 key={`${r}:${c}`}
                 type="button"
+                ref={node => { cells.current[r * GRID_SIZE + c] = node; }}
+                tabIndex={activeCell === r * GRID_SIZE + c ? 0 : -1}
+                onFocus={() => setActiveCell(r * GRID_SIZE + c)}
+                onKeyDown={event => {
+                  if (event.altKey || event.metaKey) return;
+                  const next = gridFocusIndex(r * GRID_SIZE + c, event.key, GRID_SIZE, event.ctrlKey);
+                  if (next === null) return;
+                  event.preventDefault();
+                  cells.current[next]?.focus();
+                }}
                 aria-label={`${gem.name} at row ${r + 1} column ${c + 1}`}
                 aria-pressed={isSelected}
                 disabled={moves <= 0}
@@ -284,7 +189,7 @@ export default function Match3() {
         )}
       </div>
 
-      <p role="status" aria-live="polite" style={{ margin: '0.9rem 0', color: '#cbd5e1', minHeight: '1.5rem' }}>
+      <p ref={result} tabIndex={-1} role="status" aria-live="polite" style={{ margin: '0.9rem 0', color: '#cbd5e1', minHeight: '1.5rem' }}>
         {status}
       </p>
 
