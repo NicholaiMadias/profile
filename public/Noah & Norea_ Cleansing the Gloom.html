@@ -938,6 +938,7 @@
                     opt.action();
                     document.getElementById('upgradeModal').classList.add('hidden');
                     gameState = 'PLAYING';
+            scheduleFrame();
                 };
                 container.appendChild(card);
             });
@@ -971,7 +972,15 @@
             document.getElementById('ability3CdOverlay').style.height = cdAbility3 > 0 ? `${(cdAbility3 / 300) * 100}%` : '0%';
         }
 
+        let pendingFrame = 0;
+        function scheduleFrame() {
+            if (!pendingFrame && !document.hidden && gameState === 'PLAYING') {
+                pendingFrame = requestAnimationFrame(gameLoop);
+            }
+        }
+
         function gameLoop() {
+            pendingFrame = 0;
             if (gameState === 'PLAYING') {
                 gameTime++;
 
@@ -1078,7 +1087,7 @@
             projectiles.forEach(p => p.draw());
             particles.forEach(pt => pt.draw());
 
-            requestAnimationFrame(gameLoop);
+            scheduleFrame();
         }
 
         function triggerEndGame(isVictory) {
@@ -1168,12 +1177,14 @@
             document.getElementById('hudOverlay').classList.remove('hidden');
             initGame();
             gameState = 'PLAYING';
+            scheduleFrame();
         });
 
         document.getElementById('restartBtn').addEventListener('click', () => {
             document.getElementById('gameOverModal').classList.add('hidden');
             initGame();
             gameState = 'PLAYING';
+            scheduleFrame();
         });
 
         document.getElementById('ability1Btn').addEventListener('click', triggerAbility1);
@@ -1186,8 +1197,19 @@
             btn.innerHTML = audio.enabled ? '<i class="fa-solid fa-volume-high text-lg"></i>' : '<i class="fa-solid fa-volume-xmark text-lg text-red-400"></i>';
         });
 
-        // Run game loop
-        requestAnimationFrame(gameLoop);
+        // Actors are initialized by Start, so the menu needs no animation loop.
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                cancelAnimationFrame(pendingFrame);
+                pendingFrame = 0;
+                Object.keys(keys).forEach(key => { keys[key] = false; });
+                mouse.isDown = false;
+                joystickInput.active = false;
+                joystickInput.x = joystickInput.y = 0;
+            } else {
+                scheduleFrame();
+            }
+        });
     </script>
 </body>
 </html>

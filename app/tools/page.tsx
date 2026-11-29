@@ -43,6 +43,7 @@ export default function ToolsPage() {
           <a href="#ssh">SSH access</a>
           <a href="#safety">Safety</a>
           <a href="#workspace">Study workspace</a>
+          <a href="#text-study">Text analyzer</a>
         </nav>
       </header>
 
@@ -77,7 +78,7 @@ export default function ToolsPage() {
         <p className="eyebrow">NEW / REVIEW AND APPROVAL</p>
         <h2 id="review-studio-title">Nexus Review Studio</h2>
         <p>Review Markdown specifications, add inline comments, answer embedded questions, and export structured feedback. The ZIP includes a local launcher and feedback summarizer. Review Studio does not automatically modify code or deploy changes.</p>
-        <pre className="tools-code"><code>{`node review-studio.mjs open plan.md feedback.md\nnode review-studio.mjs summarize feedback.md summary.md`}</code></pre>
+        <pre className="tools-code" tabIndex={0}><code>{`node review-studio.mjs open plan.md feedback.md\nnode review-studio.mjs summarize feedback.md summary.md`}</code></pre>
         <p className="tools-fineprint">Requires Node.js and npm. Uses the archived, MIT-licensed markdown-review@0.0.9 package downloaded on first use. Review sensitive documents carefully.</p>
         <a className="tools-button" href="/downloads/nexus-assistant-preview.zip" download>Download Nexus Assist + Review Studio (.zip)</a>
       </section>
@@ -104,7 +105,7 @@ export default function ToolsPage() {
         <p>
           The companion listens only on your computer’s loopback address. To use it from another device, connect with an SSH key and forward a local port:
         </p>
-        <pre className="tools-code"><code>{`ssh -N -L 8787:127.0.0.1:8787 nexus-host`}</code></pre>
+        <pre className="tools-code" tabIndex={0}><code>{`ssh -N -L 8787:127.0.0.1:8787 nexus-host`}</code></pre>
         <p>
           Then open <code>http://127.0.0.1:8787/</code> on the device you connected from and enter the token shown in the companion terminal. A tunnel never replaces that token, and the port should never be opened on your router.
         </p>
@@ -154,7 +155,7 @@ export default function ToolsPage() {
         <StudyWorkspace />
       </section>
 
-      <section className="tools-section" aria-labelledby="text-study-title">
+      <section id="text-study" className="tools-section" aria-labelledby="text-study-title">
         <p className="eyebrow">A SIMPLE WRITING TOOL</p>
         <h2 id="text-study-title">Text &amp; study analyzer</h2>
         <p>Check word and sentence counts, character length, and an estimated reading time. Analysis happens in your browser.</p>
@@ -167,7 +168,7 @@ export default function ToolsPage() {
           <a className="text-link" href="https://www.amazinggracehl.org/toolbox/" target="_blank" rel="noopener noreferrer">
             Amazing Grace Toolbox ↗
           </a>
-          <a className="text-link" href="https://github.com/NicholaiMadias/Code">Nexus Code Lab</a>
+          <a className="text-link" href="https://github.com/Amazing-Grace-Home-Living/Toolbox">Endpoint Toolbox source</a>
           <Link className="text-link" href="/nexus">Nexus Assistant overview</Link>
           <Link className="text-link" href="/blog">Blog</Link>
           <Link className="text-link" href="/bible-study">Bible study</Link>

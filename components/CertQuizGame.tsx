@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import {
-  certQuestions,
   selectCertQuestions,
   type CertQuestion,
   type CertCategory,
@@ -47,7 +46,7 @@ export function CertQuizGame() {
   const next = () => {
     if (answer === null) return;
     if (index === round.length - 1) {
-      complete("cert-quiz", correct * 10, attemptId.current);
+      complete("cert-quiz", Math.round((correct / round.length) * 10), attemptId.current);
       setDone(true);
     } else {
       setIndex((n) => n + 1);
@@ -103,7 +102,7 @@ export function CertQuizGame() {
             <small> / {round.length} correct</small>
           </div>
           <p>
-            Score: {Math.round((correct / round.length) * 100)}% ({correct * 10} XP earned).
+            Score: {Math.round((correct / round.length) * 100)}%. Your best result contributes up to 100 practice XP.
           </p>
           <div className="actions">
             <button className="button" onClick={() => start(selectedCategory)}>

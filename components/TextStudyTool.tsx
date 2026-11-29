@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { analyzeText } from "../lib/tools/text-stats.js";
 
 export function TextStudyTool() {
   const [text, setText] = useState("");
-  const stats = useMemo(() => analyzeText(text), [text]);
+  const deferredText = useDeferredValue(text);
+  const stats = useMemo(() => analyzeText(deferredText), [deferredText]);
 
   return (
     <div className="text-study-tool">
@@ -18,8 +19,11 @@ export function TextStudyTool() {
         onChange={(event) => setText(event.target.value)}
         placeholder="Start with a passage, note, or draft..."
         rows={7}
+        maxLength={100_000}
+        aria-describedby="text-study-limit"
       />
-      <dl className="text-study-stats" aria-live="polite">
+      <p id="text-study-limit" className="quiet">Up to 100,000 characters per analysis.</p>
+      <dl className="text-study-stats" aria-live="polite" aria-busy={text !== deferredText}>
         <div>
           <dt>Words</dt>
           <dd>{stats.wordCount}</dd>

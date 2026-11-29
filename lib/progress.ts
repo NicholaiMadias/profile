@@ -43,10 +43,21 @@ export function parseProgress(raw: string | null): Progress {
   }
 }
 
+// Preserve unsaved session bests if storage is readable but a write failed.
+export function mergeProgress(session: Progress, stored: Progress): Progress {
+  const best = { ...session.best };
+  for (const game of GAME_IDS) best[game] = Math.max(best[game], stored.best[game]);
+  return {
+    version: 1,
+    best,
+    recentAttempts: [...new Set([...stored.recentAttempts, ...session.recentAttempts])].slice(-50),
+  };
+}
+
 export function normalizeScore(game: GameId, rawScore: number): number {
   if (!Number.isFinite(rawScore) || rawScore < 0) return 0;
-  // Quiz: 10 questions. Quick Click: a practice benchmark of 20 hits.
-  return Math.min(100, Math.floor(rawScore * (game === "bible-quiz" ? 10 : 5)));
+  // Quizzes: scores normalized to ten answers. Quick Click: benchmark of 20 hits.
+  return Math.min(100, Math.floor(rawScore * (game === "quick-click" ? 5 : 10)));
 }
 
 export function recordAttempt(

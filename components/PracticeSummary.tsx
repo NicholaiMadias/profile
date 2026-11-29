@@ -1,6 +1,6 @@
 "use client";
 import { useProgress } from "./ProgressProvider";
-import { totalXp } from "../lib/progress";
+import { GAME_IDS, totalXp } from "../lib/progress";
 
 export function PracticeSummary() {
   const { progress, ready, persistent } = useProgress();
@@ -10,7 +10,7 @@ export function PracticeSummary() {
         <span className="eyebrow">YOUR JOURNEY</span>
         <strong>
           {ready ? totalXp(progress) : "—"}
-          <small> / 200 practice XP</small>
+          <small> / {GAME_IDS.length * 100} practice XP</small>
         </strong>
       </div>
       <div>
@@ -24,6 +24,13 @@ export function PracticeSummary() {
         <span>Quick Click best</span>
         <strong>
           {ready ? progress.best["quick-click"] : "—"}
+          <small> / 100</small>
+        </strong>
+      </div>
+      <div>
+        <span>Certification Quiz best</span>
+        <strong>
+          {ready ? progress.best["cert-quiz"] : "—"}
           <small> / 100</small>
         </strong>
       </div>
