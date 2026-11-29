@@ -1,0 +1,54 @@
+.mission {
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2rem) clamp(1rem, 4vw, 2rem) 5rem;
+}
+
+.board {
+  border-spacing: 0.25rem;
+  table-layout: fixed;
+  width: min(100%, 19rem);
+}
+
+.board caption {
+  text-align: left;
+  margin-bottom: 0.4rem;
+}
+
+.board td {
+  height: clamp(2rem, 11vw, 3rem);
+  text-align: center;
+  background: #10283a;
+  color: #e6f6ff;
+  border: 1px solid #426680;
+  border-radius: 0.3rem;
+  font-weight: 700;
+}
+
+.board td[data-wall='true'] {
+  background: #121722;
+  color: #a9b7c8;
+}
+
+.board td[data-courier='true'] {
+  background: #b8f7db;
+  color: #10283a;
+}
+
+.board:focus-visible {
+  outline: 2px solid #b8f7db;
+  outline-offset: 3px;
+}
+
+.legend {
+  font-size: 0.9rem;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

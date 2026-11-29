@@ -1,9 +1,12 @@
+import { isAfterlightEnding, type AfterlightEnding } from './afterlight.ts';
+
 export const MATRIX_PROGRESS_VERSION = 2;
 
 export type MatrixCampaignProgress = {
   version: typeof MATRIX_PROGRESS_VERSION;
   checkpointLevel: number;
   completedLevels: number[];
+  afterlightEnding?: AfterlightEnding;
 };
 
 export function freshMatrixProgress(): MatrixCampaignProgress {
@@ -38,7 +41,11 @@ export function parseMatrixProgress(raw: string | null, maxLevel: number): Matri
       const checkpointLevel = 'checkpointLevel' in value && validLevel(value.checkpointLevel, maxLevel)
         ? value.checkpointLevel
         : fresh.checkpointLevel;
-      return { version: MATRIX_PROGRESS_VERSION, checkpointLevel, completedLevels };
+      const progress: MatrixCampaignProgress = { version: MATRIX_PROGRESS_VERSION, checkpointLevel, completedLevels };
+      if ('afterlightEnding' in value && isAfterlightEnding(value.afterlightEnding)) {
+        return recordAfterlightVictory(progress, value.afterlightEnding, maxLevel);
+      }
+      return progress;
     }
   } catch {
     // Corrupt or unrelated storage is treated as a fresh campaign.
@@ -57,7 +64,21 @@ export function recordMatrixVictory(
   // Suggest the next uncleared sector, wrapping to earlier sectors after sector 10.
   const nextLevel = Array.from({ length: maxLevel }, (_, offset) => ((level + offset) % maxLevel) + 1)
     .find(candidate => !completedLevels.includes(candidate));
-  return { version: MATRIX_PROGRESS_VERSION, completedLevels, checkpointLevel: nextLevel ?? level };
+  return { ...progress, completedLevels, checkpointLevel: nextLevel ?? level };
+}
+
+export function isAfterlightUnlocked(progress: MatrixCampaignProgress, maxLevel: number): boolean {
+  return Number.isInteger(maxLevel) && maxLevel > 0
+    && Array.from({ length: maxLevel }, (_, index) => index + 1).every(level => progress.completedLevels.includes(level));
+}
+
+export function recordAfterlightVictory(
+  progress: MatrixCampaignProgress,
+  ending: AfterlightEnding,
+  maxLevel: number,
+): MatrixCampaignProgress {
+  if (!isAfterlightUnlocked(progress, maxLevel) || progress.afterlightEnding === ending) return progress;
+  return { ...progress, afterlightEnding: ending };
 }
 
 export function serializeMatrixProgress(progress: MatrixCampaignProgress): string {

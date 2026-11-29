@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import AfterlightMission from './AfterlightMission';
+import { AFTERLIGHT_ENDINGS, type AfterlightEnding } from './afterlight';
 import MatrixSoundtrack from './MatrixSoundtrack';
 import Level1NexusDefense from './Level1NexusDefense';
 import Level2SyndicateSiege from './Level2SyndicateSiege';
@@ -7,10 +9,11 @@ import UniverseMap, { SECTORS } from './UniverseMap';
 import SectorCampaignMission from './SectorCampaignMission';
 import { isCampaignMissionLevel } from './campaignMissionData';
 import { useConscience } from './ConscienceProvider';
-import { freshMatrixProgress, parseMatrixProgress, recordMatrixVictory, serializeMatrixProgress } from './progress';
+import { freshMatrixProgress, isAfterlightUnlocked, parseMatrixProgress, recordAfterlightVictory, recordMatrixVictory, serializeMatrixProgress } from './progress';
 import type { MatrixCampaignProgress } from './progress';
 import './cosmic-strategy.css';
 
+const AFTERLIGHT_LEVEL = SECTORS.length + 1;
 const CAMPAIGN_ACTS = SECTORS.map((sector) => sector.name);
 
 export default function MatrixOfConscienceApp({ initialLevel = 0 }: { initialLevel?: number }) {
@@ -28,7 +31,8 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
   const [selectedSector, setSelectedSector] = useState(initialLevel || 1);
   const [progress, setProgress] = useState(freshMatrixProgress);
   const briefingTitle = useRef<HTMLHeadingElement>(null);
-  const { checkpointLevel, completedLevels } = progress;
+  const { checkpointLevel, completedLevels, afterlightEnding } = progress;
+  const afterlightUnlocked = isAfterlightUnlocked(progress, SECTORS.length);
   const selectedSectorData = SECTORS.find((sector) => sector.id === selectedSector) ?? SECTORS[0];
   const selectedMissionLevel = selectedSectorData.id;
 
@@ -54,7 +58,7 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
   };
 
   const resetProgress = () => {
-    if (window.confirm('Reset the campaign journal and checkpoint? Sector access, scores, and badges will not change.')) {
+    if (window.confirm('Reset the campaign journal and checkpoint? This also resets Afterlight access and its saved ending. The ten main sectors, scores, and badges stay available.')) {
       saveProgress(freshMatrixProgress());
       setUserLevel(1);
       setSelectedSector(1);
@@ -149,6 +153,22 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
               </ol>
             </section>
 
+            <section className="campaign-journal" aria-labelledby="afterlight-journal-title">
+              <h2 id="afterlight-journal-title">Afterlight</h2>
+              {afterlightUnlocked ? (
+                <>
+                  <p>{afterlightEnding
+                    ? `Cleared · ${AFTERLIGHT_ENDINGS[afterlightEnding].label}`
+                    : 'Campaign cleared. A distress call has reached the restored star grid.'}</p>
+                  <button className="mission-deploy-button" type="button" onClick={() => setLevel(AFTERLIGHT_LEVEL)}>
+                    {afterlightEnding ? 'Replay Afterlight' : 'Deploy to Afterlight'}
+                  </button>
+                </>
+              ) : (
+                <p>Bonus level locked. Clear all {SECTORS.length} sectors to unlock the epilogue.</p>
+              )}
+            </section>
+
             <div className="faction-section">
               <h3 className="faction-heading">Faction Control</h3>
               <div className="faction-list">
@@ -191,6 +211,15 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
           </aside>
         </div>
       </div>
+    );
+  }
+
+  if (level === AFTERLIGHT_LEVEL && afterlightUnlocked) {
+    return (
+      <AfterlightMission
+        onBack={() => setLevel(0)}
+        onVictory={(ending: AfterlightEnding) => saveProgress(recordAfterlightVictory(progress, ending, SECTORS.length))}
+      />
     );
   }
 
