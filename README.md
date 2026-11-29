@@ -16,7 +16,8 @@ This repository powers the portfolio, endpoint automation tools, public learning
 | Endpoint Engineering | [Enterprise Endpoint Toolkit](https://nicholai.online/tools/enterprise-endpoint) | Reporting, deployment and automation reference |
 | Public Agent Nexus | [Agent](https://nicholai.online/agent) | Guided learning and public agent overview |
 | Nexus companion | [Nexus](https://nicholai.online/nexus) | Local-first extension and companion; see [privacy/limitations](nexus-public/README.md) |
-| Interactive learning | [Arcade](https://nicholai.online/arcade) | Educational game experiences and demonstrations |
+| Browser tools | [Tools](https://nicholai.online/tools) | JSON Workbench, text analysis, and on-device study notes |
+| Interactive learning | [Arcade](https://nicholai.online/arcade) | Games and the Matrix of Conscience campaign journal |
 
 Some tools and features are experimental. A linked learning experience is not an official certification or an assertion of live cloud integration.
 
