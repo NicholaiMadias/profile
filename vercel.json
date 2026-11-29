@@ -4,6 +4,11 @@
   "buildCommand": "npm run check",
   "redirects": [
     {
+      "source": "/tools/nexus-os.html",
+      "destination": "/nexus-preview/nexus-os.html",
+      "permanent": false
+    },
+    {
       "source": "/arcade/word-sprint",
       "destination": "/arcade/code-matrix#typing-challenge",
       "permanent": false

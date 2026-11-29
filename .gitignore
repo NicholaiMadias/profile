@@ -16,6 +16,7 @@
 # Generated builds, test artifacts, and local state
 .next/
 out/
+public/nexus-preview/
 dist/
 node_modules/
 **/node_modules/
