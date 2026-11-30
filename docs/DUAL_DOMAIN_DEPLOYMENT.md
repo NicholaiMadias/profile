@@ -8,12 +8,9 @@
 - The existing Firebase Hosting workflow deploys a project named `amazing-grace-hl`; that alone does **not** prove the domain `nicholai.online` points there. Verify Firebase/Vercel/GitHub Pages ownership, DNS, certificates, canonical redirects and current live provider before changing or publishing.
 - The ministry site has its own repository. Do not reuse a site's deployment token, Firebase project, GitHub Pages CNAME, or storage keys in the other site's pipeline.
 
-## What the workflow does
+## GitHub Actions workflow status
 
-- On pushes and pull requests, validates typecheck, tests and the existing Next.js static build.
-- On an hourly schedule or manual dispatch, checks each **live domain independently** with HTTPS and a final HTTP 200 requirement.
-- A failed check fails the GitHub Actions job, surfacing the outage in Actions and native GitHub notifications. It does **not** claim repair or automatic failover.
-- It performs **no deployment**. Existing publisher workflows remain unmodified.
+GitHub Actions workflows have been removed because runner jobs cannot start while the account billing lock is active. This repository no longer runs CI tests, scheduled domain checks, or deployment jobs in GitHub Actions. Run `npm run check` locally and use the configured hosting provider's preview and production verification flow. The routing, domain ownership, and failover guidance below remains operational guidance; no automatic failover is configured.
 
 ## Before enabling automatic deployment or external alerts
 
@@ -23,7 +20,7 @@
 4. For game-state isolation, namespace `localStorage` keys per application and major schema version (for example `celestial-match:v1:...`), and use distinct DOM mount IDs and one initialization lifecycle per page. Different domains already provide different browser origins; separate repositories alone do not prevent duplicate mounts in one page.
 5. Test Celestial Match scene initialization, audio unlock/user gesture, SFX loading, current store-economy persistence, refresh and version migration using a browser on the **actual deployed site**. No engine verification is implied by a passing homepage health check.
 6. Do not transmit `Agent.Instructions.pdf` or any private agent instructions to an unverified API. Implement governance sync only after confirming the receiving service, identity, scope, retention policy and authorization. Prefer GitHub’s existing repository access controls.
-7. A GitHub Actions failure is an alert signal, not a self-healing action. Configure explicit notifications or a verified notification service if needed.
+7. Configure explicit notifications or a verified notification service if domain alerts are needed; no scheduled domain monitor is currently configured.
 
 ## Routing notes
 
