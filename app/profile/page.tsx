@@ -59,13 +59,19 @@ const experience = [
     company: "Amazing Grace Home Living",
     role: "Registered Agent and System Administrator",
     dates: "Apr 2026 – Present",
-    summary: "Support Microsoft 365 to Google Workspace migration and administer Active Directory, Windows Server, Group Policy, Google Workspace, Firebase, and Google Cloud. Lead RMF hardening and build Copilot workflows and administrative tools with PowerShell, Python, JavaScript, and REST APIs.",
+    summary: "Support Microsoft 365 to Google Workspace migration and administer Active Directory, Windows Server, Group Policy, Google Workspace, Firebase, and Google Cloud. Lead RMF hardening and build Copilot workflows and administrative tools with PowerShell, Python, JavaScript, and REST APIs. Designed the website, property listings, and application-screening process, supporting 100% occupancy across all properties in November 2026.",
   },
   {
     company: "HCLTech · Client: Verizon",
     role: "EDN Technical Support Engineer II",
     dates: "Jan 2025 – Apr 2026",
     summary: "Supported Microsoft 365 to Google Workspace migration and endpoint and identity platforms across approximately 70,000 employees with Intune, Workspace ONE UEM, and Entra ID. Built diagnostic and remediation tools with PowerShell, Copilot, and REST APIs, and led P1/P2 incident triage and root cause analysis.",
+  },
+  {
+    company: "Amazing Grace Home Living",
+    role: "Registered Agent and System Administrator",
+    dates: "Aug 2023 – Jan 2025",
+    summary: "Began part-time while completing the Tandym contract, transitioning to full-time in October 2023. Administered Active Directory, Windows Server, Group Policy, and Google Workspace, and automated administrative workflows.",
   },
   {
     company: "Freelance Consulting · Palm Harbor, FL",
@@ -88,7 +94,7 @@ const experience = [
   {
     company: "Allied Universal and predecessor companies",
     role: "Security Professional",
-    dates: "Oct 2016 – Feb 2021",
+    dates: "Oct 2016 – Dec 2021",
     summary: "Supported security operations and the U.S. Security Associates transition to Allied Universal, including CCTV and access control.",
   },
   {
