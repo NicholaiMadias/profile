@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { moveCourier, startAfterlight } from '../lib/games/matrix-of-conscience/afterlight.ts';
+import { AFTERLIGHT_BLACKOUT_CHARGE, moveCourier, startAfterlight } from '../lib/games/matrix-of-conscience/afterlight.ts';
 import {
   freshMatrixProgress, isAfterlightUnlocked, parseMatrixProgress,
   recordAfterlightVictory, recordMatrixVictory, serializeMatrixProgress,
@@ -36,6 +36,13 @@ test('all three relays can be recovered and routed to the beacon within the char
   assert.equal(courier.arrived, true);
   assert.equal(courier.charge, 2);
   assert.equal(moveCourier(courier, 'West').courier, courier);
+});
+
+test('Signal Blackout clears the shortest complete route with no charge remaining', () => {
+  const courier = travel(route, startAfterlight(AFTERLIGHT_BLACKOUT_CHARGE));
+  assert.deepEqual(courier.relays, ['F', 'I', 'R']);
+  assert.equal(courier.arrived, true);
+  assert.equal(courier.charge, 0);
 });
 
 test('invalid steps are free, and an exhausted path cannot complete the mission', () => {

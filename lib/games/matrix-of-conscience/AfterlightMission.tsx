@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  AFTERLIGHT_CHARGE, AFTERLIGHT_ENDINGS, AFTERLIGHT_MAP, RELAYS,
+  AFTERLIGHT_BLACKOUT_CHARGE, AFTERLIGHT_CHARGE, AFTERLIGHT_ENDINGS, AFTERLIGHT_MAP, RELAYS,
   moveCourier, startAfterlight,
   type AfterlightEnding, type Direction,
 } from './afterlight';
@@ -16,7 +16,9 @@ export default function AfterlightMission({
   onBack: () => void;
   onVictory: (ending: AfterlightEnding) => void;
 }) {
-  const [courier, setCourier] = useState(startAfterlight);
+  const [challenge, setChallenge] = useState(false);
+  const chargeLimit = challenge ? AFTERLIGHT_BLACKOUT_CHARGE : AFTERLIGHT_CHARGE;
+  const [courier, setCourier] = useState(() => startAfterlight());
   const [history, setHistory] = useState<ReturnType<typeof startAfterlight>[]>([]);
   const [message, setMessage] = useState('');
   const [ending, setEnding] = useState<AfterlightEnding>();
@@ -46,7 +48,7 @@ export default function AfterlightMission({
   }
 
   function restart() {
-    setCourier(startAfterlight());
+    setCourier(startAfterlight(chargeLimit));
     setHistory([]);
     setMessage('New route started at row 3, column 1.');
   }
@@ -65,7 +67,15 @@ export default function AfterlightMission({
       ) : (
         <>
           <p>With the ten sectors reconnected, a distress call arrives from beyond the restored grid. A wrecked relay station holds the only beacon that can answer. Take a courier into the wreckage and recover what the three factions heard.</p>
-          <p id="afterlight-controls">Recover Faith, Reason, and Instinct, then reach the beacon. You have {AFTERLIGHT_CHARGE} moves. Use the direction buttons or focus the board and press the arrow keys. Walls and a locked beacon cost no charge.</p>
+          <div className="actions" role="group" aria-label="Afterlight difficulty">
+            <button type="button" className="button secondary" aria-pressed={!challenge} onClick={() => {
+              setChallenge(false); setCourier(startAfterlight()); setHistory([]); setMessage('Standard route selected.');
+            }}>Standard route · 18 charge</button>
+            <button type="button" className="button secondary" aria-pressed={challenge} onClick={() => {
+              setChallenge(true); setCourier(startAfterlight(AFTERLIGHT_BLACKOUT_CHARGE)); setHistory([]); setMessage('Signal Blackout selected. Every move counts.');
+            }}>Signal Blackout · 16 charge</button>
+          </div>
+          <p id="afterlight-controls">Recover Faith, Reason, and Instinct, then reach the beacon. You have {chargeLimit} moves. Signal Blackout is a perfect-route challenge: its 16-charge limit matches the shortest route. Use the direction buttons or focus the board and press the arrow keys. Walls and a locked beacon cost no charge.</p>
           <p><strong>{courier.charge} charge left</strong> · {courier.relays.length} of 3 relays recovered</p>
           <table className={styles.board} tabIndex={0} aria-describedby="afterlight-controls" onKeyDown={event => {
             if (event.altKey || event.ctrlKey || event.metaKey) return;

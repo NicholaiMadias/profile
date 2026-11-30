@@ -165,7 +165,7 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
                   </button>
                 </>
               ) : (
-                <p>Bonus level locked. Clear all {SECTORS.length} sectors to unlock the epilogue.</p>
+                <p>Bonus level locked. Clear all {SECTORS.length} sectors to unlock the epilogue and its 16-move Signal Blackout challenge.</p>
               )}
             </section>
 

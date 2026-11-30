@@ -7,6 +7,7 @@ export const AFTERLIGHT_MAP = [
 ] as const;
 
 export const AFTERLIGHT_CHARGE = 18;
+export const AFTERLIGHT_BLACKOUT_CHARGE = 16;
 
 export const RELAYS = {
   F: { name: 'Faith', transmission: '“Keep the distress call intact. Someone out there is still waiting to be heard.”' },
@@ -47,8 +48,8 @@ export type Courier = {
   arrived: boolean;
 };
 
-export function startAfterlight(): Courier {
-  return { row: 2, col: 0, charge: AFTERLIGHT_CHARGE, relays: [], arrived: false };
+export function startAfterlight(charge = AFTERLIGHT_CHARGE): Courier {
+  return { row: 2, col: 0, charge, relays: [], arrived: false };
 }
 
 function isRelay(tile: string): tile is Relay {
