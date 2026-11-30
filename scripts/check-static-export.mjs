@@ -16,6 +16,8 @@ const files = [
   "nexus-preview/nexus-os.html", "nexus-preview/nexus-os-assets/style.css",
   "nexus-preview/nexus-os-assets/client.js",
   "downloads/nexus-assistant-preview.zip", "downloads/nexus-os-preview.zip",
+  "workspace/index.html", "workspace/workspace.js", "workspace/workspace.css",
+  "workspace/json-workbench.js", "workspace/text-stats.js",
 ];
 
 export async function checkStaticExport(directory) {

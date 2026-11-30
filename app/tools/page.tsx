@@ -53,6 +53,11 @@ export default function ToolsPage() {
         <h2 id="tools-directory-title">Find the right tool</h2>
         <div className="card-grid three">
           <article className="feature-card">
+            <p className="eyebrow">NOTES / WRITING / JSON</p>
+            <h3><a className="text-link" href="/workspace/index.html">Open Browser Workspace</a></h3>
+            <p>Keep local notes, analyze writing, and format JSON together. Import and download files from your device.</p>
+          </article>
+          <article className="feature-card">
             <p className="eyebrow">IN YOUR BROWSER</p>
             <h3><a className="text-link" href="#json-workbench">JSON Workbench</a></h3>
             <p>Validate, format, and minify JSON without rounding long numeric identifiers.</p>
