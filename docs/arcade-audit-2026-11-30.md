@@ -18,4 +18,4 @@ Scope: arcade entry catalog, Matrix of Conscience campaign links and Afterlight 
 
 ## Verification
 
-Verification: `npm run check` passed: TypeScript, 16 test suites, production build and 25 exported-page checks. The Signal Blackout route test reaches the beacon with exactly zero charge. Next uses its TypeScript API path because the CLI emitted empty `--showConfig` output when spawned in this workspace. The repository-wide lint command reports pre-existing diagnostics outside the arcade; all changed arcade files pass targeted lint. CI and production deployment remain pending.
+Verification: `npm run check` passed with TypeScript, 46 tests, production build and 25 exported-page checks. The Signal Blackout route test reaches the beacon with exactly zero charge. The default Next.js CLI build path passes without the local-only workaround. The repository-wide lint command reports pre-existing diagnostics outside the arcade; all changed arcade files pass targeted lint.
