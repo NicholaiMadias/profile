@@ -33,7 +33,7 @@ export default function ArcadePage() {
           <ul className={styles.matrixLinks}>
             <li>
               <Link href="/nexus-os/matrix-of-conscience" className={styles.gameLink}>Strategy Campaign</Link>
-              <p>Explore ten sectors and unlock Afterlight by clearing them all.</p>
+              <p>Explore ten sectors and unlock Afterlight by clearing them all. Then try Signal Blackout, a 16-move perfect-route challenge.</p>
             </li>
             <li>
               <Link href="/arcade/classics/multiverse" className={styles.gameLink}>Standalone Game: Multiverse Arcade</Link>
