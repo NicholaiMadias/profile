@@ -54,7 +54,7 @@ export default function ToolsPage() {
         <div className="card-grid three">
           <article className="feature-card">
             <p className="eyebrow">NOTES / WRITING / JSON</p>
-            <h3><a className="text-link" href="/workspace/index.html">Open Browser Workspace</a></h3>
+            <h3><a className="text-link" href="/workspace/">Open Browser Workspace</a></h3>
             <p>Keep local notes, analyze writing, and format JSON together. Import and download files from your device.</p>
           </article>
           <article className="feature-card">
