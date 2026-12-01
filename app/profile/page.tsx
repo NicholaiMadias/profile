@@ -3,7 +3,7 @@ import Link from "next/link";
 import styles from "./profile.module.css";
 
 const title = "Nicholai Maro Madias | Senior Platform Engineer";
-const description = "Senior Platform Engineer with experience in Microsoft 365 to Google Workspace migration, Google Sheets, Apps Script, VBA conversion, and enterprise automation.";
+const description = "Senior Platform Engineer focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.";
 const preview = {
   url: "/portfolio-preview.png",
   width: 1200,
@@ -59,13 +59,13 @@ const experience = [
     company: "Amazing Grace Home Living",
     role: "Registered Agent and System Administrator",
     dates: "Apr 2026 – Present",
-    summary: "Support Microsoft 365 to Google Workspace migration and administer Active Directory, Windows Server, Group Policy, Google Workspace, Firebase, and Google Cloud. Lead RMF hardening and build Copilot workflows and administrative tools with PowerShell, Python, JavaScript, and REST APIs. Designed the website, property listings, and application-screening process, supporting 100% occupancy across all properties in November 2026.",
+    summary: "Administer hybrid Active Directory, Group Policy, Windows Server, Microsoft 365, Google Workspace, Firebase, and Google Cloud. Lead RMF and NIST controls; build Copilot-assisted workflows and PowerShell, Python, JavaScript, and API automation for user lifecycle, system audits, compliance, and operational reporting. Designed the website, property listings, and application-screening process.",
   },
   {
     company: "HCLTech · Client: Verizon",
     role: "EDN Technical Support Engineer II",
     dates: "Jan 2025 – Apr 2026",
-    summary: "Supported Microsoft 365 to Google Workspace migration and endpoint and identity platforms across approximately 70,000 employees with Intune, Workspace ONE UEM, and Entra ID. Built diagnostic and remediation tools with PowerShell, Copilot, and REST APIs, and led P1/P2 incident triage and root cause analysis.",
+    summary: "Supported Microsoft 365 to Google Workspace migration workstreams and endpoint, identity, and browser-security platforms across a 70,000+ user-and-endpoint environment. Built diagnostic and remediation tools with PowerShell, Copilot, and REST APIs, and led P1/P2 incident triage and root cause analysis in ServiceNow.",
   },
   {
     company: "Amazing Grace Home Living",
@@ -106,13 +106,13 @@ const experience = [
 ];
 
 const capabilities = [
-  { label: "WORKSPACE", title: "Google Workspace migration & automation", description: "Support migrations and spreadsheet automation with documented, maintainable solutions.", tools: "Google Sheets · Apps Script · Excel VBA · JavaScript · Workspace APIs" },
-  { label: "PLATFORM", title: "Endpoint engineering", description: "Keep devices configured, compliant, and ready for the people who depend on them.", tools: "Intune · Workspace ONE UEM · MECM/SCCM · Autopilot · Patching" },
-  { label: "IDENTITY", title: "Identity & access", description: "Connect directory services, authentication, and access policies across enterprise environments.", tools: "Active Directory · Entra ID · IAM · RBAC · Conditional Access" },
-  { label: "CLOUD", title: "Cloud & infrastructure", description: "Support cloud services and operating systems with practical troubleshooting and platform administration.", tools: "Azure · Google Cloud · AWS · Windows Server · Linux" },
-  { label: "SECURITY", title: "Vulnerability operations", description: "Turn findings into prioritized remediation, reliable patching, and clearer security follow-through.", tools: "Qualys · Rapid7 · Tenable · Tanium · Zero Trust" },
-  { label: "AUTOMATION", title: "Repeatable workflows", description: "Reduce repetitive administration through scripts, API integrations, and usable runbooks.", tools: "PowerShell · Python · JavaScript · SQL · REST APIs" },
-  { label: "OPERATIONS", title: "Find the signal", description: "Trace issues across endpoints, identity, networks, and applications to get teams unstuck.", tools: "DNS · DHCP · VPN · TCP/IP · Reporting · Documentation" },
+  { label: "WORKSPACE", title: "Google Workspace migration & operations", description: "Configure mail flow, domain routing, and identity handoffs during large-scale platform migrations.", tools: "Microsoft 365 · Google Workspace · Mail routing · SSO · Apps Script" },
+  { label: "PLATFORM", title: "Endpoint engineering", description: "Support enrollment, deployment, configuration, and compliance across enterprise endpoint fleets.", tools: "Microsoft Intune · Workspace ONE UEM · MECM/SCCM · Autopilot · Windows 11" },
+  { label: "IDENTITY", title: "Identity & access", description: "Administer directory, authentication, and access workflows across hybrid environments.", tools: "Active Directory · Entra ID · Group Policy · Identity federation · SSO" },
+  { label: "CLOUD", title: "Cloud & infrastructure", description: "Support hybrid platform services and troubleshoot operating systems across cloud and virtualized environments.", tools: "Google Cloud Platform · Firebase · Windows Server · Linux · VMware" },
+  { label: "SECURITY", title: "Security operations & risk controls", description: "Apply risk controls and support vulnerability, endpoint, and network security operations.", tools: "RMF · NIST · Qualys · Rapid7 · Tenable · Tanium · Cisco ISE" },
+  { label: "AUTOMATION", title: "Repeatable workflows", description: "Automate provisioning, diagnostics, compliance, and reporting with documented tools and runbooks.", tools: "PowerShell · Python · JavaScript · Google Apps Script · Copilot · REST APIs" },
+  { label: "OPERATIONS", title: "Reliable service delivery", description: "Coordinate incident response, service levels, knowledge transfer, and support documentation.", tools: "ITIL 4 · ITSM · ServiceNow · BMC Remedy · P1/P2 response · SLA governance" },
 ];
 
 const principles = [
@@ -129,11 +129,11 @@ export function ProfilePage() {
         <div>
           <p className={styles.eyebrow}>Nicholai Maro Madias</p>
           <h1 id="profile-heading">Senior Platform <em>Engineer</em></h1>
-          <p className={styles.intro}>I support Microsoft 365 to Google Workspace migrations and build automation across enterprise platforms. At Infosys, I configured mail routing and domains for a migration spanning more than 400,000 accounts. My skills include Google Sheets, Apps Script, Excel VBA conversion, JavaScript, and Workspace APIs.</p>
+          <p className={styles.intro}>I work across enterprise systems operations, endpoint management, identity, and security. At HCLTech, I supported a Verizon environment with 70,000+ users and endpoints. At Infosys, I configured mail routing and domains for a Microsoft 365 to Google Workspace migration spanning 400,000+ user accounts. I build PowerShell, Python, and API tools that make provisioning, diagnostics, and compliance easier to repeat.</p>
           <div className={styles.actions}>
-            <a className={styles.primary} href="#experience">View experience</a>
-            <a className={styles.secondary} href="#contact">Contact Nicholai</a>
-            <a className={styles.secondary} href="https://github.com/NicholaiMadias">GitHub profile</a>
+            <a className={styles.secondary} href="#experience">View experience</a>
+            <a className={styles.primary} href="/Nicholai-Madias-Resume.pdf" download>Download résumé</a>
+            <a className={styles.secondary} href="mailto:nicholaimadias@gmail.com">Email Nicholai</a>
           </div>
           <p className={styles.availability}><span aria-hidden="true" />Palm Harbor, Florida · Open to opportunities</p>
           <nav className={styles.sectionNav} aria-label="Profile sections">
@@ -158,8 +158,8 @@ export function ProfilePage() {
       <div className={styles.strip}>
         <dl className={`${styles.wrap} ${styles.metrics}`}>
           <div><dt>Experience</dt><dd>15+ years in enterprise IT</dd></div>
-          <div><dt>HCLTech · Verizon</dt><dd>approximately 70,000 employees</dd></div>
-          <div><dt>Infosys · Google</dt><dd>350,000+ users supported</dd></div>
+          <div><dt>HCLTech · Verizon</dt><dd>70,000+ users and endpoints</dd></div>
+          <div><dt>Infosys · Google</dt><dd>400,000+ migration accounts</dd></div>
           <div><dt>Automation</dt><dd>PowerShell · Python · APIs</dd></div>
         </dl>
       </div>

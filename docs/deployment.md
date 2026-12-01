@@ -11,6 +11,7 @@ Use Node.js 22.18 or newer:
 ```sh
 npm ci
 npm run check
+npm run security:audit
 npm run dev
 ```
 

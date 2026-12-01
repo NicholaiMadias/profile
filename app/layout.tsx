@@ -8,14 +8,14 @@ import { SiteNavigation } from '../components/SiteNavigation';
 
 export const metadata: Metadata = {
   title: 'Nicholai Maro Madias | Senior Platform Engineer',
-  description: 'Senior Platform Engineer specializing in enterprise endpoint management, Microsoft Intune, Workspace ONE UEM, Entra ID, PowerShell automation, and secure infrastructure.',
+  description: 'Senior Platform Engineer focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.',
   metadataBase: new URL('https://nicholai.online'),
   openGraph: {
     type: 'website',
     url: 'https://nicholai.online',
     siteName: 'Nicholai.online',
     title: 'Nicholai Maro Madias | Senior Platform Engineer',
-    description: 'Enterprise endpoint management, identity, security operations, and practical automation.',
+    description: 'Enterprise systems operations, endpoint management, identity, hybrid cloud security, and practical automation.',
   },
 };
 
