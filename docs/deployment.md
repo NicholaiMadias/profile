@@ -2,6 +2,8 @@
 
 The [portfolio repository](https://github.com/NicholaiMadias/profile) deploys through the **amazinggrace/profile** Vercel project. The domain is **nicholai.online**. Voice of Jesus Ministry and Amazing Grace Home Living have their own repositories and deployments.
 
+GitHub Actions workflows have been removed because runner jobs cannot start while the account billing lock is active. Run the repository checks locally before a Vercel preview.
+
 ## Local verification
 
 Use Node.js 22.18 or newer:
