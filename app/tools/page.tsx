@@ -58,6 +58,11 @@ export default function ToolsPage() {
             <p>Keep local notes, analyze writing, and format JSON together. Import and download files from your device.</p>
           </article>
           <article className="feature-card">
+            <p className="eyebrow">EXPERIMENTAL / MIGRATION</p>
+            <h3><a className="text-link" href="/xl2gws/">Excel to Google Workspace</a></h3>
+            <p>Inspect workbook formulas and explore VBA migration in your browser, or download the Python agent.</p>
+          </article>
+          <article className="feature-card">
             <p className="eyebrow">IN YOUR BROWSER</p>
             <h3><a className="text-link" href="#json-workbench">JSON Workbench</a></h3>
             <p>Validate, format, and minify JSON without rounding long numeric identifiers.</p>
