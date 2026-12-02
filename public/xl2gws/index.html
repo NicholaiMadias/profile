@@ -37,10 +37,6 @@
         <button id="btnSampleWorkbook" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition">
           Load Sample
         </button>
-        <button id="btnAiSettings" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 flex items-center gap-1.5 transition">
-          <i data-lucide="sparkles" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Gemini AI</span>
-        </button>
         <button id="btnExportBundle" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-1.5 shadow-sm transition">
           <i data-lucide="download" class="w-4 h-4"></i>
           <span>Export Report</span>
@@ -49,7 +45,7 @@
     </div>
   </header>
 
-  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5"><a href="/tools/" class="text-blue-700 underline text-sm">← Back to tools</a><div class="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-slate-800"><strong>Experimental migration assistant.</strong> Workbook uploads inspect selected formulas; embedded VBA is not extracted. Export VBA modules and upload or paste them separately. Generated code and readiness scores require manual review and testing. Files are processed in your browser. If you enable Gemini, source text is sent to Google. <a class="underline font-semibold" href="/downloads/xl2gws-migration-agent.zip" download>Download the Python agent</a>.</div></div>
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5"><a href="/tools/" class="text-blue-700 underline text-sm">← Back to tools</a><div class="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-slate-800"><strong>Experimental migration assistant.</strong> Workbook uploads inspect selected formulas; embedded VBA is not extracted. Export VBA modules and upload or paste them separately. Generated code and readiness scores require manual review and testing. No account, API key, or Firebase setup is needed. Files are analyzed in your browser. The rule-based conversion is a starting point, not a complete migration. <a class="underline font-semibold" href="/downloads/xl2gws-migration-agent.zip" download>Download the Python agent</a>.</div></div>
   <!-- Main Workspace -->
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
 
@@ -154,7 +150,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="text-sm font-semibold text-slate-800">Generated Google Apps Script (V8 Runtime)</h3>
-            <p class="text-xs text-slate-500" id="converterModeLabel">Mode: Deterministic Rule Engine</p>
+            <p class="text-xs text-slate-500" id="converterModeLabel">Mode: Browser rules (no key required)</p>
           </div>
           <div class="flex items-center gap-2">
             <button id="btnCopyGs" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium inline-flex items-center gap-1.5">
@@ -224,32 +220,6 @@
     </section>
   </main>
 
-  <!-- Gemini API Key Modal -->
-  <div id="aiModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-          <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i>
-          <span>Optional Gemini AI Refactoring</span>
-        </h3>
-        <button id="btnCloseModal" type="button" class="text-slate-400 hover:text-slate-700">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <p class="text-xs text-slate-600 leading-relaxed">
-        The built-in rule engine works 100% locally in your browser. Optionally add a Gemini API key to run deep AI refactoring of complex VBA into idiomatic Apps Script directly from your browser.
-      </p>
-      <div class="space-y-2">
-        <label class="block text-xs font-medium text-slate-700">Gemini API Key (kept in memory for this page; source text is sent to Google when enabled)</label>
-        <input id="geminiKeyInput" type="password" placeholder="AIza..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
-      </div>
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button id="btnClearKey" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Clear Key</button>
-        <button id="btnSaveKey" type="button" class="px-4 py-1.5 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg">Save &amp; Enable AI</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Container -->
   <div id="toast" class="fixed bottom-4 right-4 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg hidden z-50"></div>
 
@@ -308,11 +278,10 @@ End`;
       formTarget: "html",
       severityFilter: "all",
       score: 100,
-      riskTier: "Low",
-      geminiKey: ""
+      riskTier: "Low"
     };
 
-    // Keys are held only for the lifetime of this page.
+    // Remove any key retained by an earlier version of this tool.
     try { localStorage.removeItem("xl2gws_gemini_key"); } catch (_) {}
 
     function showToast(msg) {
@@ -587,41 +556,12 @@ End`;
       return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    async function runAnalysisAndConvert() {
+    function runAnalysisAndConvert() {
       state.sourceText = document.getElementById("sourceInput").value;
       auditSourceAndFormulas();
       state.gsCode = transpileVbaToGs(state.sourceText);
-      document.getElementById("converterModeLabel").textContent = "Mode: Deterministic Rule Engine";
+      document.getElementById("converterModeLabel").textContent = "Mode: Browser rules (no key required)";
 
-      if (state.geminiKey) {
-        document.getElementById("converterModeLabel").textContent = "Mode: Calling Gemini 2.5 Flash...";
-        try {
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{
-                parts: [{
-                  text: `Convert this VBA / Excel UserForm code into clean, idiomatic Google Apps Script (V8 runtime) using SpreadsheetApp batch getValues/setValues, HtmlService, and explicit // TODO(manual-migration): comments for unsupported COM/Win32 APIs. Output ONLY the .gs code.\n\n${state.sourceText}`
-                }]
-              }]
-            })
-          });
-          if (resp.ok) {
-            const data = await resp.json();
-            const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (aiText) {
-              state.gsCode = aiText.replace(/^```(?:javascript|js|gs)?\n?/i, "").replace(/```$/i, "").trim();
-              document.getElementById("converterModeLabel").textContent = "Mode: Gemini 2.5 Flash AI";
-              showToast("Converted with Gemini AI");
-            }
-          } else {
-            document.getElementById("converterModeLabel").textContent = "Mode: Rule Engine (Gemini API fallback)";
-          }
-        } catch (_) {
-          document.getElementById("converterModeLabel").textContent = "Mode: Rule Engine (Gemini API fallback)";
-        }
-      }
       renderAll();
     }
 
@@ -745,34 +685,6 @@ End`;
       const report = `# Google Workspace Migration Report\n\n- Heuristic Readiness Score: ${state.score}/100 (${state.riskTier} Risk)\n- Findings: ${state.findings.length}\n\n## Findings\n${state.findings.map(f => `- [${f.severity.toUpperCase()}] ${f.location}: ${f.message} (${f.recommendation})`).join("\n")}\n\n## Apps Script (Code.gs)\n\`\`\`javascript\n${state.gsCode}\n\`\`\`\n`;
       downloadText("migration_report.md", report);
       showToast("Downloaded migration_report.md");
-    });
-
-    const modal = document.getElementById("aiModal");
-    document.getElementById("btnAiSettings").addEventListener("click", () => {
-      document.getElementById("geminiKeyInput").value = state.geminiKey;
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    });
-    document.getElementById("btnCloseModal").addEventListener("click", () => {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    });
-    document.getElementById("btnSaveKey").addEventListener("click", () => {
-      state.geminiKey = document.getElementById("geminiKeyInput").value.trim();
-
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      showToast(state.geminiKey ? "Gemini AI enabled" : "Key cleared");
-      runAnalysisAndConvert();
-    });
-    document.getElementById("btnClearKey").addEventListener("click", () => {
-      state.geminiKey = "";
-      document.getElementById("geminiKeyInput").value = "";
-      try { localStorage.removeItem("xl2gws_gemini_key"); } catch (_) {}
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      showToast("Gemini API key cleared");
-      runAnalysisAndConvert();
     });
 
     // Initialize
