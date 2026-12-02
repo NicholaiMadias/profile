@@ -95,7 +95,7 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <button id="btnSampleWorkbook" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition">
-          Load Sample
+          Try sample
         </button>
         <button id="btnExportBundle" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-1.5 shadow-sm transition">
           <i data-lucide="download" class="w-4 h-4"></i>
@@ -105,7 +105,7 @@
     </div>
   </header>
 
-  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5"><a href="/tools/" class="text-blue-700 underline text-sm">← Back to tools</a><div class="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-slate-800"><strong>Experimental migration assistant.</strong> Workbook uploads inspect selected formulas; embedded VBA is not extracted. Export VBA modules and upload or paste them separately. Generated code and readiness scores require manual review and testing. No account, API key, or Firebase setup is needed. Files are analyzed in your browser. The rule-based conversion is a starting point, not a complete migration. <a class="underline font-semibold" href="/downloads/xl2gws-migration-agent.zip" download>Download the Python agent</a>.</div></div>
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5"><a href="/tools/" class="text-blue-700 underline text-sm">← Back to tools</a><div class="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-slate-800"><strong>Experimental migration assistant.</strong> Workbook uploads inspect selected formulas; embedded VBA is not extracted. Export VBA modules and upload or paste them separately. Generated code and findings require manual review and testing. No account or API key is needed. Files are analyzed in your browser. The rule-based conversion is a starting point, not a complete migration. <a class="underline font-semibold" href="/downloads/xl2gws-migration-agent.zip" download>Download the Python agent</a>.</div></div>
   <!-- Main Workspace -->
   <main id="main" tabindex="-1" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
 
@@ -116,6 +116,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-semibold text-slate-800">1. Upload Template or Paste VBA / UserForm</h2>
+            <p class="text-xs text-slate-500">Choose a workbook to check formulas, or upload or paste exported VBA to draft Apps Script.</p>
             <p class="text-xs text-slate-500">Supports <code class="bg-slate-100 px-1 rounded">.xlsx</code>, <code class="bg-slate-100 px-1 rounded">.xlsm</code>, <code class="bg-slate-100 px-1 rounded">.bas</code>, <code class="bg-slate-100 px-1 rounded">.cls</code>, <code class="bg-slate-100 px-1 rounded">.frm</code></p>
           </div>
           <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium inline-flex items-center gap-1.5 transition">
@@ -126,13 +127,13 @@
         </div>
 
         <div id="dropZone" class="border-2 border-dashed border-slate-200 rounded-lg p-3 transition-colors bg-slate-50/60">
-          <textarea id="sourceInput" rows="7" class="mono w-full bg-transparent text-xs text-slate-800 focus:outline-none resize-y" placeholder="Drop an Excel/VBA file here, or paste VBA module / .frm UserForm code directly..."></textarea>
+          <textarea id="sourceInput" aria-label="VBA source code" rows="7" class="mono w-full bg-transparent text-xs text-slate-800 focus:outline-none resize-y" placeholder="Drop an Excel/VBA file here, or paste VBA module / .frm UserForm code directly..."></textarea>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div id="loadedFileBadge" class="text-xs text-slate-500 flex items-center gap-1.5">
             <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400"></i>
-            <span>Sample template loaded. Edit or upload your own file.</span>
+            <span>Choose a file, paste VBA, or try the sample.</span>
           </div>
           <div class="flex items-center gap-2">
             <button id="btnRunAudit" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
@@ -147,18 +148,16 @@
       <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
         <div class="flex items-start justify-between gap-4">
           <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Workspace Readiness</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Analysis summary</span>
             <div class="mt-1 flex items-baseline gap-2.5">
-              <span id="scoreValue" class="text-4xl font-bold text-slate-900">--</span>
-              <span class="text-sm text-slate-400">/ 100</span>
+              <span id="scoreValue" class="text-4xl font-bold text-slate-900">0</span>
+              <span id="findingLabel" class="text-sm text-slate-400">findings</span>
             </div>
           </div>
           <span id="riskBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Pending</span>
         </div>
 
-        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
-          <div id="scoreBar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
-        </div>
+        <p id="analysisHelp" class="text-xs text-slate-500">Choose a file, paste VBA, or try the sample to get started.</p>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 text-center">
           <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
@@ -223,6 +222,7 @@
             </button>
           </div>
         </div>
+        <p class="text-xs text-slate-500">Draft only: review and test the output. Workbook uploads check formulas; they do not produce a converted workbook or extract embedded macros.</p>
         <pre id="gsOutput" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs overflow-x-auto leading-relaxed max-h-[460px]"></pre>
       </div>
 
@@ -260,7 +260,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="text-sm font-semibold text-slate-800">Excel Formula Compatibility &amp; Sheets Rewrites</h3>
-            <p class="text-xs text-slate-500">Upload an <code class="bg-slate-100 px-1 rounded">.xlsx</code> / <code class="bg-slate-100 px-1 rounded">.xlsm</code> file or test formulas below.</p>
+            <p class="text-xs text-slate-500">Upload a workbook to check a limited set of formulas. Suggested replacements need review.</p>
           </div>
         </div>
         <div class="overflow-x-auto border border-slate-200 rounded-xl">
@@ -281,64 +281,23 @@
   </main>
 
   <!-- Toast Container -->
-  <div id="toast" class="fixed bottom-4 right-4 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg hidden z-50"></div>
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-4 right-4 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg hidden z-50"></div>
 
   <script>
-    const SAMPLE_SOURCE = `Attribute VB_Name = "ClientIntakeMacros"
+    // A small exported VBA module with no external dependencies.
+    const SAMPLE_SOURCE = `Attribute VB_Name = "StatusExample"
 Option Explicit
 
-Sub Workbook_Open()
-    Sheets("Dashboard").Range("A1").Value = "Ready"
-End Sub
-
-Sub ProcessIntake(ByVal rowNum As Long)
-    ' Update status and notify user
-    Dim ws As Worksheet
-    Set ws = Sheets("Intake")
-    If ws.Range("B2").Value = "Approved" Then
-        MsgBox "Client approved!"
-    End If
-End Sub
-
-Sub ExportLocalCsv()
-    Dim fso As Object
-    Set fso = CreateObject("Scripting.FileSystemObject")
-    Range("A1:D20").Select
-End Sub
-
-VERSION 5.00
-Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} IntakeForm
-   Caption         =   "Client Intake Form"
-   Begin MSForms.TextBox txtClientName
-   End
-   Begin MSForms.ComboBox cmbServiceTier
-   End
-   Begin MSForms.CheckBox chkPriority
-   End
-   Begin MSForms.CommandButton btnSubmit
-   End
-End`;
-
-    const SAMPLE_FORMULAS = [
-      { sheet: "Dashboard", cell: "B4", formula: '=STOCKHISTORY("GOOG", TODAY()-30, TODAY())', severity: "high", reason: "STOCKHISTORY is Excel-only.", rewrite: '=GOOGLEFINANCE("GOOG", "price", TODAY()-30, TODAY())' },
-      { sheet: "External", cell: "C2", formula: "=[Budget2026.xlsx]Summary!D10", severity: "high", reason: "External workbook path breaks in Google Sheets.", rewrite: '=IMPORTRANGE("<spreadsheet_url>", "Summary!D10")' },
-      { sheet: "API", cell: "A5", formula: '=WEBSERVICE("https://api.example.com/rate")', severity: "high", reason: "WEBSERVICE is not supported in Google Sheets.", rewrite: '=IMPORTDATA("https://api.example.com/rate")' },
-      { sheet: "Calc", cell: "F12", formula: "=INDIRECT(\"A\" & ROW())", severity: "info", reason: "Volatile function may slow large sheets.", rewrite: "Use INDEX() or direct range reference." }
-    ];
+Sub MarkReady()
+    Range("A1").Value = "Ready"
+    MsgBox "Status updated"
+End Sub`;
 
     const state = {
-      sourceText: SAMPLE_SOURCE,
-      sheets: [{ name: "Dashboard" }, { name: "Intake" }, { name: "Calc" }],
-      formulaIssues: [...SAMPLE_FORMULAS],
-      findings: [],
-      gsCode: "",
-      controls: [],
-      formName: "IntakeForm",
-      formCaption: "Client Intake Form",
-      formTarget: "html",
-      severityFilter: "all",
-      score: 100,
-      riskTier: "Low"
+      sourceText: "", sheets: [], formulaIssues: [], findings: [], gsCode: "",
+      controls: [], formName: "UserForm1", formCaption: "Migrated Form",
+      formTarget: "html", severityFilter: "all", analyzed: false,
+      inputKind: "none", inputLabel: "No input"
     };
 
     // Remove any key retained by an earlier version of this tool.
@@ -440,15 +399,6 @@ End`;
         });
       });
 
-      let score = 100;
-      const penalties = { info: 1, warning: 4, high: 12, blocker: 25 };
-      let hasBlocker = false;
-      findings.forEach(f => {
-        score -= (penalties[f.severity] || 2);
-        if (f.severity === "blocker") hasBlocker = true;
-      });
-      state.score = Math.max(0, Math.min(100, score));
-      state.riskTier = (hasBlocker || state.score < 40) ? "Blocker" : state.score < 65 ? "High" : state.score < 85 ? "Medium" : "Low";
       state.findings = findings;
     }
 
@@ -477,8 +427,8 @@ End`;
       body = body.replace(/^\s*Dim\s+(\w+)(?:\s+As\s+\w+)?\s*$/gim, "  let $1;");
       body = body.replace(/^\s*Set\s+(\w+)\s*=\s*(.+)$/gim, "  $1 = $2;");
       body = body.replace(/Sheets\(\s*"([^"]+)"\s*\)/g, 'SpreadsheetApp.getActiveSpreadsheet().getSheetByName("$1")');
-      body = body.replace(/Range\(\s*"([^"]+)"\s*\)\.Value\s*=\s*(.+)/g, 'SpreadsheetApp.getActiveSheet().getRange("$1").setValue($2);');
-      body = body.replace(/Range\(\s*"([^"]+)"\s*\)/g, 'SpreadsheetApp.getActiveSheet().getRange("$1")');
+      body = body.replace(/\bRange\(\s*"([^"]+)"\s*\)\.Value\s*=\s*(.+)/g, 'SpreadsheetApp.getActiveSheet().getRange("$1").setValue($2);');
+      body = body.replace(/\bRange\(\s*"([^"]+)"\s*\)/g, 'SpreadsheetApp.getActiveSheet().getRange("$1")');
       body = body.replace(/MsgBox\s+"([^"]+)"/g, 'SpreadsheetApp.getUi().alert("$1");');
       body = body.replace(/^\s*'/gm, "  //");
 
@@ -515,32 +465,24 @@ End`;
     }
 
     function renderAll() {
-      document.getElementById("scoreValue").textContent = String(state.score);
-      document.getElementById("scoreBar").style.width = `${state.score}%`;
-      const bar = document.getElementById("scoreBar");
+      document.getElementById("scoreValue").textContent = String(state.findings.length);
+      document.getElementById("findingLabel").textContent = state.findings.length === 1 ? "finding" : "findings";
       const badge = document.getElementById("riskBadge");
-      badge.textContent = `${state.riskTier} Risk`;
-      if (state.riskTier === "Low") {
-        bar.className = "h-full bg-emerald-500 transition-all duration-300";
-        badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700";
-      } else if (state.riskTier === "Medium") {
-        bar.className = "h-full bg-amber-500 transition-all duration-300";
-        badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700";
-      } else {
-        bar.className = "h-full bg-rose-500 transition-all duration-300";
-        badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700";
-      }
+      badge.textContent = state.analyzed ? state.inputLabel : "Not analyzed";
+      document.getElementById("analysisHelp").textContent = state.analyzed
+        ? "These checks cover selected patterns only. No findings does not guarantee compatibility. Review and test all generated code."
+        : "Choose a file, paste VBA, or try the sample to get started.";
 
       document.getElementById("statSheets").textContent = String(state.sheets.length);
       document.getElementById("statFormulas").textContent = String(state.formulaIssues.length);
-      document.getElementById("statVbaLines").textContent = String(state.sourceText.split("\n").length);
+      document.getElementById("statVbaLines").textContent = String(state.sourceText ? state.sourceText.split("\n").length : 0);
       document.getElementById("statControls").textContent = String(state.controls.length);
 
       // Findings list
       const list = document.getElementById("findingsList");
       const filtered = state.severityFilter === "all" ? state.findings : state.findings.filter(f => f.severity === state.severityFilter);
       if (!filtered.length) {
-        list.innerHTML = `<div class="text-xs text-slate-500 py-6 text-center bg-slate-50 rounded-lg border border-slate-100">No findings for this filter.</div>`;
+        list.innerHTML = `<div class="text-xs text-slate-500 py-6 text-center bg-slate-50 rounded-lg border border-slate-100">${state.analyzed ? "No matching findings. Only selected patterns were checked." : "No analysis yet. Choose a file, paste VBA, or try the sample."}</div>`;
       } else {
         const colors = {
           blocker: "bg-rose-50 text-rose-700 border-rose-200",
@@ -574,7 +516,7 @@ End`;
       // Formula table
       const tbody = document.getElementById("formulaTableBody");
       if (!state.formulaIssues.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-500">No unsupported Excel formulas detected.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-500">No formula flags to display. Only selected formulas are checked.</td></tr>`;
       } else {
         tbody.innerHTML = state.formulaIssues.map(fi => `
           <tr class="hover:bg-slate-50">
@@ -621,6 +563,9 @@ End`;
 
     function runAnalysisAndConvert() {
       state.sourceText = document.getElementById("sourceInput").value;
+      if (!state.sourceText.trim() && state.inputKind !== "workbook") { showToast("Choose a file or paste VBA first"); return; }
+      state.analyzed = true;
+      if (state.inputKind === "none") { state.inputKind = "pasted"; state.inputLabel = "Pasted VBA"; }
       auditSourceAndFormulas();
       state.gsCode = transpileVbaToGs(state.sourceText);
       document.getElementById("converterModeLabel").textContent = "Mode: Browser rules (no key required)";
@@ -640,6 +585,7 @@ End`;
 
       if (["xlsx", "xlsm", "xls"].includes(ext)) {
         const reader = new FileReader();
+        reader.onerror = () => showToast("Could not read the file. Please try again.");
         reader.onload = (e) => {
           try {
             const bytes = new Uint8Array(e.target.result);
@@ -666,6 +612,8 @@ End`;
               });
             });
             document.getElementById("sourceInput").value = "";
+            state.inputKind = "workbook";
+            state.inputLabel = "Workbook";
             state.formulaIssues = issues;
             markLoaded();
             showToast(`Parsed ${wb.SheetNames.length} sheet(s) from ${file.name}`);
@@ -677,8 +625,11 @@ End`;
         reader.readAsArrayBuffer(file);
       } else {
         const reader = new FileReader();
+        reader.onerror = () => showToast("Could not read the file. Please try again.");
         reader.onload = (e) => {
           markLoaded();
+          state.inputKind = "vba";
+          state.inputLabel = "VBA file";
           document.getElementById("sourceInput").value = e.target.result;
           state.formulaIssues = [];
           state.sheets = [];
@@ -716,11 +667,27 @@ End`;
     document.getElementById("btnRunAudit").addEventListener("click", runAnalysisAndConvert);
     document.getElementById("btnSampleWorkbook").addEventListener("click", () => {
       document.getElementById("sourceInput").value = SAMPLE_SOURCE;
-      state.sheets = [{ name: "Dashboard" }, { name: "Intake" }, { name: "Calc" }];
-      state.formulaIssues = [...SAMPLE_FORMULAS];
+      state.sheets = [];
+      state.formulaIssues = [];
+      state.inputKind = "sample";
+      state.inputLabel = "Sample VBA";
       runAnalysisAndConvert();
-      document.getElementById("loadedFileBadge").textContent = "Sample template loaded. Edit or upload your own file.";
-      showToast("Sample template restored");
+      document.getElementById("loadedFileBadge").textContent = "Sample VBA loaded. Try the Apps Script tab, or replace it with your own file.";
+      showToast("Sample VBA loaded");
+    });
+
+    document.getElementById("sourceInput").addEventListener("input", () => {
+      state.inputKind = "pasted";
+      state.inputLabel = "Pasted VBA";
+      state.sheets = [];
+      state.formulaIssues = [];
+      state.analyzed = false;
+      state.findings = [];
+      state.gsCode = "";
+      state.sourceText = "";
+      state.controls = [];
+      document.getElementById("loadedFileBadge").textContent = "VBA edited. Select Analyze & Convert to refresh results.";
+      renderAll();
     });
 
     document.getElementById("fileInput").addEventListener("change", (e) => { handleUploadedFile(e.target.files[0]); e.target.value = ""; });
@@ -752,7 +719,8 @@ End`;
     });
 
     document.getElementById("btnExportBundle").addEventListener("click", () => {
-      const report = `# Google Workspace Migration Report\n\n- Heuristic Readiness Score: ${state.score}/100 (${state.riskTier} Risk)\n- Findings: ${state.findings.length}\n\n## Findings\n${state.findings.map(f => `- [${f.severity.toUpperCase()}] ${f.location}: ${f.message} (${f.recommendation})`).join("\n")}\n\n## Apps Script (Code.gs)\n\`\`\`javascript\n${state.gsCode}\n\`\`\`\n`;
+      if (!state.analyzed) { showToast("Analyze a file or try the sample first"); return; }
+      const report = `# Google Workspace Migration Report\n\n- Input: ${state.inputLabel}\n- Findings: ${state.findings.length}\n\n## Findings\n${state.findings.map(f => `- [${f.severity.toUpperCase()}] ${f.location}: ${f.message} (${f.recommendation})`).join("\n")}\n\n## Apps Script (Code.gs)\n\`\`\`javascript\n${state.gsCode}\n\`\`\`\n`;
       downloadText("migration_report.md", report);
       showToast("Downloaded migration_report.md");
     });
@@ -762,8 +730,7 @@ End`;
     siteTools.addEventListener("keydown", (event) => { if (event.key === "Escape" && siteTools.open) { siteTools.open = false; siteTools.querySelector("summary").focus(); } });
 
     // Initialize
-    document.getElementById("sourceInput").value = SAMPLE_SOURCE;
-    runAnalysisAndConvert();
+    renderAll();
     lucide.createIcons();
   </script>
 </body>
