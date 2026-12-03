@@ -7,8 +7,11 @@ import { JsonWorkbench } from "../../components/JsonWorkbench";
 export const metadata: Metadata = {
   title: "Tools | Nicholai Maro Madias",
   description:
-    "Browser-based JSON and text tools, local study notes, the Enterprise Endpoint Toolkit, and Nexus Assist for Chrome.",
+    "Browser-based JSON and text tools, local study notes, the public Toolbox for endpoint inventory and reporting, and Nexus Assist for Chrome.",
 };
+
+const toolboxSource = "https://github.com/Amazing-Grace-Home-Living/Toolbox";
+const toolboxGuide = `${toolboxSource}/blob/main/enterprise-endpoint-toolkit/README.md`;
 
 const capabilities = [
   ["Chat with your own models", "LM Studio, Ollama, OpenAI, Gemini, or DeepSeek, routed through a companion on your computer."],
@@ -32,9 +35,10 @@ export default function ToolsPage() {
         <p className="eyebrow">TOOLS / LOCAL-FIRST</p>
         <h1>Tools that stay on your machine.</h1>
         <p className="lede">
-          Format JSON, analyze text, or keep study notes in your browser. Browse engineering demos and download Nexus Assist when you need its local companion.
+          Format JSON, analyze text, or keep study notes in your browser. Try the public Toolbox with sample endpoint data, or download Nexus Assist when you need its local companion.
         </p>
-        <nav className="tools-jump" aria-label="On this page">
+        <nav className="tools-jump" aria-label="Tools navigation">
+          <a href="#toolbox">Public Toolbox</a>
           <Link href="/agent">Agent Nexus</Link>
           <Link href="/academy">Certification Academy</Link>
           <a href="#nexus-assistant">Nexus Assist 1.0</a>
@@ -74,10 +78,47 @@ export default function ToolsPage() {
           </article>
           <article className="feature-card">
             <p className="eyebrow">ENGINEERING DEMO</p>
-            <h3><Link className="text-link" href="/tools/enterprise-endpoint">Enterprise Endpoint Toolkit</Link></h3>
-            <p>Explore read-only endpoint reporting, sample data, and scripts.</p>
+            <h3><a className="text-link" href="#toolbox">Public Toolbox</a></h3>
+            <p>Find endpoint reports, inventory comparison, and deployment handoff tools.</p>
           </article>
         </div>
+      </section>
+
+      <section id="toolbox" className="tools-section" aria-labelledby="toolbox-title">
+        <p className="eyebrow">OPEN SOURCE / RUN LOCALLY</p>
+        <h2 id="toolbox-title">Public Toolbox</h2>
+        <p>Start with sample inventory or a fictional project profile. These offline tools do not require a tenant, sign-in, or API token.</p>
+        <div className="card-grid two">
+          <article className="feature-card">
+            <p className="eyebrow">PYTHON / SAMPLE DATA</p>
+            <h3>Endpoint reporting demo</h3>
+            <p>Generate a local HTML dashboard, CSV inventory, and JSON report. Review stale check-ins, noncompliance, and missing data separately.</p>
+            <a className="text-link" href={`${toolboxGuide}#quick-start-python-311`}>Run the Python demo</a>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">PYTHON / COMPARE</p>
+            <h3>Inventory drift</h3>
+            <p>Compare two saved exports to spot new devices, compliance regressions, and missing records that need investigation.</p>
+            <a className="text-link" href={`${toolboxGuide}#baseline-drift-detection-offline`}>Read the inventory comparison guide</a>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">POWERSHELL 7+ / REPORT</p>
+            <h3>Compliance reports</h3>
+            <p>Normalize common export fields and identify stale, unknown, and noncompliant endpoints. Write reports to your own machine.</p>
+            <a className="text-link" href={`${toolboxGuide}#functional-powershell-report-command`}>Run the PowerShell report</a>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">PYTHON / HANDOFF</p>
+            <h3>Offline Project Profiles</h3>
+            <p>Validate and preview repository, branch, domain, and hosting details. Compare two profiles before a handoff without contacting a provider.</p>
+            <a className="text-link" href={`${toolboxSource}/tree/main/project-profiles`}>Try the fictional project profile</a>
+          </article>
+        </div>
+        <div className="actions">
+          <a className="text-link" href={toolboxSource}>View Toolbox source on GitHub</a>
+          <Link className="text-link" href="/tools/enterprise-endpoint">Explore the endpoint engineering project</Link>
+        </div>
+        <p className="tools-fineprint">These tools do not change devices. Keep production exports and generated reports out of public repositories.</p>
       </section>
 
       <section id="json-workbench" className="tools-section" aria-labelledby="json-workbench-title">
@@ -208,7 +249,6 @@ export default function ToolsPage() {
           <a className="text-link" href="https://www.amazinggracehl.org/toolbox/" target="_blank" rel="noopener noreferrer">
             Amazing Grace Toolbox ↗
           </a>
-          <a className="text-link" href="https://github.com/Amazing-Grace-Home-Living/Toolbox">Endpoint Toolbox source</a>
           <Link className="text-link" href="/nexus">Nexus Assistant overview</Link>
           <Link className="text-link" href="/blog">Blog</Link>
           <Link className="text-link" href="/bible-study">Bible study</Link>
