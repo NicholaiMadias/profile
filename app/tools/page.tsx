@@ -7,7 +7,7 @@ import { JsonWorkbench } from "../../components/JsonWorkbench";
 export const metadata: Metadata = {
   title: "Tools | Nicholai Maro Madias",
   description:
-    "Browser-based JSON and text tools, local study notes, the public Toolbox for endpoint inventory and reporting, and Nexus Assist for Chrome.",
+    "Browser-based JSON and text tools, verified-feedback Adaptive Agent experiments, the public Toolbox for endpoint reporting, and Nexus Assist for Chrome.",
 };
 
 const toolboxSource = "https://github.com/Amazing-Grace-Home-Living/Toolbox";
@@ -39,6 +39,7 @@ export default function ToolsPage() {
         </p>
         <nav className="tools-jump" aria-label="Tools navigation">
           <a href="#toolbox">Public Toolbox</a>
+          <a href="#adaptive-agent">Adaptive Agent</a>
           <Link href="/agent">Agent Nexus</Link>
           <Link href="/academy">Certification Academy</Link>
           <a href="#nexus-assistant">Nexus Assist 1.0</a>
@@ -60,6 +61,11 @@ export default function ToolsPage() {
             <p className="eyebrow">LOCAL / EXPERIMENTAL</p>
             <h3><Link className="text-link" href="/agent-lab/">Agent Lab</Link></h3>
             <p>Download a local workspace for a programming agent, reviewed lessons, experiments, and a terminal.</p>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">LOCAL / HUMAN-REVIEWED AI</p>
+            <h3><a className="text-link" href="#adaptive-agent">Adaptive Agent</a></h3>
+            <p>Run a real model, inspect a provisional critique, and save verified lessons that improve later strategy selection.</p>
           </article>
           <article className="feature-card">
             <p className="eyebrow">NOTES / WRITING / JSON</p>
@@ -124,6 +130,34 @@ export default function ToolsPage() {
           <Link className="text-link" href="/tools/enterprise-endpoint">Explore the endpoint engineering project</Link>
         </div>
         <p className="tools-fineprint">These tools do not change devices. Keep production exports and generated reports out of public repositories.</p>
+      </section>
+
+      <section id="adaptive-agent" className="tools-section" aria-labelledby="adaptive-agent-title">
+        <p className="eyebrow">NEXUS / PRIVATE LOCAL COMPANION / EXPERIMENTAL</p>
+        <h2 id="adaptive-agent-title">Adaptive Agent: learn from verified feedback</h2>
+        <p>
+          The Nexus companion now includes an LLM-backed task workspace. Choose a strategy, run a text-only task,
+          inspect an independent provisional critique, and explicitly approve or reject the outcome. Human-confirmed
+          lessons and success/failure scores are saved locally and inform later runs.
+        </p>
+        <div className="card-grid two">
+          <article className="feature-card">
+            <h3>Real model, not random simulation</h3>
+            <p>Use a model configured on your own companion host through OpenAI, Gemini, Ollama, or LM Studio. Tasks and critiques are model requests, not verified external actions.</p>
+          </article>
+          <article className="feature-card">
+            <h3>You control the learning loop</h3>
+            <p>Review each answer before it changes strategy statistics. Saved lessons are prompt memory, not model fine-tuning, self-modifying code, or unrestricted autonomous access.</p>
+          </article>
+        </div>
+        <div className="actions">
+          <a className="text-link" href="http://127.0.0.1:8787/adaptive.html">Open on your local companion</a>
+          <Link className="text-link" href="/agent">View the public Agent Nexus overview</Link>
+        </div>
+        <p className="tools-fineprint">
+          Owner-hosted prototype: the local link works only after the private companion is running on your device or through a secure SSH tunnel.
+          No hosted AI execution is provided by this public page. Your host controls provider credentials and charges.
+        </p>
       </section>
 
       <section id="json-workbench" className="tools-section" aria-labelledby="json-workbench-title">
