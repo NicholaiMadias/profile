@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "../../lib/page-metadata";
 import Link from 'next/link';
 import { ArticleIndex } from '../../components/ArticleIndex';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/blog", {
   title: 'Nicholai’s Blog | Technology, tools & practical engineering',
   description: 'Personal notes on software, AI, privacy and building a more useful development workflow.',
-};
+});
 
 const audit = String.raw`# Read-only Windows audit. Nothing is removed or disabled.
 # Working set is a snapshot, not a measurement of total system impact.

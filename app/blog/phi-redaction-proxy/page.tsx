@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from 'next/link';
 
 const title = 'Protecting Patient Data Before LLM API Calls: A Python PHI Redaction Proxy';
 const description = 'Build a practical Presidio + regex PHI tokenization proxy, with local-only re-identification, overlap handling, and HIPAA Safe Harbor limitations.';
-export const metadata: Metadata = { title, description };
+export const metadata = pageMetadata("/blog/phi-redaction-proxy", { title, description }, "article");
 
 const quickExample = String.raw`# Synthetic data only; detection is NOT proof of de-identification.
 from phi_proxy import LocalPHIProxy

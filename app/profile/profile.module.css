@@ -98,3 +98,25 @@
   .credentials { grid-template-columns: 1fr; gap: 30px; padding-bottom: 66px; }.contact { padding: 66px 0; }.contact .actions { gap: 12px; }.contact .secondary:last-child { flex-basis: 100%; border-color: transparent; }
 }
 @media (prefers-reduced-motion: reduce) { .actions a { transition: none; } }
+
+.work h3 a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.workLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 16px;
+  border-top: 1px solid var(--profile-line);
+  font-size: .875rem;
+}
+.workLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}

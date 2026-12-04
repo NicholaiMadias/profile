@@ -1,5 +1,8 @@
-import Link from "next/link";import type { Metadata } from "next";
-export const metadata:Metadata={title:"Agent Nexus | Public Learning Hub",description:"Public roles, Bible study adventures and technology lessons using Nexus."};
+import { pageMetadata } from "../../lib/page-metadata";
+import Link from "next/link";export const metadata = pageMetadata("/agent", {
+  title: "Agent Nexus | Public Learning Hub",
+  description: "Public roles, Bible study adventures and technology lessons using Nexus.",
+});
 export default function Page(){return <div className="container page"><p className="eyebrow">AGENT NEXUS / PUBLIC</p><h1>One Nexus. Many learning paths.</h1><p className="lede">Choose a role and follow interactive lessons with clear explanations. The public learning modules do not access private code, local devices, or administration tools.</p><div className="card-grid two section">
 <Link className="feature-card" href="/academy"><h2>IT Certification Coach</h2><p>Take the roles of A+ Technician, Network Investigator, and Security Analyst. Practice original questions and scenario-based learning.</p><span className="card-link">Start A+ / Network+ / Security+ →</span></Link>
 <a className="feature-card" href="https://voiceofjesusministry.net/assistant"><h2>Bible Study Assistant</h2><p>Become a Scripture Detective, Mission Navigator, or Restoration Guide. Read and answer Scripture-referenced challenges.</p><span className="card-link">Explore ministry missions →</span></a>

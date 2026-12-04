@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/blog/matrix-of-conscience", {
   title: 'Matrix of Conscience: A Cyberpunk Novelette | Nicholai’s Blog',
   description: 'In the space between signal and noise, we find what makes us human. A cyberpunk story exploring synthetic empathy, conscience modules, and the courage to feel.',
-};
+}, "article");
 
 export default function MatrixOfConscienceBlogPage() {
   return (

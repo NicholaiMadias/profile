@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/blog/validated-gpu-infrastructure", {
   title: 'Run Validated GPU Infrastructure Recipes for GKE with NVIDIA AI Cluster Runtime',
   description: 'Making large‑scale AI infrastructure more consistent with validated GKE recipes and NVIDIA AICR.'
-};
+}, "article");
 
 export default function GpuInfrastructureArticle() {
   return (
