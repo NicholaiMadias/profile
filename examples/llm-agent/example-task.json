@@ -1,0 +1,8 @@
+{
+  "category": "summary",
+  "instruction": "Draft a two-sentence status update. Mention the owner and next step. Do not invent dates.",
+  "evidence": [
+    "The fictional Lantern project is testing a read-only inventory report.",
+    "Mia owns the next review. She will compare the sample HTML and CSV outputs before sign-off. No deadline was set."
+  ]
+}
