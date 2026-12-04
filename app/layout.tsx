@@ -10,13 +10,6 @@ export const metadata: Metadata = {
   title: 'Nicholai Maro Madias | Senior Platform Engineer',
   description: 'Senior Platform Engineer focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.',
   metadataBase: new URL('https://nicholai.online'),
-  openGraph: {
-    type: 'website',
-    url: 'https://nicholai.online',
-    siteName: 'Nicholai.online',
-    title: 'Nicholai Maro Madias | Senior Platform Engineer',
-    description: 'Enterprise systems operations, endpoint management, identity, hybrid cloud security, and practical automation.',
-  },
 };
 
 export default function RootLayout({children}: {children: React.ReactNode}) {

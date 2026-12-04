@@ -1,13 +1,13 @@
+import { pageMetadata } from "../../lib/page-metadata";
 import Link from "next/link";
-import type { Metadata } from "next";
 import RoleQuest from "../../components/RoleQuest";
 import { certificationMissions } from "../../lib/certification-quests";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/academy", {
   title: "A+ Network+ Security+ Practice | Nicholai",
   description:
     "Play six A+, Network+, and Security+ practice games with troubleshooting scenarios and answer review.",
-};
+});
 
 export default function Page() {
   return (

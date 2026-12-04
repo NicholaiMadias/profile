@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from "next/link";
 import MD102Course from "../../../components/MD102Course";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/academy/md-102", {
   title: "MD-102 Endpoint Administrator Learning Path | Nicholai",
   description: "Free, unofficial MD-102 endpoint administration lessons, practice checks and progress tracking."
-};
+});
 
 export default function Page() {
   return <div className="container page">

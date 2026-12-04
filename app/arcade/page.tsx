@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "../../lib/page-metadata";
 import Link from 'next/link';
 import styles from './arcade.module.css';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/arcade", {
   title: 'Arcade | Nicholai.Online',
   description: 'Play strategy games, classic campaigns, Match-3, and quick skill challenges.',
-};
+});
 
 const games = [
   { title: 'Nexus Defense', type: 'Tower Defense', copy: 'Place turrets and defend the Core across all three tactical stages.', href: '/arcade/tower-defense' },

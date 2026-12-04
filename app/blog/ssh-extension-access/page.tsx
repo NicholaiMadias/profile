@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/blog/ssh-extension-access", {
   title: 'Using the Nexus Extension Over SSH | Nicholai’s Blog',
   description: 'Create an Ed25519 SSH key, connect to your own host, and reach the loopback-only Nexus companion through an SSH tunnel.',
-};
+}, "article");
 
 const keygen = `ssh-keygen -t ed25519 -C "your-label"
 # Accept the default path (~/.ssh/id_ed25519) and set a passphrase.`;

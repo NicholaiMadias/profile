@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/blog/nexus-assist-deployment", {
   title: 'Deploy Nexus Assist 1.0 | Nicholai’s Blog',
   description: 'Install the Chrome side panel and local companion, then read, browse, edit and save your first draft.',
-};
+}, "article");
 
 export default function NexusAssistDeployment() {
   return <article className="blog-shell blog-article">

@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/blog/antigravity-dev-stack", {
   title: 'The Antigravity Dev Stack: Customizing Terminal AI Agents | Nicholai’s Blog',
   description: 'How to achieve escape velocity in modern development using terminal coding agents, Model Context Protocol (MCP), local LLM sovereignty, and cross-platform orchestration.',
-};
+}, "article");
 
 const mcpConfigCode = `{
   "mcpServers": {

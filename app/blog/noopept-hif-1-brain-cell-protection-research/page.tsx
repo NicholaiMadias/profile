@@ -1,16 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from 'next/link';
 
 const title = "Noopept and HIF-1: What a 43% Laboratory Finding Really Means";
 const description = "A cell study reported a 43% rise in an HIF-1 reporter signal. Here’s what the result and the PHD2 hypothesis can tell us.";
-const path = '/blog/noopept-hif-1-brain-cell-protection-research';
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: path },
-  openGraph: { type: 'article', url: path, siteName: 'Nicholai.online', title, description },
-};
+
+export const metadata = pageMetadata("/blog/noopept-hif-1-brain-cell-protection-research", { title, description }, "article");
 
 export default function NoopeptArticle() {
   return (
