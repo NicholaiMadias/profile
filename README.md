@@ -21,6 +21,8 @@ This repository powers the portfolio, endpoint automation tools, public learning
 
 Some tools and features are experimental. A linked learning experience is not an official certification or an assertion of live cloud integration.
 
+The [Portfolio Writing Agent](portfolio_agent/) uses OpenAI to draft and critique website and profile copy from approved source material. Run it locally with your own API key.
+
 ## Related public source
 
 - [Enterprise Endpoint Automation Toolbox](https://github.com/Amazing-Grace-Home-Living/Toolbox) — standalone read-only Intune / Workspace ONE inventory tools in Python and PowerShell; includes tests and sample data.

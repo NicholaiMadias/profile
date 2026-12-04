@@ -59,7 +59,7 @@ const experience = [
     company: "Amazing Grace Home Living",
     role: "Registered Agent and System Administrator",
     dates: "Apr 2026 – Present",
-    summary: "Administer hybrid Active Directory, Group Policy, Windows Server, Microsoft 365, Google Workspace, Firebase, and Google Cloud. Lead RMF and NIST controls; build Copilot-assisted workflows and PowerShell, Python, JavaScript, and API automation for user lifecycle, system audits, compliance, and operational reporting. Designed the website, property listings, and application-screening process.",
+    summary: "Administer hybrid Active Directory, Group Policy, Windows Server, Microsoft 365, Google Workspace, Firebase, and Google Cloud. Lead RMF and NIST controls; build Google Apps Script, Excel VBA, PowerShell, Python, JavaScript, and API automation for user lifecycle, system audits, compliance, and operational reporting. Designed the website, property listings, and application-screening process.",
   },
   {
     company: "HCLTech · Client: Verizon",
@@ -68,20 +68,14 @@ const experience = [
     summary: "Supported Microsoft 365 to Google Workspace migration workstreams and endpoint, identity, and browser-security platforms across a 70,000+ user-and-endpoint environment. Built diagnostic and remediation tools with PowerShell, Copilot, and REST APIs, and led P1/P2 incident triage and root cause analysis in ServiceNow.",
   },
   {
-    company: "Amazing Grace Home Living",
-    role: "Registered Agent and System Administrator",
-    dates: "Aug 2023 – Jan 2025",
-    summary: "Began part-time while completing the Tandym contract, transitioning to full-time in October 2023. Administered Active Directory, Windows Server, Group Policy, and Google Workspace, and automated administrative workflows.",
-  },
-  {
     company: "Freelance Consulting · Palm Harbor, FL",
     role: "Web Developer and Network Administrator",
     dates: "Oct 2023 – Jan 2025",
-    summary: "Managed permissions in Active Directory and Google Workspace, enforced Windows configuration standards through Group Policy, and automated recurring administration with PowerShell and Python.",
+    summary: "Developed and supported the Amazing Grace Home Living website and network infrastructure. Managed Active Directory and Google Workspace permissions, enforced Windows configuration standards through Group Policy, and automated recurring administration with PowerShell and Python.",
   },
   {
     company: "Tandym Group LLC · Client: Pansophic Learning",
-    role: "Technical Support Engineer",
+    role: "Technical Support Engineer II",
     dates: "Aug 2022 – Oct 2023",
     summary: "Managed zero-touch provisioning with Windows Autopilot and Apple Business Manager. Automated support tasks with PowerShell as part of a team effort that reduced downtime by 42%.",
   },
@@ -129,7 +123,7 @@ export function ProfilePage() {
         <div>
           <p className={styles.eyebrow}>Nicholai Maro Madias</p>
           <h1 id="profile-heading">Senior Platform <em>Engineer</em></h1>
-          <p className={styles.intro}>I work across enterprise systems operations, endpoint management, identity, and security. At HCLTech, I supported a Verizon environment with 70,000+ users and endpoints. At Infosys, I configured mail routing and domains for a Microsoft 365 to Google Workspace migration spanning 400,000+ user accounts. I build PowerShell, Python, and API tools that make provisioning, diagnostics, and compliance easier to repeat.</p>
+          <p className={styles.intro}>I work across enterprise systems operations, endpoint management, identity, and security. At HCLTech, I supported a Verizon environment with 70,000+ users and endpoints. At Infosys, I configured mail routing and domains for a Microsoft 365 to Google Workspace migration spanning 400,000+ user accounts. I build PowerShell, Python, and API tools for provisioning and diagnostics, and use Google Apps Script and Excel VBA to automate spreadsheet workflows.</p>
           <div className={styles.actions}>
             <a className={styles.secondary} href="#experience">View experience</a>
             <a className={styles.primary} href="/Nicholai-Madias-Resume.pdf" download>Download résumé</a>
