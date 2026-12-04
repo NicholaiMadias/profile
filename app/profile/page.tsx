@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import styles from "./profile.module.css";
 
 const title = "Nicholai Maro Madias | Senior Platform Engineer";
@@ -31,6 +30,8 @@ export const metadata: Metadata = {
   },
 };
 
+const githubProfile = "https://github.com/NicholaiMadias";
+
 const selectedWork = [
   {
     href: "/tools/enterprise-endpoint",
@@ -45,12 +46,12 @@ const selectedWork = [
   {
     href: "/blog/phi-redaction-proxy",
     title: "Python PHI redaction prototype",
-    summary: "A reference design for removing patient identifiers before LLM API calls.",
+    summary: "A Python prototype that detects and redacts patient identifiers before an LLM API call.",
   },
   {
-    href: "/blog/enterprise-endpoint-toolkit",
-    title: "Endpoint toolkit architecture",
-    summary: "A case study on inventory collection, API pagination, and testing.",
+    href: "/xl2gws/",
+    title: "Excel to Google Workspace",
+    summary: "Inspect workbook formulas and explore VBA migration in a browser-based prototype.",
   },
 ];
 
@@ -123,7 +124,7 @@ export function ProfilePage() {
         <div>
           <p className={styles.eyebrow}>Nicholai Maro Madias</p>
           <h1 id="profile-heading">Senior Platform <em>Engineer</em></h1>
-          <p className={styles.intro}>I manage enterprise endpoints and identity, from Intune and Workspace ONE to Microsoft Entra ID. I build PowerShell and Python tools for provisioning and diagnostics, and I help teams migrate mail and domains to Google Workspace.</p>
+          <p className={styles.intro}>I support enterprise endpoints and identity with Intune, Workspace ONE, and Entra ID. I also configure Google Workspace migrations and automate provisioning, diagnostics, and reporting with PowerShell and Python.</p>
           <div className={styles.actions}>
             <a className={styles.secondary} href="#experience">View experience</a>
             <a className={styles.primary} href="/Nicholai-Madias-Resume.pdf" download>Download résumé</a>
@@ -133,7 +134,7 @@ export function ProfilePage() {
           <nav className={styles.sectionNav} aria-label="Profile sections">
             <a href="#expertise">Expertise</a>
             <a href="#approach">Approach</a>
-            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
           </nav>
         </div>
         <section className={styles.work} id="work" aria-labelledby="work-heading">
@@ -141,11 +142,15 @@ export function ProfilePage() {
           <ul>
             {selectedWork.map(project => (
               <li key={project.href}>
-                <h3><Link href={project.href} prefetch={false}>{project.title}</Link></h3>
+                <h3><a href={project.href}>{project.title}</a></h3>
                 <p>{project.summary}</p>
               </li>
             ))}
           </ul>
+          <div className={styles.workLinks}>
+            <a href={githubProfile}>View GitHub profile</a>
+            <a href="/blog">Browse engineering articles</a>
+          </div>
         </section>
       </section>
 
@@ -159,7 +164,7 @@ export function ProfilePage() {
       </div>
 
       <section className={`${styles.wrap} ${styles.section}`} id="expertise" aria-labelledby="expertise-heading">
-        <div className={styles.sectionHead}><p className={styles.eyebrow}>Expertise</p><div><h2 id="expertise-heading">Security and operations, connected.</h2><p>My work sits where endpoints, identity, cloud platforms, and security controls meet. I bring hands-on troubleshooting together with practical automation and documentation.</p></div></div>
+        <div className={styles.sectionHead}><p className={styles.eyebrow}>Expertise</p><div><h2 id="expertise-heading">Endpoint, identity, and cloud engineering</h2><p>I manage device enrollment, directory access, mail routing, and security baselines, and document how to verify changes in production.</p></div></div>
         <div className={styles.capabilities}>
           {capabilities.map(cap => <article className={styles.capability} key={cap.label}><div className={styles.capNumber}>{cap.label}</div><h3>{cap.title}</h3><p>{cap.description}</p><div className={styles.tags}>{cap.tools}</div></article>)}
         </div>
@@ -190,7 +195,7 @@ export function ProfilePage() {
       </section>
 
       <section className={styles.contact} id="contact" aria-labelledby="contact-heading">
-        <div className={`${styles.wrap} ${styles.contactInner}`}><p className={styles.eyebrow}>Let’s connect</p><h2 id="contact-heading">Contact Nicholai</h2><p>For Google Workspace migration, platform engineering, endpoint, infrastructure, or security operations opportunities, reach out by email or connect on LinkedIn.</p><div className={styles.actions}><a className={styles.primary} href="mailto:nicholaimadias@gmail.com">Email Nicholai</a><a className={styles.secondary} href="https://www.linkedin.com/in/nicholaimadias/" target="_blank" rel="noreferrer">LinkedIn</a><a className={styles.secondary} href="tel:+17276213516">(727) 621-3516</a></div></div>
+        <div className={`${styles.wrap} ${styles.contactInner}`}><p className={styles.eyebrow}>Let’s connect</p><h2 id="contact-heading">Contact Nicholai</h2><p>For platform engineering roles, endpoint projects, or Google Workspace migrations, reach me by email or LinkedIn.</p><div className={styles.actions}><a className={styles.primary} href="mailto:nicholaimadias@gmail.com">Email Nicholai</a><a className={styles.secondary} href="https://www.linkedin.com/in/nicholaimadias/" target="_blank" rel="noreferrer">LinkedIn</a><a className={styles.secondary} href="tel:+17276213516">(727) 621-3516</a></div></div>
       </section>
     </div>
   );

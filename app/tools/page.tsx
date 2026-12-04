@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/page-metadata";
 import Link from "next/link";
 import { StudyWorkspace } from "../../components/StudyWorkspace";
 import { TextStudyTool } from "../../components/TextStudyTool";
 import { JsonWorkbench } from "../../components/JsonWorkbench";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/tools", {
   title: "Tools | Nicholai Maro Madias",
   description:
     "Browser-based JSON and text tools, verified-feedback Adaptive Agent experiments, the public Toolbox for endpoint reporting, and Nexus Assist for Chrome.",
-};
+});
 
 const toolboxSource = "https://github.com/Amazing-Grace-Home-Living/Toolbox";
 const toolboxGuide = `${toolboxSource}/blob/main/enterprise-endpoint-toolkit/README.md`;

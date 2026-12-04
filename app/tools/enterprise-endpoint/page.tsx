@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/tools/enterprise-endpoint", {
   title: "Enterprise Endpoint Automation Toolkit | Nicholai Madias",
   description: "Reference PowerShell, Python, and AI automation examples for endpoint engineering."
-};
+});
 
 const modules = [
   ["Endpoint inventory", "Active Directory inventory and inactivity classification."],

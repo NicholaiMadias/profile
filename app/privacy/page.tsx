@@ -1,3 +1,9 @@
+import { pageMetadata } from "../../lib/page-metadata";
+export const metadata = pageMetadata("/privacy", {
+  title: "Privacy | Nicholai.online",
+  description: "How Nicholai.online handles local notes, practice results, and analytics.",
+});
+
 export default function Privacy() {
   return (
     <div className="container page narrow prose">

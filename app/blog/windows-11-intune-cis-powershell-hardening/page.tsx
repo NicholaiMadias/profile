@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from 'next/link';
 
 const title = 'From Manual Hardening to Automated Security: Windows 11, Intune, CIS & PowerShell';
 const description = 'A practical, audit-first approach to Windows 11 endpoint hardening with Microsoft Intune, CIS Benchmarks, NIST RMF, PowerShell validation, drift detection and rollback.';
-export const metadata: Metadata = { title, description };
+export const metadata = pageMetadata("/blog/windows-11-intune-cis-powershell-hardening", { title, description }, "article");
 
 const sections: [string, string[]][] = [
   [
