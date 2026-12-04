@@ -44,7 +44,7 @@ def open_client():
     )
 
 
-def configure(client, memory=None):
+def configure(client, memory=None, *, evidence_specialist=False):
     if os.environ.get("OPENAI_LOG", "").lower() == "debug":
         raise AgentError("Disable OPENAI_LOG=debug before submitting task content.")
     default = os.environ.get("OPENAI_MODEL", "gpt-5")
@@ -52,6 +52,8 @@ def configure(client, memory=None):
         *(LLMExecutor(client, os.environ.get(f"OPENAI_{role.upper()}_MODEL", default))
           for role in ("planner", "writer", "critic")),
         memory=memory,
+        specialist=LLMExecutor(client, os.environ.get("OPENAI_SPECIALIST_MODEL", default))
+        if evidence_specialist else None,
     )
 
 
@@ -62,6 +64,7 @@ def main(argv=None):
     run = commands.add_parser("run", help="Run a single bounded text task")
     run.add_argument("task", type=Path)
     run.add_argument("--allow-api", action="store_true", help="Acknowledge task and excerpts are sent to OpenAI")
+    run.add_argument("--specialist", choices=("evidence",), help="Delegate excerpt review to one extra OpenAI call")
     run.add_argument("--learn", action="store_true", help="Use and update local aggregate strategy state")
     run.add_argument("--chroma", action="store_true", help="Enable local Chroma lesson similarity; also needs --learn")
     run.add_argument("--strategy", choices=STRATEGIES, help="Override the active reviewed strategy for this run")
@@ -83,7 +86,7 @@ def main(argv=None):
             memory = LearningStore(args.state_dir, chroma=args.chroma) if args.learn else None
             strategy = args.strategy or (memory.active() if memory else DEFAULT_STRATEGY)
             with open_client() as client:
-                result = configure(client, memory).run(task, strategy)
+                result = configure(client, memory, evidence_specialist=bool(args.specialist)).run(task, strategy)
             print(json.dumps(result, indent=2))
             return 0 if result["accepted"] else 3
 

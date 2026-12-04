@@ -21,6 +21,14 @@ Supply JSON with exactly `category`, `instruction`, and `evidence` (an array of 
 
 **Privacy:** `--allow-api` acknowledges that the instruction and supplied excerpts are sent to OpenAI. Do not send information that you are not allowed to share with the provider. Requests set `store=False`; that is not a guarantee of zero data retention under your API account's terms. The graph disables LangSmith tracing. No local task text, excerpts, draft, or critique content are stored by this program. If you redirect stdout, your own shell will persist the returned answer.
 
+## Delegate to one evidence specialist
+
+```sh
+python agent_cli.py run example-task.json --allow-api --specialist evidence
+```
+
+Use a task file containing evidence you are permitted to send to OpenAI. This flag adds exactly one dedicated OpenAI request between research and writing, increasing the maximum from five to six requests. Set `OPENAI_SPECIALIST_MODEL` to use a different compatible model. The specialist can select only supplied excerpt IDs and flag missing or contradictory evidence; its notes are untrusted input to the writer. It cannot call tools, spawn agents, or execute actions. A completed run reports `"specialists": ["evidence"]`. Benchmark runs do not use the specialist.
+
 ## Opt-in learning
 
 ```sh
