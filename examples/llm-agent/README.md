@@ -21,6 +21,12 @@ Supply JSON with exactly `category`, `instruction`, and `evidence` (an array of 
 
 **Privacy:** `--allow-api` acknowledges that the instruction and supplied excerpts are sent to OpenAI. Do not send information that you are not allowed to share with the provider. Requests set `store=False`; that is not a guarantee of zero data retention under your API account's terms. The graph disables LangSmith tracing. No local task text, excerpts, draft, or critique content are stored by this program. If you redirect stdout, your own shell will persist the returned answer.
 
+## Browser interface
+
+From this directory, launch `python web_ui.py`, then open the exact loopback URL printed in your terminal (normally `http://127.0.0.1:8765`). Install the requirements above and configure `OPENAI_API_KEY` in the server process to run live tasks. The page never reads the key. It requires explicit consent on each submission, and shows the critic score and selected evidence. Only accepted drafts are displayed.
+
+This interface is for **local use only**. Do not expose its port, reverse proxy it, or use it as a production web server. The public portfolio is not an API gateway. The browser interface does not save task history, update learning state, run benchmarks, or call tools.
+
 ## Delegate to one evidence specialist
 
 ```sh
