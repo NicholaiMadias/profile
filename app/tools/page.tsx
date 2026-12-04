@@ -57,6 +57,11 @@ export default function ToolsPage() {
         <h2 id="tools-directory-title">Find the right tool</h2>
         <div className="card-grid three">
           <article className="feature-card">
+            <p className="eyebrow">LOCAL / EXPERIMENTAL</p>
+            <h3><Link className="text-link" href="/agent-lab/">Agent Lab</Link></h3>
+            <p>Download a local workspace for a programming agent, reviewed lessons, experiments, and a terminal.</p>
+          </article>
+          <article className="feature-card">
             <p className="eyebrow">NOTES / WRITING / JSON</p>
             <h3><a className="text-link" href="/workspace/">Open Browser Workspace</a></h3>
             <p>Keep local notes, analyze writing, and format JSON together. Import and download files from your device.</p>
