@@ -65,7 +65,7 @@ const experience = [
     company: "HCLTech · Client: Verizon",
     role: "EDN Technical Support Engineer II",
     dates: "Jan 2025 – Apr 2026",
-    summary: "Supported Microsoft 365 to Google Workspace migration workstreams and endpoint, identity, and browser-security platforms across a 70,000+ user-and-endpoint environment. Built diagnostic and remediation tools with PowerShell, Copilot, and REST APIs, and led P1/P2 incident triage and root cause analysis in ServiceNow.",
+    summary: "Supported Microsoft 365 to Google Workspace migration workstreams and endpoint, identity, and browser-security platforms in an environment serving approximately 70,000 Verizon employees. Built diagnostic and remediation tools with PowerShell, Copilot, and REST APIs, and led P1/P2 incident triage and root cause analysis in ServiceNow.",
   },
   {
     company: "Freelance Consulting · Palm Harbor, FL",
@@ -123,7 +123,7 @@ export function ProfilePage() {
         <div>
           <p className={styles.eyebrow}>Nicholai Maro Madias</p>
           <h1 id="profile-heading">Senior Platform <em>Engineer</em></h1>
-          <p className={styles.intro}>I work across enterprise systems operations, endpoint management, identity, and security. At HCLTech, I supported a Verizon environment with 70,000+ users and endpoints. At Infosys, I configured mail routing and domains for a Microsoft 365 to Google Workspace migration spanning 400,000+ user accounts. I build PowerShell, Python, and API tools for provisioning and diagnostics, and use Google Apps Script and Excel VBA to automate spreadsheet workflows.</p>
+          <p className={styles.intro}>I manage enterprise endpoints and identity, from Intune and Workspace ONE to Microsoft Entra ID. I build PowerShell and Python tools for provisioning and diagnostics, and I help teams migrate mail and domains to Google Workspace.</p>
           <div className={styles.actions}>
             <a className={styles.secondary} href="#experience">View experience</a>
             <a className={styles.primary} href="/Nicholai-Madias-Resume.pdf" download>Download résumé</a>
@@ -152,7 +152,7 @@ export function ProfilePage() {
       <div className={styles.strip}>
         <dl className={`${styles.wrap} ${styles.metrics}`}>
           <div><dt>Experience</dt><dd>15+ years in enterprise IT</dd></div>
-          <div><dt>HCLTech · Verizon</dt><dd>70,000+ users and endpoints</dd></div>
+          <div><dt>HCLTech · Verizon</dt><dd>~70,000 employees supported</dd></div>
           <div><dt>Infosys · Google</dt><dd>400,000+ migration accounts</dd></div>
           <div><dt>Automation</dt><dd>PowerShell · Python · APIs</dd></div>
         </dl>
