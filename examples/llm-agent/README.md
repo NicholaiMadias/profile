@@ -1,6 +1,6 @@
 # LLM Task Executor
 
-A real OpenAI Responses SDK example for bounded editorial tasks. LangGraph runs **planner → research → writer → critic → memory**. Research only selects evidence already in the task file. The writer revises once if the critic rejects it. A draft rejected twice is withheld; the CLI exits with status 3. This is not an autonomous operator or a general-purpose tool runner.
+A real OpenAI Responses SDK example for bounded editorial tasks. LangGraph runs **planner → research → writer → critic → memory**. Research only selects evidence already in the task file. The critic scores drafts from 1 to 10; a score of at least 7 passes. The writer revises once below 7. A draft scored below 7 twice is withheld; the CLI exits with status 3. This is not an autonomous operator or a general-purpose tool runner.
 
 ## Run locally
 
@@ -15,7 +15,7 @@ python -m unittest -v        # Fake clients and a local HTTP mock; no API spend
 python agent_cli.py run example-task.json --allow-api
 ```
 
-All three stages default to `gpt-5`. Override with `OPENAI_MODEL`, or individually with `OPENAI_PLANNER_MODEL`, `OPENAI_WRITER_MODEL`, and `OPENAI_CRITIC_MODEL`. Use a model that supports strict structured output; a fixed model snapshot makes benchmark comparisons easier to interpret. The client uses the public OpenAI API, a 45-second per-request timeout, no transport retries, and at most **five** requests with 1,800 output tokens each per task. The run command prints JSON with the answer, acceptance, number of attempts, strategy, and selected excerpt IDs.
+All three stages default to `gpt-5`. Override with `OPENAI_MODEL`, or individually with `OPENAI_PLANNER_MODEL`, `OPENAI_WRITER_MODEL`, and `OPENAI_CRITIC_MODEL`. Use a model that supports strict structured output; a fixed model snapshot makes benchmark comparisons easier to interpret. The client uses the public OpenAI API, a 45-second per-request timeout, no transport retries, and at most **five** requests with 1,800 output tokens each per task. The run command prints JSON with the answer, acceptance, final critic score, number of attempts, strategy, and selected excerpt IDs.
 
 Supply JSON with exactly `category`, `instruction`, and `evidence` (an array of strings). Categories are `summary`, `comparison`, `extraction`, `rewrite`, and `outline`, assigned by the operator. Input is limited to 4,000 task characters and five 2,500-character evidence excerpts. No shell, browser, file paths selected by the model, dynamic imports, API tool calls, or non-OpenAI retrieval. Treat model answers as drafts and independently verify important facts.
 
