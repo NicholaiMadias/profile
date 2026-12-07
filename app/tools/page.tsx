@@ -41,6 +41,7 @@ export default function ToolsPage() {
           <a href="#toolbox">Public Toolbox</a>
           <a href="#adaptive-agent">Adaptive Agent</a>
           <Link href="/agent">Agent Nexus</Link>
+          <a href="/nexus-browser/index.html">Browser Team Lab</a>
           <Link href="/academy">Certification Academy</Link>
           <a href="#nexus-assistant">Nexus Assist 1.0</a>
           <a href="/nexus-preview/nexus-os.html">Nexus OS Preview</a>
@@ -57,6 +58,11 @@ export default function ToolsPage() {
       <section className="tools-directory" aria-labelledby="tools-directory-title">
         <h2 id="tools-directory-title">Find the right tool</h2>
         <div className="card-grid three">
+          <article className="feature-card">
+            <p className="eyebrow">ON-DEVICE AI / MOBILE READY</p>
+            <h3><a className="text-link" href="/nexus-browser/index.html">Nexus Browser Team Lab</a></h3>
+            <p>Try a lighter mobile model or a four-role desktop workflow. No API key or extension required.</p>
+          </article>
           <article className="feature-card">
             <p className="eyebrow">LOCAL / EXPERIMENTAL</p>
             <h3><Link className="text-link" href="/agent-lab/">Agent Lab</Link></h3>
@@ -297,3 +303,4 @@ export default function ToolsPage() {
     </div>
   );
 }
+
