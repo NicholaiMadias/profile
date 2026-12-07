@@ -12,7 +12,7 @@ test("reference is not a system instruction; result accepts documented shapes on
   const m=makeMessages("Task","untrusted string","Summarize",[]);
   assert.equal(m[0].role,"system");
   assert.ok(!m[0].content.includes("untrusted string"));
-  assert.equal(JSON.parse(m[1].content).reference,"untrusted string");
+  assert.ok(m[1].content.includes("Reference: untrusted string"));
   assert.equal(readOutput([{generated_text:" result "}]),"result");
   assert.equal(readOutput([{generated_text:[{role:"assistant",content:"result"}]}]),"result");
   assert.throws(()=>readOutput([{generated_text:[{role:"user",content:"not a result"}]}]));
