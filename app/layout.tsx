@@ -1,5 +1,5 @@
 import { SiteAnalytics } from "../components/SiteAnalytics";
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -10,6 +10,29 @@ export const metadata: Metadata = {
   title: 'Nicholai Maro Madias | Senior Platform Engineer',
   description: 'Senior Platform Engineer focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.',
   metadataBase: new URL('https://nicholai.online'),
+  icons: {
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+  },
+  openGraph: {
+    type: 'website',
+    siteName: 'Nicholai.online',
+    title: 'Nicholai Maro Madias | Senior Platform Engineer',
+    description: 'Senior Platform Engineer focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.',
+    images: [{
+      url: '/portfolio-preview.png',
+      width: 1200,
+      height: 630,
+      alt: 'Nicholai Maro Madias, Senior Platform Engineer',
+    }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/portfolio-preview.png'],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#080d0b',
 };
 
 export default function RootLayout({children}: {children: React.ReactNode}) {

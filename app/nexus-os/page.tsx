@@ -1,4 +1,10 @@
 import React from 'react';
+import { pageMetadata } from '../../lib/page-metadata';
+
+export const metadata = pageMetadata('/nexus-os', {
+  title: 'Nexus OS | Nicholai.online',
+  description: 'Story interface for the Star Matrix, Matrix of Conscience, and story archive.',
+});
 
 export default function NexusOSHome() {
   return (

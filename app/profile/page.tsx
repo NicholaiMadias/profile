@@ -32,6 +32,27 @@ export const metadata: Metadata = {
 
 const githubProfile = "https://github.com/NicholaiMadias";
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Nicholai Maro Madias",
+  jobTitle: "Senior Platform Engineer",
+  url: "https://nicholai.online/",
+  email: "mailto:nicholaimadias@gmail.com",
+  telephone: "+1-727-621-3516",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Palm Harbor",
+    addressRegion: "Florida",
+    addressCountry: "US",
+  },
+  sameAs: [githubProfile, "https://www.linkedin.com/in/nicholaimadias/"],
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Southern New Hampshire University" },
+    { "@type": "EducationalOrganization", name: "Everest University" },
+  ],
+};
+
 const selectedWork = [
   {
     href: "/tools/enterprise-endpoint",
@@ -120,6 +141,7 @@ const principles = [
 export function ProfilePage() {
   return (
     <div className={styles.portfolio}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="profile-heading">
         <div>
           <p className={styles.eyebrow}>Nicholai Maro Madias</p>

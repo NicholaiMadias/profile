@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
 
 const games = {
   multiverse: {
@@ -36,9 +34,12 @@ export async function generateMetadata(props: GamePageProps): Promise<Metadata> 
   return { title: `${title} | Nicholai.Online` };
 }
 
+function publicFileHref(file: string) {
+  return `/${file.split('/').map(encodeURIComponent).join('/')}`;
+}
+
 export default async function ClassicGamePage(props: GamePageProps) {
   const { title, file } = await getGame(props);
-  const html = await readFile(join(process.cwd(), 'public', file), 'utf8');
 
   return (
     <section>
@@ -48,7 +49,7 @@ export default async function ClassicGamePage(props: GamePageProps) {
       </div>
       <iframe
         title={title}
-        srcDoc={html}
+        src={publicFileHref(file)}
         allowFullScreen
         style={{ display: 'block', width: '100%', height: '90dvh', minHeight: '38rem', border: 0 }}
       />
