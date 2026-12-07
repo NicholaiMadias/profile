@@ -39,7 +39,7 @@ export default function ToolsPage() {
         </p>
         <nav className="tools-jump" aria-label="Tools navigation">
           <a href="#toolbox">Public Toolbox</a>
-          <a href="#adaptive-agent">Adaptive Agent</a>
+          <a href="#adaptive-agent">Adaptive Agent</a>\n          <a href="#connect-ai">Connect AI</a>
           <Link href="/agent">Agent Nexus</Link>
           <Link href="/academy">Certification Academy</Link>
           <a href="#nexus-assistant">Nexus Assist 1.0</a>
@@ -159,6 +159,21 @@ export default function ToolsPage() {
           Owner-hosted prototype: the local link works only after the private companion is running on your device or through a secure SSH tunnel.
           No hosted AI execution is provided by this public page. Your host controls provider credentials and charges.
         </p>
+      </section>
+
+      <section id="connect-ai" className="tools-section" aria-labelledby="connect-ai-title">
+        <p className="eyebrow">YOUR PROVIDER / YOUR KEY</p>
+        <h2 id="connect-ai-title">Connect OpenAI or Gemini</h2>
+        <p>Use your own API account with the Nexus companion. Enter your key in its hidden local vault prompt, then select the provider and an available model in the local Adaptive Agent workspace. The key stays on your computer and is not entered into this website.</p>
+        <pre className="tools-code" tabIndex={0}><code>{`node vault.mjs set openai
+node vault.mjs set gemini
+npm start -- --integrations openai,gemini`}</code></pre>
+        <p>Run these commands in the extracted companion folder. You only need the vault command for the providers you choose; use the matching names after --integrations. The local console displays a companion token for connecting to Adaptive Agent.</p>
+        <div className="actions">
+          <a className="text-link" href="http://127.0.0.1:8787/adaptive.html">Open Adaptive Agent on this computer</a>
+          <a className="text-link" href="#install">Companion installation instructions</a>
+        </div>
+        <p className="tools-fineprint">API billing and account access are separate from ChatGPT subscriptions. Requests and any attached context are sent to the selected provider and may incur charges. Never put API keys in a public repository.</p>
       </section>
 
       <section id="json-workbench" className="tools-section" aria-labelledby="json-workbench-title">
