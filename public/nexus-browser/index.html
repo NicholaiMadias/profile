@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Test the Nexus Browser Team with an on-device model on desktop and mobile.">
+<link rel="stylesheet" href="/nexus-browser/lab.css">
+<script src="/nexus-browser/lab.mjs" type="module"></script>
+<title>Nexus Browser Team Lab | Nicholai Madias</title>
+</head><body>
+<main>
+<nav aria-label="Breadcrumb"><a href="/tools">← Portfolio tools</a></nav>
+<header>
+<p class="kicker">NEXUS · BROWSER LAB</p>
+<h1>Test the team on this device.</h1>
+<p>Run one small model on mobile, or compare it with a four-role desktop workflow. No account, API key, or extension required for the browser lab.</p>
+</header>
+<div class="grid">
+<section class="panel" aria-labelledby="task-heading">
+<h2 id="task-heading">Start a test</h2>
+<form id="lab">
+<label for="mode">Device mode</label>
+<select id="mode"><option value="mobile">Mobile Lite · one pass</option><option value="desktop">Desktop Team · four passes</option></select>
+<p id="model-note">Mobile Lite uses SmolLM2 135M. First use downloads about 140 MB plus the browser runtime. Wi-Fi is recommended.</p>
+<label for="task">Task</label>
+<textarea id="task" rows="4" maxlength="1000" required placeholder="Give it a short writing or summarizing task."></textarea>
+<label for="context">Reference text <span>(optional)</span></label>
+<textarea id="context" rows="3" maxlength="1800" placeholder="Paste the information the model should use."></textarea>
+<div class="actions"><button type="submit" id="run">Download model &amp; run</button><button type="button" class="secondary" id="sample">Use sample</button><button type="button" class="secondary" id="cancel" hidden>Stop run</button></div>
+</form>
+<p class="fine">Model files download from Hugging Face. Inference runs in a browser worker. The lab does not send prompts to a model API or save them on the site. Use sample data while testing.</p>
+</section>
+<section class="panel" aria-labelledby="result-heading">
+<h2 id="result-heading">Results</h2>
+<p id="state" role="status" aria-live="polite">Ready. Nothing is downloaded until you start a run.</p>
+<pre id="answer" tabindex="0">Your output will appear here.</pre>
+<p id="receipt" class="fine"></p>
+<button id="copy" class="secondary" type="button" hidden>Copy output</button>
+</section>
+</div>
+<section class="panel desktop" aria-labelledby="full-heading">
+<div><h2 id="full-heading">Full desktop workbench</h2><p>The separate source package includes Qwen via Ollama, Chrome/Brave text capture, optional paid-provider caps and reviewable improvements. This browser lab does not control other tabs or run admin actions.</p></div>
+<a class="button secondary" href="/nexus-browser/Nexus-Browser-Team-v0.2-source.zip" download>Download desktop ZIP</a>
+</section>
+<footer>Small models can omit details. Check results and use the same task on each device for a fair comparison.</footer>
+</main></body></html>
