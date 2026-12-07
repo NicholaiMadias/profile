@@ -33,7 +33,7 @@ export default function EnterpriseEndpointPage() {
         <h2 id="command-center-title">Endpoint Toolkit Command Center</h2>
         <p>Browse reusable scripts and prompts, track release checks, and log test results and blockers.</p>
         <div className="actions">
-          <a className="tools-button" href="/tools/enterprise-endpoint/command-center.html">Open the Command Center</a>
+          <a className="tools-button" href="/tools/enterprise-endpoint/command-center">Open the Command Center</a>
           <a className="text-link" href="https://endpoint-toolkit-command-center.gulfnexus.chatgpt.site">Open the original workspace</a>
         </div>
         <p className="tools-fineprint">Records and checklists are saved in this browser for each site. Open the original workspace to access entries saved there.</p>
