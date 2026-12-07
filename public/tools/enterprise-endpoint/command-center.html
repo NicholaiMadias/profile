@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Track endpoint automation records, releases, and verification evidence.">
+<title>Endpoint Toolkit Command Center</title>
+<link rel="stylesheet" href="./command-center-assets/style.css">
+<script src="./command-center-assets/app.js" defer></script>
+</head>
+<body>
+<aside><a class="brand" href="#overview"><span>⌘</span><b>Endpoint Toolkit<small>COMMAND CENTER</small></b></a>
+<nav aria-label="Dashboard"><a href="#overview">Overview</a><a href="#records">Toolkit library</a><a href="#workflow">Release workflow</a><a href="#evidence">Evidence & blockers</a></nav>
+<a class="portfolio-link" href="https://nicholai.online/tools/enterprise-endpoint">Toolkit guide</a>
+<p class="local">Records and release checks are saved in this browser for this site.</p></aside>
+<main id="overview">
+<header><div><p class="eyebrow">ENGINEERING WORKSPACE</p><h1>Endpoint Toolkit<br>Command Center</h1><p class="muted">Find reusable endpoint scripts and track release checks, test evidence, and blockers.</p></div><a class="button secondary" href="https://github.com/NicholaiMadias/Code/tree/main/enterprise-endpoint-toolkit">Open toolkit repository</a></header>
+<noscript><p class="notice">Enable JavaScript to use this workspace. The repository link is available above.</p></noscript>
+<div class="stats" id="stats" role="group" aria-label="Filter records by status"></div>
+<section id="records"><div class="heading"><div><h2>Toolkit library</h2><p>Reusable scripts, prompts, and engineering references.</p></div><button class="primary" id="add">+ New record</button></div>
+<div id="areas" role="group" aria-label="Filter records by toolkit area"></div>
+<div class="filters"><input type="search" id="search" placeholder="Search records…" aria-label="Search records"><select id="status" aria-label="Filter by status"><option value="">All statuses</option></select><button type="button" id="clearFilters">Clear filters</button></div>
+<p id="recordCount" role="status"></p>
+<div id="cards" class="cards"></div></section>
+<section id="workflow"><div class="heading"><div><h2>Release workflow</h2><p id="progress" aria-live="polite"></p></div></div><div id="steps" class="steps"></div></section>
+<section id="evidence"><div class="heading"><div><h2>Evidence & blockers</h2><p>Log the run, result, and next action for each release.</p></div><button class="primary" id="addEvidence">+ Log evidence</button></div>
+<div class="links"><a href="https://github.com/NicholaiMadias/Code">Repository ↗</a><a href="https://github.com/NicholaiMadias/Code/actions">Workflow runs ↗</a><a href="https://github.com/NicholaiMadias/Code/releases">Releases ↗</a></div>
+<div id="evidenceCards" class="cards"></div>
+<div class="notice"><b>Use sanitized evidence</b><p>Use samples and redact device and tenant details before logging evidence. Workflow runs and results are recorded manually.</p></div>
+</section>
+</main>
+<dialog id="editor" aria-labelledby="formTitle"><form id="editForm"><div class="heading"><h2 id="formTitle">New record</h2><button type="button" id="close" aria-label="Close editor">×</button></div><div id="fields"></div><div class="actions"><button type="button" id="remove" class="danger" hidden>Delete</button><button type="submit" class="primary">Save</button></div></form></dialog>
+<div id="toast" role="status"></div>
+</body></html>

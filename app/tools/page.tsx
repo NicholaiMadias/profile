@@ -128,6 +128,7 @@ export default function ToolsPage() {
         <div className="actions">
           <a className="text-link" href={toolboxSource}>View Toolbox source on GitHub</a>
           <Link className="text-link" href="/tools/enterprise-endpoint">Explore the endpoint engineering project</Link>
+          <a className="text-link" href="/tools/enterprise-endpoint/command-center.html">Open the Endpoint Toolkit Command Center</a>
         </div>
         <p className="tools-fineprint">These tools do not change devices. Keep production exports and generated reports out of public repositories.</p>
       </section>

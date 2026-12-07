@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const pages = [
-  "/", "/profile", "/blog", "/tools", "/gallery", "/arcade",
+  "/", "/profile", "/blog", "/tools", "/tools/enterprise-endpoint", "/gallery", "/arcade",
   "/arcade/code-matrix", "/arcade/relay-protocol", "/arcade/match3",
   "/arcade/tower-defense", "/arcade/classics/multiverse",
   "/arcade/classics/matrix-lore", "/arcade/classics/noah-and-norea",
@@ -18,6 +18,9 @@ const files = [
   "downloads/nexus-assistant-preview.zip", "downloads/nexus-os-preview.zip",
   "workspace/index.html", "workspace/workspace.js", "workspace/workspace.css",
   "workspace/json-workbench.js", "workspace/text-stats.js",
+  "tools/enterprise-endpoint/command-center.html",
+  "tools/enterprise-endpoint/command-center-assets/app.js",
+  "tools/enterprise-endpoint/command-center-assets/style.css",
 ];
 
 export async function checkStaticExport(directory) {
