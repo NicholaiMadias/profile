@@ -38,7 +38,7 @@ export default function ToolsPage() {
           Format JSON, analyze text, or keep study notes in your browser. Try the public Toolbox with sample endpoint data, or download Nexus Assist when you need its local companion.
         </p>
         <nav className="tools-jump" aria-label="Tools navigation">
-          <a href="/model-lab.html">Live Model Lab</a>
+          <a href="/model-lab">Live Model Lab</a>
           <a href="#toolbox">Public Toolbox</a>
           <a href="#adaptive-agent">Adaptive Agent</a>
           <Link href="/agent">Agent Nexus</Link>
