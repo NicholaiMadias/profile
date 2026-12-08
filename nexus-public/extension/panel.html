@@ -35,7 +35,7 @@
           <label>Profile name<input name="name" required maxlength="80"></label>
           <label>Profile type<select name="type"><option value="personal">Personal portfolio</option><option value="ministry">Ministry / nonprofit</option><option value="rental">Rental / business</option><option value="nexus-lms">Nexus LMS</option></select></label>
           <label>AI provider<select name="provider" id="provider"></select></label>
-          <label>Model ID<input name="model" required maxlength="160" aria-describedby="model-help"></label>
+          <label>Model ID<input name="model" list="local-models" required maxlength="160" aria-describedby="model-help"></label>
           <label class="wide">API base URL<input name="baseURL" type="url" required aria-describedby="base-url-help"><span id="base-url-help" class="hint">Cloud providers use a fixed official endpoint. Local providers must use a loopback /v1 endpoint.</span></label>
           <label>Reasoning<select name="reasoning"><option value="default">Provider default</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
           <label>Context capacity<input name="contextLimit" type="number" min="4096" max="1050000"></label>
@@ -48,6 +48,8 @@
           <label>DNS provider<select name="dns"><option>DreamHost</option><option>Custom</option></select></label>
           <label id="custom-registrar-field" hidden>Custom registrar<input name="customRegistrar" maxlength="100"></label><label id="custom-dns-field" hidden>Custom DNS provider<input name="customDns" maxlength="100"></label><label>Hosting provider<input name="hosting" maxlength="100" placeholder="Vercel, Firebase, DreamHost, or custom"></label>
         </div>
+        <datalist id="local-models"></datalist>
+        <button id="discover-models" type="button">Refresh local models</button>
         <p id="model-help" class="hint">Use the exact model ID available to this provider account or local server. Context capacity is saved as model metadata; it does not reserve tokens.</p>
         <button type="submit">Save profile</button>
       </form>

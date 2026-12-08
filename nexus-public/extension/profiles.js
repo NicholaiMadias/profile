@@ -15,7 +15,7 @@ function normalizedText(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-export function newProfile(provider = 'ollama') {
+export function newProfile(provider = 'lmstudio') {
   return {
     id: crypto.randomUUID(), name: 'New profile', provider,
     baseURL: PROVIDERS[provider].baseURL, model: PROVIDERS[provider].model,

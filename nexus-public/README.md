@@ -1,4 +1,4 @@
-# Nexus Assist 1.0
+# Nexus Assist 1.0.1
 
 This is a local-first, experimental Chrome extension and companion. It is not a
 hosted account service. The included PDF tool adds a visible mark locally; it
@@ -7,9 +7,9 @@ requests.
 
 ## Install
 
-1. Extract this ZIP into a folder you control. Node.js 22.9+ and Chrome are
+1. Extract this ZIP into a folder you control. Node.js 22.9+ and Chrome or Brave are
    required.
-2. Open `chrome://extensions`, enable Developer mode, select **Load unpacked**,
+2. Open `chrome://extensions` in Chrome or `brave://extensions` in Brave, enable Developer mode, select **Load unpacked**,
    and choose the extracted `extension` folder. Copy its extension ID. A ZIP
    cannot be installed by clicking it; Chrome Web Store distribution is not
    included.
@@ -24,6 +24,8 @@ requests.
    terminal. The token grants access to your local workspace; keep it private.
    The companion binds to loopback and should not be exposed publicly.
 
+The toolbar opens the side panel where supported and falls back to an extension tab if the side panel is unavailable.
+
 The PDF tool works without the companion. Choose a PDF, draw or type a
 signature, choose its page and placement, and download a copy. PDF contents,
 signature and output remain on your device. Check the resulting file; rotated
@@ -32,7 +34,7 @@ invalidated.
 
 ## Models and coding tasks
 
-The default profile uses Qwen2.5 7B with Ollama. Run `ollama pull qwen2.5:7b` on the companion host and keep Ollama running. Confirm Ollama when sending a request. LM Studio and Ollama require a
+New profiles default to LM Studio. Load a chat model and start its Developer server on port 1234. Connect the companion, select LM Studio, click **Refresh local models**, choose a returned Model ID, and save the profile. Discovery uses the server configured on the companion. Existing saved profiles retain their provider. Ollama is optional. Run `ollama pull qwen2.5:7b` and keep Ollama running when selecting that provider. Confirm the saved provider when sending a request. LM Studio and Ollama require a
 running local server and a model ID; OpenAI, Gemini and DeepSeek require your
 own API keys. For example, to put your own key in the local encrypted vault:
 

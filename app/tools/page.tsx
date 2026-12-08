@@ -7,7 +7,7 @@ import { JsonWorkbench } from "../../components/JsonWorkbench";
 export const metadata = pageMetadata("/tools", {
   title: "Tools | Nicholai Maro Madias",
   description:
-    "Browser-based JSON and text tools, verified-feedback Adaptive Agent experiments, the public Toolbox for endpoint reporting, and Nexus Assist for Chrome.",
+    "Browser-based JSON and text tools, verified-feedback Adaptive Agent experiments, the public Toolbox for endpoint reporting, and Nexus Assist for Chrome and Brave.",
 });
 
 const toolboxSource = "https://github.com/Amazing-Grace-Home-Living/Toolbox";
@@ -22,8 +22,8 @@ const capabilities = [
 ];
 
 const steps = [
-  ["Download and extract", "Extract the ZIP into a folder you control. You need Chrome and Node.js 22.9 or later."],
-  ["Load the extension", "Open chrome://extensions, turn on Developer mode, choose Load unpacked, and select the extension folder. Copy its extension ID."],
+  ["Download and extract", "Extract the ZIP into a folder you control. You need Chrome or Brave and Node.js 22.9 or later."],
+  ["Load the extension", "Open chrome://extensions in Chrome or brave://extensions in Brave. Turn on Developer mode, choose Load unpacked, and select the extension folder. Copy its extension ID."],
   ["Start the companion", "In the companion folder run npm ci, then npm start with your extension ID and workspace path."],
   ["Connect", "Open the side panel and enter the temporary token shown in your terminal."],
 ];
@@ -44,7 +44,7 @@ export default function ToolsPage() {
           <Link href="/agent">Agent Nexus</Link>
           <a href="/nexus-browser">Browser Team Lab</a>
           <Link href="/academy">Certification Academy</Link>
-          <a href="#nexus-assistant">Nexus Assist 1.0</a>
+          <a href="#nexus-assistant">Nexus Assist 1.0.1</a>
           <a href="/nexus-preview/nexus-os.html">Nexus OS Preview</a>
           <a href="#review-studio">Review Studio</a>
           <a href="#install">Install</a>
@@ -177,20 +177,20 @@ export default function ToolsPage() {
 
       <section id="nexus-assistant" className="tools-feature" aria-labelledby="nexus-title">
         <div>
-          <p className="eyebrow">CHROME EXTENSION / VERSION 1.0</p>
-          <h2 id="nexus-title">Nexus Assist 1.0</h2>
+          <p className="eyebrow">CHROME & BRAVE / VERSION 1.0.1</p>
+          <h2 id="nexus-title">Nexus Assist 1.0.1</h2>
           <p>
-            Start with Qwen2.5 7B in Ollama. Read the active tab or open a text file, review an AI draft, and save it from the Chrome side panel.
+            Start with LM Studio on your computer. Refresh local models in the extension, choose a Model ID, and save your profile. Ollama and cloud providers are optional. Read the active tab or open a file, then review and save an AI draft.
           </p>
           <div className="tools-actions">
             <a className="tools-button" href="/downloads/nexus-assistant-preview.zip" download>
-              Download Nexus Assist 1.0 (.zip)
+              Download Nexus Assist 1.0.1 (.zip)
             </a>
             <Link className="tools-button secondary" href="/blog/nexus-assist-deployment">
               Deploy the agent
             </Link>
           </div>
-          <p className="tools-fineprint">Requires Chrome and Node.js 22.9+. Not a Chrome Web Store release.</p>
+          <p className="tools-fineprint">Requires Chrome or Brave and Node.js 22.9+. Opens in a side panel or an extension tab. Extract the ZIP and load the extension folder.</p>
         </div>
         <ul className="tools-capabilities">
           {capabilities.map(([title, text]) => (
