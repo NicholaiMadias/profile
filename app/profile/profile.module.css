@@ -16,8 +16,8 @@
 .wrap { width: min(1160px, calc(100% - 48px)); margin: auto; }
 .eyebrow { margin: 0 0 24px; color: var(--accent) !important; font: .875rem/1.6 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
 .hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 50px; padding: 64px 0; }
-.hero h1 { font-size: clamp(45px, 6.5vw, 82px); line-height: 1.01; letter-spacing: -.065em; margin: 0 0 25px; }
-.hero h1 em { font-style: normal; color: var(--accent); }
+.hero h1 { font-size: clamp(1.7rem, 3.2vw, 3.05rem); line-height: 1.12; letter-spacing: -.045em; margin: 0 0 25px; max-width: 16ch; }
+.hero h1 em { display: block; margin-top: .28em; font-size: .58em; font-style: normal; letter-spacing: -.03em; color: var(--accent); }
 .intro { font-size: 17px; line-height: 1.8; max-width: 600px; margin: 0; }
 .actions { display: flex; align-items: center; justify-content: inherit; gap: 13px; flex-wrap: wrap; margin-top: 32px; }
 .actions a { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 46px; padding: 12px 17px; border-radius: 5px; font-size: .875rem; font-weight: 700; transition: background .2s, border-color .2s; }
@@ -26,7 +26,7 @@
 .secondary { border: 1px solid #37454c; }
 .secondary:hover { border-color: var(--accent); text-decoration: none; }
 .availability { display: flex; align-items: center; gap: 9px; margin: 26px 0 0; font: .8125rem/1.6 ui-monospace, monospace; letter-spacing: .035em; text-transform: uppercase; }
-.availability span { flex: 0 0 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px #a4f3c366; }
+.availability > span:first-child { flex: 0 0 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px #a4f3c366; }
 .sectionNav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: .875rem; }
 .sectionNav a { display: inline-flex; align-items: center; min-height: 44px; }
 .work {
@@ -82,17 +82,17 @@
 .contact { padding: 90px 0 80px; border-top: 1px solid var(--profile-line); background: radial-gradient(ellipse at 50% 100%, #173127, #0b1015 58%); scroll-margin-top: 24px; }
 .contactInner { text-align: center; max-width: 760px; }.contact h2 { font-size: clamp(38px, 6vw, 60px); margin-bottom: 22px; }.contact .actions { justify-content: center; }
 @media (max-width: 1000px) {
-  .hero { gap: 32px; }.hero h1 { font-size: 64px; }
+  .hero { gap: 32px; }.hero h1 { font-size: clamp(1.65rem, 4vw, 2.5rem); }
   .career { grid-template-columns: .35fr 1fr; gap: 28px; }.role { grid-template-columns: 120px 1fr; gap: 18px; }
 }
 @media (max-width: 800px) {
-  .hero { grid-template-columns: 1fr; padding-top: 58px; }.hero h1 { font-size: clamp(48px, 9vw, 76px); max-width: 650px; }
+  .hero { grid-template-columns: 1fr; padding-top: 58px; }.hero h1 { font-size: clamp(1.55rem, 5.4vw, 2.35rem); max-width: 18ch; }
   .metrics { grid-template-columns: 1fr 1fr; gap: 22px; }.capabilities { grid-template-columns: 1fr 1fr; }
   .approachGrid { gap: 36px; }.career { grid-template-columns: 1fr; }.career h2 { max-width: none; }.careerIntro { max-width: 600px; }
   .credentials { grid-template-columns: 1fr 1fr; }.credentials h2 { grid-column: 1 / -1; }.sectionHead { grid-template-columns: 1fr; gap: 10px; }.sectionHead .eyebrow { margin-bottom: 6px; }
 }
 @media (max-width: 540px) {
-  .wrap { width: calc(100% - 36px); }.hero { gap: 32px; padding: 42px 0 48px; }.hero h1 { font-size: clamp(2.35rem, 10vw, 3.75rem); }.intro { font-size: 16px; }
+  .wrap { width: calc(100% - 36px); }.hero { gap: 32px; padding: 42px 0 48px; }.hero h1 { font-size: clamp(1.4rem, 6.4vw, 1.9rem); max-width: none; }.intro { font-size: 16px; }
   .section { padding-block: 66px; }.sectionHead { margin-bottom: 32px; }.capabilities { grid-template-columns: 1fr; }.capability { padding: 24px; }.capNumber { margin-bottom: 22px; }
   .approach { padding-block: 66px; }.approachGrid { grid-template-columns: 1fr; gap: 26px; }.role { grid-template-columns: 1fr; gap: 8px; }.role .dates { margin: 0; }
   .credentials { grid-template-columns: 1fr; gap: 30px; padding-bottom: 66px; }.contact { padding: 66px 0; }.contact .actions { gap: 12px; }.contact .secondary:last-child { flex-basis: 100%; border-color: transparent; }

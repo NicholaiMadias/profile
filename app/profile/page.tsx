@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import styles from "./profile.module.css";
 
-const title = "Nicholai Maro Madias | Senior Platform Engineer";
-const description = "Senior Platform Engineer focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.";
+const headline = "Registered Agent and System Administrator (Senior Platform Engineer)";
+const title = `Nicholai Maro Madias | ${headline}`;
+const description = "Registered Agent and System Administrator (Senior Platform Engineer) focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.";
 const preview = {
   url: "/portfolio-preview.png",
   width: 1200,
   height: 630,
-  alt: "Nicholai Maro Madias, Senior Platform Engineer",
+  alt: `Nicholai Maro Madias, ${headline}`,
 };
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Nicholai Maro Madias",
-  jobTitle: "Senior Platform Engineer",
+  jobTitle: headline,
   url: "https://nicholai.online/",
   email: "mailto:nicholaimadias@gmail.com",
   telephone: "+1-727-621-3516",
@@ -79,7 +80,7 @@ const selectedWork = [
 const experience = [
   {
     company: "Amazing Grace Home Living",
-    role: "Registered Agent and System Administrator",
+    role: headline,
     dates: "Apr 2026 – Present",
     summary: "Administer hybrid Active Directory, Group Policy, Windows Server, Microsoft 365, Google Workspace, Firebase, and Google Cloud. Lead RMF and NIST controls; build Google Apps Script, Excel VBA, PowerShell, Python, JavaScript, and API automation for user lifecycle, system audits, compliance, and operational reporting. Designed the website, property listings, and application-screening process.",
   },
@@ -145,14 +146,14 @@ export function ProfilePage() {
       <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="profile-heading">
         <div>
           <p className={styles.eyebrow}>Nicholai Maro Madias</p>
-          <h1 id="profile-heading">Senior Platform <em>Engineer</em></h1>
+          <h1 id="profile-heading">Registered Agent and System Administrator <em>(Senior Platform Engineer)</em></h1>
           <p className={styles.intro}>I support enterprise endpoints and identity with Intune, Workspace ONE, and Entra ID. I also configure Google Workspace migrations and automate provisioning, diagnostics, and reporting with PowerShell and Python.</p>
           <div className={styles.actions}>
             <a className={styles.secondary} href="#experience">View experience</a>
             <a className={styles.primary} href="/Nicholai-Madias-Resume.pdf" download>Download résumé</a>
             <a className={styles.secondary} href="mailto:nicholaimadias@gmail.com">Email Nicholai</a>
           </div>
-          <p className={styles.availability}><span aria-hidden="true" />Palm Harbor, Florida · Open to opportunities</p>
+          <p className={styles.availability}><span aria-hidden="true" /><span>Palm Harbor, Florida · Open to opportunities</span></p>
           <nav className={styles.sectionNav} aria-label="Profile sections">
             <a href="#expertise">Expertise</a>
             <a href="#approach">Approach</a>

@@ -7,22 +7,25 @@ import { ProgressProvider } from '../components/ProgressProvider';
 import { SiteNavigation } from '../components/SiteNavigation';
 
 export const metadata: Metadata = {
-  title: 'Nicholai Maro Madias | Senior Platform Engineer',
-  description: 'Senior Platform Engineer focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.',
+  title: 'Nicholai Maro Madias | Registered Agent and System Administrator (Senior Platform Engineer)',
+  description: 'Registered Agent and System Administrator (Senior Platform Engineer) focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.',
   metadataBase: new URL('https://nicholai.online'),
   icons: {
-    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+    icon: [
+      { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
   },
   openGraph: {
     type: 'website',
     siteName: 'Nicholai.online',
-    title: 'Nicholai Maro Madias | Senior Platform Engineer',
-    description: 'Senior Platform Engineer focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.',
+    title: 'Nicholai Maro Madias | Registered Agent and System Administrator (Senior Platform Engineer)',
+    description: 'Registered Agent and System Administrator (Senior Platform Engineer) focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.',
     images: [{
       url: '/portfolio-preview.png',
       width: 1200,
       height: 630,
-      alt: 'Nicholai Maro Madias, Senior Platform Engineer',
+      alt: 'Nicholai Maro Madias, Registered Agent and System Administrator (Senior Platform Engineer)',
     }],
   },
   twitter: {
