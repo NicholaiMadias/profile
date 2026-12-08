@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /development
 
 Sitemap: https://nicholai.online/sitemap.xml

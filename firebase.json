@@ -105,6 +105,11 @@
         "type": 302
       },
       {
+        "source": "/toolbox",
+        "destination": "/tools#toolbox",
+        "type": 302
+      },
+      {
         "source": "/Apps/academy/vim-defense",
         "destination": "/arcade/relay-protocol",
         "type": 302
@@ -133,7 +138,11 @@
           },
           {
             "key": "Content-Security-Policy",
-            "value": "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+            "value": "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+          },
+          {
+            "key": "X-Permitted-Cross-Domain-Policies",
+            "value": "none"
           },
           {
             "key": "Permissions-Policy",

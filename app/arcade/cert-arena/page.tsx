@@ -16,7 +16,7 @@ export default function CertQuizPage() {
       <p className="eyebrow">TECH & SECURITY MASTERY</p>
       <h1>CompTIA Certification Arena</h1>
       <p style={{ color: '#94a3b8', marginBottom: '2rem' }}>
-        Practice official-style exam questions for <strong>CompTIA A+</strong>, <strong>Network+</strong>, and <strong>Security+</strong>. Test your knowledge across core domains, cloud architecture, and security protocols.
+        Practice unofficial questions on <strong>CompTIA A+</strong>, <strong>Network+</strong>, and <strong>Security+</strong> topics. These are original practice items, not CompTIA exam content. Use the official objectives to plan full exam preparation.
       </p>
       <CertQuizGame />
     </div>

@@ -1,3 +1,6 @@
+# Editor local history
+.history/
+
 # Local credentials and provider tokens (including subprojects)
 .env
 .env.*

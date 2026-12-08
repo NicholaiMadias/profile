@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
 
+const preview = {
+  url: "/portfolio-preview.png",
+  width: 1200,
+  height: 630,
+  alt: "Nicholai Maro Madias, Senior Platform Engineer",
+};
+
 export function pageMetadata(
   path: string,
   { title, description }: { title: string; description: string },
@@ -9,6 +16,19 @@ export function pageMetadata(
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type, siteName: "Nicholai.online", url: path, title, description },
+    openGraph: {
+      type,
+      siteName: "Nicholai.online",
+      url: path,
+      title,
+      description,
+      images: [{ ...preview, alt: type === "article" ? title : preview.alt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [preview.url],
+    },
   };
 }

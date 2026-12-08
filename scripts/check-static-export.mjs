@@ -12,6 +12,8 @@ const pages = [
 
 const files = [
   "sitemap.xml", "matrix-lore-expanded.html",
+  "Matrix of Conscience_ Multiverse Arcade.html",
+  "Noah & Norea_ Cleansing the Gloom.html",
   "IMG_20241115_190011777 1.jpg", "IMG_5419.MOV", "IMG_5507.MOV", "IMG_5515.MOV",
   "nexus-preview/nexus-os.html", "nexus-preview/nexus-os-assets/style.css",
   "nexus-preview/nexus-os-assets/client.js",

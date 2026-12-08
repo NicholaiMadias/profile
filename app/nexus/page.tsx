@@ -1,4 +1,10 @@
 import Link from "next/link";
+import { pageMetadata } from "../../lib/page-metadata";
+
+export const metadata = pageMetadata("/nexus", {
+  title: "Nexus Assistant | Nicholai.online",
+  description: "Local-first Chrome sidebar preview for your own models, coding tools, and PDF marks. The companion runs on your computer.",
+});
 
 export default function NexusAssistantPage() {
   return (

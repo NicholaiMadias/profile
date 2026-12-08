@@ -22,6 +22,11 @@
       "source": "/arcade/vim-defender",
       "destination": "/arcade/relay-protocol",
       "permanent": false
+    },
+    {
+      "source": "/toolbox",
+      "destination": "/tools#toolbox",
+      "permanent": false
     }
   ],
   "headers": [
@@ -42,7 +47,11 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+          "value": "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
         },
         {
           "key": "Permissions-Policy",

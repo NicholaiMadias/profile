@@ -1,5 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
+import { pageMetadata } from '../../../lib/page-metadata';
+
+export const metadata = pageMetadata('/nexus-os/star-matrix', {
+  title: 'Star Matrix | Nicholai.online',
+  description: 'Seven Nexus OS stars, from Awareness through Transcendence.',
+});
 
 export default function StarMatrix() {
   return (

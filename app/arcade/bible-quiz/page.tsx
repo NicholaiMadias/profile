@@ -1,5 +1,12 @@
 import Link from "next/link";
 import { BibleQuiz } from "../../../components/BibleQuiz";
+import { pageMetadata } from "../../../lib/page-metadata";
+
+export const metadata = pageMetadata("/arcade/bible-quiz", {
+  title: "Bible quiz | Nicholai.online",
+  description: "A self-paced Scripture quiz in the arcade.",
+});
+
 export default function QuizPage() {
   return (
     <div className="container page narrow">

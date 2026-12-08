@@ -6,6 +6,16 @@ export const dynamic = 'force-static';
 
 const baseUrl = 'https://nicholai.online';
 
+const starMatrix = [
+  'awareness',
+  'memory',
+  'empathy',
+  'courage',
+  'wisdom',
+  'unity',
+  'transcendence',
+];
+
 const publicRoutes = [
   '/',
   '/tools',
@@ -15,7 +25,27 @@ const publicRoutes = [
   '/academy',
   '/academy/md-102',
   '/agent',
+  '/agent/app',
+  '/agent-lab',
+  '/nexus',
   '/arcade',
+  '/arcade/code-matrix',
+  '/arcade/match3',
+  '/arcade/relay-protocol',
+  '/arcade/tower-defense',
+  '/arcade/bible-quiz',
+  '/arcade/cert-arena',
+  '/arcade/classics/multiverse',
+  '/arcade/classics/matrix-lore',
+  '/arcade/classics/noah-and-norea',
+  '/bible-study',
+  '/bible-study/seven-stars',
+  '/bible-study/peters-failure-and-restoration',
+  '/nexus-os',
+  '/nexus-os/star-matrix',
+  ...starMatrix.map(star => `/nexus-os/star-matrix/${star}`),
+  '/nexus-os/matrix-of-conscience',
+  '/nexus-os/stories',
   '/privacy',
 ];
 
