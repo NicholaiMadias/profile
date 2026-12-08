@@ -3,12 +3,13 @@
 import { useMemo, useState } from "react";
 import { transformJson } from "../lib/tools/json-workbench.js";
 import { analyzeText } from "../lib/tools/text-stats.js";
-import { listProviders, providerRequest, readModelText } from "../lib/tools/field-kit.js";
+import { fieldPrompt, listProviders, providerRequest, readModelText } from "../lib/tools/field-kit.js";
 
 const providers = listProviders();
 
 export function FieldKit() {
   const [text, setText] = useState("");
+  const [jsonOutput, setJsonOutput] = useState("");
   const [provider, setProvider] = useState(providers[0].id);
   const [model, setModel] = useState(providers[0].model);
   const [key, setKey] = useState("");
@@ -27,10 +28,17 @@ export function FieldKit() {
     setKey("");
   }
 
+  function editText(value: string) {
+    setText(value);
+    setJsonOutput("");
+  }
+
   function formatJson(mode: "pretty" | "minify") {
     try {
-      setText(transformJson(text, mode));
-      setStatus(mode === "pretty" ? "Formatted the JSON in the box." : "Minified the JSON in the box.");
+      // Keep the source in the text box. Formatted JSON can be longer than the
+      // 100,000-character input limit, so writing it back would block Minify.
+      setJsonOutput(transformJson(text, mode));
+      setStatus(mode === "pretty" ? "Formatted JSON is in the result box. The source is unchanged." : "Minified JSON is in the result box. The source is unchanged.");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Could not read that as JSON.");
     }
@@ -41,7 +49,7 @@ export function FieldKit() {
     let request;
     try {
       if (!allowSend) throw new Error("Check the permission box before sending anything.");
-      request = providerRequest(provider, key, model, `Explain or summarize the following text. Do not ask for secrets.\n\n${text}`);
+      request = providerRequest(provider, key, model, fieldPrompt(text));
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Could not prepare the request.");
       return;
@@ -79,7 +87,7 @@ export function FieldKit() {
       <textarea
         id="field-kit-text"
         value={text}
-        onChange={(event) => setText(event.target.value)}
+        onChange={(event) => editText(event.target.value)}
         rows={10}
         maxLength={100000}
         spellCheck={false}
@@ -95,6 +103,12 @@ export function FieldKit() {
         <button className="button" type="button" onClick={() => formatJson("pretty")}>Format JSON</button>
         <button className="button secondary" type="button" onClick={() => formatJson("minify")}>Minify JSON</button>
       </div>
+      {jsonOutput ? (
+        <>
+          <label className="field-label" htmlFor="field-kit-json">JSON result</label>
+          <textarea id="field-kit-json" readOnly value={jsonOutput} rows={8} spellCheck={false} />
+        </>
+      ) : null}
 
       <h2>Ask your own model</h2>
       <p>This page does not click, type, or read other browser tabs. It sends only the text box, and only after you check the permission box. The key is kept in this page’s memory and is not saved or sent to nicholai.online.</p>
