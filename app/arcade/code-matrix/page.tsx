@@ -6,7 +6,7 @@ import styles from '../arcade.module.css';
 
 export const metadata: Metadata = {
   title: 'Code Matrix | Nicholai.Online',
-  description: 'Play the Code Matrix match-3 puzzle or a 30-second typing challenge.',
+  description: 'Play the Code Matrix match-3 puzzle or typing rounds from a 15-second warm-up to Signal Drill.',
 };
 
 export default function CodeMatrixPage() {
