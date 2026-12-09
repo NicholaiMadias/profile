@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Workbench</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <span class="brand"><span class="mark" aria-hidden="true">N</span> Agent Workbench</span>
+      <span id="connection" class="pill" role="status">Checking server key…</span>
+    </header>
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">01 / LOCAL WORKSPACE</p>
+      <h1 id="title">Put your evidence<br>to work.</h1>
+      <p>Give the agent a task and the facts it can use. It drafts an answer, checks its work, and holds back a draft that fails review.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="task-heading">
+        <p class="eyebrow">INPUT</p>
+        <h2 id="task-heading">Define the task</h2>
+        <form id="task-form" autocomplete="off">
+          <label for="category">Task type</label>
+          <select id="category">
+            <option value="summary">Summarize</option>
+            <option value="comparison">Compare</option>
+            <option value="extraction">Extract facts</option>
+            <option value="rewrite">Rewrite</option>
+            <option value="outline">Build an outline</option>
+          </select>
+          <label for="instruction">What should the agent do?</label>
+          <textarea id="instruction" rows="4" maxlength="4000" required placeholder="Example: Compare these descriptions and flag claims the evidence doesn’t support."></textarea>
+          <fieldset>
+            <legend>Evidence <small>Optional unless the specialist is on</small></legend>
+            <div id="evidence"></div>
+            <button type="button" class="quiet" id="add">+ Add excerpt</button>
+          </fieldset>
+          <label class="choice"><input id="specialist" type="checkbox">
+            <span>Use one evidence specialist <small>Adds one OpenAI request to review the supplied excerpts.</small></span>
+          </label>
+          <label class="choice"><input id="consent" type="checkbox" required>
+            <span>Send this task and its excerpts to OpenAI <small>This is a live run and uses API credits. Do not include private material you cannot share.</small></span>
+          </label>
+          <button type="submit" class="primary" id="run">Run agent <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+      <section class="panel results" aria-labelledby="result-heading">
+        <p class="eyebrow">OUTPUT</p>
+        <h2 id="result-heading">Review the result</h2>
+        <p class="pipeline">Plan → Draft → Critique</p>
+        <p id="run-status" role="status">Your result will appear here after a live run.</p>
+        <p id="run-error" role="alert" hidden></p>
+        <dl id="metadata" hidden></dl>
+        <pre id="answer" tabindex="0" hidden></pre>
+        <button type="button" id="copy" class="quiet" hidden>Copy answer</button>
+      </section>
+    </div>
+    <footer>Loopback only · No task history saved by this page · No browser or shell access</footer>
+  </main>
+</body>
+</html>
