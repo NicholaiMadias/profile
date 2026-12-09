@@ -42,6 +42,7 @@ export default function ToolsPage() {
           <a href="/model-lab">Live Model Lab</a>
           <a href="#toolbox">Public Toolbox</a>
           <a href="#adaptive-agent">Adaptive Agent</a>
+          <a href="#connect-ai">Connect AI</a>
           <Link href="/agent">Agent Nexus</Link>
           <a href="/nexus-browser">Browser Team Lab</a>
           <Link href="/academy">Certification Academy</Link>
@@ -179,6 +180,16 @@ export default function ToolsPage() {
           Owner-hosted prototype: the local link works only after the private companion is running on your device or through a secure SSH tunnel.
           No hosted AI execution is provided by this public page. Your host controls provider credentials and charges.
         </p>
+      </section>
+
+      <section id="connect-ai" className="tools-section" aria-labelledby="connect-ai-title">
+        <p className="eyebrow">YOUR PROVIDER / YOUR KEY</p>
+        <h2 id="connect-ai-title">Connect your AI provider</h2>
+        <p>Use the extracted Nexus Assist companion to store an OpenAI API key in its local vault. Open a terminal in the companion folder and use your extension ID and workspace path.</p>
+        <pre className="tools-code" tabIndex={0}><code>{`node vault.mjs set openai
+npm start -- --extension-id YOUR_EXTENSION_ID --cwd "C:\\path\\to\\your\\workspace" --integrations openai`}</code></pre>
+        <p>For Gemini or DeepSeek, use their provider name in both commands. API access and billing depend on the provider. The companion displays a separate connection token for the sidebar.</p>
+        <a className="text-link" href="/blog/nexus-assist-deployment">Read the setup guide</a>
       </section>
 
       <section id="json-workbench" className="tools-section" aria-labelledby="json-workbench-title">
