@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const pages = [
-  "/", "/profile", "/blog", "/tools", "/tools/enterprise-endpoint", "/gallery", "/arcade",
+  "/", "/admin", "/profile", "/blog", "/tools", "/tools/enterprise-endpoint", "/gallery", "/arcade",
   "/arcade/code-matrix", "/arcade/relay-protocol", "/arcade/match3",
   "/arcade/tower-defense", "/arcade/classics/multiverse",
   "/arcade/classics/matrix-lore", "/arcade/classics/noah-and-norea",

@@ -82,6 +82,13 @@ service cloud.firestore {
       allow delete: if isEditor() && resource.data.authorUid == request.auth.uid;
     }
 
+    // Nexus dashboard grants must be provisioned by a trusted project operator.
+    // A Firebase sign-in does not grant access on its own, and clients cannot write grants.
+    match /nexusAdminAccess/{uid} {
+      allow get: if isOwner(uid);
+      allow list, write: if false;
+    }
+
     // User-specific data access rules
     match /users/{userId}/{document=**} {
       allow read, write: if isOwner(userId);
