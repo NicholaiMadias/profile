@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from "firebase/auth";
+import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, type User } from "firebase/auth";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { auth, db } from "../lib/firebase";
 import { md102Lessons, MD102_CERT, MD102_GUIDE } from "../lib/md102-course";
@@ -16,6 +16,9 @@ function userKey(uid: string): string { return `nicholai:lms:md102:v1:user:${uid
 const cloudPath = (uid: string) => doc(db!, "users", uid, "lmsProgress", "md102");
 
 export default function MD102Course() {
+  const [authMessage, setAuthMessage] = useState("");
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authMode, setAuthMode] = useState<"login" | "register" | "reset">("login");
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   const [saving, setSaving] = useState("Loading saved progress…");
@@ -39,6 +42,7 @@ export default function MD102Course() {
     const load = async (nextUser: User | null) => {
       const nonce = ++session.current;
       readyRef.current = false;
+      setReady(false);
       signedInUser.current = nextUser;
       const key = nextUser ? userKey(nextUser.uid) : MD102_STORAGE_KEY;
       storageKey.current = key;
@@ -95,13 +99,49 @@ export default function MD102Course() {
     }
   }
 
+  async function emailAuth(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!auth || authBusy) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const email = String(data.get("email") || "").trim();
+    const password = String(data.get("password") || "");
+    setAuthBusy(true);
+    setAuthMessage("");
+    try {
+      if (authMode === "reset") {
+        try { await sendPasswordResetEmail(auth, email); }
+        catch (error) {
+          const code = (error as { code?: string }).code;
+          if (code !== "auth/user-not-found") throw error;
+        }
+        setAuthMessage("If the address is registered, check your email for reset instructions.");
+      } else if (authMode === "register") {
+        await createUserWithEmailAndPassword(auth, email, password);
+        setAuthMessage("Account created.");
+      } else {
+        await signInWithEmailAndPassword(auth, email, password);
+        setAuthMessage("Signed in.");
+      }
+      form.reset();
+    } catch {
+      setAuthMessage("Unable to complete that request. Check your details or try Google sign-in. Guest access remains available.");
+    } finally {
+      const field = form.elements.namedItem("password");
+      if (field instanceof HTMLInputElement) field.value = "";
+      setAuthBusy(false);
+    }
+  }
+
   async function login() {
-    if (!auth) return;
+    if (!auth || authBusy) return;
+    setAuthBusy(true);
+    setAuthMessage("");
     try {
       await signInWithPopup(auth, new GoogleAuthProvider());
     } catch {
-      setSaving("Sign-in unavailable. Continue as a guest; browser saving still works.");
-    }
+      setAuthMessage("Google sign-in unavailable. Try email/password or continue as a guest.");
+    } finally { setAuthBusy(false); }
   }
   async function logout() {
     if (!auth) return;
@@ -134,7 +174,23 @@ export default function MD102Course() {
         {auth ? user ? (
           <div><span className={styles.account}>Signed in: {user.displayName || user.email || "Learner"}</span>{" "}
             <button type="button" onClick={() => void logout()}>Sign out</button></div>
-        ) : <button type="button" onClick={() => void login()}>Sign in with Google (optional)</button> : (
+        ) : (
+          <div id="sign-in" className={styles.authPanel}>
+            <button type="button" disabled={authBusy} onClick={() => void login()}>Sign in with Google (optional)</button>
+            <form onSubmit={emailAuth} className={styles.authForm}>
+              <label>Email <input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+              {authMode !== "reset" && <label>Password <input key={authMode} name="password" type="password" autoComplete={authMode === "register" ? "new-password" : "current-password"} required minLength={authMode === "register" ? 6 : undefined} /></label>}
+              <button disabled={authBusy} type="submit">{authMode === "register" ? "Create account" : authMode === "reset" ? "Send reset email" : "Sign in with password"}</button>
+            </form>
+            <div className={styles.actions}>
+              {authMode !== "login" && <button type="button" disabled={authBusy} onClick={() => { setAuthMode("login"); setAuthMessage(""); }}>Back to sign in</button>}
+              {authMode !== "register" && <button type="button" disabled={authBusy} onClick={() => { setAuthMode("register"); setAuthMessage(""); }}>Create an account</button>}
+              {authMode !== "reset" && <button type="button" disabled={authBusy} onClick={() => { setAuthMode("reset"); setAuthMessage(""); }}>Forgot password?</button>}
+            </div>
+            <p role="status">{authMessage}</p>
+            <p>Guest access remains available below. Account sign-in does not unlock extension or administrator privileges.</p>
+          </div>
+        ) : (
           <span className={styles.account}>Sign-in not configured · guest learning available</span>
         )}
       </div>
