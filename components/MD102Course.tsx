@@ -39,6 +39,7 @@ export default function MD102Course() {
     const load = async (nextUser: User | null) => {
       const nonce = ++session.current;
       readyRef.current = false;
+      setReady(false);
       signedInUser.current = nextUser;
       const key = nextUser ? userKey(nextUser.uid) : MD102_STORAGE_KEY;
       storageKey.current = key;
@@ -118,7 +119,7 @@ export default function MD102Course() {
     setChecked(false);
   }
   async function recordResult() {
-    if (choice === null || !checked) return;
+    if (choice === null) return;
     const next = mergeMd102Progress(current.current, {
       version: 1, completed: correct ? [lesson.id] : [], best: { [lesson.id]: correct ? 1 : 0 }
     });
@@ -173,10 +174,10 @@ export default function MD102Course() {
             <strong>{correct ? "Correct." : "Review this answer."}</strong> {lesson.explanation}
           </p>}
           <div className={styles.actions}>
-            {!checked ? <button type="button" disabled={choice === null || !ready} onClick={() => setChecked(true)}>Check answer</button>
-              : <button type="button" disabled={!ready} onClick={() => void recordResult()}>
-                Save lesson progress
-              </button>}
+            {!checked ? <button type="button" disabled={choice === null || !ready} onClick={() => { setChecked(true); void recordResult(); }}>Check answer</button>
+              : correct && md102Lessons.findIndex(item => item.id === active) < md102Lessons.length - 1 ? <button type="button" onClick={() => selectLesson(md102Lessons[md102Lessons.findIndex(item => item.id === active) + 1].id)}>
+                Next lesson
+              </button> : null}
             {checked && <button type="button" onClick={() => { setChecked(false); setChoice(null); }}>Try again</button>}
           </div>
           <p className={styles.disclaimer}>Unofficial original practice content. Not affiliated with, endorsed by, or a substitute for Microsoft training or the MD-102 exam.</p>
