@@ -28,12 +28,14 @@ export default function NexusFoundingBetaPage() {
         Includes {foundingBeta.quotaPercent}% of the Nexus Premium weekly usage
         allowance and early access to selected experimental tools.
       </p>
-      <h2>Planned Google sign-in</h2>
+      <h2>Google sign-in</h2>
       <p>
-        Google sign-in is planned and is not available yet. When enabled, Google will
-        handle sign-in, including passkeys saved in Google Password Manager. Nexus
-        will not ask for your Google password or read your saved credentials. Beta membership doesn&apos;t include admin access.
+        The MD-102 learning path offers Google sign-in when Firebase is configured.
+        Founding beta enrollment is not available yet, and signing in to the LMS
+        does not activate a beta membership. Google handles its own sign-in;
+        Nexus does not read your saved credentials.
       </p>
+      <p><Link href="/academy/md-102#sign-in">Open LMS sign-in</Link></p>
       <h2>What your allowance covers</h2>
       <p>
         The allowance is for Nexus-hosted features. It does not add usage to your
