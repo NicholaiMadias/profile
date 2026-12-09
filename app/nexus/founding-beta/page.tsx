@@ -28,11 +28,11 @@ export default function NexusFoundingBetaPage() {
         Includes {foundingBeta.quotaPercent}% of the Nexus Premium weekly usage
         allowance and early access to selected experimental tools.
       </p>
-      <h2>Sign in with Google</h2>
+      <h2>Planned Google sign-in</h2>
       <p>
-        If you use a passkey saved in Google Password Manager for your Google account,
-        Google handles that sign-in. Nexus does not ask for your Google password or
-        read your saved credentials. Beta membership doesn&apos;t include admin access.
+        Google sign-in is planned and is not available yet. When enabled, Google will
+        handle sign-in, including passkeys saved in Google Password Manager. Nexus
+        will not ask for your Google password or read your saved credentials. Beta membership doesn&apos;t include admin access.
       </p>
       <h2>What your allowance covers</h2>
       <p>
