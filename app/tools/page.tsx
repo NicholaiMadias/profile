@@ -38,9 +38,11 @@ export default function ToolsPage() {
           Format JSON, analyze text, or keep study notes in your browser. Try the public Toolbox with sample endpoint data, or download Nexus Assist when you need its local companion.
         </p>
         <nav className="tools-jump" aria-label="Tools navigation">
+          <Link href="/seven-stars">Seven Stars game</Link>
           <a href="/model-lab">Live Model Lab</a>
           <a href="#toolbox">Public Toolbox</a>
           <a href="#adaptive-agent">Adaptive Agent</a>
+          <a href="#connect-ai">Connect AI</a>
           <Link href="/agent">Agent Nexus</Link>
           <a href="/nexus-browser">Browser Team Lab</a>
           <Link href="/academy">Certification Academy</Link>
@@ -53,11 +55,18 @@ export default function ToolsPage() {
           <a href="#workspace">Study workspace</a>
           <a href="#text-analysis">Text analyzer</a>
           <a href="#json-workbench">JSON Workbench</a>
+          <Link href="/tools/field-kit">Operator Field Kit</Link>
         </nav>
       </header>
 
       <section className="tools-directory" aria-labelledby="tools-directory-title">
         <h2 id="tools-directory-title">Find the right tool</h2>
+        <p>Explore the Nexus and Amazing Grace tools from one directory. Learning progress stays on the site where you earned it.</p>
+        <div className="card-grid three">
+          <article className="feature-card"><p className="eyebrow">LOCAL AI</p><h3><a className="text-link" href="https://amazing-grace-home-living.vercel.app/lms/#ai-setup">LM Studio setup</a></h3><p>Discover a local model and check your connection in the Amazing Grace learning workspace.</p></article>
+          <article className="feature-card"><p className="eyebrow">ARCADE PROGRESS</p><h3><a className="text-link" href="https://amazing-grace-home-living.vercel.app/arcade/academy/">Player profile</a></h3><p>Review your local arcade milestones, badges and learning progress on Amazing Grace.</p></article>
+          <article className="feature-card"><p className="eyebrow">LEARNING BACKUP</p><h3><a className="text-link" href="https://amazing-grace-home-living.vercel.app/lms/#progress-tools">Learning passport</a></h3><p>Open the LMS tools for exporting and restoring its browser-local learning records.</p></article>
+        </div>
         <div className="card-grid three">
           <article className="feature-card">
             <p className="eyebrow">ON-DEVICE AI / MOBILE READY</p>
@@ -83,6 +92,11 @@ export default function ToolsPage() {
             <p className="eyebrow">EXPERIMENTAL / MIGRATION</p>
             <h3><a className="text-link" href="/xl2gws/">Excel to Google Workspace</a></h3>
             <p>Inspect workbook formulas and explore VBA migration in your browser, or download the Python agent.</p>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">COMBINED / BRING YOUR OWN KEY</p>
+            <h3><Link className="text-link" href="/tools/field-kit">Operator Field Kit</Link></h3>
+            <p>Count words and format JSON in one box, then optionally ask OpenAI, Gemini, or xAI about that same text. Your key stays in the page.</p>
           </article>
           <article className="feature-card">
             <p className="eyebrow">IN YOUR BROWSER</p>
@@ -166,6 +180,16 @@ export default function ToolsPage() {
           Owner-hosted prototype: the local link works only after the private companion is running on your device or through a secure SSH tunnel.
           No hosted AI execution is provided by this public page. Your host controls provider credentials and charges.
         </p>
+      </section>
+
+      <section id="connect-ai" className="tools-section" aria-labelledby="connect-ai-title">
+        <p className="eyebrow">YOUR PROVIDER / YOUR KEY</p>
+        <h2 id="connect-ai-title">Connect your AI provider</h2>
+        <p>Use the extracted Nexus Assist companion to store an OpenAI API key in its local vault. Open a terminal in the companion folder and use your extension ID and workspace path.</p>
+        <pre className="tools-code" tabIndex={0}><code>{`node vault.mjs set openai
+npm start -- --extension-id YOUR_EXTENSION_ID --cwd "C:\\path\\to\\your\\workspace" --integrations openai`}</code></pre>
+        <p>For Gemini or DeepSeek, use their provider name in both commands. API access and billing depend on the provider. The companion displays a separate connection token for the sidebar.</p>
+        <a className="text-link" href="/blog/nexus-assist-deployment">Read the setup guide</a>
       </section>
 
       <section id="json-workbench" className="tools-section" aria-labelledby="json-workbench-title">

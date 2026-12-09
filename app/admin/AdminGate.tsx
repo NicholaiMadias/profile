@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { lazy, Suspense, useState, useSyncExternalStore, type FormEvent } from "react";
 import { getApp, getApps, initializeApp } from "firebase/app";
 import {
   getAuth,
-  setPersistence,
+  initializeAuth,
+  browserPopupRedirectResolver,
   inMemoryPersistence,
   GoogleAuthProvider,
   OAuthProvider,
@@ -14,8 +15,6 @@ import {
   type Auth,
   type User,
 } from "firebase/auth";
-import { doc, getDocFromServer, getFirestore } from "firebase/firestore";
-import { AdminPanel } from "./AdminPanel";
 import styles from "./admin.module.css";
 
 const project = {
@@ -32,12 +31,20 @@ const configured = !!(
   project.appId
 );
 const appName = "nexus-admin";
+const microsoftEnabled =
+  process.env.NEXT_PUBLIC_NEXUS_ADMIN_MICROSOFT === "true";
+const AdminPanel = lazy(() =>
+  import("./AdminPanel").then(({ AdminPanel }) => ({ default: AdminPanel })),
+);
 
 function getAdminAuth() {
-  const app = getApps().some((app) => app.name === appName)
-    ? getApp(appName)
-    : initializeApp(project, appName);
-  return getAuth(app);
+  if (getApps().some((app) => app.name === appName)) {
+    return getAuth(getApp(appName));
+  }
+  return initializeAuth(initializeApp(project, appName), {
+    persistence: inMemoryPersistence,
+    popupRedirectResolver: browserPopupRedirectResolver,
+  });
 }
 
 const subscribe = () => () => undefined;
@@ -58,8 +65,8 @@ export function AdminGate() {
     let client: Auth | undefined;
     try {
       client = getAdminAuth();
-      await setPersistence(client, inMemoryPersistence);
       const { user } = await start(client);
+      const { doc, getDocFromServer, getFirestore } = await import("firebase/firestore");
       const store = getFirestore(client.app);
       // Server read, not cached data and not merely a successful login.
       const entitlement = await getDocFromServer(
@@ -125,7 +132,9 @@ export function AdminGate() {
             Sign out
           </button>
         </section>
-        <AdminPanel />
+        <Suspense fallback={<p role="status">Loading control panel…</p>}>
+          <AdminPanel />
+        </Suspense>
       </>
     );
   }
@@ -158,18 +167,20 @@ export function AdminGate() {
             >
               Continue with Google
             </button>
-            <button
-              className={styles.button}
-              disabled={pending}
-              type="button"
-              onClick={() =>
-                void login((client) =>
-                  signInWithPopup(client, new OAuthProvider("microsoft.com")),
-                )
-              }
-            >
-              Continue with Microsoft
-            </button>
+            {microsoftEnabled && (
+              <button
+                className={styles.button}
+                disabled={pending}
+                type="button"
+                onClick={() =>
+                  void login((client) =>
+                    signInWithPopup(client, new OAuthProvider("microsoft.com")),
+                  )
+                }
+              >
+                Continue with Microsoft
+              </button>
+            )}
           </div>
           <form
             className={styles.authForm}

@@ -12,7 +12,9 @@ deployed rules first.
 1. Enable Google and Email/Password in Firebase Authentication. For Microsoft,
    register an Entra app, enable Microsoft's Firebase provider, enter its client
    ID and secret **in Firebase Console** and register the exact callback shown
-   there with Entra. Never put OAuth credentials in public env variables.
+   there with Entra. Once tested, set `NEXT_PUBLIC_NEXUS_ADMIN_MICROSOFT=true`
+   in the corresponding Vercel environment to show the Microsoft button. Never
+   put OAuth credentials in public env variables.
 2. Add `nicholai.online` to Authentication's authorized domains. Add an approved
    preview hostname only if needed to test OAuth, then remove it afterward.
 3. Configure the public Firebase web app values on the Vercel profile project:
@@ -20,9 +22,10 @@ deployed rules first.
    `NEXT_PUBLIC_NEXUS_ADMIN_FIREBASE_AUTH_DOMAIN`,
    `NEXT_PUBLIC_NEXUS_ADMIN_FIREBASE_PROJECT_ID`, and
    `NEXT_PUBLIC_NEXUS_ADMIN_FIREBASE_APP_ID`.
-4. Deploy the narrow `/nexusAdminAccess/{uid}` rule to the same project; if it
-   already hosts another app, merge the rule into that project's current rules
-   instead of overwriting them. Through the Firebase Console or an authorized
+4. Deploy `firebase/nexus-admin/firestore.rules` only to the dedicated Nexus
+   project. It denies all client access except reading the signed-in UID’s own
+   grant. Leave the shared portfolio rules unchanged. Through the Firebase
+   Console or an authorized
    Admin SDK, add `nexusAdminAccess/<approved Firebase UID>` with only
    `enabled: true`. Where possible, link provider accounts to one approved UID.
    Password accounts can be precreated in Firebase Auth; the dashboard contains
