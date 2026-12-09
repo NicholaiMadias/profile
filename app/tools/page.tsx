@@ -59,6 +59,12 @@ export default function ToolsPage() {
 
       <section className="tools-directory" aria-labelledby="tools-directory-title">
         <h2 id="tools-directory-title">Find the right tool</h2>
+        <p>Explore the Nexus and Amazing Grace tools from one directory. Learning progress stays on the site where you earned it.</p>
+        <div className="card-grid three">
+          <article className="feature-card"><p className="eyebrow">LOCAL AI</p><h3><a className="text-link" href="https://amazing-grace-home-living.vercel.app/lms/#ai-setup">LM Studio setup</a></h3><p>Discover a local model and check your connection in the Amazing Grace learning workspace.</p></article>
+          <article className="feature-card"><p className="eyebrow">ARCADE PROGRESS</p><h3><a className="text-link" href="https://amazing-grace-home-living.vercel.app/arcade/academy/">Player profile</a></h3><p>Review your local arcade milestones, badges and learning progress on Amazing Grace.</p></article>
+          <article className="feature-card"><p className="eyebrow">LEARNING BACKUP</p><h3><a className="text-link" href="https://amazing-grace-home-living.vercel.app/lms/#progress-tools">Learning passport</a></h3><p>Open the LMS tools for exporting and restoring its browser-local learning records.</p></article>
+        </div>
         <div className="card-grid three">
           <article className="feature-card">
             <p className="eyebrow">ON-DEVICE AI / MOBILE READY</p>
