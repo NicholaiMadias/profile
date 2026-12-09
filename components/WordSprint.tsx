@@ -1,11 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { accuracyPercent, nextWord } from "../lib/games/word-sprint.js";
+import { accuracyPercent, nextWord, SIGNAL_BANK, WORD_BANK } from "../lib/games/word-sprint.js";
 
 const ROUND_SECONDS = 30;
+const WARMUP_SECONDS = 15;
+const SIGNAL_SECONDS = 45;
 const PRACTICE_WORDS = 10;
-type Mode = "sprint" | "practice";
+type Mode = "warmup" | "sprint" | "practice" | "signal";
+
+const MODE_COPY: Record<Mode, { seconds: number; label: string; bank: string[] }> = {
+  warmup: { seconds: WARMUP_SECONDS, label: "15-second warm-up", bank: WORD_BANK },
+  sprint: { seconds: ROUND_SECONDS, label: "30-second round", bank: WORD_BANK },
+  practice: { seconds: 0, label: "Practice 10 words", bank: WORD_BANK },
+  signal: { seconds: SIGNAL_SECONDS, label: "45-second Signal Drill", bank: SIGNAL_BANK },
+};
 
 export function WordSprint() {
   const [status, setStatus] = useState<"idle" | "playing" | "ended">("idle");
@@ -21,7 +30,7 @@ export function WordSprint() {
   const resultHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (status !== "playing" || mode !== "sprint") return;
+    if (status !== "playing" || mode === "practice") return;
     const timer = window.setInterval(() => {
       const seconds = Math.max(0, Math.ceil((endTime.current - performance.now()) / 1000));
       setRemaining(seconds);
@@ -36,13 +45,14 @@ export function WordSprint() {
   }, [status]);
 
   function startRound(nextMode: Mode) {
+    const settings = MODE_COPY[nextMode];
     setMode(nextMode);
-    endTime.current = nextMode === "sprint" ? performance.now() + ROUND_SECONDS * 1000 : 0;
-    setTarget(nextWord(""));
+    endTime.current = settings.seconds ? performance.now() + settings.seconds * 1000 : 0;
+    setTarget(nextWord("", Math.random, settings.bank));
     setEntry("");
     setCorrect(0);
     setAttempted(0);
-    setRemaining(ROUND_SECONDS);
+    setRemaining(settings.seconds);
     setFeedback("");
     setStatus("playing");
   }
@@ -50,7 +60,7 @@ export function WordSprint() {
   function submitWord(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status !== "playing" || !entry.trim()) return;
-    if (mode === "sprint" && performance.now() >= endTime.current) {
+    if (mode !== "practice" && performance.now() >= endTime.current) {
       setRemaining(0);
       setStatus("ended");
       return;
@@ -63,7 +73,7 @@ export function WordSprint() {
     if (mode === "practice" && attempted + 1 === PRACTICE_WORDS) {
       setStatus("ended");
     } else {
-      setTarget(nextWord(target));
+      setTarget(nextWord(target, Math.random, MODE_COPY[mode].bank));
       setEntry("");
     }
   }
@@ -72,10 +82,12 @@ export function WordSprint() {
     <div className="word-sprint-panel">
       {status === "idle" ? (
         <>
-          <p>Race the 30-second timer or practice with ten words at your own pace.</p>
+          <p>Warm up for 15 seconds, race the 30-second timer, practice ten words, or try Signal Drill: 45 seconds of longer words from the Matrix of Conscience.</p>
           <div className="actions">
-            <button className="button" onClick={() => startRound("sprint")}>Start a 30-second round</button>
+            <button className="button secondary" onClick={() => startRound("warmup")}>15-second warm-up</button>
+            <button className="button" onClick={() => startRound("sprint")}>30-second round</button>
             <button className="button secondary" onClick={() => startRound("practice")}>Practice 10 words</button>
+            <button className="button secondary" onClick={() => startRound("signal")}>Signal Drill</button>
           </div>
         </>
       ) : status === "ended" ? (
@@ -87,8 +99,8 @@ export function WordSprint() {
           </p>
           <div className="actions">
             <button className="button" onClick={() => startRound(mode)}>Play again</button>
-            <button className="button secondary" onClick={() => startRound(mode === "sprint" ? "practice" : "sprint")}>
-              {mode === "sprint" ? "Practice 10 words" : "Start a 30-second round"}
+            <button className="button secondary" onClick={() => startRound(mode === "signal" ? "sprint" : "signal")}>
+              {mode === "signal" ? "30-second round" : "Signal Drill"}
             </button>
           </div>
         </>
@@ -96,9 +108,9 @@ export function WordSprint() {
         <>
           <div className="game-hud">
             <span>{correct} correct</span>
-            {mode === "sprint"
-              ? <span role="timer" aria-label="Seconds remaining">{remaining}s remaining</span>
-              : <span>Word {attempted + 1} of {PRACTICE_WORDS}</span>}
+            {mode === "practice"
+              ? <span>Word {attempted + 1} of {PRACTICE_WORDS}</span>
+              : <span role="timer" aria-label="Seconds remaining">{remaining}s remaining</span>}
           </div>
           <p className="word-sprint-target" aria-live="polite">{target}</p>
           <form className="word-sprint-form" onSubmit={submitWord}>
