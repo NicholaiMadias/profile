@@ -19,6 +19,7 @@ const starMatrix = [
 const publicRoutes = [
   '/',
   '/tools',
+  '/tools/field-kit',
   '/tools/enterprise-endpoint',
   '/blog',
   ...articles.map(article => `/blog/${article.slug}`),

@@ -54,6 +54,7 @@ export default function ToolsPage() {
           <a href="#workspace">Study workspace</a>
           <a href="#text-analysis">Text analyzer</a>
           <a href="#json-workbench">JSON Workbench</a>
+          <Link href="/tools/field-kit">Operator Field Kit</Link>
         </nav>
       </header>
 
@@ -90,6 +91,11 @@ export default function ToolsPage() {
             <p className="eyebrow">EXPERIMENTAL / MIGRATION</p>
             <h3><a className="text-link" href="/xl2gws/">Excel to Google Workspace</a></h3>
             <p>Inspect workbook formulas and explore VBA migration in your browser, or download the Python agent.</p>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">COMBINED / BRING YOUR OWN KEY</p>
+            <h3><Link className="text-link" href="/tools/field-kit">Operator Field Kit</Link></h3>
+            <p>Count words and format JSON in one box, then optionally ask OpenAI, Gemini, or xAI about that same text. Your key stays in the page.</p>
           </article>
           <article className="feature-card">
             <p className="eyebrow">IN YOUR BROWSER</p>
