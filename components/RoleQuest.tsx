@@ -115,6 +115,10 @@ export default function RoleQuest({
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
+  useEffect(() => {
+    if (id && window.location.hash === `#quiz-${id}`) focusQuiz();
+  }, [id]);
+
   if (!mission) return <p>Lessons are being prepared.</p>;
   const round = rounds[mission.id] ?? startRound(mission);
   const question = mission.questions[round.order[round.step]];
@@ -366,6 +370,7 @@ export default function RoleQuest({
                 key={item.id}
                 href={href}
                 onClick={() => {
+                  setId(item.id);
                   if (window.location.hash === href) focusQuiz();
                 }}
                 aria-current={item.id === mission.id ? "location" : undefined}
