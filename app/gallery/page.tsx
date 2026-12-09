@@ -29,7 +29,7 @@ export default function GalleryPage() {
           <figure key={file} style={{ ...frame, background: '#000', color: '#fff', margin: 0 }}>
             <video src={file} poster={poster} aria-label={label} controls playsInline preload="none" style={{ display: 'block', width: '100%', height: '300px', objectFit: 'contain' }} />
             <figcaption style={{ padding: '0.75rem' }}>
-              <a href={file} download style={{ color: '#bae6fd' }}>Download {label.toLowerCase()} (.MOV, {size})</a>
+              <a href={file} download style={{ color: '#bae6fd' }}>Download {label.toLowerCase()} (.MP4, {size})</a>
             </figcaption>
           </figure>
         ))}
