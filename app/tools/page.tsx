@@ -119,6 +119,11 @@ export default function ToolsPage() {
       <section id="toolbox" className="tools-section" aria-labelledby="toolbox-title">
         <p className="eyebrow">OPEN SOURCE / RUN LOCALLY</p>
         <h2 id="toolbox-title">Public Toolbox</h2>
+        <article className="feature-card">
+          <p className="eyebrow">NEXUS / CAREER INTELLIGENCE</p>
+          <h3><Link className="text-link" href="/tools/career-agent">Career Execution Lab</Link></h3>
+          <p>Review eligible opportunities, maintain a browser-local application queue, and track human-reviewed submission receipts. Autonomous execution requires a separately authorized worker.</p>
+        </article>
         <p>Start with sample inventory or a fictional project profile. These offline tools do not require a tenant, sign-in, or API token.</p>
         <div className="card-grid two">
           <article className="feature-card">
