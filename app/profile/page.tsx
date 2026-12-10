@@ -81,13 +81,13 @@ const experience = [
     company: "Amazing Grace Home Living",
     role: "Registered Agent and System Administrator",
     dates: "Apr 2026 – Present",
-    summary: "Administer hybrid Active Directory, Group Policy, Windows Server, Microsoft 365, Google Workspace, Firebase, and Google Cloud. Lead RMF and NIST controls; build Google Apps Script, Excel VBA, PowerShell, Python, JavaScript, and API automation for user lifecycle, system audits, compliance, and operational reporting. Designed the website, property listings, and application-screening process.",
+    summary: "Administer Microsoft 365 and Google Workspace and build administrative tools with Google Apps Script, Excel VBA, PowerShell, Python, JavaScript, and REST APIs. Use Gemini to assist with scripting, browser extension development, documentation, and communications. Develop digital resources for housing, education, and community outreach.",
   },
   {
     company: "HCLTech · Client: Verizon",
     role: "EDN Technical Support Engineer II",
     dates: "Jan 2025 – Apr 2026",
-    summary: "Supported Microsoft 365 to Google Workspace migration workstreams and endpoint, identity, and browser-security platforms in an environment serving approximately 70,000 Verizon employees. Built diagnostic and remediation tools with PowerShell, Copilot, and REST APIs, and led P1/P2 incident triage and root cause analysis in ServiceNow.",
+    summary: "Supported endpoint, identity, and browser-security platforms in an environment serving approximately 70,000 Verizon employees. Investigated deployment, authentication, access, and compliance escalations. Supported the transition from Citrix to Chrome Enterprise Premium and Prisma Access Browser, and built PowerShell workflows and API diagnostics for repeatable troubleshooting.",
   },
   {
     company: "Freelance Consulting · Palm Harbor, FL",
@@ -105,12 +105,12 @@ const experience = [
     company: "Infosys Limited · Client: Google",
     role: "Technology Analyst",
     dates: "Feb 2021 – Jun 2022",
-    summary: "Configured mail routing and domains for a migration of more than 400,000 accounts from Microsoft 365 to Google Workspace. Built a training portal that supported a team effort to reduce the support backlog by 85%.",
+    summary: "Supported Microsoft 365 to Google Workspace migration work in an environment of approximately 400,000 accounts. Configured mail routing and domains, investigated identity and mail-flow issues, and built an internal training portal and troubleshooting documentation for support teams.",
   },
   {
     company: "Allied Universal and predecessor companies",
     role: "Security Professional",
-    dates: "Oct 2016 – Dec 2021",
+    dates: "Oct 2016 – Feb 2021",
     summary: "Supported security operations and the U.S. Security Associates transition to Allied Universal, including CCTV and access control.",
   },
   {
@@ -127,7 +127,7 @@ const capabilities = [
   { label: "IDENTITY", title: "Identity & access", description: "Administer directory, authentication, and access workflows across hybrid environments.", tools: "Active Directory · Entra ID · Group Policy · Identity federation · SSO" },
   { label: "CLOUD", title: "Cloud & infrastructure", description: "Support hybrid platform services and troubleshoot operating systems across cloud and virtualized environments.", tools: "Google Cloud Platform · Firebase · Windows Server · Linux · VMware" },
   { label: "SECURITY", title: "Security operations & risk controls", description: "Apply risk controls and support vulnerability, endpoint, and network security operations.", tools: "RMF · NIST · Qualys · Rapid7 · Tenable · Tanium · Cisco ISE" },
-  { label: "AUTOMATION", title: "Repeatable workflows", description: "Automate provisioning, diagnostics, compliance, and reporting with documented tools and runbooks.", tools: "PowerShell · Python · JavaScript · Google Apps Script · Copilot · REST APIs" },
+  { label: "AUTOMATION", title: "AI-assisted automation", description: "Build and document repeatable workflows, browser tools, and integrations for administration, diagnostics, and reporting.", tools: "Gemini · PowerShell · Python · JavaScript · Google Apps Script · REST APIs" },
   { label: "OPERATIONS", title: "Reliable service delivery", description: "Coordinate incident response, service levels, knowledge transfer, and support documentation.", tools: "ITIL 4 · ITSM · ServiceNow · BMC Remedy · P1/P2 response · SLA governance" },
 ];
 
@@ -180,7 +180,7 @@ export function ProfilePage() {
         <dl className={`${styles.wrap} ${styles.metrics}`}>
           <div><dt>Experience</dt><dd>15+ years in enterprise IT</dd></div>
           <div><dt>HCLTech · Verizon</dt><dd>~70,000 employees supported</dd></div>
-          <div><dt>Infosys · Google</dt><dd>400,000+ migration accounts</dd></div>
+          <div><dt>Infosys · Google</dt><dd>~400,000 migration accounts</dd></div>
           <div><dt>Automation</dt><dd>PowerShell · Python · APIs</dd></div>
         </dl>
       </div>
