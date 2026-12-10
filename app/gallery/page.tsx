@@ -7,10 +7,11 @@ export const metadata = pageMetadata('/gallery', {
 });
 
 // TODO(owner): replace these generic labels with what each clip shows.
+// The gallery stays out of the main navigation until those captions exist.
 const clips = [
-  { file: '/IMG_5419.MOV', label: 'Gallery video 1', size: '22.1 MB' },
-  { file: '/IMG_5507.MOV', label: 'Gallery video 2', size: '9.5 MB' },
-  { file: '/IMG_5515.MOV', label: 'Gallery video 3', size: '2.1 MB' },
+  { file: '/gallery/clip-1.mp4', poster: '/gallery/clip-1.jpg', label: 'Gallery video 1', size: '2.2 MB' },
+  { file: '/gallery/clip-2.mp4', poster: '/gallery/clip-2.jpg', label: 'Gallery video 2', size: '0.9 MB' },
+  { file: '/gallery/clip-3.mp4', poster: '/gallery/clip-3.jpg', label: 'Gallery video 3', size: '0.5 MB' },
 ];
 
 const frame = { border: '1px solid #ccc', borderRadius: '8px', overflow: 'hidden' };
@@ -21,14 +22,14 @@ export default function GalleryPage() {
       <h1 style={{ fontSize: '2.5rem', marginBottom: '1.5rem', textAlign: 'center' }}>Media Gallery</h1>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '2rem' }}>
         <div style={frame}>
-          <img src="/IMG_20241115_190011777%201.jpg" alt="Gallery photo" loading="lazy" decoding="async" style={{ display: 'block', width: '100%', height: '300px', objectFit: 'cover' }} />
-          <p style={{ margin: 0, padding: '0.75rem' }}>Gallery photo (1.7 MB)</p>
+          <img src="/gallery/photo.jpg" alt="Gallery photo" width={1400} height={788} loading="lazy" decoding="async" style={{ display: 'block', width: '100%', height: '300px', objectFit: 'cover' }} />
+          <p style={{ margin: 0, padding: '0.75rem' }}>Gallery photo (0.2 MB)</p>
         </div>
-        {clips.map(({ file, label, size }) => (
+        {clips.map(({ file, poster, label, size }) => (
           <figure key={file} style={{ ...frame, background: '#000', color: '#fff', margin: 0 }}>
-            <video src={file} aria-label={label} controls playsInline preload="none" style={{ display: 'block', width: '100%', height: '300px', objectFit: 'contain' }} />
+            <video src={file} poster={poster} aria-label={label} controls playsInline preload="none" style={{ display: 'block', width: '100%', height: '300px', objectFit: 'contain' }} />
             <figcaption style={{ padding: '0.75rem' }}>
-              <a href={file} download style={{ color: '#bae6fd' }}>Download {label.toLowerCase()} (.MOV, {size})</a>
+              <a href={file} download style={{ color: '#bae6fd' }}>Download {label.toLowerCase()} (.MP4, {size})</a>
             </figcaption>
           </figure>
         ))}
