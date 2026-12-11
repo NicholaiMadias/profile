@@ -1298,5 +1298,70 @@
       "Treat practice as certification"
     ],
     "explanation": "Best practice: Use current official CDSS rules and guidance. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-101",
+    "topic": "Licensing and administration",
+    "reference": "22 CCR § 85009(a), (b), Chapter 6, Article 2",
+    "question": "An ARF has a licensed capacity of eight but currently serves only five clients. What must the administrator do with the facility license?",
+    "correct": "Display it in a conspicuous place accessible to the public.",
+    "wrong": [
+      "Keep it in the office and show it only upon request.",
+      "Display it only when seven clients are actually living there.",
+      "Keep the original off-site and provide it during inspections."
+    ],
+    "explanation": "The posting threshold is based on licensed capacity, not current occupancy. A facility licensed for seven or more must publicly display the license; the retain-and-show-on-request rule applies to capacity of six or fewer."
+  },
+  {
+    "id": "arf-102",
+    "topic": "Staffing",
+    "reference": "22 CCR § 85065.6(b), (d), Chapter 6, Article 6",
+    "question": "An ARF serves 24 clients and has no additional special staffing requirement. Which arrangement meets the baseline night-supervision requirement from 10 p.m. to 7 a.m.?",
+    "correct": "One awake staff member on duty at the facility, plus another on call who can respond within 30 minutes.",
+    "wrong": [
+      "One sleeping staff member on the premises with no backup.",
+      "One awake staff member at a different facility, plus an on-call manager.",
+      "One awake staff member on the premises, plus backup available within 60 minutes."
+    ],
+    "explanation": "For 16–100 clients, the rule requires awake on-site coverage and separate on-call backup with a response time of no more than 30 minutes. Additional care needs or other applicable requirements may call for more staff."
+  },
+  {
+    "id": "arf-103",
+    "topic": "Food and daily living",
+    "reference": "22 CCR § 85076(d)(1), Chapter 6, Article 6",
+    "question": "A grocery delivery is delayed. What minimum food inventory must the ARF maintain on the premises under its food-service supply rule?",
+    "correct": "Seven days of staple nonperishable food and two days of fresh perishable food.",
+    "wrong": [
+      "Two days of staple food and seven days of fresh food.",
+      "Three days of each category.",
+      "Seven days of staple food, with no minimum fresh food inventory."
+    ],
+    "explanation": "The ARF must keep both types of food available at the facility: a week's supply of shelf-stable staples and at least two days of fresh perishables. A planned future delivery does not replace inventory on hand."
+  },
+  {
+    "id": "arf-104",
+    "topic": "Safety and emergencies",
+    "reference": "22 CCR § 85087(a)(1), Chapter 6, Article 7",
+    "question": "An administrator proposes placing a third resident in a large bedroom because the room has adequate floor space and all three residents agree. What is the applicable bedroom occupancy limit?",
+    "correct": "No more than two clients may sleep in one bedroom.",
+    "wrong": [
+      "Three clients if all consent.",
+      "Three clients if each has separate furniture.",
+      "Four clients if the room is large enough."
+    ],
+    "explanation": "The ARF bedroom rule sets a two-client maximum. Room size and agreement do not by themselves change that baseline requirement; assess other applicable rules and any lawful exceptions before changing occupancy."
+  },
+  {
+    "id": "arf-105",
+    "topic": "Records and reporting",
+    "reference": "22 CCR § 80066(d), Chapter 1, Article 6",
+    "question": "A former employee's personnel file is being reviewed for routine disposal 18 months after employment ended. What minimum retention period applies under the general licensing personnel-record rule?",
+    "correct": "At least three years after employment ends.",
+    "wrong": [
+      "One year after employment ends.",
+      "Two years after employment ends.",
+      "Three years from the employee's original hire date."
+    ],
+    "explanation": "The retention clock begins at termination of employment. Keep the personnel record for at least three years after that date; other applicable obligations or legal holds may require longer retention."
   }
 ]
