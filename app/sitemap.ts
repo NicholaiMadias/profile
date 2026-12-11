@@ -26,6 +26,7 @@ const publicRoutes = [
   '/tools/career-agent',
   '/toolbox',
   '/blog',
+  '/journal',
   ...articles.map(article => `/blog/${article.slug}`),
   '/academy',
   '/academy/md-102',
