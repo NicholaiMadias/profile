@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { fieldPrompt, providerRequest, readModelText } from "../lib/tools/field-kit.js";
+import { CONSENT_STORAGE_KEY, fieldPrompt, providerRequest, readConsent, readModelText, writeConsent } from "../lib/tools/field-kit.js";
 import { transformJson } from "../lib/tools/json-workbench.js";
 
 const key = "sk-test-key-value";
@@ -31,6 +31,30 @@ test("formatting does not replace a source that minify must still accept", () =>
   const formatted = transformJson(source, "pretty");
   assert.ok(formatted.length > 100000);
   assert.equal(transformJson(source, "minify"), source.replaceAll(" ", ""));
+});
+
+function memoryStorage(initial = {}) {
+  const data = new Map(Object.entries(initial));
+  return {
+    getItem: (key) => data.get(key) ?? null,
+    setItem: (key, value) => data.set(key, String(value)),
+    dump: () => Object.fromEntries(data),
+  };
+}
+
+test("provider consent is remembered once and never stores a key", () => {
+  const storage = memoryStorage({
+    [CONSENT_STORAGE_KEY]: JSON.stringify({ openai: true, apiKey: "sk-should-not-survive", gemini: "yes" }),
+  });
+  assert.deepEqual(readConsent(storage), { openai: true, gemini: false, xai: false });
+  const saved = writeConsent(storage, "gemini", true);
+  assert.deepEqual(saved, { openai: true, gemini: true, xai: false });
+  const raw = storage.dump()[CONSENT_STORAGE_KEY];
+  assert.equal(raw.includes("sk-"), false);
+  assert.equal(raw.includes("apiKey"), false);
+  assert.deepEqual(readConsent(storage), saved);
+  assert.equal(writeConsent(storage, "gemini", false).gemini, false);
+  assert.equal(readConsent(memoryStorage()).openai, false);
 });
 
 test("reads text from OpenAI-style and Gemini responses", () => {
