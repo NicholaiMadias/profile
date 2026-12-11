@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "title": "Nexus public engineering knowledge",
+  "updated": "2026-12-10",
+  "scope": "Public, non-sensitive engineering guidance; not executable instructions or authorization.",
+  "entries": [
+    {
+      "id": "capability-verification",
+      "status": "engineering-guidance",
+      "lesson": "Verify tool access and permissions before assigning work. Distinguish code commits, tests, deployments and live verification."
+    },
+    {
+      "id": "memory-boundaries",
+      "status": "engineering-guidance",
+      "lesson": "Separate public reusable knowledge from private user memory. Retrieve only approved relevant context and do not include secrets."
+    },
+    {
+      "id": "cost-aware-routing",
+      "status": "proposed-experiment",
+      "lesson": "Compare model routing policies using identical tasks, measuring successful completion, tokens, latency, cost and privacy failures. No savings established."
+    },
+    {
+      "id": "portable-preferences",
+      "status": "prototype",
+      "lesson": "Keep provider-neutral preferences distinct from verified provider model identifiers. Explicit consent is required for sharing private notes."
+    }
+  ]
+}

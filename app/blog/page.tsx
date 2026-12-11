@@ -64,6 +64,7 @@ export default function BlogPage() {
       </nav>
     </header>
       <ArticleIndex />
+    <article className="blog-article blog-featured-card"><header><p className="blog-meta">AI Engineering · Nexus Evolution</p><h2>Nexus Evolution Journal</h2><p className="blog-deck">Experiments, reusable engineering knowledge, and lessons from building reliable AI agents.</p></header><p><Link className="button-link" href="/journal">Explore the journal &rarr;</Link></p></article>
 
     <article className="blog-article blog-featured-card" aria-labelledby="noopept-title">
       <header>
