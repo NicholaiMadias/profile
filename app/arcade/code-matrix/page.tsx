@@ -6,7 +6,7 @@ import styles from '../arcade.module.css';
 
 export const metadata = pageMetadata('/arcade/code-matrix', {
   title: 'Code Matrix | Nicholai.online',
-  description: 'Play the Code Matrix match-3 puzzle or typing rounds from a 15-second warm-up to Signal Drill.',
+  description: 'Play Code Matrix match-3 in Classic, Signal Blitz, or Tile Mission, or type from a 15-second warm-up through Signal Drill.',
 });
 
 export default function CodeMatrixPage() {

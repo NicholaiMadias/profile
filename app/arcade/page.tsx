@@ -10,7 +10,7 @@ export const metadata = pageMetadata("/arcade", {
 const games = [
   { title: 'Seven Stars', type: 'Puzzles & Learning', copy: 'Explore seven challenges, earn points, and unlock collectibles.', href: '/seven-stars' },
   { title: 'Nexus Defense', type: 'Tower Defense', copy: 'Place turrets and defend the Core across all three tactical stages.', href: '/arcade/tower-defense' },
-  { title: 'Code Matrix', type: 'Puzzle & Typing', copy: 'Play a 7×7 match-3 puzzle, or type through a warm-up, a 30-second race, and the longer Signal Drill.', href: '/arcade/code-matrix' },
+  { title: 'Code Matrix', type: 'Puzzle & Typing', copy: 'Play a 7×7 match-3 board in Classic, Signal Blitz, or Tile Mission, or type through a warm-up, a 30-second race, and Signal Drill.', href: '/arcade/code-matrix' },
   { title: 'Relay Protocol', type: 'Arcade Shooter', copy: 'Defend the relay or warm up with a 20-second Quick Click round.', href: '/arcade/relay-protocol' },
   { title: 'Noah & Norea: Cleansing the Gloom', type: 'Standalone Game', copy: 'Play the original Cleansing the Gloom.', href: '/arcade/classics/noah-and-norea' },
 ];

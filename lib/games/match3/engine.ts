@@ -69,14 +69,20 @@ export function createInitialGrid(random = Math.random): Grid {
   return fallback;
 }
 
-export function resolveCascades(startGrid: Grid, random = Math.random): { grid: Grid; points: number; refreshed: boolean } {
+export function resolveCascades(startGrid: Grid, random = Math.random): { grid: Grid; points: number; refreshed: boolean; cleared: Partial<Record<GemId, number>> } {
   const current = startGrid.map(row => [...row]);
+  const cleared: Partial<Record<GemId, number>> = {};
   let points = 0;
   for (let combo = 1; combo <= 20; combo++) {
     const matches = findMatches(current);
     if (!matches.size) {
       const refreshed = !findHintPair(current);
-      return { grid: refreshed ? createInitialGrid(random) : current, points, refreshed };
+      return { grid: refreshed ? createInitialGrid(random) : current, points, refreshed, cleared };
+    }
+    for (const key of matches) {
+      const [r, c] = key.split(":").map(Number);
+      const id = current[r][c];
+      cleared[id] = (cleared[id] ?? 0) + 1;
     }
     points += matches.size * 30 * combo;
     for (let c = 0; c < GRID_SIZE; c++) {
@@ -89,5 +95,5 @@ export function resolveCascades(startGrid: Grid, random = Math.random): { grid: 
     }
   }
   // Pathological repeated refills must not monopolize the browser's main thread.
-  return { grid: createInitialGrid(random), points, refreshed: true };
+  return { grid: createInitialGrid(random), points, refreshed: true, cleared };
 }
