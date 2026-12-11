@@ -1,0 +1,1302 @@
+[
+  {
+    "id": "arf-001",
+    "topic": "Licensing and administration",
+    "reference": "Title 22, Division 6, Chapters 1 and 6",
+    "question": "Verify a facility's permitted services before admission — what is the best approach?",
+    "correct": "Check the license and applicable restrictions",
+    "wrong": [
+      "Rely on a referral alone",
+      "Use a neighboring facility's license",
+      "Assume all care is permitted"
+    ],
+    "explanation": "Best practice: Check the license and applicable restrictions. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+  },
+  {
+    "id": "arf-002",
+    "topic": "Licensing and administration",
+    "reference": "Title 22, Division 6, Chapters 1 and 6",
+    "question": "Administrator coverage when absent — what is the best approach?",
+    "correct": "Designate a qualified substitute",
+    "wrong": [
+      "Assign an untrained visitor",
+      "Leave management vacant",
+      "Delegate to any resident"
+    ],
+    "explanation": "Best practice: Designate a qualified substitute. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+  },
+  {
+    "id": "arf-003",
+    "topic": "Licensing and administration",
+    "reference": "Title 22, Division 6, Chapters 1 and 6",
+    "question": "Certification renewal — what is the best approach?",
+    "correct": "Review current CDSS renewal requirements before expiration",
+    "wrong": [
+      "Wait for a complaint",
+      "Assume automatic renewal",
+      "Borrow another certificate"
+    ],
+    "explanation": "Best practice: Review current CDSS renewal requirements before expiration. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+  },
+  {
+    "id": "arf-004",
+    "topic": "Licensing and administration",
+    "reference": "Title 22, Division 6, Chapters 1 and 6",
+    "question": "Facility license versus administrator certificate — what is the best approach?",
+    "correct": "They are distinct authorizations",
+    "wrong": [
+      "They are identical",
+      "Neither is required",
+      "One covers every facility type"
+    ],
+    "explanation": "Best practice: They are distinct authorizations. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+  },
+  {
+    "id": "arf-005",
+    "topic": "Licensing and administration",
+    "reference": "Title 22, Division 6, Chapters 1 and 6",
+    "question": "Licensing inspection preparation — what is the best approach?",
+    "correct": "Maintain ongoing compliance and accessible required records",
+    "wrong": [
+      "Prepare only on inspection day",
+      "Conceal deficiencies",
+      "Replace records with verbal assurances"
+    ],
+    "explanation": "Best practice: Maintain ongoing compliance and accessible required records. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+  },
+  {
+    "id": "arf-006",
+    "topic": "Licensing and administration",
+    "reference": "Title 22, Division 6, Chapters 1 and 6",
+    "question": "A new service is proposed — what is the best approach?",
+    "correct": "Check scope, staffing and licensing requirements",
+    "wrong": [
+      "Advertise it immediately",
+      "Assume approval",
+      "Let marketing decide"
+    ],
+    "explanation": "Best practice: Check scope, staffing and licensing requirements. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+  },
+  {
+    "id": "arf-007",
+    "topic": "Licensing and administration",
+    "reference": "Title 22, Division 6, Chapters 1 and 6",
+    "question": "A corrective action is completed — what is the best approach?",
+    "correct": "Verify effectiveness and document evidence",
+    "wrong": [
+      "Close it without review",
+      "Delete the deficiency",
+      "Count emails as proof"
+    ],
+    "explanation": "Best practice: Verify effectiveness and document evidence. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+  },
+  {
+    "id": "arf-008",
+    "topic": "Licensing and administration",
+    "reference": "Title 22, Division 6, Chapters 1 and 6",
+    "question": "New regulation appears — what is the best approach?",
+    "correct": "Consult current official text and update procedures",
+    "wrong": [
+      "Follow old policy indefinitely",
+      "Use social media as authority",
+      "Ignore until renewal"
+    ],
+    "explanation": "Best practice: Consult current official text and update procedures. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+  },
+  {
+    "id": "arf-009",
+    "topic": "Licensing and administration",
+    "reference": "Title 22, Division 6, Chapters 1 and 6",
+    "question": "Administrator qualifications — what is the best approach?",
+    "correct": "Verify applicable qualifications before appointment",
+    "wrong": [
+      "Rely solely on popularity",
+      "Use a visitor's credentials",
+      "Ignore certification"
+    ],
+    "explanation": "Best practice: Verify applicable qualifications before appointment. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+  },
+  {
+    "id": "arf-010",
+    "topic": "Licensing and administration",
+    "reference": "Title 22, Division 6, Chapters 1 and 6",
+    "question": "Responsibility for compliant operation — what is the best approach?",
+    "correct": "Licensee and administrator within their respective duties",
+    "wrong": [
+      "Food supplier alone",
+      "Residents alone",
+      "Landlord alone"
+    ],
+    "explanation": "Best practice: Licensee and administrator within their respective duties. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+  },
+  {
+    "id": "arf-011",
+    "topic": "Admission and planning",
+    "reference": "22 CCR 80068–80069.2; Chapter 6",
+    "question": "Before accepting a referral — what is the best approach?",
+    "correct": "Assess whether needs can safely and lawfully be met",
+    "wrong": [
+      "Accept every referral",
+      "Review payment only",
+      "Assume family will provide care"
+    ],
+    "explanation": "Best practice: Assess whether needs can safely and lawfully be met. Review 22 CCR 80068–80069.2; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-012",
+    "topic": "Admission and planning",
+    "reference": "22 CCR 80068–80069.2; Chapter 6",
+    "question": "Individual support planning — what is the best approach?",
+    "correct": "Document assessed needs and appropriate services",
+    "wrong": [
+      "Use identical plans for all",
+      "Record only room assignment",
+      "Omit preferences"
+    ],
+    "explanation": "Best practice: Document assessed needs and appropriate services. Review 22 CCR 80068–80069.2; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-013",
+    "topic": "Admission and planning",
+    "reference": "22 CCR 80068–80069.2; Chapter 6",
+    "question": "Resident function changes — what is the best approach?",
+    "correct": "Reassess and update the plan",
+    "wrong": [
+      "Keep the plan unchanged",
+      "Delete records",
+      "Wait until annual review regardless of risk"
+    ],
+    "explanation": "Best practice: Reassess and update the plan. Review 22 CCR 80068–80069.2; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-014",
+    "topic": "Admission and planning",
+    "reference": "22 CCR 80068–80069.2; Chapter 6",
+    "question": "Admission agreement — what is the best approach?",
+    "correct": "Clarify services and payment arrangements",
+    "wrong": [
+      "Include staff passwords",
+      "List other residents' diagnoses",
+      "Replace all required assessments"
+    ],
+    "explanation": "Best practice: Clarify services and payment arrangements. Review 22 CCR 80068–80069.2; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-015",
+    "topic": "Admission and planning",
+    "reference": "22 CCR 80068–80069.2; Chapter 6",
+    "question": "Proposed discharge — what is the best approach?",
+    "correct": "Follow applicable notice and eviction requirements",
+    "wrong": [
+      "Lock out immediately",
+      "Remove belongings without process",
+      "Stop all care"
+    ],
+    "explanation": "Best practice: Follow applicable notice and eviction requirements. Review 22 CCR 80068–80069.2; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-016",
+    "topic": "Admission and planning",
+    "reference": "22 CCR 80068–80069.2; Chapter 6",
+    "question": "Functional assessment — what is the best approach?",
+    "correct": "Identify abilities and support needs",
+    "wrong": [
+      "Rank income",
+      "Choose uniforms",
+      "Replace medical diagnosis"
+    ],
+    "explanation": "Best practice: Identify abilities and support needs. Review 22 CCR 80068–80069.2; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-017",
+    "topic": "Admission and planning",
+    "reference": "22 CCR 80068–80069.2; Chapter 6",
+    "question": "Resident requests different routine — what is the best approach?",
+    "correct": "Consider preferences and assessed needs",
+    "wrong": [
+      "Ignore request",
+      "Force uniform routine",
+      "Ask unrelated visitor to decide"
+    ],
+    "explanation": "Best practice: Consider preferences and assessed needs. Review 22 CCR 80068–80069.2; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-018",
+    "topic": "Admission and planning",
+    "reference": "22 CCR 80068–80069.2; Chapter 6",
+    "question": "Care plan access — what is the best approach?",
+    "correct": "Restrict to authorized persons needing access",
+    "wrong": [
+      "Publish online",
+      "Share with all applicants",
+      "Give to unrelated vendors"
+    ],
+    "explanation": "Best practice: Restrict to authorized persons needing access. Review 22 CCR 80068–80069.2; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-019",
+    "topic": "Admission and planning",
+    "reference": "22 CCR 80068–80069.2; Chapter 6",
+    "question": "New support need — what is the best approach?",
+    "correct": "Review staffing and lawful service capacity",
+    "wrong": [
+      "Check marketing schedule only",
+      "Ignore change",
+      "Assume all tasks are allowed"
+    ],
+    "explanation": "Best practice: Review staffing and lawful service capacity. Review 22 CCR 80068–80069.2; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-020",
+    "topic": "Admission and planning",
+    "reference": "22 CCR 80068–80069.2; Chapter 6",
+    "question": "Referral exceeds facility capacity — what is the best approach?",
+    "correct": "Pursue appropriate lawful alternatives",
+    "wrong": [
+      "Promise unsupported care",
+      "Hide needs",
+      "Accept without assessment"
+    ],
+    "explanation": "Best practice: Pursue appropriate lawful alternatives. Review 22 CCR 80068–80069.2; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-021",
+    "topic": "Resident rights",
+    "reference": "22 CCR 80072, 85072",
+    "question": "Resident complains about staff — what is the best approach?",
+    "correct": "Listen and address without retaliation",
+    "wrong": [
+      "Withhold meals",
+      "Threaten eviction",
+      "Ignore complaint"
+    ],
+    "explanation": "Best practice: Listen and address without retaliation. Review 22 CCR 80072, 85072 for applicable requirements."
+  },
+  {
+    "id": "arf-022",
+    "topic": "Resident rights",
+    "reference": "22 CCR 80072, 85072",
+    "question": "Respectful communication — what is the best approach?",
+    "correct": "Use preferred name and dignified language",
+    "wrong": [
+      "Ridicule dependence",
+      "Discuss private details publicly",
+      "Use insults"
+    ],
+    "explanation": "Best practice: Use preferred name and dignified language. Review 22 CCR 80072, 85072 for applicable requirements."
+  },
+  {
+    "id": "arf-023",
+    "topic": "Resident rights",
+    "reference": "22 CCR 80072, 85072",
+    "question": "Resident declines optional activity — what is the best approach?",
+    "correct": "Respect choice and offer alternatives",
+    "wrong": [
+      "Force participation",
+      "Withhold food",
+      "Punish refusal"
+    ],
+    "explanation": "Best practice: Respect choice and offer alternatives. Review 22 CCR 80072, 85072 for applicable requirements."
+  },
+  {
+    "id": "arf-024",
+    "topic": "Resident rights",
+    "reference": "22 CCR 80072, 85072",
+    "question": "Personal hygiene assistance — what is the best approach?",
+    "correct": "Protect privacy and dignity",
+    "wrong": [
+      "Invite observers",
+      "Leave doors open unnecessarily",
+      "Film for entertainment"
+    ],
+    "explanation": "Best practice: Protect privacy and dignity. Review 22 CCR 80072, 85072 for applicable requirements."
+  },
+  {
+    "id": "arf-025",
+    "topic": "Resident rights",
+    "reference": "22 CCR 80072, 85072",
+    "question": "Medication as discipline — what is the best approach?",
+    "correct": "Never withhold needed medication as punishment",
+    "wrong": [
+      "Use it to enforce compliance",
+      "Give extra doses as punishment",
+      "Let visitors decide"
+    ],
+    "explanation": "Best practice: Never withhold needed medication as punishment. Review 22 CCR 80072, 85072 for applicable requirements."
+  },
+  {
+    "id": "arf-026",
+    "topic": "Resident rights",
+    "reference": "22 CCR 80072, 85072",
+    "question": "Posting resident photographs — what is the best approach?",
+    "correct": "Verify privacy and applicable consent",
+    "wrong": [
+      "Publish without consent",
+      "Assume admission equals consent",
+      "Ask unrelated residents"
+    ],
+    "explanation": "Best practice: Verify privacy and applicable consent. Review 22 CCR 80072, 85072 for applicable requirements."
+  },
+  {
+    "id": "arf-027",
+    "topic": "Resident rights",
+    "reference": "22 CCR 80072, 85072",
+    "question": "Personal belongings — what is the best approach?",
+    "correct": "Respect ownership and applicable rights",
+    "wrong": [
+      "Sell without permission",
+      "Confiscate for convenience",
+      "Distribute to staff"
+    ],
+    "explanation": "Best practice: Respect ownership and applicable rights. Review 22 CCR 80072, 85072 for applicable requirements."
+  },
+  {
+    "id": "arf-028",
+    "topic": "Resident rights",
+    "reference": "22 CCR 80072, 85072",
+    "question": "Religious preferences — what is the best approach?",
+    "correct": "Respect lawful beliefs and choices",
+    "wrong": [
+      "Require staff worship",
+      "Punish disagreement",
+      "Ban private beliefs"
+    ],
+    "explanation": "Best practice: Respect lawful beliefs and choices. Review 22 CCR 80072, 85072 for applicable requirements."
+  },
+  {
+    "id": "arf-029",
+    "topic": "Resident rights",
+    "reference": "22 CCR 80072, 85072",
+    "question": "Shared-space disagreement — what is the best approach?",
+    "correct": "Seek safe solution respecting both residents",
+    "wrong": [
+      "Punish both automatically",
+      "Favor higher-paying resident",
+      "Ignore safety"
+    ],
+    "explanation": "Best practice: Seek safe solution respecting both residents. Review 22 CCR 80072, 85072 for applicable requirements."
+  },
+  {
+    "id": "arf-030",
+    "topic": "Resident rights",
+    "reference": "22 CCR 80072, 85072",
+    "question": "Communication access — what is the best approach?",
+    "correct": "Support applicable communication rights",
+    "wrong": [
+      "Restrict as punishment",
+      "Read messages for amusement",
+      "Require public calls"
+    ],
+    "explanation": "Best practice: Support applicable communication rights. Review 22 CCR 80072, 85072 for applicable requirements."
+  },
+  {
+    "id": "arf-031",
+    "topic": "Staffing",
+    "reference": "22 CCR 80065–80066; Chapter 6",
+    "question": "Staffing plan — what is the best approach?",
+    "correct": "Match requirements and resident needs",
+    "wrong": [
+      "Use revenue alone",
+      "Ignore night needs",
+      "Assign randomly"
+    ],
+    "explanation": "Best practice: Match requirements and resident needs. Review 22 CCR 80065–80066; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-032",
+    "topic": "Staffing",
+    "reference": "22 CCR 80065–80066; Chapter 6",
+    "question": "Worker lacks task training — what is the best approach?",
+    "correct": "Arrange training or qualified coverage",
+    "wrong": [
+      "Require improvisation",
+      "Ignore gap",
+      "Assign unsupervised"
+    ],
+    "explanation": "Best practice: Arrange training or qualified coverage. Review 22 CCR 80065–80066; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-033",
+    "topic": "Staffing",
+    "reference": "22 CCR 80065–80066; Chapter 6",
+    "question": "Personnel file — what is the best approach?",
+    "correct": "Document applicable qualifications and training",
+    "wrong": [
+      "Record unrelated gossip",
+      "Include resident passwords",
+      "Omit employment information"
+    ],
+    "explanation": "Best practice: Document applicable qualifications and training. Review 22 CCR 80065–80066; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-034",
+    "topic": "Staffing",
+    "reference": "22 CCR 80065–80066; Chapter 6",
+    "question": "Background clearance — what is the best approach?",
+    "correct": "Verify applicable clearance or exemption",
+    "wrong": [
+      "Rely on verbal assurances",
+      "Check social media only",
+      "Assume volunteers exempt"
+    ],
+    "explanation": "Best practice: Verify applicable clearance or exemption. Review 22 CCR 80065–80066; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-035",
+    "topic": "Staffing",
+    "reference": "22 CCR 80065–80066; Chapter 6",
+    "question": "Shift handoff — what is the best approach?",
+    "correct": "Communicate relevant safety and care information",
+    "wrong": [
+      "Replace all records",
+      "Ignore changes",
+      "Discuss unrelated gossip"
+    ],
+    "explanation": "Best practice: Communicate relevant safety and care information. Review 22 CCR 80065–80066; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-036",
+    "topic": "Staffing",
+    "reference": "22 CCR 80065–80066; Chapter 6",
+    "question": "Caregiver calls out — what is the best approach?",
+    "correct": "Arrange qualified coverage",
+    "wrong": [
+      "Leave residents unsupported",
+      "Assign visitor",
+      "Cancel required care"
+    ],
+    "explanation": "Best practice: Arrange qualified coverage. Review 22 CCR 80065–80066; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-037",
+    "topic": "Staffing",
+    "reference": "22 CCR 80065–80066; Chapter 6",
+    "question": "Night supervision — what is the best approach?",
+    "correct": "Consider applicable rules and resident needs",
+    "wrong": [
+      "Copy daytime schedule blindly",
+      "Ignore sleeping residents",
+      "Plan only for cost"
+    ],
+    "explanation": "Best practice: Consider applicable rules and resident needs. Review 22 CCR 80065–80066; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-038",
+    "topic": "Staffing",
+    "reference": "22 CCR 80065–80066; Chapter 6",
+    "question": "Competency concern — what is the best approach?",
+    "correct": "Assess, document and correct with supervision",
+    "wrong": [
+      "Conceal issue",
+      "Increase duties without review",
+      "Destroy training records"
+    ],
+    "explanation": "Best practice: Assess, document and correct with supervision. Review 22 CCR 80065–80066; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-039",
+    "topic": "Staffing",
+    "reference": "22 CCR 80065–80066; Chapter 6",
+    "question": "Specialized tasks — what is the best approach?",
+    "correct": "Use qualified authorized personnel",
+    "wrong": [
+      "Assign any worker",
+      "Ask unrelated volunteer",
+      "Use untrained resident"
+    ],
+    "explanation": "Best practice: Use qualified authorized personnel. Review 22 CCR 80065–80066; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-040",
+    "topic": "Staffing",
+    "reference": "22 CCR 80065–80066; Chapter 6",
+    "question": "Continuing training — what is the best approach?",
+    "correct": "Maintain safe competent care",
+    "wrong": [
+      "Replace clearance requirements",
+      "Eliminate supervision",
+      "Avoid documentation"
+    ],
+    "explanation": "Best practice: Maintain safe competent care. Review 22 CCR 80065–80066; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-041",
+    "topic": "Health and medication",
+    "reference": "22 CCR 80075; Chapter 6",
+    "question": "Sudden severe breathing difficulty — what is the best approach?",
+    "correct": "Activate emergency medical response",
+    "wrong": [
+      "Wait for next shift",
+      "Offer another person's medicine",
+      "Finish billing first"
+    ],
+    "explanation": "Best practice: Activate emergency medical response. Review 22 CCR 80075; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-042",
+    "topic": "Health and medication",
+    "reference": "22 CCR 80075; Chapter 6",
+    "question": "Medical appointment need — what is the best approach?",
+    "correct": "Arrange or facilitate appropriate services",
+    "wrong": [
+      "Diagnose independently",
+      "Prevent referral",
+      "Substitute unapproved treatment"
+    ],
+    "explanation": "Best practice: Arrange or facilitate appropriate services. Review 22 CCR 80075; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-043",
+    "topic": "Health and medication",
+    "reference": "22 CCR 80075; Chapter 6",
+    "question": "Medication assistance — what is the best approach?",
+    "correct": "Follow applicable rules and authorized instructions",
+    "wrong": [
+      "Change dose independently",
+      "Share prescriptions",
+      "Guess by color"
+    ],
+    "explanation": "Best practice: Follow applicable rules and authorized instructions. Review 22 CCR 80075; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-044",
+    "topic": "Health and medication",
+    "reference": "22 CCR 80075; Chapter 6",
+    "question": "Unclear medication instructions — what is the best approach?",
+    "correct": "Seek clarification from appropriate licensed professional",
+    "wrong": [
+      "Guess dose",
+      "Use another prescription",
+      "Ignore label"
+    ],
+    "explanation": "Best practice: Seek clarification from appropriate licensed professional. Review 22 CCR 80075; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-045",
+    "topic": "Health and medication",
+    "reference": "22 CCR 80075; Chapter 6",
+    "question": "Prescription change — what is the best approach?",
+    "correct": "Refer to authorized prescribing professional",
+    "wrong": [
+      "Let any caregiver decide",
+      "Ask billing clerk",
+      "Use family preference alone"
+    ],
+    "explanation": "Best practice: Refer to authorized prescribing professional. Review 22 CCR 80075; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-046",
+    "topic": "Health and medication",
+    "reference": "22 CCR 80075; Chapter 6",
+    "question": "Significant condition change — what is the best approach?",
+    "correct": "Follow notification and documentation procedures",
+    "wrong": [
+      "Hide change",
+      "Wait until inspection",
+      "Delete record"
+    ],
+    "explanation": "Best practice: Follow notification and documentation procedures. Review 22 CCR 80075; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-047",
+    "topic": "Health and medication",
+    "reference": "22 CCR 80075; Chapter 6",
+    "question": "Medication information — what is the best approach?",
+    "correct": "Restrict access appropriately",
+    "wrong": [
+      "Post publicly",
+      "Share on social media",
+      "Leave in visitor log"
+    ],
+    "explanation": "Best practice: Restrict access appropriately. Review 22 CCR 80075; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-048",
+    "topic": "Health and medication",
+    "reference": "22 CCR 80075; Chapter 6",
+    "question": "Specialized medication device — what is the best approach?",
+    "correct": "Verify authorization and training",
+    "wrong": [
+      "Assume device is simple",
+      "Ask untrained visitor",
+      "Prioritize cost only"
+    ],
+    "explanation": "Best practice: Verify authorization and training. Review 22 CCR 80075; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-049",
+    "topic": "Health and medication",
+    "reference": "22 CCR 80075; Chapter 6",
+    "question": "Suspected medication error — what is the best approach?",
+    "correct": "Address safety, seek clinical guidance and report as required",
+    "wrong": [
+      "Conceal error",
+      "Alter records",
+      "Automatically give extra dose"
+    ],
+    "explanation": "Best practice: Address safety, seek clinical guidance and report as required. Review 22 CCR 80075; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-050",
+    "topic": "Health and medication",
+    "reference": "22 CCR 80075; Chapter 6",
+    "question": "Nonmedical care limits — what is the best approach?",
+    "correct": "Understand permitted scope and referral needs",
+    "wrong": [
+      "Replace physicians",
+      "Avoid emergency planning",
+      "Perform any procedure"
+    ],
+    "explanation": "Best practice: Understand permitted scope and referral needs. Review 22 CCR 80075; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-051",
+    "topic": "Food and daily living",
+    "reference": "22 CCR 80076; Chapter 6",
+    "question": "Meal planning — what is the best approach?",
+    "correct": "Consider nutrition, safety and dietary needs",
+    "wrong": [
+      "Use staff tastes only",
+      "Ignore allergies",
+      "Choose only cheapest food"
+    ],
+    "explanation": "Best practice: Consider nutrition, safety and dietary needs. Review 22 CCR 80076; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-052",
+    "topic": "Food and daily living",
+    "reference": "22 CCR 80076; Chapter 6",
+    "question": "Documented food allergy — what is the best approach?",
+    "correct": "Follow precautions and prevent exposure",
+    "wrong": [
+      "Serve small amount",
+      "Ignore allergy",
+      "Ask other residents"
+    ],
+    "explanation": "Best practice: Follow precautions and prevent exposure. Review 22 CCR 80076; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-053",
+    "topic": "Food and daily living",
+    "reference": "22 CCR 80076; Chapter 6",
+    "question": "Spoiled food — what is the best approach?",
+    "correct": "Remove from service safely",
+    "wrong": [
+      "Mix with fresh food",
+      "Add seasoning",
+      "Hide date"
+    ],
+    "explanation": "Best practice: Remove from service safely. Review 22 CCR 80076; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-054",
+    "topic": "Food and daily living",
+    "reference": "22 CCR 80076; Chapter 6",
+    "question": "Ready-to-eat food handling — what is the best approach?",
+    "correct": "Follow hand hygiene and food safety",
+    "wrong": [
+      "Skip hygiene",
+      "Use dirty utensils",
+      "Handle chemicals without precautions"
+    ],
+    "explanation": "Best practice: Follow hand hygiene and food safety. Review 22 CCR 80076; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-055",
+    "topic": "Food and daily living",
+    "reference": "22 CCR 80076; Chapter 6",
+    "question": "Drinking water — what is the best approach?",
+    "correct": "Ensure appropriate safe access",
+    "wrong": [
+      "Use as reward",
+      "Restrict for convenience",
+      "Offer only sugary drinks"
+    ],
+    "explanation": "Best practice: Ensure appropriate safe access. Review 22 CCR 80076; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-056",
+    "topic": "Food and daily living",
+    "reference": "22 CCR 80076; Chapter 6",
+    "question": "Therapeutic diet — what is the best approach?",
+    "correct": "Follow applicable professional instructions",
+    "wrong": [
+      "Change without authorization",
+      "Ignore care plan",
+      "Discard instructions"
+    ],
+    "explanation": "Best practice: Follow applicable professional instructions. Review 22 CCR 80076; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-057",
+    "topic": "Food and daily living",
+    "reference": "22 CCR 80076; Chapter 6",
+    "question": "Meal complaint — what is the best approach?",
+    "correct": "Evaluate respectfully and address concerns",
+    "wrong": [
+      "Punish complainant",
+      "Ignore all concerns",
+      "Remove meal privileges"
+    ],
+    "explanation": "Best practice: Evaluate respectfully and address concerns. Review 22 CCR 80076; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-058",
+    "topic": "Food and daily living",
+    "reference": "22 CCR 80076; Chapter 6",
+    "question": "Resident activities — what is the best approach?",
+    "correct": "Support meaningful individual participation",
+    "wrong": [
+      "Force participation",
+      "Replace care",
+      "Punish inactivity"
+    ],
+    "explanation": "Best practice: Support meaningful individual participation. Review 22 CCR 80076; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-059",
+    "topic": "Food and daily living",
+    "reference": "22 CCR 80076; Chapter 6",
+    "question": "Daily living assistance — what is the best approach?",
+    "correct": "Base on assessed needs and abilities",
+    "wrong": [
+      "Use payment level only",
+      "Ignore independence",
+      "Wait for visitors"
+    ],
+    "explanation": "Best practice: Base on assessed needs and abilities. Review 22 CCR 80076; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-060",
+    "topic": "Food and daily living",
+    "reference": "22 CCR 80076; Chapter 6",
+    "question": "Partial independence — what is the best approach?",
+    "correct": "Support ability while providing needed help",
+    "wrong": [
+      "Take over every task",
+      "Refuse help",
+      "Mock slow performance"
+    ],
+    "explanation": "Best practice: Support ability while providing needed help. Review 22 CCR 80076; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-061",
+    "topic": "Safety and emergencies",
+    "reference": "22 CCR 80022–80023, 80087–80088; Chapter 6",
+    "question": "Obstructed exit — what is the best approach?",
+    "correct": "Clear obstruction and maintain safe egress",
+    "wrong": [
+      "Store more supplies",
+      "Wait for inspection",
+      "Lock exit"
+    ],
+    "explanation": "Best practice: Clear obstruction and maintain safe egress. Review 22 CCR 80022–80023, 80087–80088; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-062",
+    "topic": "Safety and emergencies",
+    "reference": "22 CCR 80022–80023, 80087–80088; Chapter 6",
+    "question": "Evacuation planning — what is the best approach?",
+    "correct": "Consider mobility and assistance needs",
+    "wrong": [
+      "Plan only for ambulatory people",
+      "Ignore staffing",
+      "Focus on paperwork alone"
+    ],
+    "explanation": "Best practice: Consider mobility and assistance needs. Review 22 CCR 80022–80023, 80087–80088; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-063",
+    "topic": "Safety and emergencies",
+    "reference": "22 CCR 80022–80023, 80087–80088; Chapter 6",
+    "question": "Damaged electrical cord — what is the best approach?",
+    "correct": "Remove hazard safely and arrange replacement",
+    "wrong": [
+      "Cover with paper",
+      "Continue use",
+      "Ignore if working"
+    ],
+    "explanation": "Best practice: Remove hazard safely and arrange replacement. Review 22 CCR 80022–80023, 80087–80088; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-064",
+    "topic": "Safety and emergencies",
+    "reference": "22 CCR 80022–80023, 80087–80088; Chapter 6",
+    "question": "Cleaning chemicals — what is the best approach?",
+    "correct": "Store and use safely under applicable rules",
+    "wrong": [
+      "Store with food",
+      "Use unmarked drink bottles",
+      "Leave unsecured"
+    ],
+    "explanation": "Best practice: Store and use safely under applicable rules. Review 22 CCR 80022–80023, 80087–80088; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-065",
+    "topic": "Safety and emergencies",
+    "reference": "22 CCR 80022–80023, 80087–80088; Chapter 6",
+    "question": "Defective smoke alarm — what is the best approach?",
+    "correct": "Address promptly under applicable fire requirements",
+    "wrong": [
+      "Disable alarms",
+      "Wait for fire",
+      "Ignore at night"
+    ],
+    "explanation": "Best practice: Address promptly under applicable fire requirements. Review 22 CCR 80022–80023, 80087–80088; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-066",
+    "topic": "Safety and emergencies",
+    "reference": "22 CCR 80022–80023, 80087–80088; Chapter 6",
+    "question": "Emergency drills — what is the best approach?",
+    "correct": "Practice response and identify gaps",
+    "wrong": [
+      "Replace equipment",
+      "Guarantee no emergencies",
+      "Avoid planning"
+    ],
+    "explanation": "Best practice: Practice response and identify gaps. Review 22 CCR 80022–80023, 80087–80088; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-067",
+    "topic": "Safety and emergencies",
+    "reference": "22 CCR 80022–80023, 80087–80088; Chapter 6",
+    "question": "Emergency contacts — what is the best approach?",
+    "correct": "Keep current and accessible to authorized staff",
+    "wrong": [
+      "Hide from staff",
+      "Use expired records",
+      "Publish resident details"
+    ],
+    "explanation": "Best practice: Keep current and accessible to authorized staff. Review 22 CCR 80022–80023, 80087–80088; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-068",
+    "topic": "Safety and emergencies",
+    "reference": "22 CCR 80022–80023, 80087–80088; Chapter 6",
+    "question": "Unexpected missing resident — what is the best approach?",
+    "correct": "Initiate applicable safety and reporting procedures",
+    "wrong": [
+      "Wait several shifts",
+      "Delete register",
+      "Assume visitor knows"
+    ],
+    "explanation": "Best practice: Initiate applicable safety and reporting procedures. Review 22 CCR 80022–80023, 80087–80088; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-069",
+    "topic": "Safety and emergencies",
+    "reference": "22 CCR 80022–80023, 80087–80088; Chapter 6",
+    "question": "Power outage plan — what is the best approach?",
+    "correct": "Consider essential equipment and continuity of care",
+    "wrong": [
+      "Consider television only",
+      "Ignore care needs",
+      "Focus only on cost"
+    ],
+    "explanation": "Best practice: Consider essential equipment and continuity of care. Review 22 CCR 80022–80023, 80087–80088; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-070",
+    "topic": "Safety and emergencies",
+    "reference": "22 CCR 80022–80023, 80087–80088; Chapter 6",
+    "question": "Hallway trip hazard — what is the best approach?",
+    "correct": "Correct hazard promptly",
+    "wrong": [
+      "Leave until inspection",
+      "Cover with loose rug",
+      "Blame residents"
+    ],
+    "explanation": "Best practice: Correct hazard promptly. Review 22 CCR 80022–80023, 80087–80088; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-071",
+    "topic": "Records and reporting",
+    "reference": "22 CCR 80061–80063, 80070–80071; Chapter 6",
+    "question": "Incident documentation — what is the best approach?",
+    "correct": "Record objective facts and actions",
+    "wrong": [
+      "Invent witness statements",
+      "Record speculation as fact",
+      "Include unrelated gossip"
+    ],
+    "explanation": "Best practice: Record objective facts and actions. Review 22 CCR 80061–80063, 80070–80071; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-072",
+    "topic": "Records and reporting",
+    "reference": "22 CCR 80061–80063, 80070–80071; Chapter 6",
+    "question": "Reportable incident — what is the best approach?",
+    "correct": "Consult applicable reporting rules and deadlines",
+    "wrong": [
+      "Wait for marketing approval",
+      "Use an old forum post",
+      "Ignore requirements"
+    ],
+    "explanation": "Best practice: Consult applicable reporting rules and deadlines. Review 22 CCR 80061–80063, 80070–80071; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-073",
+    "topic": "Records and reporting",
+    "reference": "22 CCR 80061–80063, 80070–80071; Chapter 6",
+    "question": "Documentation error — what is the best approach?",
+    "correct": "Correct transparently preserving record integrity",
+    "wrong": [
+      "Erase secretly",
+      "Backdate false entry",
+      "Destroy file"
+    ],
+    "explanation": "Best practice: Correct transparently preserving record integrity. Review 22 CCR 80061–80063, 80070–80071; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-074",
+    "topic": "Records and reporting",
+    "reference": "22 CCR 80061–80063, 80070–80071; Chapter 6",
+    "question": "Resident register — what is the best approach?",
+    "correct": "Support accountability and required records",
+    "wrong": [
+      "Advertise identities",
+      "Replace care plans",
+      "Track vacation"
+    ],
+    "explanation": "Best practice: Support accountability and required records. Review 22 CCR 80061–80063, 80070–80071; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-075",
+    "topic": "Records and reporting",
+    "reference": "22 CCR 80061–80063, 80070–80071; Chapter 6",
+    "question": "Unauthorized record request — what is the best approach?",
+    "correct": "Verify authority and protect confidentiality",
+    "wrong": [
+      "Release all records",
+      "Post online",
+      "Send to vendors"
+    ],
+    "explanation": "Best practice: Verify authority and protect confidentiality. Review 22 CCR 80061–80063, 80070–80071; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-076",
+    "topic": "Records and reporting",
+    "reference": "22 CCR 80061–80063, 80070–80071; Chapter 6",
+    "question": "Resident funds — what is the best approach?",
+    "correct": "Follow applicable accounting safeguards",
+    "wrong": [
+      "Mix with staff funds",
+      "Spend without authority",
+      "Rely on memory"
+    ],
+    "explanation": "Best practice: Follow applicable accounting safeguards. Review 22 CCR 80061–80063, 80070–80071; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-077",
+    "topic": "Records and reporting",
+    "reference": "22 CCR 80061–80063, 80070–80071; Chapter 6",
+    "question": "Licensing deficiency — what is the best approach?",
+    "correct": "Correct and document action",
+    "wrong": [
+      "Conceal",
+      "Retaliate",
+      "Ignore deadline"
+    ],
+    "explanation": "Best practice: Correct and document action. Review 22 CCR 80061–80063, 80070–80071; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-078",
+    "topic": "Records and reporting",
+    "reference": "22 CCR 80061–80063, 80070–80071; Chapter 6",
+    "question": "Financial records — what is the best approach?",
+    "correct": "Maintain accurate accountability",
+    "wrong": [
+      "Hide spending",
+      "Replace receipts with guesses",
+      "Avoid review"
+    ],
+    "explanation": "Best practice: Maintain accurate accountability. Review 22 CCR 80061–80063, 80070–80071; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-079",
+    "topic": "Records and reporting",
+    "reference": "22 CCR 80061–80063, 80070–80071; Chapter 6",
+    "question": "Suspected abuse — what is the best approach?",
+    "correct": "Protect resident and follow mandated reporting rules",
+    "wrong": [
+      "Wait for absolute proof",
+      "Threaten reporter",
+      "Conceal suspicion"
+    ],
+    "explanation": "Best practice: Protect resident and follow mandated reporting rules. Review 22 CCR 80061–80063, 80070–80071; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-080",
+    "topic": "Records and reporting",
+    "reference": "22 CCR 80061–80063, 80070–80071; Chapter 6",
+    "question": "Electronic records — what is the best approach?",
+    "correct": "Restrict access and protect integrity",
+    "wrong": [
+      "Use public password",
+      "Disable all backups",
+      "Publish records"
+    ],
+    "explanation": "Best practice: Restrict access and protect integrity. Review 22 CCR 80061–80063, 80070–80071; Chapter 6 for applicable requirements."
+  },
+  {
+    "id": "arf-081",
+    "topic": "Operational ethics",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Unsafe placement pressure — what is the best approach?",
+    "correct": "Prioritize lawful capacity and resident safety",
+    "wrong": [
+      "Prioritize referral volume",
+      "Accept for extra payment",
+      "Ignore risk"
+    ],
+    "explanation": "Best practice: Prioritize lawful capacity and resident safety. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-082",
+    "topic": "Operational ethics",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Shared staff login — what is the best approach?",
+    "correct": "Use individual authorized access where feasible",
+    "wrong": [
+      "Publish password",
+      "Use resident account",
+      "Disable accountability"
+    ],
+    "explanation": "Best practice: Use individual authorized access where feasible. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-083",
+    "topic": "Operational ethics",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Family asks about another resident — what is the best approach?",
+    "correct": "Protect confidentiality",
+    "wrong": [
+      "Share diagnosis",
+      "Guess diagnosis",
+      "Post summary"
+    ],
+    "explanation": "Best practice: Protect confidentiality. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-084",
+    "topic": "Operational ethics",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Repeated near misses — what is the best approach?",
+    "correct": "Analyze patterns and improve procedures",
+    "wrong": [
+      "Ignore without injury",
+      "Delete records",
+      "Punish reporting"
+    ],
+    "explanation": "Best practice: Analyze patterns and improve procedures. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-085",
+    "topic": "Operational ethics",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Conflicting care instructions — what is the best approach?",
+    "correct": "Clarify with authorized personnel",
+    "wrong": [
+      "Choose easiest",
+      "Invent instruction",
+      "Ask stranger"
+    ],
+    "explanation": "Best practice: Clarify with authorized personnel. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-086",
+    "topic": "Operational ethics",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Proposed facility policy — what is the best approach?",
+    "correct": "Check current rules and resident rights",
+    "wrong": [
+      "Copy blindly",
+      "Use staff convenience only",
+      "Ignore law"
+    ],
+    "explanation": "Best practice: Check current rules and resident rights. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-087",
+    "topic": "Operational ethics",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Unmet service need — what is the best approach?",
+    "correct": "Arrange lawful appropriate response",
+    "wrong": [
+      "Promise any service",
+      "Hide need",
+      "Assign unauthorized procedure"
+    ],
+    "explanation": "Best practice: Arrange lawful appropriate response. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-088",
+    "topic": "Operational ethics",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Training scenarios — what is the best approach?",
+    "correct": "Use fictional or appropriately deidentified cases",
+    "wrong": [
+      "Copy real records publicly",
+      "Include names",
+      "Expose diagnoses"
+    ],
+    "explanation": "Best practice: Use fictional or appropriately deidentified cases. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-089",
+    "topic": "Operational ethics",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Corrective action measurement — what is the best approach?",
+    "correct": "Evidence problem resolved",
+    "wrong": [
+      "Number of emails",
+      "Policy title length",
+      "Printing cost"
+    ],
+    "explanation": "Best practice: Evidence problem resolved. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-090",
+    "topic": "Operational ethics",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Practice answer conflicts with current law — what is the best approach?",
+    "correct": "Follow authoritative guidance and flag correction",
+    "wrong": [
+      "Memorize quiz regardless",
+      "Ignore law",
+      "Treat quiz as legal authority"
+    ],
+    "explanation": "Best practice: Follow authoritative guidance and flag correction. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-091",
+    "topic": "Applied administration",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Staff identifies a safety defect — what is the best approach?",
+    "correct": "Escalate and address according to risk",
+    "wrong": [
+      "Wait for annual audit",
+      "Hide defect",
+      "Assign blame only"
+    ],
+    "explanation": "Best practice: Escalate and address according to risk. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-092",
+    "topic": "Applied administration",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Resident requests accommodation — what is the best approach?",
+    "correct": "Assess request and applicable rights and needs",
+    "wrong": [
+      "Dismiss automatically",
+      "Charge arbitrary penalty",
+      "Ask unrelated resident"
+    ],
+    "explanation": "Best practice: Assess request and applicable rights and needs. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-093",
+    "topic": "Applied administration",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "New employee orientation — what is the best approach?",
+    "correct": "Cover role-specific safety and reporting obligations",
+    "wrong": [
+      "Provide only marketing brochure",
+      "Skip emergency procedures",
+      "Assume experience replaces training"
+    ],
+    "explanation": "Best practice: Cover role-specific safety and reporting obligations. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-094",
+    "topic": "Applied administration",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Care documentation handoff — what is the best approach?",
+    "correct": "Share necessary information with authorized staff",
+    "wrong": [
+      "Post on public board",
+      "Use unrelated group chat",
+      "Omit critical changes"
+    ],
+    "explanation": "Best practice: Share necessary information with authorized staff. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-095",
+    "topic": "Applied administration",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Equipment maintenance — what is the best approach?",
+    "correct": "Use appropriate inspection and repair processes",
+    "wrong": [
+      "Wait for injury",
+      "Ignore defects",
+      "Conceal failures"
+    ],
+    "explanation": "Best practice: Use appropriate inspection and repair processes. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-096",
+    "topic": "Applied administration",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Visitor requests restricted information — what is the best approach?",
+    "correct": "Check authorization before disclosure",
+    "wrong": [
+      "Assume relationship is sufficient",
+      "Publish information",
+      "Give all records"
+    ],
+    "explanation": "Best practice: Check authorization before disclosure. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-097",
+    "topic": "Applied administration",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Food storage concern — what is the best approach?",
+    "correct": "Evaluate safe storage and correct deficiencies",
+    "wrong": [
+      "Ignore temperature concerns",
+      "Relabel spoiled food",
+      "Serve regardless"
+    ],
+    "explanation": "Best practice: Evaluate safe storage and correct deficiencies. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-098",
+    "topic": "Applied administration",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Resident grievance trend — what is the best approach?",
+    "correct": "Investigate patterns and improve services",
+    "wrong": [
+      "Suppress complaints",
+      "Remove complaint access",
+      "Ignore repeated issues"
+    ],
+    "explanation": "Best practice: Investigate patterns and improve services. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-099",
+    "topic": "Applied administration",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Emergency response review — what is the best approach?",
+    "correct": "Identify gaps and revise procedures",
+    "wrong": [
+      "Assume drills prove perfection",
+      "Delete findings",
+      "Avoid staff feedback"
+    ],
+    "explanation": "Best practice: Identify gaps and revise procedures. Review Title 22, Division 6; CDSS for applicable requirements."
+  },
+  {
+    "id": "arf-100",
+    "topic": "Applied administration",
+    "reference": "Title 22, Division 6; CDSS",
+    "question": "Administrator learning resource — what is the best approach?",
+    "correct": "Use current official CDSS rules and guidance",
+    "wrong": [
+      "Rely on outdated quiz alone",
+      "Use unverified rumors",
+      "Treat practice as certification"
+    ],
+    "explanation": "Best practice: Use current official CDSS rules and guidance. Review Title 22, Division 6; CDSS for applicable requirements."
+  }
+]
