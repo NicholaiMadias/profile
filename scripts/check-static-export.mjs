@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const pages = [
-  "/", "/admin", "/profile", "/blog", "/journal", "/tools", "/tools/enterprise-endpoint", "/gallery", "/arcade",
+  "/", "/admin", "/profile", "/blog", "/journal", "/academy/arf", "/academy/rcfe", "/tools", "/tools/enterprise-endpoint", "/gallery", "/arcade",
   "/arcade/code-matrix", "/arcade/relay-protocol", "/arcade/match3",
   "/arcade/tower-defense", "/arcade/classics/multiverse",
   "/arcade/classics/matrix-lore", "/arcade/classics/noah-and-norea",
@@ -11,7 +11,7 @@ const pages = [
 ];
 
 const files = [
-  "sitemap.xml", "nexus-knowledge.json", "matrix-lore-expanded.html",
+  "sitemap.xml", "nexus-knowledge.json", "arf-question-bank.json", "rcfe-question-bank.json", "matrix-lore-expanded.html",
   "Matrix of Conscience_ Multiverse Arcade.html",
   "Noah & Norea_ Cleansing the Gloom.html",
   "gallery/photo.jpg", "gallery/clip-1.mp4", "gallery/clip-2.mp4", "gallery/clip-3.mp4",
