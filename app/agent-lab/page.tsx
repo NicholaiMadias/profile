@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Agent Lab Preview | Nicholai Madias",
-  description: "Download Agent Lab, a local, single-user prototype for exploring AI-assisted coding and explicit corrections."
-};
+export const metadata = pageMetadata("/agent-lab", {
+  title: "Agent Lab Preview | Nicholai.online",
+  description: "Download Agent Lab, a local, single-user prototype for exploring AI-assisted coding and explicit corrections.",
+});
 
 export default function AgentLabPage() {
   return (

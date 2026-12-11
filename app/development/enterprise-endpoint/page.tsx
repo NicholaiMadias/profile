@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "../../../lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Development: Enterprise Endpoint Automation Toolkit",
-  description: "Work-in-progress endpoint engineering reference examples.",
+export const metadata = {
+  ...pageMetadata("/development/enterprise-endpoint", {
+    title: "Development: Enterprise Endpoint Automation Toolkit | Nicholai.online",
+    description: "Work-in-progress endpoint engineering reference examples.",
+  }),
   robots: { index: false, follow: false },
 };
 

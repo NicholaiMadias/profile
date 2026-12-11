@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "../../../lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Peter’s Failure and Restoration | Voice of Jesus Ministry",
-  description: "From the courtyard to the shore: a Bible study on Peter’s denial, the mercy of Jesus, and a renewed calling. With Scripture, reflection questions, and prayer.",
-};
+export const metadata = pageMetadata("/bible-study/peters-failure-and-restoration", {
+  title: "Peter’s Failure and Restoration | Nicholai.online",
+  description: "A Bible study on Peter’s denial, the mercy of Jesus, and a renewed calling, with Scripture, reflection questions, and prayer.",
+}, "article");
 
 export default function PetersRestoration() {
   return (

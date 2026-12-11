@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { AdminGate } from "./AdminGate";
+import { pageMetadata } from "../../lib/page-metadata";
 import styles from "./admin.module.css";
 
-export const metadata: Metadata = {
-  title: "Nexus Control Panel | Nicholai",
-  description:
-    "Inspect Nexus routing, check public pages, and copy local setup commands.",
+export const metadata = {
+  ...pageMetadata("/admin", {
+    title: "Nexus Control Panel | Nicholai.online",
+    description: "Inspect Nexus routing, check public pages, and copy local setup commands.",
+  }),
   robots: { index: false, follow: false },
 };
 

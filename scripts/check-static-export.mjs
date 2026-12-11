@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 
 const pages = [
   "/", "/admin", "/profile", "/blog", "/academy/arf", "/academy/rcfe", "/tools", "/tools/enterprise-endpoint", "/gallery", "/arcade",
+  "/bible-study", "/resume", "/work", "/work/enterprise-endpoint-automation", "/seven-stars", "/toolbox",
   "/arcade/code-matrix", "/arcade/relay-protocol", "/arcade/match3",
   "/arcade/tower-defense", "/arcade/classics/multiverse",
   "/arcade/classics/matrix-lore", "/arcade/classics/noah-and-norea",

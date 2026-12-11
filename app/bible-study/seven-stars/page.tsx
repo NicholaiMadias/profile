@@ -1,7 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "../../../lib/page-metadata";
 
-export const metadata: Metadata = { title: "The Mystery of the Seven Stars | Voice of Jesus Ministry", description: "A Scripture, astronomy, and reflection lesson for curious learners." };
+export const metadata = pageMetadata("/bible-study/seven-stars", {
+  title: "The Mystery of the Seven Stars | Nicholai.online",
+  description: "A Scripture, astronomy, and reflection lesson for curious learners.",
+}, "article");
 
 export default function SevenStarsLesson() {
   return <article className="container page study-article">

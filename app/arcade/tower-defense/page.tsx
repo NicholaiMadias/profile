@@ -35,7 +35,7 @@ export default function TowerDefensePage() {
             <Link href="/arcade" style={{ color: '#38bdf8', textDecoration: 'none', fontWeight: 700 }}>
               ← Arcade Hub
             </Link>
-            <strong style={{ fontSize: '1.05rem' }}>Matrix Tower Defense</strong>
+            <h1 style={{ fontSize: '1.05rem', lineHeight: 1.3, letterSpacing: 'normal', fontFamily: 'inherit', fontWeight: 700, margin: 0 }}>Matrix Tower Defense</h1>
           </div>
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }} role="group" aria-label="Select Tower Defense stage">
             {[

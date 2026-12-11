@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CertQuizGame } from '../../../components/CertQuizGame';
+import { pageMetadata } from '../../../lib/page-metadata';
 
-export const metadata: Metadata = {
-  title: 'CompTIA Certification Arena (A+, Network+, Security+) | Arcade',
-  description: 'Sharpen your hardware, network architecture, and cybersecurity skills with interactive exam scenarios and diagnostic challenges.',
-};
+export const metadata = pageMetadata('/arcade/cert-arena', {
+  title: 'CompTIA Certification Arena (A+, Network+, Security+) | Nicholai.online',
+  description: 'Unofficial A+, Network+, and Security+ practice questions. These are original items, not CompTIA exam content.',
+});
 
 export default function CertQuizPage() {
   return (
