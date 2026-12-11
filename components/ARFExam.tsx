@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from "firebase/auth";
 import { auth } from "../lib/firebase";
+import AdministratorStudyGuide from "./AdministratorStudyGuide";
 type Question = {id:string; topic:string; question:string; correct:string; wrong:string[]; explanation:string; reference:string};
 type Item = Question & {options:string[]};
 type Answers = Record<string,string>;
@@ -25,6 +26,7 @@ export default function ARFExam(){
  <p>{auth?user?<><span>Signed in (optional). </span><button onClick={()=>{if(auth)void signOut(auth).catch(()=>setAuthMessage("Sign-out failed."));}}>Sign out</button></>:<button type="button" onClick={()=>void login()}>Log in with Google (optional)</button>:<><button type="button" onClick={()=>void login()}>Log in with Google (optional)</button> <span>Guest access available · student login setup pending</span></>}</p><p role="status">{authMessage}</p>
  <p>Results stay in this tab. No results are uploaded. Refreshing or closing the page resets the attempt.</p>
  {error&&<p role="alert">{error}</p>}
+ {(!items.length||finished)&&(user?<AdministratorStudyGuide bank={bank} topics={finished?topics:[]} missed={finished?items.filter(q=>answers[q.id]!==q.correct).map(q=>q.id):[]}/>:<div><button type="button" onClick={()=>void login()}>Log in to open study guide</button><p>Optional account study mode. Guest exam remains free.</p></div>)}
  {!items.length?<><p>{bank.length?bank.length+" questions available; each attempt randomly selects 75.":"Loading question bank…"}</p><button disabled={bank.length<TOTAL} onClick={()=>start()}>Start 90-minute exam</button></>:finished?<div>
  <h2>Results: {score} / {TOTAL} ({Math.round(score/TOTAL*100)}%)</h2><p role="status">{score>=53?"Practice pass":"More practice recommended"} · {Object.keys(answers).length} answered. Unanswered questions count as incorrect.</p>
  <h3>Topic performance</h3><ul>{topics.map(([topic,r])=><li key={topic}>{topic}: {r.correct}/{r.total}</li>)}</ul>
