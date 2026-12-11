@@ -26,5 +26,10 @@ export default function JournalPage() {
       <p>Compare tasks with and without a short, approved context summary using the same task set. Measure task success, token cost, latency and privacy failures. Savings and cross-provider synchronization are not yet established.</p>
       <p>Weekly updates will distinguish tested results from proposed improvements. This is a project journal, not a claim of autonomous model retraining.</p>
     </article>
+    <article className="blog-article" aria-labelledby="consolidation-journal-title">
+      <p className="blog-meta"><time dateTime="2026-12-11">December 11, 2026</time> · Architecture</p>
+      <h2 id="consolidation-journal-title">Same boundary, applied to repositories</h2>
+      <p>Public notes and private agent work need different homes. The longer reflection is <Link href="/blog/consolidating-repos-for-ai-assisted-work">Why I Am Consolidating Repositories, Sites, and Apps for AI-Assisted Work</Link>: one public hub for the public site, and one private workspace for agentic projects.</p>
+    </article>
   </div>;
 }

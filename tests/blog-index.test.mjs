@@ -8,6 +8,13 @@ test("article browsing covers each unique canonical article", () => {
   assert.equal(topics.length, 4);
 });
 
+test("the December 2026 consolidation essay is discoverable under cloud tools", () => {
+  assert.deepEqual(
+    findArticles("consolidating repositories", "Cloud & developer tools").map(a => a.slug),
+    ["consolidating-repos-for-ai-assisted-work"],
+  );
+});
+
 test("article search combines case-insensitive words with topic filters", () => {
   assert.deepEqual(findArticles("  intune  hardening ", "Security & privacy").map(a => a.slug), ["windows-11-intune-cis-powershell-hardening"]);
   assert.deepEqual(findArticles("Intune", "Research & stories"), []);
