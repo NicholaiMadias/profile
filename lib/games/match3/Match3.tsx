@@ -4,39 +4,106 @@ import React, { useState, useCallback, useEffect, useRef } from 'react';
 
 import { gridFocusIndex } from '../grid-navigation';
 import { createInitialGrid, findMatches, findHintPair, resolveCascades, GEMS, GRID_SIZE, type Grid } from './engine';
+import {
+  BLITZ_SECONDS,
+  BLITZ_TARGET,
+  CLASSIC_MOVES,
+  CLASSIC_TARGET,
+  MISSION_MOVES,
+  blitzResult,
+  missionFor,
+  missionResult,
+} from './modes.mjs';
 
-const INITIAL_MOVES = 20;
-const TARGET_SCORE = 1200;
+type Mode = 'classic' | 'blitz' | 'mission';
 
 export default function Match3() {
   const [grid, setGrid] = useState<Grid>([]);
+  const [mode, setMode] = useState<Mode>('classic');
+  const [missionIndex, setMissionIndex] = useState(0);
 
   // Generate the random board only in the browser so the exported HTML and
   // first render agree during hydration.
   useEffect(() => { setGrid(createInitialGrid()); }, []);
   const result = useRef<HTMLParagraphElement>(null);
   const cells = useRef<Array<HTMLButtonElement | null>>([]);
+  const scoreRef = useRef(0);
+  const endTime = useRef(0);
   const [activeCell, setActiveCell] = useState(0);
   const [selected, setSelected] = useState<[number, number] | null>(null);
   const [score, setScore] = useState(0);
-  const [moves, setMoves] = useState(INITIAL_MOVES);
+  const [moves, setMoves] = useState(CLASSIC_MOVES);
+  const [collected, setCollected] = useState(0);
+  const [secondsLeft, setSecondsLeft] = useState(BLITZ_SECONDS);
+  const [blitzLive, setBlitzLive] = useState(false);
+  const [finished, setFinished] = useState(false);
   const [status, setStatus] = useState('Swap two neighboring tiles to match 3 or more.');
   const [hint, setHint] = useState<Set<string>>(new Set());
+  const mission = missionFor(missionIndex, GEMS);
+  scoreRef.current = score;
 
-  useEffect(() => { if (moves === 0) result.current?.focus(); }, [moves]);
+  useEffect(() => {
+    if (mode !== 'blitz' || !blitzLive || finished) return;
+    const timer = window.setInterval(() => {
+      const seconds = Math.max(0, Math.ceil((endTime.current - performance.now()) / 1000));
+      setSecondsLeft(seconds);
+      if (seconds === 0) {
+        setBlitzLive(false);
+        setFinished(true);
+        setStatus(blitzResult(scoreRef.current).message);
+        result.current?.focus();
+      }
+    }, 200);
+    return () => window.clearInterval(timer);
+  }, [mode, blitzLive, finished]);
 
-  const resetGame = useCallback(() => {
+  useEffect(() => {
+    if (finished && mode !== 'blitz') result.current?.focus();
+  }, [finished, mode]);
+
+  const resetGame = useCallback((nextMode: Mode = mode, nextMission = missionIndex) => {
+    const gem = missionFor(nextMission, GEMS);
     setGrid(createInitialGrid());
     setActiveCell(0);
     setSelected(null);
     setScore(0);
-    setMoves(INITIAL_MOVES);
+    setMoves(nextMode === 'mission' ? MISSION_MOVES : CLASSIC_MOVES);
+    setCollected(0);
+    setSecondsLeft(BLITZ_SECONDS);
+    setBlitzLive(false);
+    setFinished(false);
     setHint(new Set());
-    setStatus('New board ready. Match 3 or more!');
-  }, []);
+    setStatus(nextMode === 'blitz'
+      ? `Signal Blitz: ${BLITZ_SECONDS} seconds and unlimited swaps. Reach ${BLITZ_TARGET} points.`
+      : nextMode === 'mission'
+        ? `Tile Mission: clear ${gem.clears} ${gem.name} tiles in ${MISSION_MOVES} moves.`
+        : 'New board ready. Match 3 or more!');
+  }, [mode, missionIndex]);
+
+  function chooseMode(next: Mode) {
+    setMode(next);
+    resetGame(next, missionIndex);
+  }
+
+  function nextMission() {
+    const following = missionIndex + 1;
+    setMissionIndex(following);
+    setMode('mission');
+    resetGame('mission', following);
+  }
+
+  function startBlitz() {
+    if (mode !== 'blitz' || blitzLive || finished || !grid.length) return;
+    endTime.current = performance.now() + BLITZ_SECONDS * 1000;
+    setSecondsLeft(BLITZ_SECONDS);
+    setBlitzLive(true);
+    setStatus('Signal Blitz is running. Match tiles before the timer ends.');
+  }
+
+  const boardLocked = finished || (mode === 'blitz' ? !blitzLive : moves <= 0);
 
   const handleCellClick = (r: number, c: number) => {
-    if (!grid.length || moves <= 0) return;
+    if (!grid.length || boardLocked) return;
     setHint(new Set());
 
     if (!selected) {
@@ -67,17 +134,40 @@ export default function Match3() {
       return;
     }
 
-    const { grid: settled, points, refreshed } = resolveCascades(swapped);
+    const { grid: settled, points, refreshed, cleared } = resolveCascades(swapped);
     const nextScore = score + points;
-    const nextMoves = moves - 1;
+    const nextMoves = mode === 'blitz' ? moves : moves - 1;
+    const nextCollected = collected + (cleared[mission.id as keyof typeof cleared] ?? 0);
     setGrid(settled);
     setSelected(null);
     setScore(nextScore);
-    setMoves(nextMoves);
 
+    if (mode === 'mission') {
+      const outcome = missionResult({
+        cleared: nextCollected,
+        needed: mission.clears,
+        movesLeft: nextMoves,
+        name: mission.name,
+      });
+      setCollected(nextCollected);
+      setMoves(nextMoves);
+      setFinished(outcome.done);
+      setStatus(outcome.done ? outcome.message : `+${points} pts. ${outcome.message}`);
+      return;
+    }
+
+    if (mode === 'blitz') {
+      setStatus(nextScore >= BLITZ_TARGET
+        ? `+${points} pts. Target of ${BLITZ_TARGET} reached. Time is still running.`
+        : `+${points} pts!${refreshed ? ' Board refreshed to keep a legal move available.' : ''}`);
+      return;
+    }
+
+    setMoves(nextMoves);
     if (nextMoves === 0) {
-      setStatus(`Round complete! Final score: ${nextScore}.${nextScore >= TARGET_SCORE ? ' Target reached!' : ''} Start a new board to play again.`);
-    } else if (nextScore >= TARGET_SCORE) {
+      setFinished(true);
+      setStatus(`Round complete! Final score: ${nextScore}.${nextScore >= CLASSIC_TARGET ? ' Target reached!' : ''} Start a new board to play again.`);
+    } else if (nextScore >= CLASSIC_TARGET) {
       setStatus(`Target reached (${nextScore} pts)! Keep playing or start a new board.`);
     } else {
       setStatus(`+${points} pts!${refreshed ? ' Board refreshed to keep a legal move available.' : ''}`);
@@ -85,7 +175,7 @@ export default function Match3() {
   };
 
   const showHint = () => {
-    if (!grid.length || moves <= 0) return;
+    if (!grid.length || boardLocked) return;
     const pair = findHintPair(grid);
     if (pair) {
       setHint(new Set(pair));
@@ -98,8 +188,50 @@ export default function Match3() {
     }
   };
 
+  const thirdLabel = mode === 'blitz' ? 'TIME' : mode === 'mission' ? 'TILES' : 'TARGET';
+  const thirdValue = mode === 'blitz'
+    ? `${secondsLeft}s`
+    : mode === 'mission'
+      ? `${collected}/${mission.clears}`
+      : String(CLASSIC_TARGET);
+  const middleLabel = mode === 'blitz' ? 'GOAL' : 'MOVES';
+  const middleValue = mode === 'blitz' ? String(BLITZ_TARGET) : String(moves);
+
   return (
     <div style={{ maxWidth: '520px', margin: '0 auto', padding: '1.25rem', color: '#f1f5f9' }}>
+      <div role="group" aria-label="Match-3 modes" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.85rem' }}>
+        {([
+          ['classic', 'Classic'],
+          ['blitz', 'Signal Blitz'],
+          ['mission', 'Tile Mission'],
+        ] as const).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={mode === id}
+            onClick={() => chooseMode(id)}
+            style={{
+              minHeight: '44px',
+              padding: '0.45rem 0.8rem',
+              borderRadius: '8px',
+              border: mode === id ? '1px solid #38bdf8' : '1px solid #475569',
+              background: mode === id ? 'rgba(56, 189, 248, 0.2)' : '#1e293b',
+              color: '#f1f5f9',
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <p style={{ marginTop: 0, color: '#94a3b8' }}>
+        {mode === 'blitz'
+          ? `Unlimited swaps for ${BLITZ_SECONDS} seconds. Reach ${BLITZ_TARGET} points.`
+          : mode === 'mission'
+            ? `Clear ${mission.clears} ${mission.name} tiles in ${MISSION_MOVES} moves.`
+            : `${CLASSIC_MOVES} moves. Reach ${CLASSIC_TARGET} points.`}
+      </p>
       <div
         style={{
           display: 'grid',
@@ -114,12 +246,12 @@ export default function Match3() {
           <strong style={{ fontSize: '1.25rem', color: '#38bdf8' }}>{score}</strong>
         </div>
         <div style={{ background: '#0f172a', border: '1px solid #334155', borderRadius: '10px', padding: '0.6rem' }}>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>MOVES</div>
-          <strong style={{ fontSize: '1.25rem', color: '#facc15' }}>{moves}</strong>
+          <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{middleLabel}</div>
+          <strong style={{ fontSize: '1.25rem', color: '#facc15' }}>{middleValue}</strong>
         </div>
         <div style={{ background: '#0f172a', border: '1px solid #334155', borderRadius: '10px', padding: '0.6rem' }}>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>TARGET</div>
-          <strong style={{ fontSize: '1.25rem', color: '#34d399' }}>{TARGET_SCORE}</strong>
+          <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{thirdLabel}</div>
+          <strong style={{ fontSize: '1.25rem', color: '#34d399' }}>{thirdValue}</strong>
         </div>
       </div>
 
@@ -160,7 +292,7 @@ export default function Match3() {
                 }}
                 aria-label={`${gem.name} at row ${r + 1} column ${c + 1}`}
                 aria-pressed={isSelected}
-                disabled={moves <= 0}
+                disabled={boardLocked}
                 data-hinted={isHint || undefined}
                 onClick={() => handleCellClick(r, c)}
                 style={{
@@ -177,7 +309,7 @@ export default function Match3() {
                   color: gem.color,
                   fontSize: 'clamp(0.85rem, 4vw, 1.5rem)',
                   fontWeight: 700,
-                  cursor: 'pointer',
+                  cursor: boardLocked ? 'default' : 'pointer',
                   display: 'grid',
                   placeItems: 'center',
                 }}
@@ -194,38 +326,36 @@ export default function Match3() {
       </p>
 
       <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-        <button
-          type="button"
-          disabled={!grid.length || moves <= 0}
-          onClick={showHint}
-          style={{
-            padding: '0.55rem 1rem',
-            borderRadius: '8px',
-            border: '1px solid #38bdf8',
-            background: 'rgba(56, 189, 248, 0.16)',
-            color: '#e0f2fe',
-            fontWeight: 700,
-            cursor: 'pointer',
-          }}
-        >
+        {mode === 'blitz' ? (
+          <button type="button" disabled={!grid.length || blitzLive || finished} onClick={startBlitz} style={actionStyle(true)}>
+            Start {BLITZ_SECONDS}s
+          </button>
+        ) : null}
+        <button type="button" disabled={!grid.length || boardLocked} onClick={showHint} style={actionStyle(true)}>
           Show Hint
         </button>
-        <button
-          type="button"
-          onClick={resetGame}
-          style={{
-            padding: '0.55rem 1rem',
-            borderRadius: '8px',
-            border: '1px solid #475569',
-            background: '#1e293b',
-            color: '#f1f5f9',
-            fontWeight: 700,
-            cursor: 'pointer',
-          }}
-        >
+        <button type="button" onClick={() => resetGame(mode, missionIndex)} style={actionStyle(false)}>
           New Board
         </button>
+        {mode === 'mission' ? (
+          <button type="button" onClick={nextMission} style={actionStyle(false)}>
+            Next tile
+          </button>
+        ) : null}
       </div>
     </div>
   );
+}
+
+function actionStyle(primary: boolean): React.CSSProperties {
+  return {
+    minHeight: '44px',
+    padding: '0.55rem 1rem',
+    borderRadius: '8px',
+    border: primary ? '1px solid #38bdf8' : '1px solid #475569',
+    background: primary ? 'rgba(56, 189, 248, 0.16)' : '#1e293b',
+    color: primary ? '#e0f2fe' : '#f1f5f9',
+    fontWeight: 700,
+    cursor: 'pointer',
+  };
 }
