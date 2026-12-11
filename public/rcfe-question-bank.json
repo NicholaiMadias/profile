@@ -1,0 +1,1302 @@
+[
+  {
+    "id": "rcfe-001",
+    "topic": "Licensing and certification",
+    "reference": "22 CCR §87405; CDSS Administrator Certification",
+    "question": "Who is responsible for facility operation in compliance with the license?",
+    "correct": "The licensee, with qualified administration",
+    "wrong": [
+      "The resident council alone",
+      "The pharmacy",
+      "The landlord alone"
+    ],
+    "explanation": "Best answer: The licensee, with qualified administration. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+  },
+  {
+    "id": "rcfe-002",
+    "topic": "Licensing and certification",
+    "reference": "22 CCR §87405; CDSS Administrator Certification",
+    "question": "What training duration applies to initial RCFE administrator certification?",
+    "correct": "80 hours",
+    "wrong": [
+      "35 hours",
+      "40 hours",
+      "16 hours"
+    ],
+    "explanation": "Best answer: 80 hours. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+  },
+  {
+    "id": "rcfe-003",
+    "topic": "Licensing and certification",
+    "reference": "22 CCR §87405; CDSS Administrator Certification",
+    "question": "What is the minimum passing percentage for the official administrator exam?",
+    "correct": "70%",
+    "wrong": [
+      "60%",
+      "75%",
+      "90%"
+    ],
+    "explanation": "Best answer: 70%. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+  },
+  {
+    "id": "rcfe-004",
+    "topic": "Licensing and certification",
+    "reference": "22 CCR §87405; CDSS Administrator Certification",
+    "question": "What distinguishes an administrator certificate from an RCFE facility license?",
+    "correct": "One qualifies an individual; the other authorizes facility operation",
+    "wrong": [
+      "Both authorize any healthcare facility",
+      "The certificate replaces the license",
+      "The license certifies every employee"
+    ],
+    "explanation": "Best answer: One qualifies an individual; the other authorizes facility operation. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+  },
+  {
+    "id": "rcfe-005",
+    "topic": "Licensing and certification",
+    "reference": "22 CCR §87405; CDSS Administrator Certification",
+    "question": "When appointing an administrator, what should the licensee verify?",
+    "correct": "Current qualifications applicable to the facility",
+    "wrong": [
+      "Only prior employment dates",
+      "Only a personal reference",
+      "Only a business degree"
+    ],
+    "explanation": "Best answer: Current qualifications applicable to the facility. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+  },
+  {
+    "id": "rcfe-006",
+    "topic": "Licensing and certification",
+    "reference": "22 CCR §87405; CDSS Administrator Certification",
+    "question": "What should an administrator do before changing the facility's licensed capacity?",
+    "correct": "Consult licensing requirements and obtain necessary approval",
+    "wrong": [
+      "Accept additional residents first",
+      "Revise the marketing website only",
+      "Notify staff without contacting licensing"
+    ],
+    "explanation": "Best answer: Consult licensing requirements and obtain necessary approval. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+  },
+  {
+    "id": "rcfe-007",
+    "topic": "Licensing and certification",
+    "reference": "22 CCR §87405; CDSS Administrator Certification",
+    "question": "When an administrator's certificate approaches expiration, what is appropriate?",
+    "correct": "Check and complete applicable renewal requirements",
+    "wrong": [
+      "Wait until the next inspection",
+      "Use a colleague's certificate",
+      "Assume renewal is automatic"
+    ],
+    "explanation": "Best answer: Check and complete applicable renewal requirements. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+  },
+  {
+    "id": "rcfe-008",
+    "topic": "Licensing and certification",
+    "reference": "22 CCR §87405; CDSS Administrator Certification",
+    "question": "Where should an administrator check current regulatory changes?",
+    "correct": "Official CDSS regulations and notices",
+    "wrong": [
+      "A past training handout only",
+      "A competitor's website",
+      "An informal discussion board"
+    ],
+    "explanation": "Best answer: Official CDSS regulations and notices. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+  },
+  {
+    "id": "rcfe-009",
+    "topic": "Licensing and certification",
+    "reference": "22 CCR §87405; CDSS Administrator Certification",
+    "question": "A proposed service exceeds the facility's licensed scope. What comes first?",
+    "correct": "Determine whether it is permissible and what authorization is needed",
+    "wrong": [
+      "Add it to the admission agreement",
+      "Train one employee and begin",
+      "Advertise it as a medical service"
+    ],
+    "explanation": "Best answer: Determine whether it is permissible and what authorization is needed. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+  },
+  {
+    "id": "rcfe-010",
+    "topic": "Licensing and certification",
+    "reference": "22 CCR §87405; CDSS Administrator Certification",
+    "question": "How should a facility address a licensing deficiency?",
+    "correct": "Correct the deficiency and document the required response",
+    "wrong": [
+      "Wait until the next inspection",
+      "Replace the incident records",
+      "Change the policy title only"
+    ],
+    "explanation": "Best answer: Correct the deficiency and document the required response. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+  },
+  {
+    "id": "rcfe-011",
+    "topic": "Admission and assessment",
+    "reference": "22 CCR §§87455–87464",
+    "question": "What is the purpose of a preadmission appraisal?",
+    "correct": "Determine whether the facility can meet the person's needs",
+    "wrong": [
+      "Establish the employee schedule only",
+      "Determine the property's value",
+      "Replace all medical assessment"
+    ],
+    "explanation": "Best answer: Determine whether the facility can meet the person's needs. Review 22 CCR §§87455–87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-012",
+    "topic": "Admission and assessment",
+    "reference": "22 CCR §§87455–87464",
+    "question": "A prospective resident needs care beyond permitted scope. What should the administrator do?",
+    "correct": "Assess lawful alternatives rather than promise unsupported care",
+    "wrong": [
+      "Admit and reassess after several months",
+      "Accept if a family signs a waiver",
+      "Assume a private caregiver resolves all restrictions"
+    ],
+    "explanation": "Best answer: Assess lawful alternatives rather than promise unsupported care. Review 22 CCR §§87455–87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-013",
+    "topic": "Admission and assessment",
+    "reference": "22 CCR §§87455–87464",
+    "question": "Which information belongs in an admission agreement?",
+    "correct": "Applicable services, charges and terms",
+    "wrong": [
+      "Other residents' health records",
+      "Employee payroll credentials",
+      "The owner's unrelated financial records"
+    ],
+    "explanation": "Best answer: Applicable services, charges and terms. Review 22 CCR §§87455–87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-014",
+    "topic": "Admission and assessment",
+    "reference": "22 CCR §§87455–87464",
+    "question": "Why obtain an appropriate medical assessment before admission?",
+    "correct": "Identify relevant health conditions and care needs",
+    "wrong": [
+      "Replace the licensing review",
+      "Determine the resident's preferred room color",
+      "Allow staff to prescribe medication"
+    ],
+    "explanation": "Best answer: Identify relevant health conditions and care needs. Review 22 CCR §§87455–87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-015",
+    "topic": "Admission and assessment",
+    "reference": "22 CCR §§87455–87464",
+    "question": "What should happen after a significant change in a resident's condition?",
+    "correct": "Reappraise needs and revise services as applicable",
+    "wrong": [
+      "Retain the original assessment unchanged",
+      "Wait for the annual review regardless of risk",
+      "Replace the agreement with a verbal promise"
+    ],
+    "explanation": "Best answer: Reappraise needs and revise services as applicable. Review 22 CCR §§87455–87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-016",
+    "topic": "Admission and assessment",
+    "reference": "22 CCR §§87455–87464",
+    "question": "What should staff use to determine assistance with activities of daily living?",
+    "correct": "Individual assessed abilities and needs",
+    "wrong": [
+      "Age alone",
+      "A standardized schedule without exceptions",
+      "Room rate alone"
+    ],
+    "explanation": "Best answer: Individual assessed abilities and needs. Review 22 CCR §§87455–87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-017",
+    "topic": "Admission and assessment",
+    "reference": "22 CCR §§87455–87464",
+    "question": "What should a facility do when evaluating retention of a resident with changing needs?",
+    "correct": "Review applicable retention rules and safe care capacity",
+    "wrong": [
+      "Automatically discharge every resident with new needs",
+      "Ignore changes until family objects",
+      "Assume retention is always allowed"
+    ],
+    "explanation": "Best answer: Review applicable retention rules and safe care capacity. Review 22 CCR §§87455–87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-018",
+    "topic": "Admission and assessment",
+    "reference": "22 CCR §§87455–87464",
+    "question": "Who should receive confidential appraisal information?",
+    "correct": "Authorized persons with a legitimate need",
+    "wrong": [
+      "Every prospective resident",
+      "All visitors",
+      "Unrelated contractors"
+    ],
+    "explanation": "Best answer: Authorized persons with a legitimate need. Review 22 CCR §§87455–87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-019",
+    "topic": "Admission and assessment",
+    "reference": "22 CCR §§87455–87464",
+    "question": "How should resident preferences be included in service planning?",
+    "correct": "Consider them alongside assessed needs and safety",
+    "wrong": [
+      "Use the same preferences for every resident",
+      "Leave them entirely to staff choice",
+      "Record them only for marketing"
+    ],
+    "explanation": "Best answer: Consider them alongside assessed needs and safety. Review 22 CCR §§87455–87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-020",
+    "topic": "Admission and assessment",
+    "reference": "22 CCR §§87455–87464",
+    "question": "What is important when planning a resident transfer?",
+    "correct": "Appropriate continuity of care and applicable notice requirements",
+    "wrong": [
+      "Only the convenience of the transport provider",
+      "Removing all documentation",
+      "Withholding information from authorized receiving providers"
+    ],
+    "explanation": "Best answer: Appropriate continuity of care and applicable notice requirements. Review 22 CCR §§87455–87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-021",
+    "topic": "Resident rights and grievance handling",
+    "reference": "22 CCR §§87468–87468.2, 87224",
+    "question": "A resident makes a complaint about care. What is appropriate?",
+    "correct": "Address it without retaliation",
+    "wrong": [
+      "Reduce optional privileges as punishment",
+      "Require withdrawal of the complaint",
+      "Refuse to document it"
+    ],
+    "explanation": "Best answer: Address it without retaliation. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+  },
+  {
+    "id": "rcfe-022",
+    "topic": "Resident rights and grievance handling",
+    "reference": "22 CCR §§87468–87468.2, 87224",
+    "question": "How should personal care be provided?",
+    "correct": "With privacy, dignity and respect",
+    "wrong": [
+      "In public whenever convenient",
+      "Without explaining the task",
+      "According to staff preferences alone"
+    ],
+    "explanation": "Best answer: With privacy, dignity and respect. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+  },
+  {
+    "id": "rcfe-023",
+    "topic": "Resident rights and grievance handling",
+    "reference": "22 CCR §§87468–87468.2, 87224",
+    "question": "A resident declines an optional activity. What should staff do?",
+    "correct": "Respect the choice and offer alternatives",
+    "wrong": [
+      "Require participation to earn meals",
+      "Record refusal as misconduct",
+      "Restrict visitors as a consequence"
+    ],
+    "explanation": "Best answer: Respect the choice and offer alternatives. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+  },
+  {
+    "id": "rcfe-024",
+    "topic": "Resident rights and grievance handling",
+    "reference": "22 CCR §§87468–87468.2, 87224",
+    "question": "What is an appropriate response to a resident's religious preference?",
+    "correct": "Respect lawful choices and accommodate where appropriate",
+    "wrong": [
+      "Require participation in the facility's preferred religion",
+      "Allow only group worship",
+      "Use participation as a condition of care"
+    ],
+    "explanation": "Best answer: Respect lawful choices and accommodate where appropriate. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+  },
+  {
+    "id": "rcfe-025",
+    "topic": "Resident rights and grievance handling",
+    "reference": "22 CCR §§87468–87468.2, 87224",
+    "question": "How should staff treat a resident's personal property?",
+    "correct": "Respect ownership and applicable protections",
+    "wrong": [
+      "Redistribute items between residents without consent",
+      "Use property as collateral for complaints",
+      "Discard belongings at staff discretion"
+    ],
+    "explanation": "Best answer: Respect ownership and applicable protections. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+  },
+  {
+    "id": "rcfe-026",
+    "topic": "Resident rights and grievance handling",
+    "reference": "22 CCR §§87468–87468.2, 87224",
+    "question": "What should staff consider before sharing a resident photograph publicly?",
+    "correct": "Consent, privacy and applicable authorization",
+    "wrong": [
+      "Only whether the image is flattering",
+      "Whether it promotes the facility",
+      "Whether another resident approves"
+    ],
+    "explanation": "Best answer: Consent, privacy and applicable authorization. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+  },
+  {
+    "id": "rcfe-027",
+    "topic": "Resident rights and grievance handling",
+    "reference": "22 CCR §§87468–87468.2, 87224",
+    "question": "What should guide a proposed eviction?",
+    "correct": "Applicable legal grounds, notice and procedure",
+    "wrong": [
+      "Staff convenience alone",
+      "An informal verbal demand",
+      "A decision to change the locks"
+    ],
+    "explanation": "Best answer: Applicable legal grounds, notice and procedure. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+  },
+  {
+    "id": "rcfe-028",
+    "topic": "Resident rights and grievance handling",
+    "reference": "22 CCR §§87468–87468.2, 87224",
+    "question": "How should residents be supported in communicating concerns?",
+    "correct": "Provide access to applicable complaint channels",
+    "wrong": [
+      "Require complaints to go only to the person complained about",
+      "Remove outside contacts",
+      "Require all complaints to be public"
+    ],
+    "explanation": "Best answer: Provide access to applicable complaint channels. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+  },
+  {
+    "id": "rcfe-029",
+    "topic": "Resident rights and grievance handling",
+    "reference": "22 CCR §§87468–87468.2, 87224",
+    "question": "Two residents disagree over an activity. What is appropriate?",
+    "correct": "Seek a safe resolution respecting both residents",
+    "wrong": [
+      "Favor the higher-paying resident",
+      "Cancel one resident's rights",
+      "Require a family member to decide every disagreement"
+    ],
+    "explanation": "Best answer: Seek a safe resolution respecting both residents. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+  },
+  {
+    "id": "rcfe-030",
+    "topic": "Resident rights and grievance handling",
+    "reference": "22 CCR §§87468–87468.2, 87224",
+    "question": "What is the appropriate approach to resident choice?",
+    "correct": "Respect autonomy within applicable safety and legal requirements",
+    "wrong": [
+      "Treat all residents as incapable of making choices",
+      "Delegate all choices to management",
+      "Require identical routines"
+    ],
+    "explanation": "Best answer: Respect autonomy within applicable safety and legal requirements. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+  },
+  {
+    "id": "rcfe-031",
+    "topic": "Dementia and cognitive support",
+    "reference": "22 CCR §87705; CDSS dementia care guidance",
+    "question": "A resident with dementia repeatedly asks the same question. What is helpful?",
+    "correct": "Respond calmly and offer reassuring cues",
+    "wrong": [
+      "Correct the resident harshly",
+      "Ignore all repeated questions",
+      "Require the resident to memorize the answer"
+    ],
+    "explanation": "Best answer: Respond calmly and offer reassuring cues. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+  },
+  {
+    "id": "rcfe-032",
+    "topic": "Dementia and cognitive support",
+    "reference": "22 CCR §87705; CDSS dementia care guidance",
+    "question": "A resident becomes distressed during a personal care task. What is a suitable first response?",
+    "correct": "Pause, assess possible triggers and offer reassurance",
+    "wrong": [
+      "Increase verbal pressure",
+      "Treat distress as deliberate misconduct",
+      "Proceed without acknowledging distress"
+    ],
+    "explanation": "Best answer: Pause, assess possible triggers and offer reassurance. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+  },
+  {
+    "id": "rcfe-033",
+    "topic": "Dementia and cognitive support",
+    "reference": "22 CCR §87705; CDSS dementia care guidance",
+    "question": "What should dementia-related activities emphasize?",
+    "correct": "Individual abilities, interests and meaningful engagement",
+    "wrong": [
+      "Competition against cognitive test scores",
+      "Identical complex tasks for everyone",
+      "Activities chosen only by staff"
+    ],
+    "explanation": "Best answer: Individual abilities, interests and meaningful engagement. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+  },
+  {
+    "id": "rcfe-034",
+    "topic": "Dementia and cognitive support",
+    "reference": "22 CCR §87705; CDSS dementia care guidance",
+    "question": "What is important when evaluating wandering risk?",
+    "correct": "Individual assessment and lawful safety measures",
+    "wrong": [
+      "Assume every resident has identical risk",
+      "Use punishment after each attempt",
+      "Lock exits without checking authorization"
+    ],
+    "explanation": "Best answer: Individual assessment and lawful safety measures. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+  },
+  {
+    "id": "rcfe-035",
+    "topic": "Dementia and cognitive support",
+    "reference": "22 CCR §87705; CDSS dementia care guidance",
+    "question": "A resident has an abrupt change in confusion. What should staff do?",
+    "correct": "Seek appropriate clinical evaluation and follow reporting procedures",
+    "wrong": [
+      "Assume it is ordinary dementia progression",
+      "Wait until the next monthly activity review",
+      "Change medication without instructions"
+    ],
+    "explanation": "Best answer: Seek appropriate clinical evaluation and follow reporting procedures. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+  },
+  {
+    "id": "rcfe-036",
+    "topic": "Dementia and cognitive support",
+    "reference": "22 CCR §87705; CDSS dementia care guidance",
+    "question": "How can the environment support orientation?",
+    "correct": "Clear cues and consistent familiar routines",
+    "wrong": [
+      "Frequent unexplained room changes",
+      "Remove all clocks and signs",
+      "Use confusing instructions"
+    ],
+    "explanation": "Best answer: Clear cues and consistent familiar routines. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+  },
+  {
+    "id": "rcfe-037",
+    "topic": "Dementia and cognitive support",
+    "reference": "22 CCR §87705; CDSS dementia care guidance",
+    "question": "What should staff verify before implementing a restrictive safety measure?",
+    "correct": "Applicable authorization, resident rights and safety requirements",
+    "wrong": [
+      "Only whether it reduces staff workload",
+      "Whether family informally approves",
+      "Whether other facilities use it"
+    ],
+    "explanation": "Best answer: Applicable authorization, resident rights and safety requirements. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+  },
+  {
+    "id": "rcfe-038",
+    "topic": "Dementia and cognitive support",
+    "reference": "22 CCR §87705; CDSS dementia care guidance",
+    "question": "What is a sound approach to dementia staff training?",
+    "correct": "Cover relevant care skills, communication and safety responsibilities",
+    "wrong": [
+      "Focus only on sales terminology",
+      "Replace training with generic reading",
+      "Exclude direct care staff"
+    ],
+    "explanation": "Best answer: Cover relevant care skills, communication and safety responsibilities. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+  },
+  {
+    "id": "rcfe-039",
+    "topic": "Dementia and cognitive support",
+    "reference": "22 CCR §87705; CDSS dementia care guidance",
+    "question": "A resident is unable to find their room. What is helpful?",
+    "correct": "Offer calm guidance and supportive environmental cues",
+    "wrong": [
+      "Criticize the resident's memory",
+      "Require independent navigation",
+      "Restrict all activities"
+    ],
+    "explanation": "Best answer: Offer calm guidance and supportive environmental cues. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+  },
+  {
+    "id": "rcfe-040",
+    "topic": "Dementia and cognitive support",
+    "reference": "22 CCR §87705; CDSS dementia care guidance",
+    "question": "Why document triggers and responses to distress?",
+    "correct": "Identify patterns and improve individualized support",
+    "wrong": [
+      "Assign blame to the resident",
+      "Replace medical evaluation",
+      "Create a disciplinary record for normal symptoms"
+    ],
+    "explanation": "Best answer: Identify patterns and improve individualized support. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+  },
+  {
+    "id": "rcfe-041",
+    "topic": "Medication assistance and health services",
+    "reference": "22 CCR §87465; §§87600 et seq.",
+    "question": "Who may change a prescribed medication regimen?",
+    "correct": "An authorized prescribing professional",
+    "wrong": [
+      "Any caregiver on duty",
+      "The facility's billing manager",
+      "A resident's visitor acting without authority"
+    ],
+    "explanation": "Best answer: An authorized prescribing professional. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+  },
+  {
+    "id": "rcfe-042",
+    "topic": "Medication assistance and health services",
+    "reference": "22 CCR §87465; §§87600 et seq.",
+    "question": "A medication instruction is unclear. What should staff do?",
+    "correct": "Seek clarification from an appropriate licensed professional",
+    "wrong": [
+      "Choose the most convenient dose",
+      "Use another resident's instructions",
+      "Omit documentation and guess"
+    ],
+    "explanation": "Best answer: Seek clarification from an appropriate licensed professional. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+  },
+  {
+    "id": "rcfe-043",
+    "topic": "Medication assistance and health services",
+    "reference": "22 CCR §87465; §§87600 et seq.",
+    "question": "How should assistance with self-administered medication be provided?",
+    "correct": "Within applicable rules and authorized instructions",
+    "wrong": [
+      "By independently prescribing a dose",
+      "By sharing medications between residents",
+      "By ignoring individual medication records"
+    ],
+    "explanation": "Best answer: Within applicable rules and authorized instructions. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+  },
+  {
+    "id": "rcfe-044",
+    "topic": "Medication assistance and health services",
+    "reference": "22 CCR §87465; §§87600 et seq.",
+    "question": "A suspected medication error is discovered. What is appropriate?",
+    "correct": "Address safety, seek clinical guidance and report as required",
+    "wrong": [
+      "Alter the record to conceal it",
+      "Automatically administer a replacement dose",
+      "Wait until the next scheduled inspection"
+    ],
+    "explanation": "Best answer: Address safety, seek clinical guidance and report as required. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+  },
+  {
+    "id": "rcfe-045",
+    "topic": "Medication assistance and health services",
+    "reference": "22 CCR §87465; §§87600 et seq.",
+    "question": "How should medication storage be managed?",
+    "correct": "Follow applicable security, labeling and storage requirements",
+    "wrong": [
+      "Store medications together without identification",
+      "Leave all medications accessible to visitors",
+      "Use unlabeled containers for convenience"
+    ],
+    "explanation": "Best answer: Follow applicable security, labeling and storage requirements. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+  },
+  {
+    "id": "rcfe-046",
+    "topic": "Medication assistance and health services",
+    "reference": "22 CCR §87465; §§87600 et seq.",
+    "question": "What should happen when a resident needs a health service beyond staff qualifications?",
+    "correct": "Arrange appropriately qualified and authorized care",
+    "wrong": [
+      "Assign the task to the most experienced unlicensed worker regardless of scope",
+      "Ask a visitor to perform it",
+      "Treat a training video as authorization"
+    ],
+    "explanation": "Best answer: Arrange appropriately qualified and authorized care. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+  },
+  {
+    "id": "rcfe-047",
+    "topic": "Medication assistance and health services",
+    "reference": "22 CCR §87465; §§87600 et seq.",
+    "question": "A resident develops signs of a medical emergency. What is the priority?",
+    "correct": "Activate appropriate emergency response",
+    "wrong": [
+      "Complete routine paperwork first",
+      "Wait for the next shift",
+      "Use another resident's prescribed medication"
+    ],
+    "explanation": "Best answer: Activate appropriate emergency response. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+  },
+  {
+    "id": "rcfe-048",
+    "topic": "Medication assistance and health services",
+    "reference": "22 CCR §87465; §§87600 et seq.",
+    "question": "What should staff do after noticing a significant health change?",
+    "correct": "Follow applicable notification, assessment and documentation procedures",
+    "wrong": [
+      "Treat it as a private staff concern",
+      "Change the service plan without evaluation",
+      "Wait for a complaint"
+    ],
+    "explanation": "Best answer: Follow applicable notification, assessment and documentation procedures. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+  },
+  {
+    "id": "rcfe-049",
+    "topic": "Medication assistance and health services",
+    "reference": "22 CCR §87465; §§87600 et seq.",
+    "question": "Why are medication records important?",
+    "correct": "Support safe assistance and accountability",
+    "wrong": [
+      "Replace all professional instructions",
+      "Allow staff to change prescriptions",
+      "Provide information for public advertising"
+    ],
+    "explanation": "Best answer: Support safe assistance and accountability. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+  },
+  {
+    "id": "rcfe-050",
+    "topic": "Medication assistance and health services",
+    "reference": "22 CCR §87465; §§87600 et seq.",
+    "question": "What is essential when coordinating outside healthcare?",
+    "correct": "Share necessary information with authorized providers and preserve continuity",
+    "wrong": [
+      "Publish resident diagnoses",
+      "Delegate every decision to the transport company",
+      "Assume appointments need no documentation"
+    ],
+    "explanation": "Best answer: Share necessary information with authorized providers and preserve continuity. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+  },
+  {
+    "id": "rcfe-051",
+    "topic": "Hospice and restricted health conditions",
+    "reference": "22 CCR §§87600–87633; §87632",
+    "question": "Before accepting or retaining a hospice resident, what should management check?",
+    "correct": "Applicable hospice waiver, eligibility and care requirements",
+    "wrong": [
+      "Only the hospice company's marketing materials",
+      "Only the resident's room rate",
+      "Assume hospice overrides every licensing restriction"
+    ],
+    "explanation": "Best answer: Applicable hospice waiver, eligibility and care requirements. Review 22 CCR §§87600–87633; §87632 for applicable requirements."
+  },
+  {
+    "id": "rcfe-052",
+    "topic": "Hospice and restricted health conditions",
+    "reference": "22 CCR §§87600–87633; §87632",
+    "question": "What is the role of hospice professionals?",
+    "correct": "Provide authorized hospice services under the applicable plan",
+    "wrong": [
+      "Replace all facility responsibilities",
+      "Automatically become facility administrators",
+      "Authorize unrelated residents' medication changes"
+    ],
+    "explanation": "Best answer: Provide authorized hospice services under the applicable plan. Review 22 CCR §§87600–87633; §87632 for applicable requirements."
+  },
+  {
+    "id": "rcfe-053",
+    "topic": "Hospice and restricted health conditions",
+    "reference": "22 CCR §§87600–87633; §87632",
+    "question": "What should staff do if a hospice care instruction is ambiguous?",
+    "correct": "Clarify with the authorized hospice or healthcare team",
+    "wrong": [
+      "Invent a replacement instruction",
+      "Use another resident's plan",
+      "Ignore the instruction"
+    ],
+    "explanation": "Best answer: Clarify with the authorized hospice or healthcare team. Review 22 CCR §§87600–87633; §87632 for applicable requirements."
+  },
+  {
+    "id": "rcfe-054",
+    "topic": "Hospice and restricted health conditions",
+    "reference": "22 CCR §§87600–87633; §87632",
+    "question": "Why coordinate facility and hospice care plans?",
+    "correct": "Clarify responsibilities and support continuity",
+    "wrong": [
+      "Eliminate the need for documentation",
+      "Transfer every legal duty to family",
+      "Replace all required staff training"
+    ],
+    "explanation": "Best answer: Clarify responsibilities and support continuity. Review 22 CCR §§87600–87633; §87632 for applicable requirements."
+  },
+  {
+    "id": "rcfe-055",
+    "topic": "Hospice and restricted health conditions",
+    "reference": "22 CCR §§87600–87633; §87632",
+    "question": "When a resident develops a restricted health condition, what should management review?",
+    "correct": "Applicable retention rules, exceptions and qualified care arrangements",
+    "wrong": [
+      "Only the resident's age",
+      "Whether staff prefer the task",
+      "Whether other residents approve"
+    ],
+    "explanation": "Best answer: Applicable retention rules, exceptions and qualified care arrangements. Review 22 CCR §§87600–87633; §87632 for applicable requirements."
+  },
+  {
+    "id": "rcfe-056",
+    "topic": "Hospice and restricted health conditions",
+    "reference": "22 CCR §§87600–87633; §87632",
+    "question": "What is the appropriate response to a prohibited care condition?",
+    "correct": "Follow applicable licensing rules and arrange a safe lawful alternative",
+    "wrong": [
+      "Accept the condition under any circumstances",
+      "Ask family to waive the rules",
+      "Conceal the condition"
+    ],
+    "explanation": "Best answer: Follow applicable licensing rules and arrange a safe lawful alternative. Review 22 CCR §§87600–87633; §87632 for applicable requirements."
+  },
+  {
+    "id": "rcfe-057",
+    "topic": "Hospice and restricted health conditions",
+    "reference": "22 CCR §§87600–87633; §87632",
+    "question": "What should guide end-of-life care decisions?",
+    "correct": "Authorized care instructions, resident rights and applicable law",
+    "wrong": [
+      "Staff assumptions about wishes",
+      "A general policy overriding all individual choices",
+      "The preferences of unrelated visitors"
+    ],
+    "explanation": "Best answer: Authorized care instructions, resident rights and applicable law. Review 22 CCR §§87600–87633; §87632 for applicable requirements."
+  },
+  {
+    "id": "rcfe-058",
+    "topic": "Hospice and restricted health conditions",
+    "reference": "22 CCR §§87600–87633; §87632",
+    "question": "How should a facility handle a resident's advance care documents?",
+    "correct": "Maintain appropriate access and follow applicable authorized instructions",
+    "wrong": [
+      "Rewrite them without consent",
+      "Assume every resident has identical wishes",
+      "Publish them for all visitors"
+    ],
+    "explanation": "Best answer: Maintain appropriate access and follow applicable authorized instructions. Review 22 CCR §§87600–87633; §87632 for applicable requirements."
+  },
+  {
+    "id": "rcfe-059",
+    "topic": "Hospice and restricted health conditions",
+    "reference": "22 CCR §§87600–87633; §87632",
+    "question": "Why assess staff competency in restricted care tasks?",
+    "correct": "Ensure tasks are performed only within permitted and qualified scope",
+    "wrong": [
+      "Allow staff to substitute for all licensed clinicians",
+      "Avoid outside providers entirely",
+      "Replace all licensing requirements"
+    ],
+    "explanation": "Best answer: Ensure tasks are performed only within permitted and qualified scope. Review 22 CCR §§87600–87633; §87632 for applicable requirements."
+  },
+  {
+    "id": "rcfe-060",
+    "topic": "Hospice and restricted health conditions",
+    "reference": "22 CCR §§87600–87633; §87632",
+    "question": "What should staff do when a care arrangement no longer meets assessed needs?",
+    "correct": "Reassess promptly with appropriate professionals and licensing requirements",
+    "wrong": [
+      "Keep the arrangement unchanged",
+      "Wait for payment renewal",
+      "Remove relevant records"
+    ],
+    "explanation": "Best answer: Reassess promptly with appropriate professionals and licensing requirements. Review 22 CCR §§87600–87633; §87632 for applicable requirements."
+  },
+  {
+    "id": "rcfe-061",
+    "topic": "Personnel, training and supervision",
+    "reference": "22 CCR §§87411–87413",
+    "question": "What should staffing levels reflect?",
+    "correct": "Applicable requirements and resident care needs",
+    "wrong": [
+      "A fixed ratio chosen solely for profit",
+      "The number of visitors",
+      "The size of the office"
+    ],
+    "explanation": "Best answer: Applicable requirements and resident care needs. Review 22 CCR §§87411–87413 for applicable requirements."
+  },
+  {
+    "id": "rcfe-062",
+    "topic": "Personnel, training and supervision",
+    "reference": "22 CCR §§87411–87413",
+    "question": "Before assigning a person duties subject to background clearance, what must be checked?",
+    "correct": "Applicable clearance or exemption status",
+    "wrong": [
+      "Only an employment reference",
+      "Only a driver's license",
+      "Only a training attendance sheet"
+    ],
+    "explanation": "Best answer: Applicable clearance or exemption status. Review 22 CCR §§87411–87413 for applicable requirements."
+  },
+  {
+    "id": "rcfe-063",
+    "topic": "Personnel, training and supervision",
+    "reference": "22 CCR §§87411–87413",
+    "question": "A caregiver lacks required training for an assigned task. What is appropriate?",
+    "correct": "Arrange qualified coverage and required training",
+    "wrong": [
+      "Assign the task unsupervised",
+      "Substitute seniority for training",
+      "Ask a resident to supervise"
+    ],
+    "explanation": "Best answer: Arrange qualified coverage and required training. Review 22 CCR §§87411–87413 for applicable requirements."
+  },
+  {
+    "id": "rcfe-064",
+    "topic": "Personnel, training and supervision",
+    "reference": "22 CCR §§87411–87413",
+    "question": "Why maintain personnel records?",
+    "correct": "Document applicable qualifications, training and employment information",
+    "wrong": [
+      "Record unrelated family details",
+      "Replace resident care records",
+      "Avoid competency evaluation"
+    ],
+    "explanation": "Best answer: Document applicable qualifications, training and employment information. Review 22 CCR §§87411–87413 for applicable requirements."
+  },
+  {
+    "id": "rcfe-065",
+    "topic": "Personnel, training and supervision",
+    "reference": "22 CCR §§87411–87413",
+    "question": "What should a shift handover communicate?",
+    "correct": "Relevant changes, care needs and safety concerns",
+    "wrong": [
+      "Only staff preferences",
+      "Only completed marketing tasks",
+      "Information unrelated to care"
+    ],
+    "explanation": "Best answer: Relevant changes, care needs and safety concerns. Review 22 CCR §§87411–87413 for applicable requirements."
+  },
+  {
+    "id": "rcfe-066",
+    "topic": "Personnel, training and supervision",
+    "reference": "22 CCR §§87411–87413",
+    "question": "A staff member calls out unexpectedly. What should management do?",
+    "correct": "Arrange qualified coverage consistent with resident needs",
+    "wrong": [
+      "Ignore the vacancy if it is nighttime",
+      "Ask an untrained visitor to cover",
+      "Cancel essential services"
+    ],
+    "explanation": "Best answer: Arrange qualified coverage consistent with resident needs. Review 22 CCR §§87411–87413 for applicable requirements."
+  },
+  {
+    "id": "rcfe-067",
+    "topic": "Personnel, training and supervision",
+    "reference": "22 CCR §§87411–87413",
+    "question": "How should night supervision be planned?",
+    "correct": "According to applicable requirements and resident needs",
+    "wrong": [
+      "Exactly like daytime regardless of needs",
+      "Only according to utility costs",
+      "Only according to visitor schedules"
+    ],
+    "explanation": "Best answer: According to applicable requirements and resident needs. Review 22 CCR §§87411–87413 for applicable requirements."
+  },
+  {
+    "id": "rcfe-068",
+    "topic": "Personnel, training and supervision",
+    "reference": "22 CCR §§87411–87413",
+    "question": "What is a useful response to repeated staff competency problems?",
+    "correct": "Assess, train, supervise and document corrective action",
+    "wrong": [
+      "Conceal concerns",
+      "Increase responsibilities without assessment",
+      "Remove training records"
+    ],
+    "explanation": "Best answer: Assess, train, supervise and document corrective action. Review 22 CCR §§87411–87413 for applicable requirements."
+  },
+  {
+    "id": "rcfe-069",
+    "topic": "Personnel, training and supervision",
+    "reference": "22 CCR §§87411–87413",
+    "question": "What should an emergency training program address?",
+    "correct": "Staff roles and appropriate emergency response",
+    "wrong": [
+      "Only the facility's history",
+      "Only employee benefits",
+      "Only marketing procedures"
+    ],
+    "explanation": "Best answer: Staff roles and appropriate emergency response. Review 22 CCR §§87411–87413 for applicable requirements."
+  },
+  {
+    "id": "rcfe-070",
+    "topic": "Personnel, training and supervision",
+    "reference": "22 CCR §§87411–87413",
+    "question": "Why review training requirements periodically?",
+    "correct": "Ensure current role-specific compliance and competence",
+    "wrong": [
+      "Avoid keeping records",
+      "Replace qualification checks",
+      "Allow all workers to perform every task"
+    ],
+    "explanation": "Best answer: Ensure current role-specific compliance and competence. Review 22 CCR §§87411–87413 for applicable requirements."
+  },
+  {
+    "id": "rcfe-071",
+    "topic": "Food service and daily living",
+    "reference": "22 CCR §§87555, 87464",
+    "question": "What should meal planning address?",
+    "correct": "Nutrition, applicable dietary requirements and resident needs",
+    "wrong": [
+      "Only staff tastes",
+      "Only food price",
+      "Only menu appearance"
+    ],
+    "explanation": "Best answer: Nutrition, applicable dietary requirements and resident needs. Review 22 CCR §§87555, 87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-072",
+    "topic": "Food service and daily living",
+    "reference": "22 CCR §§87555, 87464",
+    "question": "A resident has a documented food allergy. What should staff do?",
+    "correct": "Follow precautions and avoid exposure",
+    "wrong": [
+      "Offer a small amount to test tolerance",
+      "Replace the precautions with a verbal reminder only",
+      "Treat the allergy as a preference"
+    ],
+    "explanation": "Best answer: Follow precautions and avoid exposure. Review 22 CCR §§87555, 87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-073",
+    "topic": "Food service and daily living",
+    "reference": "22 CCR §§87555, 87464",
+    "question": "How should spoiled food be handled?",
+    "correct": "Remove from service and dispose safely",
+    "wrong": [
+      "Mix it into a fresh meal",
+      "Relabel it",
+      "Serve it if a resident requests it"
+    ],
+    "explanation": "Best answer: Remove from service and dispose safely. Review 22 CCR §§87555, 87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-074",
+    "topic": "Food service and daily living",
+    "reference": "22 CCR §§87555, 87464",
+    "question": "Before handling ready-to-eat food, what is appropriate?",
+    "correct": "Follow hand hygiene and food safety procedures",
+    "wrong": [
+      "Use the same gloves after cleaning chemicals",
+      "Rinse visibly soiled utensils without cleaning",
+      "Skip hygiene when short staffed"
+    ],
+    "explanation": "Best answer: Follow hand hygiene and food safety procedures. Review 22 CCR §§87555, 87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-075",
+    "topic": "Food service and daily living",
+    "reference": "22 CCR §§87555, 87464",
+    "question": "How should residents' access to drinking water be managed?",
+    "correct": "Ensure appropriate safe access consistent with individual needs",
+    "wrong": [
+      "Provide water only at staff breaks",
+      "Use water as a reward",
+      "Limit access for convenience"
+    ],
+    "explanation": "Best answer: Ensure appropriate safe access consistent with individual needs. Review 22 CCR §§87555, 87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-076",
+    "topic": "Food service and daily living",
+    "reference": "22 CCR §§87555, 87464",
+    "question": "A resident has an authorized therapeutic diet. What should staff do?",
+    "correct": "Follow applicable instructions and coordinate changes appropriately",
+    "wrong": [
+      "Change the diet without authorization",
+      "Provide a uniform diet regardless of instructions",
+      "Discard the diet record"
+    ],
+    "explanation": "Best answer: Follow applicable instructions and coordinate changes appropriately. Review 22 CCR §§87555, 87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-077",
+    "topic": "Food service and daily living",
+    "reference": "22 CCR §§87555, 87464",
+    "question": "A resident reports repeated meal problems. What should management do?",
+    "correct": "Investigate and address the concern respectfully",
+    "wrong": [
+      "Ignore the complaint if meals are inexpensive",
+      "Remove dining privileges",
+      "Ask the resident not to report again"
+    ],
+    "explanation": "Best answer: Investigate and address the concern respectfully. Review 22 CCR §§87555, 87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-078",
+    "topic": "Food service and daily living",
+    "reference": "22 CCR §§87555, 87464",
+    "question": "What is a purpose of activity programming?",
+    "correct": "Support meaningful participation and individual interests",
+    "wrong": [
+      "Require participation regardless of preference",
+      "Replace personal care",
+      "Prevent residents from choosing activities"
+    ],
+    "explanation": "Best answer: Support meaningful participation and individual interests. Review 22 CCR §§87555, 87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-079",
+    "topic": "Food service and daily living",
+    "reference": "22 CCR §§87555, 87464",
+    "question": "What is best when a resident can complete part of a grooming task?",
+    "correct": "Support independence while providing needed assistance",
+    "wrong": [
+      "Perform all steps automatically",
+      "Refuse all assistance",
+      "Treat slow performance as misconduct"
+    ],
+    "explanation": "Best answer: Support independence while providing needed assistance. Review 22 CCR §§87555, 87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-080",
+    "topic": "Food service and daily living",
+    "reference": "22 CCR §§87555, 87464",
+    "question": "What should housekeeping and laundry arrangements support?",
+    "correct": "Safe sanitary living conditions and resident needs",
+    "wrong": [
+      "Only the appearance of public rooms",
+      "Staff convenience regardless of hygiene",
+      "A fixed schedule without urgent exceptions"
+    ],
+    "explanation": "Best answer: Safe sanitary living conditions and resident needs. Review 22 CCR §§87555, 87464 for applicable requirements."
+  },
+  {
+    "id": "rcfe-081",
+    "topic": "Emergency preparedness and physical environment",
+    "reference": "22 CCR §§87212, 87303, 87307",
+    "question": "What should an emergency plan account for?",
+    "correct": "Resident needs, staff responsibilities and feasible evacuation",
+    "wrong": [
+      "Only building insurance",
+      "Only daytime visitors",
+      "Only office equipment"
+    ],
+    "explanation": "Best answer: Resident needs, staff responsibilities and feasible evacuation. Review 22 CCR §§87212, 87303, 87307 for applicable requirements."
+  },
+  {
+    "id": "rcfe-082",
+    "topic": "Emergency preparedness and physical environment",
+    "reference": "22 CCR §§87212, 87303, 87307",
+    "question": "An exit route is obstructed. What is appropriate?",
+    "correct": "Correct the obstruction and maintain safe egress",
+    "wrong": [
+      "Move more equipment into the route",
+      "Wait for the next inspection",
+      "Use the exit as permanent storage"
+    ],
+    "explanation": "Best answer: Correct the obstruction and maintain safe egress. Review 22 CCR §§87212, 87303, 87307 for applicable requirements."
+  },
+  {
+    "id": "rcfe-083",
+    "topic": "Emergency preparedness and physical environment",
+    "reference": "22 CCR §§87212, 87303, 87307",
+    "question": "Why conduct emergency drills?",
+    "correct": "Practice responses and identify improvement needs",
+    "wrong": [
+      "Guarantee no emergency can occur",
+      "Replace all emergency equipment",
+      "Eliminate emergency planning"
+    ],
+    "explanation": "Best answer: Practice responses and identify improvement needs. Review 22 CCR §§87212, 87303, 87307 for applicable requirements."
+  },
+  {
+    "id": "rcfe-084",
+    "topic": "Emergency preparedness and physical environment",
+    "reference": "22 CCR §§87212, 87303, 87307",
+    "question": "A fire alarm is defective. What should management do?",
+    "correct": "Address the defect promptly under applicable fire safety requirements",
+    "wrong": [
+      "Disable all alarms",
+      "Wait for a real emergency",
+      "Ignore it if the building is occupied"
+    ],
+    "explanation": "Best answer: Address the defect promptly under applicable fire safety requirements. Review 22 CCR §§87212, 87303, 87307 for applicable requirements."
+  },
+  {
+    "id": "rcfe-085",
+    "topic": "Emergency preparedness and physical environment",
+    "reference": "22 CCR §§87212, 87303, 87307",
+    "question": "How should hazardous cleaning products be stored?",
+    "correct": "Safely and consistently with applicable requirements",
+    "wrong": [
+      "In unmarked beverage bottles",
+      "Beside ready-to-eat food",
+      "Accessible without appropriate safeguards"
+    ],
+    "explanation": "Best answer: Safely and consistently with applicable requirements. Review 22 CCR §§87212, 87303, 87307 for applicable requirements."
+  },
+  {
+    "id": "rcfe-086",
+    "topic": "Emergency preparedness and physical environment",
+    "reference": "22 CCR §§87212, 87303, 87307",
+    "question": "A resident unexpectedly goes missing. What should staff do?",
+    "correct": "Initiate applicable safety, notification and reporting procedures",
+    "wrong": [
+      "Wait until the next day's attendance check",
+      "Remove the resident from the register",
+      "Assume the resident is visiting family"
+    ],
+    "explanation": "Best answer: Initiate applicable safety, notification and reporting procedures. Review 22 CCR §§87212, 87303, 87307 for applicable requirements."
+  },
+  {
+    "id": "rcfe-087",
+    "topic": "Emergency preparedness and physical environment",
+    "reference": "22 CCR §§87212, 87303, 87307",
+    "question": "What should a power outage plan consider?",
+    "correct": "Essential equipment, resident needs and continuity of services",
+    "wrong": [
+      "Only entertainment devices",
+      "Only the electric bill",
+      "Only office work"
+    ],
+    "explanation": "Best answer: Essential equipment, resident needs and continuity of services. Review 22 CCR §§87212, 87303, 87307 for applicable requirements."
+  },
+  {
+    "id": "rcfe-088",
+    "topic": "Emergency preparedness and physical environment",
+    "reference": "22 CCR §§87212, 87303, 87307",
+    "question": "A bathroom has a slip hazard. What is appropriate?",
+    "correct": "Correct the hazard and assess additional safety needs",
+    "wrong": [
+      "Leave it until the next inspection",
+      "Cover it with a loose rug",
+      "Require residents to avoid reporting it"
+    ],
+    "explanation": "Best answer: Correct the hazard and assess additional safety needs. Review 22 CCR §§87212, 87303, 87307 for applicable requirements."
+  },
+  {
+    "id": "rcfe-089",
+    "topic": "Emergency preparedness and physical environment",
+    "reference": "22 CCR §§87212, 87303, 87307",
+    "question": "How should emergency contact information be maintained?",
+    "correct": "Current and accessible to authorized personnel",
+    "wrong": [
+      "Stored only in an inaccessible account",
+      "Published with resident personal details",
+      "Updated only after an emergency"
+    ],
+    "explanation": "Best answer: Current and accessible to authorized personnel. Review 22 CCR §§87212, 87303, 87307 for applicable requirements."
+  },
+  {
+    "id": "rcfe-090",
+    "topic": "Emergency preparedness and physical environment",
+    "reference": "22 CCR §§87212, 87303, 87307",
+    "question": "What should management do after an emergency drill exposes a gap?",
+    "correct": "Document and correct the gap, then reassess",
+    "wrong": [
+      "Delete the observation",
+      "Assume the drill passed because it ended",
+      "Avoid further drills"
+    ],
+    "explanation": "Best answer: Document and correct the gap, then reassess. Review 22 CCR §§87212, 87303, 87307 for applicable requirements."
+  },
+  {
+    "id": "rcfe-091",
+    "topic": "Reporting, records and financial accountability",
+    "reference": "22 CCR §§87211, 87217, 87506",
+    "question": "What should an incident record contain?",
+    "correct": "Objective relevant facts and actions",
+    "wrong": [
+      "Unverified rumors as facts",
+      "Personal opinions unrelated to the event",
+      "Invented witness accounts"
+    ],
+    "explanation": "Best answer: Objective relevant facts and actions. Review 22 CCR §§87211, 87217, 87506 for applicable requirements."
+  },
+  {
+    "id": "rcfe-092",
+    "topic": "Reporting, records and financial accountability",
+    "reference": "22 CCR §§87211, 87217, 87506",
+    "question": "What should staff do if abuse is suspected?",
+    "correct": "Protect the resident and follow applicable mandated reporting requirements",
+    "wrong": [
+      "Wait until absolute proof is obtained before reporting",
+      "Suppress the concern to protect reputation",
+      "Require the suspected abuser to approve reporting"
+    ],
+    "explanation": "Best answer: Protect the resident and follow applicable mandated reporting requirements. Review 22 CCR §§87211, 87217, 87506 for applicable requirements."
+  },
+  {
+    "id": "rcfe-093",
+    "topic": "Reporting, records and financial accountability",
+    "reference": "22 CCR §§87211, 87217, 87506",
+    "question": "When a reportable incident occurs, where should deadlines be checked?",
+    "correct": "Current applicable reporting law and licensing rules",
+    "wrong": [
+      "A previous facility's informal practice",
+      "A marketing handbook",
+      "An unrelated training manual"
+    ],
+    "explanation": "Best answer: Current applicable reporting law and licensing rules. Review 22 CCR §§87211, 87217, 87506 for applicable requirements."
+  },
+  {
+    "id": "rcfe-094",
+    "topic": "Reporting, records and financial accountability",
+    "reference": "22 CCR §§87211, 87217, 87506",
+    "question": "How should a documentation error be corrected?",
+    "correct": "Transparently preserve record integrity",
+    "wrong": [
+      "Erase the original secretly",
+      "Backdate a false entry",
+      "Destroy the entire file"
+    ],
+    "explanation": "Best answer: Transparently preserve record integrity. Review 22 CCR §§87211, 87217, 87506 for applicable requirements."
+  },
+  {
+    "id": "rcfe-095",
+    "topic": "Reporting, records and financial accountability",
+    "reference": "22 CCR §§87211, 87217, 87506",
+    "question": "When an unauthorized visitor requests a resident file, what is appropriate?",
+    "correct": "Verify authority and protect confidentiality",
+    "wrong": [
+      "Provide the file as a courtesy",
+      "Post the file publicly",
+      "Ask another resident to authorize release"
+    ],
+    "explanation": "Best answer: Verify authority and protect confidentiality. Review 22 CCR §§87211, 87217, 87506 for applicable requirements."
+  },
+  {
+    "id": "rcfe-096",
+    "topic": "Reporting, records and financial accountability",
+    "reference": "22 CCR §§87211, 87217, 87506",
+    "question": "How should resident money entrusted to the facility be managed?",
+    "correct": "With applicable safeguards and accounting records",
+    "wrong": [
+      "Mixed with staff personal funds",
+      "Spent without authorization",
+      "Tracked only from memory"
+    ],
+    "explanation": "Best answer: With applicable safeguards and accounting records. Review 22 CCR §§87211, 87217, 87506 for applicable requirements."
+  },
+  {
+    "id": "rcfe-097",
+    "topic": "Reporting, records and financial accountability",
+    "reference": "22 CCR §§87211, 87217, 87506",
+    "question": "Why maintain accurate records of resident-related charges?",
+    "correct": "Support accountability and applicable financial obligations",
+    "wrong": [
+      "Avoid providing any receipts",
+      "Permit unrecorded withdrawals",
+      "Replace admission agreements"
+    ],
+    "explanation": "Best answer: Support accountability and applicable financial obligations. Review 22 CCR §§87211, 87217, 87506 for applicable requirements."
+  },
+  {
+    "id": "rcfe-098",
+    "topic": "Reporting, records and financial accountability",
+    "reference": "22 CCR §§87211, 87217, 87506",
+    "question": "What should an administrator do when discovering repeated near misses?",
+    "correct": "Review patterns and implement safety improvements",
+    "wrong": [
+      "Ignore incidents without injury",
+      "Remove reports from the record",
+      "Punish staff for reporting"
+    ],
+    "explanation": "Best answer: Review patterns and implement safety improvements. Review 22 CCR §§87211, 87217, 87506 for applicable requirements."
+  },
+  {
+    "id": "rcfe-099",
+    "topic": "Reporting, records and financial accountability",
+    "reference": "22 CCR §§87211, 87217, 87506",
+    "question": "How should electronic resident records be protected?",
+    "correct": "Restrict access, maintain integrity and ensure authorized availability",
+    "wrong": [
+      "Share one public password",
+      "Publish files for convenience",
+      "Disable all recovery options"
+    ],
+    "explanation": "Best answer: Restrict access, maintain integrity and ensure authorized availability. Review 22 CCR §§87211, 87217, 87506 for applicable requirements."
+  },
+  {
+    "id": "rcfe-100",
+    "topic": "Reporting, records and financial accountability",
+    "reference": "22 CCR §§87211, 87217, 87506",
+    "question": "What should happen if a practice question conflicts with current law?",
+    "correct": "Follow official current law and flag the question for correction",
+    "wrong": [
+      "Treat the quiz as legal authority",
+      "Ignore regulatory updates",
+      "Memorize the old answer regardless"
+    ],
+    "explanation": "Best answer: Follow official current law and flag the question for correction. Review 22 CCR §§87211, 87217, 87506 for applicable requirements."
+  }
+]
