@@ -1,13 +1,13 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WordSprint } from '../../../components/WordSprint';
 import Match3 from '../../../lib/games/match3/Match3';
+import { pageMetadata } from '../../../lib/page-metadata';
 import styles from '../arcade.module.css';
 
-export const metadata: Metadata = {
-  title: 'Code Matrix | Nicholai.Online',
+export const metadata = pageMetadata('/arcade/code-matrix', {
+  title: 'Code Matrix | Nicholai.online',
   description: 'Play the Code Matrix match-3 puzzle or typing rounds from a 15-second warm-up to Signal Drill.',
-};
+});
 
 export default function CodeMatrixPage() {
   return (

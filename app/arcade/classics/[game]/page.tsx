@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { pageMetadata } from '../../../../lib/page-metadata';
 
 const games = {
   multiverse: {
@@ -30,8 +31,12 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(props: GamePageProps): Promise<Metadata> {
+  const { game } = await props.params;
   const { title } = await getGame(props);
-  return { title: `${title} | Nicholai.Online` };
+  return pageMetadata(`/arcade/classics/${game}`, {
+    title: `${title} | Nicholai.online`,
+    description: `Play ${title} from the Nicholai.online arcade.`,
+  });
 }
 
 function publicFileHref(file: string) {

@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { pageMetadata } from '../../../../lib/page-metadata';
 
 const starData = {
   awareness: { id: 'STAR 1', title: 'AWARENESS', zone: 'THE AWAKENING DISTRICT', desc: 'The city is changing. Reality no longer obeys its own rules.', story: 'Electra discovers reality isn\'t behaving correctly. People vanish. Memories rewrite themselves. The Overseer begins returning.', mission: 'MISSING SIGNAL', objectives: ['Track anomaly', 'Scan corrupted citizen', 'Recover lost memory fragment'], reward: 'CONSCIENCE SCANNER (Unlocks STAR 2)', color: 'var(--nexus-blue)' },
@@ -20,12 +21,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ star: string }> }): Promise<Metadata> {
   const { star } = await params;
   const data = starData[star as keyof typeof starData];
-  if (!data) return { title: 'Star Matrix | Nicholai.online' };
-  return {
-    title: `${data.id}: ${data.title} | Nexus OS`,
+  if (!data) {
+    return pageMetadata('/nexus-os/star-matrix', {
+      title: 'Star Matrix | Nicholai.online',
+      description: 'Seven story stars in Nexus OS.',
+    });
+  }
+  return pageMetadata(`/nexus-os/star-matrix/${star}`, {
+    title: `${data.id}: ${data.title} | Nicholai.online`,
     description: data.desc,
-    alternates: { canonical: `/nexus-os/star-matrix/${star}` },
-  };
+  });
 }
 
 export default async function StarPage({ params }: { params: Promise<{ star: string }> }) {

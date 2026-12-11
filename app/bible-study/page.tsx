@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "../../lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Bible Study | Voice of Jesus Ministry",
-  description: "Explore Scripture through Bible studies, thoughtful reflection, and prayer with Voice of Jesus Ministry.",
-};
+export const metadata = pageMetadata("/bible-study", {
+  title: "Bible Study | Nicholai.online",
+  description: "Scripture studies with readings, reflection, and prayer on Nicholai.online.",
+});
 
 export default function BibleStudy() {
   return (

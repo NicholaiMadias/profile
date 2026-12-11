@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { QuickClick } from '../../../components/QuickClick';
+import { pageMetadata } from '../../../lib/page-metadata';
 import styles from '../arcade.module.css';
 
 const relayPatrolUrl = 'https://www.amazinggracehl.org/arcade/relay-patrol/';
 
-export const metadata: Metadata = {
-  title: 'Relay Protocol | Nicholai.Online',
+export const metadata = pageMetadata('/arcade/relay-protocol', {
+  title: 'Relay Protocol | Nicholai.online',
   description: 'Defend the relay in Relay Patrol or warm up with Quick Click.',
-};
+});
 
 export default function RelayProtocolPage() {
   return (

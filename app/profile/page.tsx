@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { caseStudies } from "../../lib/case-studies";
+import { certifications } from "../../lib/certifications";
 import styles from "./profile.module.css";
 
 const headline = "Registered Agent and System Administrator (Senior Platform Engineer)";
@@ -33,13 +35,13 @@ export const metadata: Metadata = {
 
 const githubProfile = "https://github.com/NicholaiMadias";
 
-const personJsonLd = {
-  "@context": "https://schema.org",
+const person = {
   "@type": "Person",
+  "@id": "https://nicholai.online/#person",
   name: "Nicholai Maro Madias",
   jobTitle: headline,
   url: "https://nicholai.online/",
-  email: "mailto:nicholaimadias@gmail.com",
+  email: "nicholaimadias@gmail.com",
   telephone: "+1-727-621-3516",
   address: {
     "@type": "PostalAddress",
@@ -54,28 +56,21 @@ const personJsonLd = {
   ],
 };
 
-const selectedWork = [
-  {
-    href: "/tools/enterprise-endpoint",
-    title: "Enterprise Endpoint Automation Toolkit",
-    summary: "Read-only Intune and Workspace ONE inventory examples in PowerShell and Python.",
-  },
-  {
-    href: "/blog/windows-11-intune-cis-powershell-hardening",
-    title: "Windows 11 hardening with Intune",
-    summary: "Audit-first baselines, drift checks, and rollback guidance.",
-  },
-  {
-    href: "/blog/phi-redaction-proxy",
-    title: "Python PHI redaction prototype",
-    summary: "A Python prototype that detects and redacts patient identifiers before an LLM API call.",
-  },
-  {
-    href: "/xl2gws/",
-    title: "Excel to Google Workspace",
-    summary: "Inspect workbook formulas and explore VBA migration in a browser-based prototype.",
-  },
-];
+const profileJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://nicholai.online/#profile",
+  url: "https://nicholai.online/",
+  name: title,
+  description,
+  mainEntity: person,
+};
+
+const selectedWork = caseStudies.map((study) => ({
+  href: `/work/${study.slug}`,
+  title: study.title,
+  summary: study.summary,
+}));
 
 const experience = [
   {
@@ -142,7 +137,7 @@ const principles = [
 export function ProfilePage() {
   return (
     <div className={styles.portfolio}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }} />
       <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="profile-heading">
         <div>
           <p className={styles.eyebrow}>Nicholai Maro Madias</p>
@@ -150,13 +145,15 @@ export function ProfilePage() {
           <p className={styles.intro}>I support enterprise endpoints and identity with Intune, Workspace ONE, and Entra ID. I also configure Google Workspace migrations and automate provisioning, diagnostics, and reporting with PowerShell and Python.</p>
           <div className={styles.actions}>
             <a className={styles.secondary} href="#experience">View experience</a>
-            <a className={styles.primary} href="/Nicholai-Madias-Resume.pdf" download>Download résumé</a>
+            <a className={styles.primary} href="/resume">View résumé</a>
+            <a className={styles.secondary} href="/Nicholai-Madias-Resume.pdf" download>Download résumé</a>
             <a className={styles.secondary} href="mailto:nicholaimadias@gmail.com">Email Nicholai</a>
           </div>
           <p className={styles.availability}><span aria-hidden="true" /><span>Palm Harbor, Florida · Open to opportunities</span></p>
           <nav className={styles.sectionNav} aria-label="Profile sections">
             <a href="#expertise">Expertise</a>
             <a href="#approach">Approach</a>
+            <a href="#certifications">Certifications</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
@@ -171,6 +168,7 @@ export function ProfilePage() {
             ))}
           </ul>
           <div className={styles.workLinks}>
+            <a href="/work">All case studies</a>
             <a href={githubProfile}>View GitHub profile</a>
             <a href="/blog">Browse engineering articles</a>
           </div>
@@ -215,6 +213,25 @@ export function ProfilePage() {
           <h3>A.S. Computer Information Sciences and Support Services</h3>
           <p>Everest University · 2008</p>
         </div>
+      </section>
+
+      <section className={`${styles.wrap} ${styles.credentialBlock}`} id="certifications" aria-labelledby="certifications-heading">
+        <h2 id="certifications-heading">Certifications</h2>
+        {certifications.length > 0 ? (
+          <ul className={styles.credentialList}>
+            {certifications.map((item) => (
+              <li key={item.name}>
+                <h3>{item.name}</h3>
+                <p>{[item.issuer, item.year].filter(Boolean).join(" · ")}</p>
+                {item.note ? <p>{item.note}</p> : null}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>
+            The public profile and résumé in this repository list degrees under Education. They do not list a vendor certification. Practice in the <a href="/academy">Certification Academy</a> is unofficial and is not a credential.
+          </p>
+        )}
       </section>
 
       <section className={styles.contact} id="contact" aria-labelledby="contact-heading">

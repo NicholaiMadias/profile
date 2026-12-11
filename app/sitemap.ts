@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { articles } from '../lib/blog-index.js';
+import { caseStudies } from '../lib/case-studies.ts';
 
 // Required for Next.js static HTML export.
 export const dynamic = 'force-static';
@@ -21,10 +22,16 @@ const publicRoutes = [
   '/tools',
   '/tools/field-kit',
   '/tools/enterprise-endpoint',
+  '/tools/enterprise-endpoint/command-center',
+  '/tools/career-agent',
+  '/toolbox',
   '/blog',
+  '/journal',
   ...articles.map(article => `/blog/${article.slug}`),
   '/academy',
   '/academy/md-102',
+  '/academy/arf',
+  '/academy/rcfe',
   '/agent',
   '/agent/app',
   '/agent-lab',
@@ -42,6 +49,12 @@ const publicRoutes = [
   '/bible-study',
   '/bible-study/seven-stars',
   '/bible-study/peters-failure-and-restoration',
+  '/gallery',
+  '/seven-stars',
+  '/xl2gws',
+  '/resume',
+  '/work',
+  ...caseStudies.map((study) => `/work/${study.slug}`),
   '/nexus-os',
   '/nexus-os/star-matrix',
   ...starMatrix.map(star => `/nexus-os/star-matrix/${star}`),

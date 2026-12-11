@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import Match3 from '../../../lib/games/match3/Match3';
+import { pageMetadata } from '../../../lib/page-metadata';
 
-export const metadata: Metadata = {
-  title: 'Match-3: Code Matrix | Nicholai.Online',
+export const metadata = pageMetadata('/arcade/match3', {
+  title: 'Match-3: Code Matrix | Nicholai.online',
   description: 'Play 7x7 Match-3 puzzle gameplay with cascades, hints, and score targets.',
-};
+});
 
 export default function Match3Page() {
   return (

@@ -7,10 +7,28 @@ test("the sitemap lists public routes once and skips private entry points", asyn
   const urls = sitemap().map(({ url }) => url);
   assert.equal(new Set(urls).size, urls.length);
   const paths = urls.map(url => new URL(url).pathname);
-  for (const path of ["/nexus", "/agent-lab", "/agent/app", "/privacy", "/arcade/tower-defense", "/bible-study"]) {
+  for (const path of [
+    "/nexus",
+    "/agent-lab",
+    "/agent/app",
+    "/privacy",
+    "/arcade/tower-defense",
+    "/bible-study",
+    "/journal",
+    "/gallery",
+    "/toolbox",
+    "/academy/arf",
+    "/academy/rcfe",
+    "/tools/career-agent",
+    "/seven-stars",
+    "/xl2gws",
+    "/resume",
+    "/work",
+    "/work/enterprise-endpoint-automation",
+  ]) {
     assert.ok(paths.includes(path), `missing ${path}`);
   }
-  for (const path of ["/admin", "/development/enterprise-endpoint", "/account", "/profile"]) {
+  for (const path of ["/admin", "/development/enterprise-endpoint", "/account", "/profile", "/nexus/founding-beta"]) {
     assert.equal(paths.includes(path), false, `unexpected ${path}`);
   }
 
