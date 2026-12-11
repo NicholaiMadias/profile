@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xl2gws"
+version = "0.1.0"
+description = "AI-powered Excel & VBA to Google Workspace migration agent (Vertex AI / Gemini + Apps Script)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openpyxl>=3.1.0",
+    "olefile>=0.47",
+    "google-genai>=1.0.0",
+    "google-api-python-client>=2.100.0",
+    "google-auth>=2.23.0",
+]
+
+[project.scripts]
+xl2gws = "xl2gws.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["xl2gws*"]

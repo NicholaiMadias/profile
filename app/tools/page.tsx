@@ -1,14 +1,17 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/page-metadata";
 import Link from "next/link";
 import { StudyWorkspace } from "../../components/StudyWorkspace";
 import { TextStudyTool } from "../../components/TextStudyTool";
 import { JsonWorkbench } from "../../components/JsonWorkbench";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/tools", {
   title: "Tools | Nicholai Maro Madias",
   description:
-    "Browser-based JSON and text tools, local study notes, the Enterprise Endpoint Toolkit, and Nexus Assist for Chrome.",
-};
+    "Browser-based JSON and text tools, verified-feedback Adaptive Agent experiments, the public Toolbox for endpoint reporting, and Nexus Assist for Chrome and Brave.",
+});
+
+const toolboxSource = "https://github.com/Amazing-Grace-Home-Living/Toolbox";
+const toolboxGuide = `${toolboxSource}/blob/main/enterprise-endpoint-toolkit/README.md`;
 
 const capabilities = [
   ["Chat with your own models", "LM Studio, Ollama, OpenAI, Gemini, or DeepSeek, routed through a companion on your computer."],
@@ -19,8 +22,8 @@ const capabilities = [
 ];
 
 const steps = [
-  ["Download and extract", "Extract the ZIP into a folder you control. You need Chrome and Node.js 22.9 or later."],
-  ["Load the extension", "Open chrome://extensions, turn on Developer mode, choose Load unpacked, and select the extension folder. Copy its extension ID."],
+  ["Download and extract", "Extract the ZIP into a folder you control. You need Chrome or Brave and Node.js 22.9 or later."],
+  ["Load the extension", "Open chrome://extensions in Chrome or brave://extensions in Brave. Turn on Developer mode, choose Load unpacked, and select the extension folder. Copy its extension ID."],
   ["Start the companion", "In the companion folder run npm ci, then npm start with your extension ID and workspace path."],
   ["Connect", "Open the side panel and enter the temporary token shown in your terminal."],
 ];
@@ -32,12 +35,18 @@ export default function ToolsPage() {
         <p className="eyebrow">TOOLS / LOCAL-FIRST</p>
         <h1>Tools that stay on your machine.</h1>
         <p className="lede">
-          Format JSON, analyze text, or keep study notes in your browser. Browse engineering demos and download Nexus Assist when you need its local companion.
+          Format JSON, analyze text, or keep study notes in your browser. Try the public Toolbox with sample endpoint data, or download Nexus Assist when you need its local companion.
         </p>
-        <nav className="tools-jump" aria-label="On this page">
+        <nav className="tools-jump" aria-label="Tools navigation">
+          <Link href="/seven-stars">Seven Stars game</Link>
+          <a href="/model-lab">Live Model Lab</a>
+          <a href="#toolbox">Public Toolbox</a>
+          <a href="#adaptive-agent">Adaptive Agent</a>
+          <a href="#connect-ai">Connect AI</a>
           <Link href="/agent">Agent Nexus</Link>
+          <a href="/nexus-browser">Browser Team Lab</a>
           <Link href="/academy">Certification Academy</Link>
-          <a href="#nexus-assistant">Nexus Assist 1.0</a>
+          <a href="#nexus-assistant">Nexus Assist 1.0.1</a>
           <a href="/nexus-preview/nexus-os.html">Nexus OS Preview</a>
           <a href="#review-studio">Review Studio</a>
           <a href="#install">Install</a>
@@ -46,12 +55,49 @@ export default function ToolsPage() {
           <a href="#workspace">Study workspace</a>
           <a href="#text-analysis">Text analyzer</a>
           <a href="#json-workbench">JSON Workbench</a>
+          <Link href="/tools/field-kit">Operator Field Kit</Link>
         </nav>
       </header>
 
       <section className="tools-directory" aria-labelledby="tools-directory-title">
         <h2 id="tools-directory-title">Find the right tool</h2>
+        <p>Explore the Nexus and Amazing Grace tools from one directory. Learning progress stays on the site where you earned it.</p>
         <div className="card-grid three">
+          <article className="feature-card"><p className="eyebrow">LOCAL AI</p><h3><a className="text-link" href="https://amazing-grace-home-living.vercel.app/lms/#ai-setup">LM Studio setup</a></h3><p>Discover a local model and check your connection in the Amazing Grace learning workspace.</p></article>
+          <article className="feature-card"><p className="eyebrow">ARCADE PROGRESS</p><h3><a className="text-link" href="https://amazing-grace-home-living.vercel.app/arcade/academy/">Player profile</a></h3><p>Review your local arcade milestones, badges and learning progress on Amazing Grace.</p></article>
+          <article className="feature-card"><p className="eyebrow">LEARNING BACKUP</p><h3><a className="text-link" href="https://amazing-grace-home-living.vercel.app/lms/#progress-tools">Learning passport</a></h3><p>Open the LMS tools for exporting and restoring its browser-local learning records.</p></article>
+        </div>
+        <div className="card-grid three">
+          <article className="feature-card">
+            <p className="eyebrow">ON-DEVICE AI / MOBILE READY</p>
+            <h3><a className="text-link" href="/nexus-browser">Nexus Browser Team Lab</a></h3>
+            <p>Try a lighter mobile model or a four-role desktop workflow. No API key or extension required.</p>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">LOCAL / EXPERIMENTAL</p>
+            <h3><Link className="text-link" href="/agent-lab/">Agent Lab</Link></h3>
+            <p>Download a local workspace for a programming agent, reviewed lessons, experiments, and a terminal.</p>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">LOCAL / HUMAN-REVIEWED AI</p>
+            <h3><a className="text-link" href="#adaptive-agent">Adaptive Agent</a></h3>
+            <p>Run a real model, inspect a provisional critique, and save verified lessons that improve later strategy selection.</p>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">NOTES / WRITING / JSON</p>
+            <h3><a className="text-link" href="/workspace/">Open Browser Workspace</a></h3>
+            <p>Keep local notes, analyze writing, and format JSON together. Import and download files from your device.</p>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">EXPERIMENTAL / MIGRATION</p>
+            <h3><a className="text-link" href="/xl2gws/">Excel to Google Workspace</a></h3>
+            <p>Inspect workbook formulas and explore VBA migration in your browser, or download the Python agent.</p>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">COMBINED / BRING YOUR OWN KEY</p>
+            <h3><Link className="text-link" href="/tools/field-kit">Operator Field Kit</Link></h3>
+            <p>Count words and format JSON in one box, then optionally ask OpenAI, Gemini, or xAI about that same text. Your key stays in the page.</p>
+          </article>
           <article className="feature-card">
             <p className="eyebrow">IN YOUR BROWSER</p>
             <h3><a className="text-link" href="#json-workbench">JSON Workbench</a></h3>
@@ -64,10 +110,91 @@ export default function ToolsPage() {
           </article>
           <article className="feature-card">
             <p className="eyebrow">ENGINEERING DEMO</p>
-            <h3><Link className="text-link" href="/tools/enterprise-endpoint">Enterprise Endpoint Toolkit</Link></h3>
-            <p>Explore read-only endpoint reporting, sample data, and scripts.</p>
+            <h3><a className="text-link" href="#toolbox">Public Toolbox</a></h3>
+            <p>Find endpoint reports, inventory comparison, and deployment handoff tools.</p>
           </article>
         </div>
+      </section>
+
+      <section id="toolbox" className="tools-section" aria-labelledby="toolbox-title">
+        <p className="eyebrow">OPEN SOURCE / RUN LOCALLY</p>
+        <h2 id="toolbox-title">Public Toolbox</h2>
+        <article className="feature-card">
+          <p className="eyebrow">NEXUS / CAREER INTELLIGENCE</p>
+          <h3><Link className="text-link" href="/tools/career-agent">Career Execution Lab</Link></h3>
+          <p>Review eligible opportunities, maintain a browser-local application queue, and track human-reviewed submission receipts. Autonomous execution requires a separately authorized worker.</p>
+        </article>
+        <p>Start with sample inventory or a fictional project profile. These offline tools do not require a tenant, sign-in, or API token.</p>
+        <div className="card-grid two">
+          <article className="feature-card">
+            <p className="eyebrow">PYTHON / SAMPLE DATA</p>
+            <h3>Endpoint reporting demo</h3>
+            <p>Generate a local HTML dashboard, CSV inventory, and JSON report. Review stale check-ins, noncompliance, and missing data separately.</p>
+            <a className="text-link" href={`${toolboxGuide}#quick-start-python-311`}>Run the Python demo</a>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">PYTHON / COMPARE</p>
+            <h3>Inventory drift</h3>
+            <p>Compare two saved exports to spot new devices, compliance regressions, and missing records that need investigation.</p>
+            <a className="text-link" href={`${toolboxGuide}#baseline-drift-detection-offline`}>Read the inventory comparison guide</a>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">POWERSHELL 7+ / REPORT</p>
+            <h3>Compliance reports</h3>
+            <p>Normalize common export fields and identify stale, unknown, and noncompliant endpoints. Write reports to your own machine.</p>
+            <a className="text-link" href={`${toolboxGuide}#functional-powershell-report-command`}>Run the PowerShell report</a>
+          </article>
+          <article className="feature-card">
+            <p className="eyebrow">PYTHON / HANDOFF</p>
+            <h3>Offline Project Profiles</h3>
+            <p>Validate and preview repository, branch, domain, and hosting details. Compare two profiles before a handoff without contacting a provider.</p>
+            <a className="text-link" href={`${toolboxSource}/tree/main/project-profiles`}>Try the fictional project profile</a>
+          </article>
+        </div>
+        <div className="actions">
+          <a className="text-link" href={toolboxSource}>View Toolbox source on GitHub</a>
+          <Link className="text-link" href="/tools/enterprise-endpoint">Explore the endpoint engineering project</Link>
+          <a className="text-link" href="/tools/enterprise-endpoint/command-center">Open the Endpoint Toolkit Command Center</a>
+        </div>
+        <p className="tools-fineprint">These tools do not change devices. Keep production exports and generated reports out of public repositories.</p>
+      </section>
+
+      <section id="adaptive-agent" className="tools-section" aria-labelledby="adaptive-agent-title">
+        <p className="eyebrow">NEXUS / PRIVATE LOCAL COMPANION / EXPERIMENTAL</p>
+        <h2 id="adaptive-agent-title">Adaptive Agent: learn from verified feedback</h2>
+        <p>
+          The Nexus companion now includes an LLM-backed task workspace. Choose a strategy, run a text-only task,
+          inspect an independent provisional critique, and explicitly approve or reject the outcome. Human-confirmed
+          lessons and success/failure scores are saved locally and inform later runs.
+        </p>
+        <div className="card-grid two">
+          <article className="feature-card">
+            <h3>Real model, not random simulation</h3>
+            <p>Use a model configured on your own companion host through OpenAI, Gemini, Ollama, or LM Studio. Tasks and critiques are model requests, not verified external actions.</p>
+          </article>
+          <article className="feature-card">
+            <h3>You control the learning loop</h3>
+            <p>Review each answer before it changes strategy statistics. Saved lessons are prompt memory, not model fine-tuning, self-modifying code, or unrestricted autonomous access.</p>
+          </article>
+        </div>
+        <div className="actions">
+          <a className="text-link" href="http://127.0.0.1:8787/adaptive.html">Open on your local companion</a>
+          <Link className="text-link" href="/agent">View the public Agent Nexus overview</Link>
+        </div>
+        <p className="tools-fineprint">
+          Owner-hosted prototype: the local link works only after the private companion is running on your device or through a secure SSH tunnel.
+          No hosted AI execution is provided by this public page. Your host controls provider credentials and charges.
+        </p>
+      </section>
+
+      <section id="connect-ai" className="tools-section" aria-labelledby="connect-ai-title">
+        <p className="eyebrow">YOUR PROVIDER / YOUR KEY</p>
+        <h2 id="connect-ai-title">Connect your AI provider</h2>
+        <p>Use the extracted Nexus Assist companion to store an OpenAI API key in its local vault. Open a terminal in the companion folder and use your extension ID and workspace path.</p>
+        <pre className="tools-code" tabIndex={0}><code>{`node vault.mjs set openai
+npm start -- --extension-id YOUR_EXTENSION_ID --cwd "C:\\path\\to\\your\\workspace" --integrations openai`}</code></pre>
+        <p>For Gemini or DeepSeek, use their provider name in both commands. API access and billing depend on the provider. The companion displays a separate connection token for the sidebar.</p>
+        <a className="text-link" href="/blog/nexus-assist-deployment">Read the setup guide</a>
       </section>
 
       <section id="json-workbench" className="tools-section" aria-labelledby="json-workbench-title">
@@ -79,20 +206,20 @@ export default function ToolsPage() {
 
       <section id="nexus-assistant" className="tools-feature" aria-labelledby="nexus-title">
         <div>
-          <p className="eyebrow">CHROME EXTENSION / VERSION 1.0</p>
-          <h2 id="nexus-title">Nexus Assist 1.0</h2>
+          <p className="eyebrow">CHROME & BRAVE / VERSION 1.0.1</p>
+          <h2 id="nexus-title">Nexus Assist 1.0.1</h2>
           <p>
-            Start with Qwen2.5 7B in Ollama. Read the active tab or open a text file, review an AI draft, and save it from the Chrome side panel.
+            Start with LM Studio on your computer. Refresh local models in the extension, choose a Model ID, and save your profile. Ollama and cloud providers are optional. Read the active tab or open a file, then review and save an AI draft.
           </p>
           <div className="tools-actions">
             <a className="tools-button" href="/downloads/nexus-assistant-preview.zip" download>
-              Download Nexus Assist 1.0 (.zip)
+              Download Nexus Assist 1.0.1 (.zip)
             </a>
             <Link className="tools-button secondary" href="/blog/nexus-assist-deployment">
               Deploy the agent
             </Link>
           </div>
-          <p className="tools-fineprint">Requires Chrome and Node.js 22.9+. Not a Chrome Web Store release.</p>
+          <p className="tools-fineprint">Requires Chrome or Brave and Node.js 22.9+. Opens in a side panel or an extension tab. Extract the ZIP and load the extension folder.</p>
         </div>
         <ul className="tools-capabilities">
           {capabilities.map(([title, text]) => (
@@ -198,7 +325,6 @@ export default function ToolsPage() {
           <a className="text-link" href="https://www.amazinggracehl.org/toolbox/" target="_blank" rel="noopener noreferrer">
             Amazing Grace Toolbox ↗
           </a>
-          <a className="text-link" href="https://github.com/Amazing-Grace-Home-Living/Toolbox">Endpoint Toolbox source</a>
           <Link className="text-link" href="/nexus">Nexus Assistant overview</Link>
           <Link className="text-link" href="/blog">Blog</Link>
           <Link className="text-link" href="/bible-study">Bible study</Link>
@@ -207,3 +333,4 @@ export default function ToolsPage() {
     </div>
   );
 }
+

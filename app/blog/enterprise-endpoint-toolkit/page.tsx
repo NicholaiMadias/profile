@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/blog/enterprise-endpoint-toolkit", {
   title: "Building an Enterprise Endpoint Automation Toolkit | Nicholai Madias",
   description: "Architecture and lessons from a reusable endpoint engineering portfolio project.",
-};
+}, "article");
 
 export default function ToolkitArticle() {
   return (

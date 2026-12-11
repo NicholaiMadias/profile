@@ -1,11 +1,10 @@
 # Nicholai.online — Platform Engineering Portfolio
 
 [Live portfolio](https://nicholai.online) · [GitHub profile](https://github.com/NicholaiMadias) · [Security policy](SECURITY.md)
-Verified repository for nicholai.online: https://github.com/NicholaiMadias/profile
 
-Nicholai Maro Madias is a senior platform engineer and infrastructure architect with 15+ years in enterprise IT. His work includes endpoint and identity administration for HCLTech’s Verizon assignment and Microsoft 365 migrations to Google Workspace for Infosys’s Google assignment. The portfolio’s [professional experience](https://nicholai.online/profile#experience) lists roles, clients, dates, and education.
+Nicholai Maro Madias is a Registered Agent and System Administrator (Senior Platform Engineer) and infrastructure architect with 15+ years in enterprise IT. His work includes endpoint and identity administration for HCLTech’s Verizon assignment and Microsoft 365 migrations to Google Workspace for Infosys’s Google assignment. The portfolio’s [professional experience](https://nicholai.online/profile#experience) lists roles, clients, dates, and education.
 
-This repository powers the portfolio, endpoint automation tools, public learning activities, and local-first Nexus browser companion.
+This Next.js project powers Nicholai.online. Start with the [engineering case studies](https://nicholai.online/profile) or try the [endpoint automation toolkit](https://nicholai.online/tools/enterprise-endpoint). The site also includes certification practice, browser tools, and the local-first Nexus browser companion.
 
 ## Explore the project
 
@@ -20,6 +19,8 @@ This repository powers the portfolio, endpoint automation tools, public learning
 | Interactive learning | [Arcade](https://nicholai.online/arcade) | Games and the Matrix of Conscience campaign journal |
 
 Some tools and features are experimental. A linked learning experience is not an official certification or an assertion of live cloud integration.
+
+The [Portfolio Writing Agent](portfolio_agent/) uses OpenAI to draft and critique website and profile copy from approved source material. Run it locally with your own API key.
 
 ## Related public source
 
@@ -40,7 +41,8 @@ npm run dev
 npm run check
 ```
 
-`npm run check` performs the TypeScript check, Node gameplay/tool tests, Next.js build, and a check of the generated static pages and assets. `npm run build` also assembles the Nexus extension download using the explicit file list in `scripts/nexus-package-files.mjs`; review and update that list when adding distributable files. `npm run text:stats -- path/to/file.txt` runs the local text-analysis CLI. See [deployment information](docs/deployment.md) and [the curated three-domain map](docs/three-domain-map.md).
+`npm run check` performs the TypeScript check, Node gameplay/tool tests, Next.js build, and a check of the generated static pages and assets. Run `npm run security:audit` for the production dependency advisory check. `npm run build` also assembles the Nexus extension download using the explicit file list in `scripts/nexus-package-files.mjs`; review and update that list when adding distributable files. `npm run text:stats -- path/to/file.txt` runs the local text-analysis CLI. See [deployment information](docs/deployment.md) and [the curated three-domain map](docs/three-domain-map.md).
+GitHub Actions workflows were removed because this account cannot start runner jobs while its billing lock is active. Run `npm run check` locally before previewing a deployment. Dependabot continues to propose weekly npm dependency updates.
 
 ## Security and privacy
 

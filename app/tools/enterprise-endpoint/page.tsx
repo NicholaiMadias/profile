@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/tools/enterprise-endpoint", {
   title: "Enterprise Endpoint Automation Toolkit | Nicholai Madias",
-  description: "Reference PowerShell, Python, and AI automation examples for endpoint engineering."
-};
+  description: "Explore endpoint automation examples and use the Command Center to track release checks, test evidence, and blockers."
+});
 
 const modules = [
   ["Endpoint inventory", "Active Directory inventory and inactivity classification."],
@@ -23,17 +23,20 @@ export default function EnterpriseEndpointPage() {
         <h1>Enterprise Endpoint Automation Toolkit</h1>
         <p className="lede">Reusable PowerShell and Python examples for endpoint inventory, reporting, monitoring, and engineering workflows.</p>
         <div className="actions">
-          <a className="text-link" href="https://github.com/NicholaiMadias/profile/tree/main/enterprise-endpoint-toolkit">Explore source and examples</a>
+          <Link className="text-link" href="/tools#toolbox">Browse the public Toolbox</Link>
+          <a className="text-link" href="https://github.com/Amazing-Grace-Home-Living/Toolbox/tree/main/enterprise-endpoint-toolkit">Read the public toolkit guide</a>
+          <a className="text-link" href="https://github.com/NicholaiMadias/profile/tree/main/enterprise-endpoint-toolkit">Explore portfolio examples</a>
           <Link className="text-link" href="/blog/enterprise-endpoint-toolkit">Read the engineering case study</Link>
         </div>
       </header>
       <section className="tools-section" aria-labelledby="command-center-title">
         <h2 id="command-center-title">Endpoint Toolkit Command Center</h2>
-        <p>Track reusable scripts and prompts, GitHub Actions runs, test results, blockers, and release checks in the private workspace.</p>
+        <p>Browse reusable scripts and prompts, track release checks, and log test results and blockers.</p>
         <div className="actions">
-          <a className="text-link" href="https://endpoint-toolkit-command-center.gulfnexus.chatgpt.site">Open the command center</a>
+          <a className="tools-button" href="/tools/enterprise-endpoint/command-center">Open the Command Center</a>
+          <a className="text-link" href="https://endpoint-toolkit-command-center.gulfnexus.chatgpt.site">Open the original workspace</a>
         </div>
-        <p className="tools-fineprint">An authorized ChatGPT account is required.</p>
+        <p className="tools-fineprint">Records and checklists are saved in this browser for each site. Open the original workspace to access entries saved there.</p>
       </section>
       <section className="tools-section">
         <h2>What is included</h2>
@@ -55,7 +58,7 @@ export default function EnterpriseEndpointPage() {
       </section>
       <section className="tools-section">
         <h2>Validation and safety</h2>
-        <p>These are portfolio reference implementations, not certified production integrations. Test against synthetic data and authorized environments before use. Never commit tokens, tenant secrets, device identifiers, or exported user data.</p>
+        <p>Validate the examples against synthetic data and authorized test environments. Keep tokens, tenant secrets, device identifiers, and exported user data out of commits and workspace records.</p>
         <p>Workspace ONE and Microsoft Graph examples require environment-specific permissions, authentication, and API validation. Review least-privilege scopes and operational impact before deployment.</p>
       </section>
     </div>

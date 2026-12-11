@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const pages = [
-  "/", "/profile", "/blog", "/tools", "/gallery", "/arcade",
+  "/", "/admin", "/profile", "/blog", "/tools", "/tools/enterprise-endpoint", "/gallery", "/arcade",
   "/arcade/code-matrix", "/arcade/relay-protocol", "/arcade/match3",
   "/arcade/tower-defense", "/arcade/classics/multiverse",
   "/arcade/classics/matrix-lore", "/arcade/classics/noah-and-norea",
@@ -12,10 +12,18 @@ const pages = [
 
 const files = [
   "sitemap.xml", "matrix-lore-expanded.html",
-  "IMG_20241115_190011777 1.jpg", "IMG_5419.MOV", "IMG_5507.MOV", "IMG_5515.MOV",
+  "Matrix of Conscience_ Multiverse Arcade.html",
+  "Noah & Norea_ Cleansing the Gloom.html",
+  "gallery/photo.jpg", "gallery/clip-1.mp4", "gallery/clip-2.mp4", "gallery/clip-3.mp4",
+  "favicon.ico",
   "nexus-preview/nexus-os.html", "nexus-preview/nexus-os-assets/style.css",
   "nexus-preview/nexus-os-assets/client.js",
   "downloads/nexus-assistant-preview.zip", "downloads/nexus-os-preview.zip",
+  "workspace/index.html", "workspace/workspace.js", "workspace/workspace.css",
+  "workspace/json-workbench.js", "workspace/text-stats.js",
+  "tools/enterprise-endpoint/command-center.html",
+  "tools/enterprise-endpoint/command-center-assets/app.js",
+  "tools/enterprise-endpoint/command-center-assets/style.css",
 ];
 
 export async function checkStaticExport(directory) {

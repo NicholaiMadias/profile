@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model Lab | Agent Nexus</title>
+<style>
+:root{color-scheme:dark;font:17px/1.55 Inter,system-ui,sans-serif;background:#101722;color:#edf2fa}main{max-width:48rem;margin:3rem auto;padding:0 1.2rem}h1{font-size:clamp(2.4rem,8vw,4rem);line-height:1.1;margin:.5em 0}a{color:#82e5d6}label{display:block;margin:1rem 0 .35rem;font-weight:650}select,textarea,button{box-sizing:border-box;border-radius:.45rem;font:inherit;padding:.65rem .8rem}select,textarea{width:100%;background:#192535;color:inherit;border:1px solid #718194}button{margin:.8rem .5rem 0 0;border:0;background:#8ce6d4;color:#0b2624;font-weight:bold;cursor:pointer}button:disabled{opacity:.55}article{padding:1rem 1.2rem;margin:1rem 0;border:1px solid #516477;border-radius:.6rem}article h2{margin:0;font-size:1.15rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}small{color:#becbdb}
+</style></head><body><main><a href="/tools">← Tools</a><h1>Agent Nexus Model Lab</h1><p>Compare a lightweight general assistant and a coding specialist on the same prompt. Both run on your device. The first run downloads model weights and requires a WebGPU-capable browser.</p>
+<label for="model">Model</label><select id="model"><option value="Qwen2.5-0.5B-Instruct-q4f32_1-MLC">Qwen2.5 0.5B · General assistant</option><option value="Qwen2.5-Coder-1.5B-Instruct-q4f32_1-MLC">Qwen2.5 Coder 1.5B · Coding specialist</option></select>
+<label for="prompt">Test prompt</label><textarea id="prompt" rows="4" maxlength="1600">Write a Python function that removes duplicate project names while preserving their order. Include one test for an empty list.</textarea>
+<button id="run">Run model</button><button id="both">Compare both</button><p id="status" role="status" aria-live="polite"></p><section id="results" aria-label="Model responses"></section></main>
+<script type="module">
+const byId = id => document.getElementById(id);
+const selector = byId('model');
+const status = byId('status');
+let engine;
+let loaded;
+async function generate(id, prompt) {
+  status.textContent = 'Checking browser GPU…';
+  if (!navigator.gpu || !await navigator.gpu.requestAdapter()) throw Error('WebGPU is unavailable. Try desktop Chrome or Edge with hardware acceleration enabled.');
+  const { CreateMLCEngine } = await import('https://esm.run/@mlc-ai/web-llm@0.2.79');
+  if (loaded !== id) {
+    if (engine) await engine.unload();
+    engine = undefined;
+    loaded = undefined;
+    engine = await CreateMLCEngine(id, {initProgressCallback: event => {status.textContent = event.text;}});
+    loaded = id;
+  }
+  const label = [...selector.options].find(option => option.value === id).text;
+  status.textContent = 'Generating with ' + label + '…';
+  const start = performance.now();
+  const response = await engine.chat.completions.create({messages:[{role:'user',content:prompt}],temperature:0,max_tokens:256});
+  const seconds = (performance.now()-start)/1000;
+  const answer = response.choices[0]?.message?.content;
+  if (!answer) throw Error('The model returned an empty response.');
+  const card = document.createElement('article');
+  for (const [tag, value] of [['h2',label],['small',seconds.toFixed(1)+' s generation · '+(response.usage?.completion_tokens ?? 'Unknown')+' output tokens'],['p',prompt],['pre',answer]]) {
+    const element = document.createElement(tag);
+    element.textContent = value;
+    card.append(element);
+  }
+  byId('results').prepend(card);
+}
+async function run(ids) {
+  const prompt = byId('prompt').value.trim();
+  if (!prompt) {status.textContent='Enter a test prompt.'; return;}
+  const controls = [selector, byId('prompt'), byId('run'), byId('both')];
+  controls.forEach(control => control.disabled = true);
+  try {
+    for (const id of ids) await generate(id, prompt);
+    status.textContent='Complete.';
+  } catch (error) {
+    status.textContent='Run failed. '+error.message;
+  } finally {
+    controls.forEach(control => control.disabled = false);
+  }
+}
+byId('run').onclick = () => run([selector.value]);
+byId('both').onclick = () => run([...selector.options].map(option => option.value));
+</script></body></html>

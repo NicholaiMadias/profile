@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Nexus — Excel &amp; VBA to Google Workspace Converter</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    code, pre, textarea.mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tab-active { border-bottom: 2px solid #2563eb; color: #1d4ed8; font-weight: 600; }
+    .fade-in { animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Match the main portfolio's black, deep green and mint palette. */
+    body { background: #000 !important; color: #edf3f7; }
+    .bg-white { background-color: #101914 !important; }
+    .bg-slate-50, .bg-slate-50\/60 { background-color: #0b1510 !important; }
+    .bg-slate-100 { background-color: #1b2b23 !important; }
+    .bg-slate-900 { background-color: #13251c !important; }
+    .bg-blue-600 { background-color: #48e0ad !important; color: #07120d !important; }
+    .bg-amber-50 { background-color: #201d12 !important; }
+    .border-slate-100, .border-slate-200 { border-color: #304438 !important; }
+    .border-amber-300 { border-color: #7a673a !important; }
+    .text-slate-900, .text-slate-800, .text-slate-700 { color: #edf3f7 !important; }
+    .text-slate-600, .text-slate-500, .text-slate-400 { color: #bdcfc3 !important; }
+    .text-blue-700 { color: #48e0ad !important; }
+    .hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover, .hover\:bg-slate-200:hover, .hover\:bg-slate-800:hover { background: #294235 !important; }
+    .hover\:bg-blue-700:hover { background: #a2f4d5 !important; }
+    .hover\:text-slate-800:hover { color: #a2f4d5 !important; }
+    .tab-active { border-color: #48e0ad; color: #48e0ad; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 3px solid #48e0ad; outline-offset: 3px; }
+    .portfolio-header { background: #000; border-bottom: 1px solid #27372f; }
+    .portfolio-header-inner { max-width: 1244px; margin: auto; padding: 12px 24px; min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .portfolio-brand img { width: clamp(150px,20vw,218px); height: auto; }
+    .portfolio-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px clamp(8px,2vw,24px); }
+    .portfolio-nav a, .portfolio-nav summary { color: #48e0ad; min-height: 44px; display: inline-flex; align-items: center; font: 0.9rem Arial,sans-serif; }
+    .portfolio-nav a:hover, .portfolio-nav summary:hover { color: #a2f4d5; text-decoration: underline; }
+    .portfolio-nav details { position: relative; }
+    .portfolio-nav summary { cursor: pointer; }
+    .portfolio-nav summary::after { content: " ▾"; margin-left: .3rem; }
+    .portfolio-nav ul { position: absolute; right: 0; z-index: 50; top: 100%; width: max-content; max-width: 90vw; padding: 6px; margin: 0; list-style: none; background: #101914; border: 1px solid #27372f; border-radius: 10px; box-shadow: 0 12px 32px #0009; }
+    .portfolio-nav li a { display: flex; padding: 6px 12px; }
+    label:focus-within { outline: 3px solid #48e0ad; outline-offset: 3px; }
+    .portfolio-skip { position: absolute; left: -9999px; }
+    .portfolio-skip:focus { left: 1rem; top: 1rem; z-index: 100; padding: .5rem; background: #101914; color: #48e0ad; }
+    .tool-header { position: static; }
+    @media (max-width: 640px) {
+      .portfolio-header-inner { flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 18px; }
+      .portfolio-nav { width: 100%; justify-content: space-between; gap: 0 .45rem; }
+      .portfolio-nav a, .portfolio-nav summary { font-size: clamp(.8rem,2.5vw,.9rem); }
+      .portfolio-nav details { position: static; }
+      .portfolio-header-inner { position: relative; }
+      .portfolio-nav ul { right: 18px; top: 100%; }
+      .tool-header > div { height: auto; min-height: 64px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+      .tool-header > div > div:first-child { flex: 1 0 100%; }
+      .tool-header > div > div:last-child { margin-left: 46px; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <a class="portfolio-skip" href="#main">Skip to content</a>
+  <header class="portfolio-header">
+    <div class="portfolio-header-inner">
+      <a class="portfolio-brand" href="/" aria-label="Nicholai.Online home"><img src="/nicholai-online-logo.webp" alt="" width="560" height="76"></a>
+      <nav class="portfolio-nav" aria-label="Main navigation">
+        <a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/blog/">Writing</a><a href="/arcade/">Arcade</a>
+        <details id="siteTools"><summary>Tools</summary><ul>
+          <li><a href="/tools/">All tools</a></li><li><a href="/tools/#json-workbench">JSON Workbench</a></li>
+          <li><a href="/agent/">Agent Nexus</a></li><li><a href="/xl2gws/" aria-current="page">Excel to Google Workspace</a></li>
+          <li><a href="/tools/#nexus-assistant">Nexus Assistant</a></li><li><a href="/tools/enterprise-endpoint/">Endpoint Automation Toolkit</a></li><li><a href="/academy/">Certification Academy</a></li>
+        </ul></details>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Tool controls -->
+  <header class="tool-header bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="file-code-2" class="w-5 h-5"></i>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight truncate">Agent Nexus</h1>
+          <p class="text-xs text-slate-500 hidden sm:block truncate">Excel &amp; VBA to Google Workspace Migration Converter</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnSampleWorkbook" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition">
+          Try sample
+        </button>
+        <button id="btnExportBundle" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Export Report</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5"><a href="/tools/" class="text-blue-700 underline text-sm">← Back to tools</a><div class="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-slate-800"><strong>Experimental migration assistant.</strong> Workbook uploads inspect selected formulas; embedded VBA is not extracted. Export VBA modules and upload or paste them separately. Generated code and findings require manual review and testing. No account or API key is needed. Files are analyzed in your browser. The rule-based conversion is a starting point, not a complete migration. <a class="underline font-semibold" href="/downloads/xl2gws-migration-agent.zip" download>Download the Python agent</a>.</div></div>
+  <!-- Main Workspace -->
+  <main id="main" tabindex="-1" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+    <!-- Input & Dropzone + Readiness Summary -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Upload / Paste Card -->
+      <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-slate-800">1. Upload Template or Paste VBA / UserForm</h2>
+            <p class="text-xs text-slate-500">Choose a workbook to check formulas, or upload or paste exported VBA to draft Apps Script.</p>
+            <p class="text-xs text-slate-500">Supports <code class="bg-slate-100 px-1 rounded">.xlsx</code>, <code class="bg-slate-100 px-1 rounded">.xlsm</code>, <code class="bg-slate-100 px-1 rounded">.bas</code>, <code class="bg-slate-100 px-1 rounded">.cls</code>, <code class="bg-slate-100 px-1 rounded">.frm</code></p>
+          </div>
+          <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium inline-flex items-center gap-1.5 transition">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Choose File</span>
+            <input id="fileInput" type="file" accept=".xlsx,.xlsm,.xls,.bas,.cls,.frm,.txt" class="sr-only" />
+          </label>
+        </div>
+
+        <div id="dropZone" class="border-2 border-dashed border-slate-200 rounded-lg p-3 transition-colors bg-slate-50/60">
+          <textarea id="sourceInput" aria-label="VBA source code" rows="7" class="mono w-full bg-transparent text-xs text-slate-800 focus:outline-none resize-y" placeholder="Drop an Excel/VBA file here, or paste VBA module / .frm UserForm code directly..."></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="loadedFileBadge" class="text-xs text-slate-500 flex items-center gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400"></i>
+            <span>Choose a file, paste VBA, or try the sample.</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnRunAudit" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span>Analyze &amp; Convert</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Readiness Score & Metrics Card -->
+      <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Analysis summary</span>
+            <div class="mt-1 flex items-baseline gap-2.5">
+              <span id="scoreValue" class="text-4xl font-bold text-slate-900">0</span>
+              <span id="findingLabel" class="text-sm text-slate-400">findings</span>
+            </div>
+          </div>
+          <span id="riskBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Pending</span>
+        </div>
+
+        <p id="analysisHelp" class="text-xs text-slate-500">Choose a file, paste VBA, or try the sample to get started.</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 text-center">
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+            <div id="statSheets" class="text-lg font-bold text-slate-800">0</div>
+            <div class="text-[11px] text-slate-500">Sheets</div>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+            <div id="statFormulas" class="text-lg font-bold text-slate-800">0</div>
+            <div class="text-[11px] text-slate-500">Formula Flags</div>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+            <div id="statVbaLines" class="text-lg font-bold text-slate-800">0</div>
+            <div class="text-[11px] text-slate-500">VBA Lines</div>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+            <div id="statControls" class="text-lg font-bold text-slate-800">0</div>
+            <div class="text-[11px] text-slate-500">Form Controls</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs Navigation -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="border-b border-slate-200 px-4 sm:px-6 flex items-center gap-6 overflow-x-auto">
+        <button data-tab="audit" class="tab-btn tab-active py-3.5 text-sm whitespace-nowrap transition">Compatibility Audit</button>
+        <button data-tab="appsscript" class="tab-btn py-3.5 text-sm text-slate-500 hover:text-slate-800 whitespace-nowrap transition">Apps Script (.gs)</button>
+        <button data-tab="userform" class="tab-btn py-3.5 text-sm text-slate-500 hover:text-slate-800 whitespace-nowrap transition">UserForm Converter</button>
+        <button data-tab="formulas" class="tab-btn py-3.5 text-sm text-slate-500 hover:text-slate-800 whitespace-nowrap transition">Formula Rewrites</button>
+      </div>
+
+      <!-- Tab 1: Audit Findings -->
+      <div id="panel-audit" class="tab-panel p-4 sm:p-6 space-y-4 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-sm font-semibold text-slate-800">Compatibility Findings &amp; Manual Migration Flags</h3>
+          <div class="flex flex-wrap items-center gap-1.5" id="severityFilters">
+            <button data-sev="all" class="sev-filter px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900 text-white">All</button>
+            <button data-sev="blocker" class="sev-filter px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Blocker</button>
+            <button data-sev="high" class="sev-filter px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">High</button>
+            <button data-sev="warning" class="sev-filter px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Warning</button>
+            <button data-sev="info" class="sev-filter px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Info</button>
+          </div>
+        </div>
+        <div id="findingsList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Tab 2: Apps Script Output -->
+      <div id="panel-appsscript" class="tab-panel hidden p-4 sm:p-6 space-y-4 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-800">Generated Google Apps Script (V8 Runtime)</h3>
+            <p class="text-xs text-slate-500" id="converterModeLabel">Mode: Browser rules (no key required)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnCopyGs" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium inline-flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy .gs</span>
+            </button>
+            <button id="btnDownloadGs" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium inline-flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Download Code.gs</span>
+            </button>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500">Draft only: review and test the output. Workbook uploads check formulas; they do not produce a converted workbook or extract embedded macros.</p>
+        <pre id="gsOutput" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs overflow-x-auto leading-relaxed max-h-[460px]"></pre>
+      </div>
+
+      <!-- Tab 3: UserForm Converter -->
+      <div id="panel-userform" class="tab-panel hidden p-4 sm:p-6 space-y-4 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-800">UserForm Migration Target</h3>
+            <p class="text-xs text-slate-500">Converts MSForms controls into Apps Script HtmlService or Google Forms API JSON.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnTargetHtml" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white">HtmlService Dialog</button>
+            <button id="btnTargetGform" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Google Forms Spec</button>
+            <button id="btnCopyForm" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium inline-flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Generated Code</div>
+            <pre id="formCodeOutput" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs overflow-x-auto leading-relaxed max-h-[400px]"></pre>
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Interactive UI Preview</div>
+            <div id="formVisualPreview" class="border border-slate-200 rounded-xl p-4 bg-slate-50 min-h-[260px]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Formula Rewrites -->
+      <div id="panel-formulas" class="tab-panel hidden p-4 sm:p-6 space-y-4 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-800">Excel Formula Compatibility &amp; Sheets Rewrites</h3>
+            <p class="text-xs text-slate-500">Upload a workbook to check a limited set of formulas. Suggested replacements need review.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <tr>
+                <th class="py-2.5 px-3 font-semibold">Location</th>
+                <th class="py-2.5 px-3 font-semibold">Excel Formula</th>
+                <th class="py-2.5 px-3 font-semibold">Issue</th>
+                <th class="py-2.5 px-3 font-semibold">Google Sheets Suggestion</th>
+              </tr>
+            </thead>
+            <tbody id="formulaTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-4 right-4 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg hidden z-50"></div>
+
+  <script>
+    // A small exported VBA module with no external dependencies.
+    const SAMPLE_SOURCE = `Attribute VB_Name = "StatusExample"
+Option Explicit
+
+Sub MarkReady()
+    Range("A1").Value = "Ready"
+    MsgBox "Status updated"
+End Sub`;
+
+    const state = {
+      sourceText: "", sheets: [], formulaIssues: [], findings: [], gsCode: "",
+      controls: [], formName: "UserForm1", formCaption: "Migrated Form",
+      formTarget: "html", severityFilter: "all", analyzed: false,
+      inputKind: "none", inputLabel: "No input"
+    };
+
+    // Remove any key retained by an earlier version of this tool.
+    try { localStorage.removeItem("xl2gws_gemini_key"); } catch (_) {}
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied to clipboard")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("Copied to clipboard"); } catch (_) { showToast("Copy failed"); }
+      document.body.removeChild(ta);
+    }
+
+    function downloadText(filename, content) {
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function auditSourceAndFormulas() {
+      const text = state.sourceText;
+      const findings = [];
+
+      const rules = [
+        { re: /\bDeclare\s+(?:PtrSafe\s+)?(?:Function|Sub)\b/gi, sev: "blocker", pat: "Win32 API Declare", msg: "Calls native Windows DLL APIs unavailable in Apps Script.", rec: "Replace with UrlFetchApp, Utilities, or a Cloud Run microservice." },
+        { re: /CreateObject\(\s*["'](?:Scripting\.FileSystemObject|WScript\.Shell|ADODB\.|Outlook\.Application)/gi, sev: "blocker", pat: "COM / ActiveX", msg: "Uses Windows COM automation with no browser/cloud equivalent.", rec: "Map FileSystemObject -> DriveApp; Outlook -> GmailApp." },
+        { re: /\bSendKeys\b/gi, sev: "blocker", pat: "SendKeys", msg: "Desktop keystroke simulation is unsupported in Google Workspace.", rec: "Replace with direct SpreadsheetApp or API calls." },
+        { re: /Application\.FileDialog|\bOpen\s+.+\s+For\s+(?:Input|Output|Append)/gi, sev: "high", pat: "Local File I/O", msg: "Accesses local OS filesystem paths.", rec: "Use DriveApp or Google Picker API in HtmlService." },
+        { re: /\.Select\b|\.Activate\b|\bSelection\b/gi, sev: "warning", pat: ".Select / .Activate", msg: "Cursor-based selection slows down Google Sheets scripts.", rec: "Use explicit Range objects with batch getValues()/setValues()." },
+        { re: /Workbook_Open|Worksheet_Change/gi, sev: "info", pat: "Excel Event Trigger", msg: "Excel event handler detected.", rec: "Maps to Apps Script onOpen(e) or onEdit(e)." }
+      ];
+
+      rules.forEach(r => {
+        const matches = text.match(r.re);
+        if (matches && matches.length) {
+          findings.push({
+            severity: r.sev,
+            location: "VBA Source",
+            pattern: `${r.pat} (${matches.length}x)`,
+            message: r.msg,
+            recommendation: r.rec
+          });
+        }
+      });
+
+      // Extract MSForms controls
+      const controls = [];
+      const ctrlRe = /Begin\s+MSForms\.(\w+)\s+(\w+)/g;
+      let m;
+      while ((m = ctrlRe.exec(text)) !== null) {
+        controls.push({ type: m[1], name: m[2] });
+      }
+      const capMatch = text.match(/Caption\s*=\s*"([^"]*)"/);
+      const formMatch = text.match(/Begin\s+\{[^}]+\}\s+(\w+)/);
+      state.controls = controls;
+      state.formCaption = capMatch ? capMatch[1] : "Migrated Form";
+      state.formName = formMatch ? formMatch[1] : "UserForm1";
+
+      if (controls.length > 0) {
+        findings.push({
+          severity: "high",
+          location: `UserForm:${state.formName}`,
+          pattern: `${controls.length} MSForms controls`,
+          message: "Desktop UserForm requires UI migration.",
+          recommendation: "Deploy generated HtmlService dialog or Google Forms spec."
+        });
+      }
+
+      state.formulaIssues.forEach(fi => {
+        findings.push({
+          severity: fi.severity,
+          location: `${fi.sheet}!${fi.cell}`,
+          pattern: fi.formula.slice(0, 42),
+          message: fi.reason,
+          recommendation: fi.rewrite
+        });
+      });
+
+      state.findings = findings;
+    }
+
+    function transpileVbaToGs(vba) {
+      let body = vba.split(/VERSION\s+5\.00/i)[0] || vba;
+      if (/^VERSION\s+5\.00/im.test(vba)) {
+        const index = vba.search(/^Attribute\s+VB_Name/im);
+        body = index >= 0 ? vba.slice(index) : "// No exported VBA code found in this form.";
+      }
+      body = body.replace(/^Attribute\s+VB_.*$/gim, "");
+      body = body.replace(/^\s*Option\s+Explicit\s*$/gim, "");
+      body = body.replace(/^\s*(?:Public\s+|Private\s+)?Function\s+([A-Za-z_]\w*)\s*\(([^)]*)\)(?:\s+As\s+\w+)?/gim, "function $1($2) {");
+      body = body.replace(/^\s*(?:Public\s+|Private\s+)?Sub\s+([A-Za-z_]\w*)\s*\(([^)]*)\)/gim, (_, name, params) => {
+        if (name.toLowerCase() === "workbook_open") return "function onOpen(e) {";
+        if (name.toLowerCase() === "worksheet_change") return "function onEdit(e) {";
+        const cleanParams = params.split(",").map(p => p.trim().replace(/^(?:ByVal|ByRef|Optional)\s+/i, "").replace(/\s+As\s+.+$/i, "")).filter(Boolean).join(", ");
+        return `function ${name}(${cleanParams}) {`;
+      });
+      body = body.replace(/^\s*End\s+(?:Sub|Function)\s*$/gim, "}");
+      body = body.replace(/^\s*If\s+(.+?)\s+Then\s*$/gim, "  if ($1) {");
+      body = body.replace(/^\s*ElseIf\s+(.+?)\s+Then\s*$/gim, "  } else if ($1) {");
+      body = body.replace(/^\s*Else\s*$/gim, "  } else {");
+      body = body.replace(/^\s*End\s+If\s*$/gim, "  }");
+      body = body.replace(/^\s*For\s+(\w+)\s*=\s*(.+?)\s+To\s+(.+?)\s*$/gim, "  for (let $1 = $2; $1 <= $3; $1++) {");
+      body = body.replace(/^\s*Next(?:\s+\w+)?\s*$/gim, "  }");
+      body = body.replace(/^\s*Dim\s+(\w+)(?:\s+As\s+\w+)?\s*$/gim, "  let $1;");
+      body = body.replace(/^\s*Set\s+(\w+)\s*=\s*(.+)$/gim, "  $1 = $2;");
+      body = body.replace(/Sheets\(\s*"([^"]+)"\s*\)/g, 'SpreadsheetApp.getActiveSpreadsheet().getSheetByName("$1")');
+      body = body.replace(/\bRange\(\s*"([^"]+)"\s*\)\.Value\s*=\s*(.+)/g, 'SpreadsheetApp.getActiveSheet().getRange("$1").setValue($2);');
+      body = body.replace(/\bRange\(\s*"([^"]+)"\s*\)/g, 'SpreadsheetApp.getActiveSheet().getRange("$1")');
+      body = body.replace(/MsgBox\s+"([^"]+)"/g, 'SpreadsheetApp.getUi().alert("$1");');
+      body = body.replace(/^\s*'/gm, "  //");
+
+      const annotated = body.split("\n").map(line => {
+        if (/CreateObject|Declare\s+(?:PtrSafe\s+)?Function|FileDialog|SendKeys/i.test(line)) {
+          return `  // TODO(manual-migration): Unsupported desktop/COM API -> ${line.trim()}`;
+        }
+        return line;
+      }).join("\n").trim();
+
+      return `/**\n * Converted by Agent Nexus (V8 Runtime)\n */\n\n${annotated}\n`;
+    }
+
+    function buildHtmlDialogCode() {
+      if (!state.controls.length) return "<!-- No UserForm controls detected. Upload or paste an exported .frm file. -->";
+      const ctrls = state.controls;
+      const fields = ctrls.filter(c => c.type !== "CommandButton").map(c => {
+        if (c.type === "CheckBox") return `    <label><input type="checkbox" name="${c.name}"> ${c.name}</label>`;
+        if (c.type === "ComboBox" || c.type === "ListBox") return `    <label>${c.name}<select name="${c.name}"><option>Option 1</option><option>Option 2</option></select></label>`;
+        return `    <label>${c.name}<input type="text" name="${c.name}"></label>`;
+      }).join("\n");
+
+      return `<!DOCTYPE html>\n<html>\n<head><base target="_top"></head>\n<body>\n  <h3>${escapeHtml(state.formCaption)}</h3>\n  <form id="f">\n${fields}\n    <button type="submit">Submit</button>\n  </form>\n  <script>\n    document.getElementById('f').onsubmit = function(e) {\n      e.preventDefault();\n      const data = Object.fromEntries(new FormData(e.target).entries());\n      google.script.run.withSuccessHandler(() => google.script.host.close()).handleFormSubmit(data);\n    };\n  <\/script>\n</body>\n</html>`;
+    }
+
+    function buildGoogleFormJson() {
+      if (!state.controls.length) return JSON.stringify({ message: "No UserForm controls detected. Upload or paste an exported .frm file." }, null, 2);
+      const ctrls = state.controls;
+      const items = ctrls.filter(c => c.type !== "CommandButton" && c.type !== "Label").map(c => ({
+        title: c.name,
+        questionItem: { question: { required: false, textQuestion: { paragraph: false } } }
+      }));
+      return JSON.stringify({ info: { title: state.formCaption, documentTitle: state.formName }, items }, null, 2);
+    }
+
+    function renderAll() {
+      document.getElementById("scoreValue").textContent = String(state.findings.length);
+      document.getElementById("findingLabel").textContent = state.findings.length === 1 ? "finding" : "findings";
+      const badge = document.getElementById("riskBadge");
+      badge.textContent = state.analyzed ? state.inputLabel : "Not analyzed";
+      document.getElementById("analysisHelp").textContent = state.analyzed
+        ? "These checks cover selected patterns only. No findings does not guarantee compatibility. Review and test all generated code."
+        : "Choose a file, paste VBA, or try the sample to get started.";
+
+      document.getElementById("statSheets").textContent = String(state.sheets.length);
+      document.getElementById("statFormulas").textContent = String(state.formulaIssues.length);
+      document.getElementById("statVbaLines").textContent = String(state.sourceText ? state.sourceText.split("\n").length : 0);
+      document.getElementById("statControls").textContent = String(state.controls.length);
+
+      // Findings list
+      const list = document.getElementById("findingsList");
+      const filtered = state.severityFilter === "all" ? state.findings : state.findings.filter(f => f.severity === state.severityFilter);
+      if (!filtered.length) {
+        list.innerHTML = `<div class="text-xs text-slate-500 py-6 text-center bg-slate-50 rounded-lg border border-slate-100">${state.analyzed ? "No matching findings. Only selected patterns were checked." : "No analysis yet. Choose a file, paste VBA, or try the sample."}</div>`;
+      } else {
+        const colors = {
+          blocker: "bg-rose-50 text-rose-700 border-rose-200",
+          high: "bg-orange-50 text-orange-700 border-orange-200",
+          warning: "bg-amber-50 text-amber-700 border-amber-200",
+          info: "bg-blue-50 text-blue-700 border-blue-200"
+        };
+        list.innerHTML = filtered.map(f => `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold uppercase border ${colors[f.severity] || colors.info}">${f.severity}</span>
+                <span class="text-xs font-semibold text-slate-800">${escapeHtml(f.location)}</span>
+                <code class="text-[11px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-600">${escapeHtml(f.pattern)}</code>
+              </div>
+              <p class="text-xs text-slate-700">${escapeHtml(f.message)}</p>
+              <p class="text-xs text-slate-500"><span class="font-medium text-slate-700">Recommendation:</span> ${escapeHtml(f.recommendation)}</p>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Apps Script
+      document.getElementById("gsOutput").textContent = state.gsCode;
+
+      // UserForm
+      const formCode = state.formTarget === "html" ? buildHtmlDialogCode() : buildGoogleFormJson();
+      document.getElementById("formCodeOutput").textContent = formCode;
+      renderFormPreview();
+
+      // Formula table
+      const tbody = document.getElementById("formulaTableBody");
+      if (!state.formulaIssues.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-500">No formula flags to display. Only selected formulas are checked.</td></tr>`;
+      } else {
+        tbody.innerHTML = state.formulaIssues.map(fi => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-medium text-slate-800 whitespace-nowrap">${escapeHtml(fi.sheet)}!${escapeHtml(fi.cell)}</td>
+            <td class="py-2.5 px-3"><code class="text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded">${escapeHtml(fi.formula)}</code></td>
+            <td class="py-2.5 px-3 text-slate-600">${escapeHtml(fi.reason)}</td>
+            <td class="py-2.5 px-3"><code class="text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">${escapeHtml(fi.rewrite)}</code></td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function renderFormPreview() {
+      const box = document.getElementById("formVisualPreview");
+      if (!state.controls.length) { box.textContent = "No UserForm controls detected. Upload or paste an exported .frm file."; return; }
+      const ctrls = state.controls;
+      const inputsHtml = ctrls.filter(c => c.type !== "CommandButton").map(c => {
+        if (c.type === "CheckBox") {
+          return `<label class="flex items-center gap-2 text-xs text-slate-700"><input type="checkbox" class="rounded border-slate-300" /> ${escapeHtml(c.name)}</label>`;
+        }
+        if (c.type === "ComboBox" || c.type === "ListBox") {
+          return `<div><label class="block text-xs font-medium text-slate-700 mb-1">${escapeHtml(c.name)}</label><select class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"><option>Select...</option><option>Standard</option><option>Enterprise</option></select></div>`;
+        }
+        return `<div><label class="block text-xs font-medium text-slate-700 mb-1">${escapeHtml(c.name)}</label><input type="text" placeholder="Enter ${escapeHtml(c.name)}" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white" /></div>`;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm max-w-sm mx-auto space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-sm font-semibold text-slate-800">${escapeHtml(state.formCaption)}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-medium">${state.formTarget === "html" ? "HtmlService" : "Google Forms"}</span>
+          </div>
+          <div class="space-y-2.5">${inputsHtml}</div>
+          <div class="pt-2 flex justify-end gap-2">
+            <button type="button" onclick="showToast('Preview form submitted')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold">Submit</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function runAnalysisAndConvert() {
+      state.sourceText = document.getElementById("sourceInput").value;
+      if (!state.sourceText.trim() && state.inputKind !== "workbook") { showToast("Choose a file or paste VBA first"); return; }
+      state.analyzed = true;
+      if (state.inputKind === "none") { state.inputKind = "pasted"; state.inputLabel = "Pasted VBA"; }
+      auditSourceAndFormulas();
+      state.gsCode = transpileVbaToGs(state.sourceText);
+      document.getElementById("converterModeLabel").textContent = "Mode: Browser rules (no key required)";
+
+      renderAll();
+    }
+
+    function handleUploadedFile(file) {
+      if (!file) return;
+      if (file.size > 20 * 1024 * 1024) { showToast("File exceeds the 20 MB limit"); return; }
+      const ext = file.name.split(".").pop().toLowerCase();
+      if (!["xlsx", "xlsm", "xls", "bas", "cls", "frm", "txt"].includes(ext)) { showToast("Unsupported file type"); return; }
+      const markLoaded = () => {
+        document.getElementById("loadedFileBadge").innerHTML = `<i data-lucide="file-check" class="w-3.5 h-3.5 text-emerald-600"></i><span>Loaded <strong>${escapeHtml(file.name)}</strong></span>`;
+        lucide.createIcons();
+      };
+
+      if (["xlsx", "xlsm", "xls"].includes(ext)) {
+        const reader = new FileReader();
+        reader.onerror = () => showToast("Could not read the file. Please try again.");
+        reader.onload = (e) => {
+          try {
+            const bytes = new Uint8Array(e.target.result);
+            const isZip = bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04;
+            const isOle = bytes.length >= 8 && [0xd0,0xcf,0x11,0xe0,0xa1,0xb1,0x1a,0xe1].every((v, i) => bytes[i] === v);
+            if ((ext === "xls" && !isOle) || (ext !== "xls" && !isZip)) throw new Error("Invalid workbook format");
+            const wb = XLSX.read(bytes, { type: "array", sheetStubs: true });
+            state.sheets = wb.SheetNames.map(n => ({ name: n }));
+            const issues = [];
+            wb.SheetNames.forEach(sName => {
+              const sheet = wb.Sheets[sName];
+              Object.keys(sheet).forEach(addr => {
+                if (addr.startsWith("!")) return;
+                const cell = sheet[addr];
+                if (cell && cell.f) {
+                  const f = "=" + cell.f;
+                  const up = f.toUpperCase();
+                  if (/STOCKHISTORY|WEBSERVICE|FILTERXML|CUBEVALUE|RTD/.test(up)) {
+                    issues.push({ sheet: sName, cell: addr, formula: f, severity: "high", reason: "Excel-only function not supported in Google Sheets.", rewrite: "Replace with GOOGLEFINANCE / IMPORTDATA / UrlFetchApp." });
+                  } else if (/\[[^\]]+\.xls/i.test(f)) {
+                    issues.push({ sheet: sName, cell: addr, formula: f, severity: "high", reason: "External workbook link.", rewrite: '=IMPORTRANGE("<url>", "Sheet1!A1")' });
+                  }
+                }
+              });
+            });
+            document.getElementById("sourceInput").value = "";
+            state.inputKind = "workbook";
+            state.inputLabel = "Workbook";
+            state.formulaIssues = issues;
+            markLoaded();
+            showToast(`Parsed ${wb.SheetNames.length} sheet(s) from ${file.name}`);
+            runAnalysisAndConvert();
+          } catch (err) {
+            showToast("Could not parse Excel workbook");
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        const reader = new FileReader();
+        reader.onerror = () => showToast("Could not read the file. Please try again.");
+        reader.onload = (e) => {
+          markLoaded();
+          state.inputKind = "vba";
+          state.inputLabel = "VBA file";
+          document.getElementById("sourceInput").value = e.target.result;
+          state.formulaIssues = [];
+          state.sheets = [];
+          runAnalysisAndConvert();
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    // Event bindings
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.remove("tab-active");
+          b.classList.add("text-slate-500");
+        });
+        btn.classList.add("tab-active");
+        btn.classList.remove("text-slate-500");
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.remove("hidden");
+      });
+    });
+
+    document.querySelectorAll(".sev-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.severityFilter = btn.dataset.sev;
+        document.querySelectorAll(".sev-filter").forEach(b => {
+          b.className = "sev-filter px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200";
+        });
+        btn.className = "sev-filter px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900 text-white";
+        renderAll();
+      });
+    });
+
+    document.getElementById("btnRunAudit").addEventListener("click", runAnalysisAndConvert);
+    document.getElementById("btnSampleWorkbook").addEventListener("click", () => {
+      document.getElementById("sourceInput").value = SAMPLE_SOURCE;
+      state.sheets = [];
+      state.formulaIssues = [];
+      state.inputKind = "sample";
+      state.inputLabel = "Sample VBA";
+      runAnalysisAndConvert();
+      document.getElementById("loadedFileBadge").textContent = "Sample VBA loaded. Try the Apps Script tab, or replace it with your own file.";
+      showToast("Sample VBA loaded");
+    });
+
+    document.getElementById("sourceInput").addEventListener("input", () => {
+      state.inputKind = "pasted";
+      state.inputLabel = "Pasted VBA";
+      state.sheets = [];
+      state.formulaIssues = [];
+      state.analyzed = false;
+      state.findings = [];
+      state.gsCode = "";
+      state.sourceText = "";
+      state.controls = [];
+      document.getElementById("loadedFileBadge").textContent = "VBA edited. Select Analyze & Convert to refresh results.";
+      renderAll();
+    });
+
+    document.getElementById("fileInput").addEventListener("change", (e) => { handleUploadedFile(e.target.files[0]); e.target.value = ""; });
+    const dropZone = document.getElementById("dropZone");
+    dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("border-blue-500", "bg-blue-50/40"); });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("border-blue-500", "bg-blue-50/40"));
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("border-blue-500", "bg-blue-50/40");
+      handleUploadedFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById("btnCopyGs").addEventListener("click", () => copyText(state.gsCode));
+    document.getElementById("btnDownloadGs").addEventListener("click", () => downloadText("Code.gs", state.gsCode));
+    document.getElementById("btnCopyForm").addEventListener("click", () => {
+      copyText(state.formTarget === "html" ? buildHtmlDialogCode() : buildGoogleFormJson());
+    });
+    document.getElementById("btnTargetHtml").addEventListener("click", () => {
+      state.formTarget = "html";
+      document.getElementById("btnTargetHtml").className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white";
+      document.getElementById("btnTargetGform").className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      renderAll();
+    });
+    document.getElementById("btnTargetGform").addEventListener("click", () => {
+      state.formTarget = "gform";
+      document.getElementById("btnTargetGform").className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white";
+      document.getElementById("btnTargetHtml").className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      renderAll();
+    });
+
+    document.getElementById("btnExportBundle").addEventListener("click", () => {
+      if (!state.analyzed) { showToast("Analyze a file or try the sample first"); return; }
+      const report = `# Google Workspace Migration Report\n\n- Input: ${state.inputLabel}\n- Findings: ${state.findings.length}\n\n## Findings\n${state.findings.map(f => `- [${f.severity.toUpperCase()}] ${f.location}: ${f.message} (${f.recommendation})`).join("\n")}\n\n## Apps Script (Code.gs)\n\`\`\`javascript\n${state.gsCode}\n\`\`\`\n`;
+      downloadText("migration_report.md", report);
+      showToast("Downloaded migration_report.md");
+    });
+
+    const siteTools = document.getElementById("siteTools");
+    document.addEventListener("pointerdown", (event) => { if (!siteTools.contains(event.target)) siteTools.open = false; });
+    siteTools.addEventListener("keydown", (event) => { if (event.key === "Escape" && siteTools.open) { siteTools.open = false; siteTools.querySelector("summary").focus(); } });
+
+    // Initialize
+    renderAll();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
+

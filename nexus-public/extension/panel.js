@@ -59,23 +59,51 @@ async function persist() {
   await chrome.storage.local.set({ profiles, selectedId });
 }
 
-async function bridge(path, body) {
+async function bridge(path, body, apiRoot = '/api/profile') {
   const { bridgeToken } = await chrome.storage.session.get('bridgeToken');
   if (!bridgeToken) throw new Error('Connect the bridge first.');
   if (path === '/chat') {
     const { nexusProviderKeys = {} } = await chrome.storage.session.get('nexusProviderKeys');
     body = { ...body, apiKey: nexusProviderKeys[body.profile.provider] };
   }
-  const response = await fetch(`http://127.0.0.1:8787/api/profile${path}`, {
+  let response;
+  try {
+    response = await fetch(`http://127.0.0.1:8787${apiRoot}${path}`, {
     method: body ? 'POST' : 'GET',
     headers: { Authorization: `Bearer ${bridgeToken}`, 'X-Grace-Extension-Id': chrome.runtime.id, 'Content-Type': 'application/json' },
     ...(body ? { body: JSON.stringify(body) } : {}),
     signal: pendingRequest ? AbortSignal.any([pendingRequest.signal, AbortSignal.timeout(125000)]) : AbortSignal.timeout(125000)
   });
-  const result = await response.json();
+  } catch (error) {
+    if (error.name === 'TimeoutError') throw new Error('The companion timed out. Check that your model is loaded, then retry.');
+    if (error.name === 'AbortError') throw error;
+    throw new Error('Cannot reach the companion. Start it on this computer at port 8787 with this extension ID.');
+  }
+  let result;
+  try { result = await response.json(); }
+  catch { throw new Error('The companion returned an unreadable response. Verify its port and extension ID.'); }
   if (!response.ok) throw new Error(result.error || 'Bridge request failed.');
   return result;
 }
+
+$('discover-models').addEventListener('click', async () => {
+  const provider = form.elements.provider.value;
+  if (!['lmstudio', 'ollama'].includes(provider)) {
+    $('status').textContent = 'Choose LM Studio or Ollama to discover local models.';
+    return;
+  }
+  $('discover-models').disabled = true;
+  try {
+    const result = await bridge('/models', undefined, '/api/' + provider);
+    const models = result.models.filter(model => typeof model.id === 'string');
+    $('local-models').replaceChildren(...models.map(model => new Option(model.id, model.id)));
+    if (models.length === 1) form.elements.model.value = models[0].id;
+    $('status').textContent = models.length
+      ? 'Models loaded from the companion server. Choose a Model ID and save the profile.'
+      : 'No models found. Load a chat model in your local server, then refresh.';
+  } catch (error) { $('status').textContent = error.message; }
+  finally { $('discover-models').disabled = false; }
+});
 
 $('connect').addEventListener('click', async () => {
   try {

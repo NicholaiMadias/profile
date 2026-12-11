@@ -1,3 +1,62 @@
-import Link from "next/link";import type {Metadata} from "next";
-export const metadata:Metadata={title:"Nexus Admin Entry | Nicholai",description:"Private Nexus administrator workspace entry and access instructions."};
-export default function AdminEntry(){return <div className="container page narrow"><p className="eyebrow">NEXUS / ADMIN ENTRY</p><h1>Private Nexus administration</h1><p>The public profile is statically hosted. It does not store administrator passwords, credentials, or agent tokens. GitHub authenticates access to the private Nexus repository; only approved collaborators can open it.</p><section className="feature-card" style={{padding:24,marginTop:24}}><h2>Open private Agent Nexus</h2><p>Sign in to GitHub with an account authorized for the private repository. From there, use the extension and paired local companion for privileged operations. This page does not expose or proxy the companion.</p><p><a href="https://github.com/NicholaiMadias/agent" target="_blank" rel="noopener noreferrer">Continue to private GitHub workspace →</a></p></section><section className="section" aria-labelledby="router-test-title"><h2 id="router-test-title">SPA router testing</h2><p>Exercise navigation detection, debounce behavior, and the A → B → A stale-message regression. This browser-only test uses simulated extension background messages and contains no privileged controls.</p><p><a href="/admin-router/" target="_blank" rel="noopener noreferrer">Open test bench in a new tab ↗</a></p><iframe src="/admin-router/" title="SPA router test bench" loading="lazy" style={{width:"100%",height:1000,border:"1px solid #344657",borderRadius:16}} /></section><h2>Public experiences</h2><p><Link href="/agent">Agent Nexus portal</Link> · <Link href="/academy">Certification Academy</Link> · <a href="https://voiceofjesusministry.net/assistant">Ministry Bible Study Assistant</a></p><p>A future authenticated server-backed admin app can provide project controls, audited role management, and cloud integrations after identity and hosting are configured. This static route is an entry point, not an administrator session.</p></div>;}
+import type { Metadata } from "next";
+import { AdminGate } from "./AdminGate";
+import styles from "./admin.module.css";
+
+export const metadata: Metadata = {
+  title: "Nexus Control Panel | Nicholai",
+  description:
+    "Inspect Nexus routing, check public pages, and copy local setup commands.",
+  robots: { index: false, follow: false },
+};
+
+export default function AdminPage() {
+  return (
+    <div className={styles.shell}>
+      <header className={styles.hero}>
+        <p className={styles.eyebrow}>Nexus / Operations</p>
+        <span className={styles.badge}>Sign-in required</span>
+        <h1>Nexus Control Panel</h1>
+        <p>
+          Preview model routing, check the public site, and get the commands for
+          running Nexus on your own computer.
+        </p>
+      </header>
+      <AdminGate />
+      <section className={styles.card} aria-labelledby="workspace-title">
+        <h2 id="workspace-title">Workspaces</h2>
+        <ul className={styles.links}>
+          <li>
+            <a href="/nexus-browser">Nexus Browser Team Lab</a>
+          </li>
+          <li>
+            <a href="/nexus-browser?mode=mobile">Mobile Lite</a>
+          </li>
+          <li>
+            <a href="https://github.com/NicholaiMadias/agent">
+              Private GitHub workspace
+            </a>
+          </li>
+          <li>
+            <a href="/admin-router">Router test bench</a>
+          </li>
+          <li>
+            <a href="/agent">Agent Nexus portal</a>
+          </li>
+          <li>
+            <a href="/academy">Certification Academy</a>
+          </li>
+          <li>
+            <a href="https://voiceofjesusministry.net/assistant">
+              Ministry Bible Study Assistant
+            </a>
+          </li>
+        </ul>
+        <p>
+          GitHub controls private workspace access. This public page cannot
+          reach your local Nexus server, execute commands, or access
+          credentials.
+        </p>
+      </section>
+    </div>
+  );
+}

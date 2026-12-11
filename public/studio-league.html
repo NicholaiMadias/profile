@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio League · Routing Benchmark</title>
+<style>
+:root { color-scheme:dark; font: 16px/1.5 system-ui,sans-serif; background:#10151b; color:#f1f4f5; --line:#33404d; --quiet:#b2c0cb; --accent:#c3f275; }
+* { box-sizing:border-box; } body { margin:0; } main { max-width:1100px; margin:auto; padding:52px 24px; }
+h1 { font-size:clamp(2.5rem,8vw,5.4rem); line-height:1; letter-spacing:-.065em; margin:0 0 18px; }
+h2 { margin:0 0 12px; font-size:1.25rem; } p { color:var(--quiet); max-width:66ch; } section { margin-top:32px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:12px; }
+.card, form { border:1px solid var(--line); background:#182129; padding:18px; border-radius:12px; }
+.card p { margin:.5rem 0 0; font-size:.92rem; } .card strong { color:var(--accent); }
+form { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:12px; align-items:end; }
+label { display:grid; gap:5px; font-size:.85rem; } input,select,button { font:inherit; padding:8px 10px; min-width:0; border:1px solid var(--line); border-radius:6px; background:#10151b; color:inherit; }
+button { cursor:pointer; } button[type=submit] { background:var(--accent); color:#10151b; font-weight:700; }
+.table { overflow:auto; } table { width:100%; border-collapse:collapse; text-align:left; white-space:nowrap; }
+th,td { padding:10px; border-bottom:1px solid var(--line); } th { color:var(--quiet); font-size:.85rem; }
+.toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center; } #status { min-height:1.5em; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Studio League</h1>
+<p>Give each team the same brief and budget. Compare how much it costs to ship a passing product when cheaper models handle most requests.</p>
+</header>
+<section aria-labelledby="policies">
+<h2 id="policies">Routing policies</h2>
+<div class="grid" id="mixes"></div>
+<p>Shares are targets per model request. Count retries and reviews. Use the same held-out briefs and acceptance criteria for each policy.</p>
+<p>For coding briefs, start with Qwen2.5-Coder-14B-Instruct as the workhorse and Qwen2.5-Coder-7B-Instruct as the credit-reserve fallback. Test the base models before comparing versions customized with prompts, tools, or fine-tuning.</p>
+</section>
+<section>
+<h2>Log a trial</h2>
+<p>Enter measured results from your runner. This page stores trials in this browser.</p>
+<form id="trial">
+<label>Policy<select name="policy" required></select></label>
+<label>Brief ID<input name="brief" required maxlength="80" placeholder="arcade-01"></label>
+<label>Result<select name="passed"><option value="yes">Pass</option><option value="no">Fail</option></select></label>
+<label>Cost in USD<input name="cost" type="number" min="0" step="any" required></label>
+<label>Model requests<input name="requests" type="number" min="1" step="1" required></label>
+<label>Elapsed seconds<input name="seconds" type="number" min="0" step="any" required></label>
+<button type="submit">Log trial</button>
+</form>
+<p id="status" role="status"></p>
+</section>
+<section>
+<div class="toolbar"><h2>Results by policy</h2><button id="export" type="button" disabled>Export trials as CSV</button></div>
+<div class="table"><table><thead><tr><th>Policy</th><th>Trials</th><th>Pass rate</th><th>Cost per pass</th><th>Requests per trial</th><th>p95 time</th></tr></thead><tbody id="results"></tbody></table></div>
+</section>
+<section aria-labelledby="ledger-title">
+<h2 id="ledger-title">Credits ledger · beta</h2>
+<p>Try simulated sales, bonuses and expenses. Entries are saved on this device only, and points have no cash value in this beta. Export the ledger to keep a copy.</p>
+<form id="ledger-form">
+<label>Event<select name="type" id="ledger-type"><option value="sale">Sale</option><option value="bonus">Performance bonus</option><option value="cost">Model or hosting cost</option><option value="game">Game resource change</option><option value="reverse">Reverse an event</option></select></label>
+<label>Team ID<input name="team" maxlength="80" required placeholder="team-alpha"></label>
+<label>Reference ID<input name="reference" maxlength="120" required placeholder="order or experiment ID"></label>
+<label>Amount in points<input name="amount" type="number" min="1" step="1" max="1000000000000" required></label>
+<label id="ledger-cost-label">Eligible costs in points<input name="cost" type="number" min="0" step="1" max="1000000000000" value="0" required></label>
+<label id="ledger-original-label" hidden>Original event ID<input name="original" maxlength="80" placeholder="Event ID to reverse"></label>
+<label>Notes<input name="notes" maxlength="200" placeholder="License, model, or reason"></label>
+<button type="submit">Record event</button>
+</form>
+<p id="ledger-status" role="status"></p>
+<div class="toolbar"><h2>Team balances</h2><button id="ledger-export" type="button">Export ledger as JSON</button></div>
+<div class="table"><table><thead><tr><th>Team</th><th>Earned points</th><th>Game points</th></tr></thead><tbody id="ledger-balances"></tbody></table></div>
+<div class="table"><table><thead><tr><th>Time</th><th>Event ID</th><th>Event</th><th>Team</th><th>Reference</th><th>Team points</th><th>Platform points</th><th>Original</th></tr></thead><tbody id="ledger-events"></tbody></table></div>
+<p>Sales split profit after eligible costs 50/50. One million points represents one simulated dollar. Bonuses and expenses affect earned points. Game changes use a separate balance. Reversals add an offsetting event.</p>
+</section>
+<section aria-labelledby="feedback">
+<h2 id="feedback">Suggest the next experiment</h2>
+<p>Share a model or routing mix you want to see tested. You can react to existing ideas on GitHub.</p>
+<p><a style="color:var(--accent)" href="https://github.com/NicholaiMadias/profile/issues?q=is%3Aissue+%22Studio+League%22">Browse Studio League ideas</a> · <a style="color:var(--accent)" href="https://github.com/NicholaiMadias/profile/issues/new?title=Studio%20League%3A%20">Submit an idea</a></p>
+</section>
+</main>
+<script src="/studio-league.js" defer></script>
+<script src="/studio-ledger.js" defer></script>
+</body>
+</html>

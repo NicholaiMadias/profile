@@ -40,6 +40,9 @@ button:disabled {
 }
 a:focus-visible,
 button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
 textarea:focus-visible,
 [tabindex="-1"]:focus-visible {
   outline: 3px solid var(--accent);
@@ -206,7 +209,7 @@ nav a:hover,
   align-items: center;
 }
 .eyebrow {
-  color: #6b6a4b;
+  color: #cbb56a;
   font-size: 0.68rem;
   letter-spacing: 0.19em;
   font-weight: 700;
@@ -1393,4 +1396,37 @@ a.tools-button.secondary {
 .tools-page .tools-code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.field-kit textarea,
+.field-kit select,
+.field-kit input:not([type="checkbox"]) {
+  width: min(100%, 42rem);
+  box-sizing: border-box;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #101914;
+  color: var(--ink);
+}
+.field-kit select,
+.field-kit input:not([type="checkbox"]) { min-height: 44px; }
+.field-kit label { display: block; margin-top: 12px; }
+.field-kit label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 42rem;
+}
+.field-kit input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  flex: none;
+}
+.field-kit .text-study-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 12px 0 16px; }
+.field-kit .text-study-stats div { margin: 0; }
+@media (max-width: 640px) {
+  .field-kit .text-study-stats { grid-template-columns: 1fr 1fr; }
 }

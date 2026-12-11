@@ -1,5 +1,5 @@
 Optimization & Deployment Summary:
-1. Branch Synchronization: Target the `main` branch for automated zero-downtime production deployments via GitHub Actions / Vercel integrations.
+1. Branch Synchronization: Target the `main` branch for production deployment through the configured Vercel integration. GitHub Actions workflows are not used in this repository.
 2. Deployment Platform: Managed via Vercel. Ensure domain routing and DNS records match the target environment per repository (e.g., amazinggracehl.org, nicholai.online, voiceofJesusMinistry.net).
 3. App Optimization:
    - Listing Search: Maintain real-time search functionality.

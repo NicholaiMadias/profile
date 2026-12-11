@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from 'next/link';
 
 const title = "10 Practical AI Prompts, PowerShell Scripts, and Python Workflows for Hybrid Endpoints";
 const description = 'A hands-on toolkit for Workspace ONE, Intune, Entra ID, and Active Directory engineers.';
 
-export const metadata: Metadata = { title, description };
+export const metadata = pageMetadata("/blog/hybrid-endpoint-automation", { title, description }, "article");
 
 const workflows = [
   [

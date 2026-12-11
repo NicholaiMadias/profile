@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/blog/finding-renewed-strength", {
   title: "Finding Renewed Strength in Seasons of Fatigue | Nicholai’s Blog",
   description: "A reflection on Isaiah 40:28–31 with discussion questions about fatigue, rest, and renewal.",
-};
+}, "article");
 
 export default function FindingRenewedStrength() {
   return (

@@ -1,5 +1,5 @@
 {
-  "name": "voice-of-jesus-website",
+  "name": "nicholai-online",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -7,7 +7,6 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
     "format": "prettier --write .",
     "prepare": "husky install",
     "dev": "next dev",
@@ -34,30 +33,23 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@eslint/plugin-kit": "^0.7.3",
     "@types/node": "^26.6.6",
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.0.0",
-    "@typescript-eslint/eslint-plugin": "^8.2.0",
-    "@typescript-eslint/parser": "^8.2.0",
-    "eslint": "^10.14.0",
-    "eslint-config-prettier": "^10.1.8",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "husky": "^9.1.0",
     "levn": "^0.4.1",
-    "lint-staged": "^17.6.1",
-    "prettier": "^3.3.3",
-    "typescript": "^7.0.2",
-    "typescript-eslint": "^8.72.2"
+    "lint-staged": "^17.6.2",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
-      "eslint --fix",
       "prettier --write"
     ]
   },
   "overrides": {
-    "@grpc/grpc-js": "^1.14.0"
+    "@grpc/grpc-js": "^1.14.0",
+    "websocket-driver": "^0.8.3"
   }
 }

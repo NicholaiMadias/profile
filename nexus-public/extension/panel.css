@@ -26,3 +26,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
 @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } header, main { padding: 16px; } }
 
 a { color: #e8c68b; }
+
+.learning-link { display: inline-block; padding: 10px 12px; border: 1px solid #c8a76b; border-radius: 6px; font-weight: 600; }
+.learning-link:hover { background: #393124; }

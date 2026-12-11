@@ -7,6 +7,7 @@ const tools = [
   ["/tools", "All tools"],
   ["/tools#json-workbench", "JSON Workbench"],
   ["/agent", "Agent Nexus"],
+  ["/xl2gws/", "Excel to Google Workspace"],
   ["/tools#nexus-assistant", "Nexus Assistant"],
   ["/tools/enterprise-endpoint", "Endpoint Automation Toolkit"],
   ["/academy", "Certification Academy"],

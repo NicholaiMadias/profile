@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "../../../lib/page-metadata";
 import Link from 'next/link';
 
 const title = 'From Manual Hardening to Automated Security: Windows 11, Intune, CIS & PowerShell';
 const description = 'A practical, audit-first approach to Windows 11 endpoint hardening with Microsoft Intune, CIS Benchmarks, NIST RMF, PowerShell validation, drift detection and rollback.';
-export const metadata: Metadata = { title, description };
+export const metadata = pageMetadata("/blog/windows-11-intune-cis-powershell-hardening", { title, description }, "article");
 
 const sections: [string, string[]][] = [
   [
@@ -116,7 +116,7 @@ export default function WindowsHardeningArticle() {
       <p>The objective is not to enable the most settings. It is to establish secure configurations that can be deployed consistently, assessed independently, monitored continuously, and recovered safely. Intune provides centralized management, PowerShell supports validation, CIS offers detailed benchmarks, and NIST RMF connects implementation to managed risk.</p>
       <p><strong>A secure endpoint is not a one-time achievement; it is the output of a repeatable engineering process.</strong></p>
       <h2>About the author</h2>
-      <p>Nicholai Madias is a Senior Platform Engineer with over 15 years of experience spanning enterprise endpoint management, identity services, infrastructure administration, automation, and security operations. His work includes Microsoft Intune, Workspace ONE UEM, MECM/SCCM, Active Directory, Microsoft Entra ID, and PowerShell.</p>
+      <p>Nicholai Madias is a Registered Agent and System Administrator (Senior Platform Engineer) with over 15 years of experience spanning enterprise endpoint management, identity services, infrastructure administration, automation, and security operations. His work includes Microsoft Intune, Workspace ONE UEM, MECM/SCCM, Active Directory, Microsoft Entra ID, and PowerShell.</p>
       <h2>References</h2>
       <ul>
         <li><a href="https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview">Microsoft Intune security baselines</a></li>
