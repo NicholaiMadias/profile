@@ -66,6 +66,15 @@ export default function BlogPage() {
       <ArticleIndex />
     <article className="blog-article blog-featured-card"><header><p className="blog-meta">AI Engineering · Nexus Evolution</p><h2>Nexus Evolution Journal</h2><p className="blog-deck">Experiments, reusable engineering knowledge, and lessons from building reliable AI agents.</p></header><p><Link className="button-link" href="/journal">Explore the journal &rarr;</Link></p></article>
 
+    <article className="blog-article blog-featured-card" aria-labelledby="ai-coworkers-title">
+      <header>
+        <p className="blog-meta"><time dateTime="2026-12-11">December 11, 2026</time> · AI Engineering</p>
+        <h2 id="ai-coworkers-title">From Task Bots to AI Coworkers: Why 2026 Automation Is Really About Coordination and Review</h2>
+        <p className="blog-deck">In 2026, AI pays off by eliminating coordination overhead: agents handle routing, prep, and first-pass execution while humans keep governance and review.</p>
+      </header>
+      <p><Link className="button-link" href="/blog/from-task-bots-to-ai-coworkers">Read the article &rarr;</Link></p>
+    </article>
+
     <article className="blog-article blog-featured-card" aria-labelledby="noopept-title">
       <header>
         <p className="blog-meta"><time dateTime="2026-11-24">November 24, 2026</time> · Research</p>
