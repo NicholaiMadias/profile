@@ -1,8 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from "firebase/auth";
-import { auth } from "../lib/firebase";
-import AdministratorStudyGuide from "./AdministratorStudyGuide";
 type Question = {id:string; topic:string; question:string; correct:string; wrong:string[]; explanation:string; reference:string};
 type Item = Question & {options:string[]};
 type Answers = Record<string,string>;
@@ -11,9 +8,8 @@ function shuffle<T>(items:T[]):T[] { const a=[...items]; for(let i=a.length-1;i>
 export default function RCFEExam(){
  const [bank,setBank]=useState<Question[]>([]), [items,setItems]=useState<Item[]>([]), [answers,setAnswers]=useState<Answers>({});
  const [deadline,setDeadline]=useState(0), [now,setNow]=useState(0), [finished,setFinished]=useState(false), [index,setIndex]=useState(0);
- const [error,setError]=useState(""), [user,setUser]=useState<User|null>(null), [authMessage,setAuthMessage]=useState("");
+ const [error,setError]=useState("");
  useEffect(()=>{let active=true;fetch("/rcfe-question-bank.json").then(r=>{if(!r.ok)throw Error("Question bank unavailable");return r.json();}).then((data:Question[])=>{if(!Array.isArray(data)||data.length<TOTAL||new Set(data.map(q=>q.id)).size!==data.length||data.some(q=>typeof q.correct!=="string"||!Array.isArray(q.wrong)||q.wrong.length!==3||new Set([q.correct,...q.wrong]).size!==4))throw Error("Invalid question bank");if(active)setBank(data);}).catch(()=>{if(active)setError("Unable to load questions. Please refresh.");});return()=>{active=false};},[]);
- useEffect(()=>{if(auth)return onAuthStateChanged(auth,setUser,()=>setAuthMessage("Sign-in unavailable; guest access remains open."));},[]);
  useEffect(()=>{if(!deadline||finished)return;const tick=()=>{const t=Date.now();setNow(t);if(t>=deadline)setFinished(true);};tick();const timer=window.setInterval(tick,250);return()=>window.clearInterval(timer);},[deadline,finished]);
  const score=items.filter(q=>answers[q.id]===q.correct).length;
  const topics=Object.entries(items.reduce<Record<string,{correct:number;total:number}>>((acc,q)=>{const row=acc[q.topic]??{correct:0,total:0};row.total++;if(answers[q.id]===q.correct)row.correct++;acc[q.topic]=row;return acc;},{}));
@@ -21,12 +17,9 @@ export default function RCFEExam(){
  const remaining=Math.max(0,Math.ceil((deadline-now)/1000));
  const q=items[index];
  function choose(value:string){if(finished||Date.now()>=deadline){setFinished(true);return;}setAnswers(old=>({...old,[q.id]:value}));}
- async function login(){if(!auth){setAuthMessage("Student Google sign-in is not configured yet. You can take the full exam without an account.");return;}try{await signInWithPopup(auth,new GoogleAuthProvider());setAuthMessage("Signed in. Results remain in this tab.");}catch{setAuthMessage("Sign-in unavailable. Continue as a guest.");}}
  return <section aria-label="RCFE practice exam" className="feature-card">
- <p>{auth?user?<><span>Signed in (optional). </span><button onClick={()=>{if(auth)void signOut(auth).catch(()=>setAuthMessage("Sign-out failed."));}}>Sign out</button></>:<button type="button" onClick={()=>void login()}>Log in with Google (optional)</button>:<><button type="button" onClick={()=>void login()}>Log in with Google (optional)</button> <span>Guest access available · student login setup pending</span></>}</p><p role="status">{authMessage}</p>
- <p>Results stay in this tab. No results are uploaded. Refreshing or closing the page resets the attempt.</p>
+ <p>Keep this tab open during your exam; refreshing or closing it resets your progress.</p>
  {error&&<p role="alert">{error}</p>}
- {(!items.length||finished)&&(user?<AdministratorStudyGuide bank={bank} topics={finished?topics:[]} missed={finished?items.filter(q=>answers[q.id]!==q.correct).map(q=>q.id):[]}/>:<div><button type="button" onClick={()=>void login()}>Log in to open study guide</button><p>Optional account study mode. Guest exam remains free.</p></div>)}
  {!items.length?<><p>{bank.length?bank.length+" questions available; each attempt randomly selects 100.":"Loading question bank…"}</p><button disabled={bank.length<TOTAL} onClick={()=>start()}>Start 120-minute exam</button></>:finished?<div>
  <h2>Results: {score} / {TOTAL} ({Math.round(score/TOTAL*100)}%)</h2><p role="status">{score>=70?"Practice pass":"More practice recommended"} · {Object.keys(answers).length} answered. Unanswered questions count as incorrect.</p>
  <h3>Topic performance</h3><ul>{topics.map(([topic,r])=><li key={topic}>{topic}: {r.correct}/{r.total}</li>)}</ul>
