@@ -20,9 +20,9 @@ export default function ARFExam(){
  const remaining=Math.max(0,Math.ceil((deadline-now)/1000));
  const q=items[index];
  function choose(value:string){if(finished||Date.now()>=deadline){setFinished(true);return;}setAnswers(old=>({...old,[q.id]:value}));}
- async function login(){if(!auth)return;try{await signInWithPopup(auth,new GoogleAuthProvider());setAuthMessage("Signed in. Results remain in this tab.");}catch{setAuthMessage("Sign-in unavailable. Continue as a guest.");}}
+ async function login(){if(!auth){setAuthMessage("Student Google sign-in is not configured yet. You can take the full exam without an account.");return;}try{await signInWithPopup(auth,new GoogleAuthProvider());setAuthMessage("Signed in. Results remain in this tab.");}catch{setAuthMessage("Sign-in unavailable. Continue as a guest.");}}
  return <section aria-label="ARF practice exam" className="feature-card">
- <p>{auth?user?<><span>Signed in (optional). </span><button onClick={()=>{if(auth)void signOut(auth).catch(()=>setAuthMessage("Sign-out failed."));}}>Sign out</button></>:<button onClick={()=>void login()}>Optional Google sign-in</button>:"Guest access · Sign-in not configured"}</p><p role="status">{authMessage}</p>
+ <p>{auth?user?<><span>Signed in (optional). </span><button onClick={()=>{if(auth)void signOut(auth).catch(()=>setAuthMessage("Sign-out failed."));}}>Sign out</button></>:<button type="button" onClick={()=>void login()}>Log in with Google (optional)</button>:<><button type="button" onClick={()=>void login()}>Log in with Google (optional)</button> <span>Guest access available · student login setup pending</span></>}</p><p role="status">{authMessage}</p>
  <p>Results stay in this tab. No results are uploaded. Refreshing or closing the page resets the attempt.</p>
  {error&&<p role="alert">{error}</p>}
  {!items.length?<><p>{bank.length?bank.length+" questions available; each attempt randomly selects 75.":"Loading question bank…"}</p><button disabled={bank.length<TOTAL} onClick={()=>start()}>Start 90-minute exam</button></>:finished?<div>
