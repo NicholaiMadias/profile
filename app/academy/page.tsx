@@ -19,6 +19,7 @@ export default function Page() {
         NEXUS CERTIFICATION ACADEMY
       </h1>
       <p><Link href="/academy/md-102"><strong>NEW: Microsoft MD-102 Endpoint Administrator</strong> — free lessons, knowledge checks, and optional account progress saving →</Link></p>
+      <p><Link href="/academy/arf"><strong>California ARF administrator practice exam</strong> — 75 questions, 90 minutes, free guest access.</Link></p>
       <RoleQuest
         missions={certificationMissions}
         storageId="nicholai-cert-quests-v2"
