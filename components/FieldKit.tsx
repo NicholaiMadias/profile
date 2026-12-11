@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { transformJson } from "../lib/tools/json-workbench.js";
 import { analyzeText } from "../lib/tools/text-stats.js";
-import { fieldPrompt, listProviders, providerRequest, readModelText } from "../lib/tools/field-kit.js";
+import { fieldPrompt, listProviders, providerRequest, readConsent, readModelText, writeConsent } from "../lib/tools/field-kit.js";
 
 const providers = listProviders();
 
@@ -14,18 +14,31 @@ export function FieldKit() {
   const [model, setModel] = useState(providers[0].model);
   const [key, setKey] = useState("");
   const [allowSend, setAllowSend] = useState(false);
+  const [consent, setConsent] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState("Nothing has been sent.");
   const [answer, setAnswer] = useState("");
   const [busy, setBusy] = useState(false);
   const stats = useMemo(() => analyzeText(text), [text]);
   const selected = providers.find((item) => item.id === provider) ?? providers[0];
 
+  useEffect(() => {
+    setConsent(readConsent(window.localStorage));
+  }, []);
+
+  useEffect(() => {
+    setAllowSend(consent[provider] === true);
+  }, [consent, provider]);
+
   function chooseProvider(id: string) {
     const next = providers.find((item) => item.id === id) ?? providers[0];
     setProvider(next.id);
     setModel(next.model);
-    setAllowSend(false);
     setKey("");
+  }
+
+  function setProviderConsent(allowed: boolean) {
+    const next = writeConsent(window.localStorage, provider, allowed);
+    setConsent(next);
   }
 
   function editText(value: string) {
@@ -111,7 +124,7 @@ export function FieldKit() {
       ) : null}
 
       <h2>Ask your own model</h2>
-      <p>This page does not click, type, or read other browser tabs. It sends only the text box, and only after you check the permission box. The key is kept in this page’s memory and is not saved or sent to nicholai.online.</p>
+      <p>This page does not click, type, or read other browser tabs. Permission to contact a provider is asked the first time and remembered in this browser. The API key stays in this page’s memory only: it is not saved, and it is not sent to nicholai.online.</p>
       <label className="field-label" htmlFor="field-kit-provider">Provider</label>
       <select id="field-kit-provider" value={provider} onChange={(event) => chooseProvider(event.target.value)}>
         {providers.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
@@ -119,17 +132,20 @@ export function FieldKit() {
       <label className="field-label" htmlFor="field-kit-model">Model</label>
       <input id="field-kit-model" value={model} onChange={(event) => setModel(event.target.value)} autoComplete="off" />
       <label className="field-label" htmlFor="field-kit-key">{selected.label} API key</label>
-      <input id="field-kit-key" type="password" value={key} onChange={(event) => { setKey(event.target.value); setAllowSend(false); }} autoComplete="off" />
+      <input id="field-kit-key" type="password" value={key} onChange={(event) => setKey(event.target.value)} autoComplete="off" />
       <label className="field-label" htmlFor="field-kit-allow">
-        <input id="field-kit-allow" type="checkbox" checked={allowSend} onChange={(event) => setAllowSend(event.target.checked)} />
+        <input id="field-kit-allow" type="checkbox" checked={allowSend} onChange={(event) => setProviderConsent(event.target.checked)} />
         {" "}I allow this page to send the text box to {selected.host}
       </label>
       <div className="actions">
         <button className="button" type="button" disabled={busy} onClick={() => void askProvider()}>
           {busy ? "Sending…" : `Send to ${selected.host}`}
         </button>
-        <button className="button secondary" type="button" onClick={() => { setKey(""); setAllowSend(false); setStatus("Key cleared from this page."); }}>
+        <button className="button secondary" type="button" onClick={() => { setKey(""); setStatus("Key cleared from this page. It was not saved."); }}>
           Clear key
+        </button>
+        <button className="button secondary" type="button" onClick={() => { setProviderConsent(false); setStatus(`Permission for ${selected.label} was revoked in this browser.`); }}>
+          Revoke permission
         </button>
       </div>
       <p role="status">{status}</p>
