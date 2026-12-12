@@ -2,6 +2,7 @@
 .toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding:1rem; border:1px solid #52665a; border-radius:12px; background:#17251e; }
 .toolbar p, .account { font-size:.88rem; color:#d6dcd7; }
 .toolbar button, .actions button { padding:.6rem .9rem; border:1px solid #98d8ad; border-radius:8px; background:#1e3929; color:#f6fff8; cursor:pointer; }
+.toolbar .signIn { min-height:48px; padding:.7rem 1rem; border:2px solid #9dccff; background:#10283f; color:#acd5ff; font-size:1.15rem; font-weight:700; text-decoration:underline; text-underline-offset:.16em; }
 .toolbar button:focus-visible, .actions button:focus-visible, .modules button:focus-visible { outline:3px solid #96d8ae; outline-offset:3px; }
 .progress { width:100%; margin:1rem 0; accent-color:#91d7a4; }
 .layout { display:grid; grid-template-columns:minmax(220px, 300px) minmax(0,1fr); gap:1rem; align-items:start; }

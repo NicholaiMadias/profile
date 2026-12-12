@@ -95,6 +95,19 @@ img {
   padding: 64px 0 80px;
   min-height: 70vh;
 }
+.exam-back a, .exam-other a {
+  color: #91caff;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.exam-back a { display: inline-flex; align-items: center; min-height: 48px; }
+.exam-other { margin-top: 2rem; }
+@media (max-width: 600px) {
+  .page:has(.exam-back) { padding-top: 1.5rem; }
+  .page:has(.exam-back) h1 { font-size: clamp(2rem, 8vw, 3rem); }
+}
 .narrow {
   max-width: 850px;
 }

@@ -2,119 +2,119 @@
   {
     "id": "rcfe-001",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "Who is responsible for facility operation in compliance with the license?",
-    "correct": "The licensee, with qualified administration",
+    "reference": "CDSS Administrator FAQ: https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/faq-administrators",
+    "question": "A prospective RCFE administrator does not hold an exempting nursing home administrator license. What initial training length does CDSS generally list?",
+    "correct": "80 hours.",
     "wrong": [
-      "The resident council alone",
-      "The pharmacy",
-      "The landlord alone"
+      "35 hours.",
+      "40 hours.",
+      "12 hours."
     ],
-    "explanation": "Best answer: The licensee, with qualified administration. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "CDSS identifies an 80-hour initial program for RCFE applicants; a separate 12-hour pathway applies to certain applicants with a valid nursing home administrator license."
   },
   {
     "id": "rcfe-002",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "What training duration applies to initial RCFE administrator certification?",
-    "correct": "80 hours",
+    "reference": "CDSS Administrator FAQ: https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/faq-administrators",
+    "question": "A person holds an ARF administrator certificate and wants to administer an RCFE. What should they verify?",
+    "correct": "The separate RCFE certification qualifications and any applicable exemption.",
     "wrong": [
-      "35 hours",
-      "40 hours",
-      "16 hours"
+      "Whether the ARF certificate automatically covers an RCFE.",
+      "Whether a resident council can transfer the certificate.",
+      "Whether the ARF license can be used at the RCFE."
     ],
-    "explanation": "Best answer: 80 hours. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "CDSS requires applicants to meet qualifications for each facility type separately; a facility license and administrator certificate have different roles."
   },
   {
     "id": "rcfe-003",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "What is the minimum passing percentage for the official administrator exam?",
-    "correct": "70%",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "A learner scores 69 out of 100 on a practice RCFE test. Which statement is accurate?",
+    "correct": "The score is below the 70% practice passing threshold.",
     "wrong": [
-      "60%",
-      "75%",
-      "90%"
+      "The score meets the threshold when all questions were attempted.",
+      "The score meets the threshold if the learner passed training.",
+      "The score is a state-issued certification."
     ],
-    "explanation": "Best answer: 70%. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "69 of 100 equals 69%, below the 70% threshold. A practice result is not an official exam result."
   },
   {
     "id": "rcfe-004",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "What distinguishes an administrator certificate from an RCFE facility license?",
-    "correct": "One qualifies an individual; the other authorizes facility operation",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A referral indicates that a prospective resident may need care beyond a facility’s permitted services. What should happen before admission?",
+    "correct": "Assess the individual’s needs against the facility license, staff capabilities and applicable rules.",
     "wrong": [
-      "Both authorize any healthcare facility",
-      "The certificate replaces the license",
-      "The license certifies every employee"
+      "Accept and depend on the admission agreement to authorize all needed care.",
+      "Accept if the referral source promises that outside staff will always be available.",
+      "Decide solely on whether a room is vacant."
     ],
-    "explanation": "Best answer: One qualifies an individual; the other authorizes facility operation. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "The administrator should determine whether the facility can safely and lawfully meet the person’s needs before admission."
   },
   {
     "id": "rcfe-005",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "When appointing an administrator, what should the licensee verify?",
-    "correct": "Current qualifications applicable to the facility",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident’s condition changes after admission. What is the most appropriate first administrative response?",
+    "correct": "Arrange reassessment and determine whether the facility can meet the changed needs under applicable rules.",
     "wrong": [
-      "Only prior employment dates",
-      "Only a personal reference",
-      "Only a business degree"
+      "Continue the old plan until the next scheduled review.",
+      "Discharge immediately without assessing the change or applicable procedures.",
+      "Rely solely on a different resident’s description of the change."
     ],
-    "explanation": "Best answer: Current qualifications applicable to the facility. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "A meaningful change calls for an assessment and a decision grounded in resident needs, rights, and permitted services."
   },
   {
     "id": "rcfe-006",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "What should an administrator do before changing the facility's licensed capacity?",
-    "correct": "Consult licensing requirements and obtain necessary approval",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A family member requests another resident’s care records. What should staff do?",
+    "correct": "Verify the requestor’s authority before disclosing any protected information.",
     "wrong": [
-      "Accept additional residents first",
-      "Revise the marketing website only",
-      "Notify staff without contacting licensing"
+      "Provide the records because both residents live in the same facility.",
+      "Give an informal summary instead of the records.",
+      "Ask the requesting family to keep the information confidential."
     ],
-    "explanation": "Best answer: Consult licensing requirements and obtain necessary approval. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "A family relationship to one resident does not itself authorize access to another resident’s confidential information."
   },
   {
     "id": "rcfe-007",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "When an administrator's certificate approaches expiration, what is appropriate?",
-    "correct": "Check and complete applicable renewal requirements",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "An applicant earns 69% on the administrator certification exam. What is the best interpretation?",
+    "correct": "The score is below the 70% passing standard.",
     "wrong": [
-      "Wait until the next inspection",
-      "Use a colleague's certificate",
-      "Assume renewal is automatic"
+      "The score passes when the applicant completed training.",
+      "The score passes if no questions were left blank.",
+      "The score passes when rounded to the nearest ten percent."
     ],
-    "explanation": "Best answer: Check and complete applicable renewal requirements. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "CDSS lists 70% as the minimum passing score; completing training or answering every question does not change the cutoff."
   },
   {
     "id": "rcfe-008",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "Where should an administrator check current regulatory changes?",
-    "correct": "Official CDSS regulations and notices",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "An applicant passes the state administrator exam. By when must the certification application be submitted?",
+    "correct": "Within 30 days after passing the exam.",
     "wrong": [
-      "A past training handout only",
-      "A competitor's website",
-      "An informal discussion board"
+      "Within 30 days after starting training.",
+      "Within 60 days after passing the exam.",
+      "Only when a facility offers an administrator job."
     ],
-    "explanation": "Best answer: Official CDSS regulations and notices. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "CDSS instructs applicants to submit the application within 30 days of passing. Check current CDSS instructions for the submission process."
   },
   {
     "id": "rcfe-009",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "A proposed service exceeds the facility's licensed scope. What comes first?",
-    "correct": "Determine whether it is permissible and what authorization is needed",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "A learner compares a practice test with the state exam. Which statement is most accurate?",
+    "correct": "Practice scores can identify study needs but do not grant certification.",
     "wrong": [
-      "Add it to the admission agreement",
-      "Train one employee and begin",
-      "Advertise it as a medical service"
+      "A 70% practice score is equivalent to passing the state exam.",
+      "A practice test replaces the state application.",
+      "The state exam uses these same questions."
     ],
-    "explanation": "Best answer: Determine whether it is permissible and what authorization is needed. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "An unofficial practice test is a study tool. CDSS administers the actual exam and certification process."
   },
   {
     "id": "rcfe-010",

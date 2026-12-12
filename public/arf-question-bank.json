@@ -2,132 +2,132 @@
   {
     "id": "arf-001",
     "topic": "Licensing and administration",
-    "reference": "Title 22, Division 6, Chapters 1 and 6",
-    "question": "Verify a facility's permitted services before admission — what is the best approach?",
-    "correct": "Check the license and applicable restrictions",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "A student is planning the state ARF exam. Which format does CDSS list?",
+    "correct": "75 questions in 90 minutes.",
     "wrong": [
-      "Rely on a referral alone",
-      "Use a neighboring facility's license",
-      "Assume all care is permitted"
+      "100 questions in 120 minutes.",
+      "75 questions in 120 minutes.",
+      "100 questions in 90 minutes."
     ],
-    "explanation": "Best practice: Check the license and applicable restrictions. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+    "explanation": "The CDSS exam FAQ lists 75 questions and 90 minutes for Adult Residential Facility applicants."
   },
   {
     "id": "arf-002",
     "topic": "Licensing and administration",
-    "reference": "Title 22, Division 6, Chapters 1 and 6",
-    "question": "Administrator coverage when absent — what is the best approach?",
-    "correct": "Designate a qualified substitute",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "A certified RCFE administrator plans to administer an ARF. Which statement is the safest planning assumption?",
+    "correct": "The applicant must meet the ARF certification requirements separately.",
     "wrong": [
-      "Assign an untrained visitor",
-      "Leave management vacant",
-      "Delegate to any resident"
+      "The RCFE certificate automatically covers every facility type.",
+      "The facility license alone replaces administrator certification.",
+      "The RCFE exam score automatically converts to an ARF certificate."
     ],
-    "explanation": "Best practice: Designate a qualified substitute. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+    "explanation": "CDSS states that applicants must meet the qualifications for each facility type separately."
   },
   {
     "id": "arf-003",
     "topic": "Licensing and administration",
-    "reference": "Title 22, Division 6, Chapters 1 and 6",
-    "question": "Certification renewal — what is the best approach?",
-    "correct": "Review current CDSS renewal requirements before expiration",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "An ARF receives a referral whose support needs may exceed the services listed on its license. What should the administrator do first?",
+    "correct": "Compare the assessed needs with the license, restrictions, staffing and applicable requirements before deciding.",
     "wrong": [
-      "Wait for a complaint",
-      "Assume automatic renewal",
-      "Borrow another certificate"
+      "Accept immediately and revise the assessment after move-in.",
+      "Accept if the referral source says another facility could provide the service.",
+      "Use the admission agreement alone as authority to provide the service."
     ],
-    "explanation": "Best practice: Review current CDSS renewal requirements before expiration. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+    "explanation": "A referral or contract does not expand licensed services; assess whether needs can be met lawfully and safely before admission."
   },
   {
     "id": "arf-004",
     "topic": "Licensing and administration",
-    "reference": "Title 22, Division 6, Chapters 1 and 6",
-    "question": "Facility license versus administrator certificate — what is the best approach?",
-    "correct": "They are distinct authorizations",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident says staff are sharing private information with another resident. Which response best protects the resident?",
+    "correct": "Address the immediate disclosure, assess who is authorized to receive information, and follow reporting procedures.",
     "wrong": [
-      "They are identical",
-      "Neither is required",
-      "One covers every facility type"
+      "Ask both residents to resolve it privately before staff act.",
+      "Share the full record with the family member who called.",
+      "Wait for the next annual record review."
     ],
-    "explanation": "Best practice: They are distinct authorizations. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+    "explanation": "Privacy concerns require prompt action and disclosure limited to authorized people with a legitimate need."
   },
   {
     "id": "arf-005",
     "topic": "Licensing and administration",
-    "reference": "Title 22, Division 6, Chapters 1 and 6",
-    "question": "Licensing inspection preparation — what is the best approach?",
-    "correct": "Maintain ongoing compliance and accessible required records",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A staff member documents an incident after noticing an earlier entry was incorrect. Which approach best preserves the record?",
+    "correct": "Make a dated correction that preserves the original entry and explains the change.",
     "wrong": [
-      "Prepare only on inspection day",
-      "Conceal deficiencies",
-      "Replace records with verbal assurances"
+      "Replace the earlier entry without noting the edit.",
+      "Ask another employee to recreate the record from memory.",
+      "Remove both entries and keep a separate informal note."
     ],
-    "explanation": "Best practice: Maintain ongoing compliance and accessible required records. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+    "explanation": "Transparent, dated corrections preserve the chronology and integrity of records."
   },
   {
     "id": "arf-006",
     "topic": "Licensing and administration",
-    "reference": "Title 22, Division 6, Chapters 1 and 6",
-    "question": "A new service is proposed — what is the best approach?",
-    "correct": "Check scope, staffing and licensing requirements",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident’s support needs have changed since admission. What is the most useful next step?",
+    "correct": "Reassess the change, involve appropriate people, and determine whether the facility can meet the updated needs.",
     "wrong": [
-      "Advertise it immediately",
-      "Assume approval",
-      "Let marketing decide"
+      "Continue the original plan until its normal annual review.",
+      "Immediately discharge without reviewing requirements or alternatives.",
+      "Ask a roommate to decide what support is needed."
     ],
-    "explanation": "Best practice: Check scope, staffing and licensing requirements. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+    "explanation": "Changes call for reassessment and a lawful response, with attention to the person’s needs and rights."
   },
   {
     "id": "arf-007",
     "topic": "Licensing and administration",
-    "reference": "Title 22, Division 6, Chapters 1 and 6",
-    "question": "A corrective action is completed — what is the best approach?",
-    "correct": "Verify effectiveness and document evidence",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "An applicant earns 69% on the administrator certification exam. What is the best interpretation?",
+    "correct": "The score is below the 70% passing standard.",
     "wrong": [
-      "Close it without review",
-      "Delete the deficiency",
-      "Count emails as proof"
+      "The score passes when the applicant completed training.",
+      "The score passes if no questions were left blank.",
+      "The score passes when rounded to the nearest ten percent."
     ],
-    "explanation": "Best practice: Verify effectiveness and document evidence. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+    "explanation": "CDSS lists 70% as the minimum passing score; completing training or answering every question does not change the cutoff."
   },
   {
     "id": "arf-008",
     "topic": "Licensing and administration",
-    "reference": "Title 22, Division 6, Chapters 1 and 6",
-    "question": "New regulation appears — what is the best approach?",
-    "correct": "Consult current official text and update procedures",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "An applicant passes the state administrator exam. By when must the certification application be submitted?",
+    "correct": "Within 30 days after passing the exam.",
     "wrong": [
-      "Follow old policy indefinitely",
-      "Use social media as authority",
-      "Ignore until renewal"
+      "Within 30 days after starting training.",
+      "Within 60 days after passing the exam.",
+      "Only when a facility offers an administrator job."
     ],
-    "explanation": "Best practice: Consult current official text and update procedures. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+    "explanation": "CDSS instructs applicants to submit the application within 30 days of passing. Check current CDSS instructions for the submission process."
   },
   {
     "id": "arf-009",
     "topic": "Licensing and administration",
-    "reference": "Title 22, Division 6, Chapters 1 and 6",
-    "question": "Administrator qualifications — what is the best approach?",
-    "correct": "Verify applicable qualifications before appointment",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "A learner scores 53 correct out of 75 on an ARF practice test. Is that at least 70%?",
+    "correct": "Yes. 53 out of 75 is approximately 70.7%.",
     "wrong": [
-      "Rely solely on popularity",
-      "Use a visitor's credentials",
-      "Ignore certification"
+      "No. Passing requires 56 correct out of 75.",
+      "No. 53 out of 75 is approximately 69%.",
+      "Yes, but only if every question was answered."
     ],
-    "explanation": "Best practice: Verify applicable qualifications before appointment. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+    "explanation": "53 divided by 75 is approximately 70.7%, exceeding the 70% threshold. This is a practice result, not state certification."
   },
   {
     "id": "arf-010",
     "topic": "Licensing and administration",
-    "reference": "Title 22, Division 6, Chapters 1 and 6",
-    "question": "Responsibility for compliant operation — what is the best approach?",
-    "correct": "Licensee and administrator within their respective duties",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "A learner compares a practice test with the state exam. Which statement is most accurate?",
+    "correct": "Practice scores can identify study needs but do not grant certification.",
     "wrong": [
-      "Food supplier alone",
-      "Residents alone",
-      "Landlord alone"
+      "A 70% practice score is equivalent to passing the state exam.",
+      "A practice test replaces the state application.",
+      "The state exam uses these same questions."
     ],
-    "explanation": "Best practice: Licensee and administrator within their respective duties. Review Title 22, Division 6, Chapters 1 and 6 for applicable requirements."
+    "explanation": "An unofficial practice test is a study tool. CDSS administers the actual exam and certification process."
   },
   {
     "id": "arf-011",

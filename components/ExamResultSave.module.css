@@ -1,0 +1,4 @@
+.save { margin: 1.5rem 0; padding: 1rem; border: 1px solid #829ea3; border-radius: 12px; background: #162522; }
+.save h3 { margin: 0 0 .5rem; }
+.signIn { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1rem; border: 2px solid #9dccff; border-radius: 8px; color: #acd5ff; background: #10283f; font-size: 1.15rem; font-weight: 700; text-decoration: underline; text-underline-offset: .16em; }
+.signOut { min-height: 48px; margin-left: .75rem; }

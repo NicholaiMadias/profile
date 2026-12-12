@@ -7,7 +7,7 @@ export const metadata = pageMetadata("/academy/arf", {
 });
 export default function Page() {
  return <div className="container page">
- <p><Link href="/academy">← Certification Academy</Link></p>
+ <p className="exam-back"><Link href="/academy">← Back to Certification Academy</Link></p>
  <h1>California ARF administrator practice exam</h1>
  <p>75 questions · 90 minutes · Free guest access</p>
  <ARFExam />
