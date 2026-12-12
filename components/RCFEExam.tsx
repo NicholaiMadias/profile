@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import ExamResultSave from "./ExamResultSave";
-type Question = {id:string; topic:string; question:string; correct:string; wrong:string[]; explanation:string; reference:string};
+type Question = {id:string; topic:string; question:string; correct:string; wrong:string[]; explanation:string; reference:string; referenceUrl?:string};
 type Item = Question & {options:string[]};
 type Answers = Record<string,string>;
 const TOTAL=100, DURATION=120*60*1000;
@@ -26,7 +26,7 @@ export default function RCFEExam(){
  <ExamResultSave score={score} total={TOTAL}/>
  <h3>Topic performance</h3><ul>{topics.map(([topic,r])=><li key={topic}>{topic}: {r.correct}/{r.total}</li>)}</ul>
  <button onClick={()=>start(true)}>Practice weak topics (100 questions)</button>{" "}<button onClick={()=>start()}>New randomized exam</button>
- <details><summary>Review answers and explanations</summary><ol>{items.map(item=><li key={item.id}><p><strong>{item.question}</strong></p><p>Your answer: {answers[item.id]??"Unanswered"} · {answers[item.id]===item.correct?"Correct":"Incorrect"}</p><p>{item.explanation}</p><p>Study reference: {item.reference}</p></li>)}</ol></details>
+ <details><summary>Review answers and explanations</summary><ol>{items.map(item=><li key={item.id}><p><strong>{item.question}</strong></p><p>Your answer: {answers[item.id]??"Unanswered"} · {answers[item.id]===item.correct?"Correct":"Incorrect"}</p><p>Correct answer: {item.correct}</p><p>{item.explanation}</p><p>Study reference: {item.referenceUrl && (item.referenceUrl.startsWith("https://www.cdss.ca.gov/") || item.referenceUrl.startsWith("https://govt.westlaw.com/calregs/")) ? <a href={item.referenceUrl} target="_blank" rel="noopener noreferrer">{item.reference} ↗</a> : item.reference}</p></li>)}</ol></details>
  </div>:<div>
  <p><strong>Time remaining: {Math.floor(remaining/60)}:{String(remaining%60).padStart(2,"0")}</strong> · Answered {Object.keys(answers).length}/{TOTAL}</p>
  <progress max={TOTAL} value={Object.keys(answers).length} aria-label="Questions answered"/>

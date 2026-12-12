@@ -378,263 +378,283 @@
   },
   {
     "id": "rcfe-030",
-    "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "What is the appropriate approach to resident choice?",
-    "correct": "Respect autonomy within applicable safety and legal requirements",
+    "topic": "Certification",
+    "reference": "CDSS administrator FAQ",
+    "question": "A prospective RCFE administrator without the nursing-home-license exception completes the required initial certification training. How long is that program?",
+    "correct": "80 hours",
     "wrong": [
-      "Treat all residents as incapable of making choices",
-      "Delegate all choices to management",
-      "Require identical routines"
+      "35 hours",
+      "40 hours",
+      "120 hours"
     ],
-    "explanation": "Best answer: Respect autonomy within applicable safety and legal requirements. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "CDSS lists an 80-hour RCFE initial certification training program; a separate exception applies to certain holders of an active California NHA license.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/faq-administrators"
   },
   {
     "id": "rcfe-031",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "A resident with dementia repeatedly asks the same question. What is helpful?",
-    "correct": "Respond calmly and offer reassuring cues",
+    "topic": "Certification",
+    "reference": "CDSS administrator FAQ",
+    "question": "For the standard 80-hour RCFE initial certification training program, how many hours may be completed in an approved self-paced format?",
+    "correct": "Up to 20 hours",
     "wrong": [
-      "Correct the resident harshly",
-      "Ignore all repeated questions",
-      "Require the resident to memorize the answer"
+      "Up to 10 hours",
+      "Up to 40 hours",
+      "All 80 hours"
     ],
-    "explanation": "Best answer: Respond calmly and offer reassuring cues. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS lists 80 hours total, with up to 20 in the self-paced format; approved training and format requirements apply.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/faq-administrators"
   },
   {
     "id": "rcfe-032",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "A resident becomes distressed during a personal care task. What is a suitable first response?",
-    "correct": "Pause, assess possible triggers and offer reassurance",
+    "topic": "Certification",
+    "reference": "CDSS exam FAQ",
+    "question": "An applicant has just completed the standard initial training program. How many attempts are generally allowed within the exam window?",
+    "correct": "Up to three attempts within 60 days after training completion",
     "wrong": [
-      "Increase verbal pressure",
-      "Treat distress as deliberate misconduct",
-      "Proceed without acknowledging distress"
+      "Three attempts within 30 days after training completion",
+      "Two attempts within 60 days after training completion",
+      "Unlimited attempts within one year"
     ],
-    "explanation": "Best answer: Pause, assess possible triggers and offer reassurance. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS states applicants generally have three attempts to pass within 60 days after completing initial training. Its FAQ describes how to request a deadline extension.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq"
   },
   {
     "id": "rcfe-033",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "What should dementia-related activities emphasize?",
-    "correct": "Individual abilities, interests and meaningful engagement",
+    "topic": "Certification",
+    "reference": "CDSS exam FAQ",
+    "question": "An applicant is notified that they passed the administrator exam. What is the normal deadline to submit the initial certification application?",
+    "correct": "Within 30 days after notification of passing",
     "wrong": [
-      "Competition against cognitive test scores",
-      "Identical complex tasks for everyone",
-      "Activities chosen only by staff"
+      "Within 30 days after completing training",
+      "Within 60 days after notification of passing",
+      "Before scheduling the exam"
     ],
-    "explanation": "Best answer: Individual abilities, interests and meaningful engagement. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS says to apply within 30 days of being notified of a passing result. Check its current guidance if an extension is needed.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq"
   },
   {
     "id": "rcfe-034",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "What is important when evaluating wandering risk?",
-    "correct": "Individual assessment and lawful safety measures",
+    "topic": "Certification",
+    "reference": "CDSS administrator FAQ",
+    "question": "Which minimum qualifications does CDSS generally list for administrator certification?",
+    "correct": "At least 21 years old and a high-school diploma or equivalent",
     "wrong": [
-      "Assume every resident has identical risk",
-      "Use punishment after each attempt",
-      "Lock exits without checking authorization"
+      "At least 18 years old with a high-school diploma",
+      "At least 21 years old with a four-year degree",
+      "At least 25 years old with an associate degree"
     ],
-    "explanation": "Best answer: Individual assessment and lawful safety measures. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS lists a minimum age of 21 and a high-school diploma or equivalent; additional facility-specific qualifications can apply.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/faq-administrators"
   },
   {
     "id": "rcfe-035",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "A resident has an abrupt change in confusion. What should staff do?",
-    "correct": "Seek appropriate clinical evaluation and follow reporting procedures",
+    "topic": "Certification",
+    "reference": "CDSS renewal requirements",
+    "question": "For a standard RCFE administrator certificate renewal, how many continuing education hours are required per renewal cycle?",
+    "correct": "40 hours",
     "wrong": [
-      "Assume it is ordinary dementia progression",
-      "Wait until the next monthly activity review",
-      "Change medication without instructions"
+      "20 hours",
+      "35 hours",
+      "80 hours"
     ],
-    "explanation": "Best answer: Seek appropriate clinical evaluation and follow reporting procedures. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS lists 40 hours for standard RCFE renewal; a separate 20-hour requirement applies to RCFE administrators holding a valid California NHA license.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/renewal"
   },
   {
     "id": "rcfe-036",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "How can the environment support orientation?",
-    "correct": "Clear cues and consistent familiar routines",
+    "topic": "Certification",
+    "reference": "CDSS renewal requirements",
+    "question": "Within the standard RCFE administrator renewal requirement, what minimum must address laws, regulations, policies and procedural standards for that facility type?",
+    "correct": "4 hours",
     "wrong": [
-      "Frequent unexplained room changes",
-      "Remove all clocks and signs",
-      "Use confusing instructions"
+      "2 hours",
+      "8 hours",
+      "12 hours"
     ],
-    "explanation": "Best answer: Clear cues and consistent familiar routines. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS specifies at least four hours in the applicable laws, regulations, policies and procedural standards as part of renewal training.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/renewal"
   },
   {
     "id": "rcfe-037",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "What should staff verify before implementing a restrictive safety measure?",
-    "correct": "Applicable authorization, resident rights and safety requirements",
+    "topic": "Certification",
+    "reference": "CDSS renewal requirements",
+    "question": "Within RCFE administrator renewal training, what is the minimum in subjects related to serving residents with Alzheimer’s disease or other dementias?",
+    "correct": "8 hours",
     "wrong": [
-      "Only whether it reduces staff workload",
-      "Whether family informally approves",
-      "Whether other facilities use it"
+      "4 hours",
+      "12 hours",
+      "16 hours"
     ],
-    "explanation": "Best answer: Applicable authorization, resident rights and safety requirements. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS requires at least eight hours on these dementia-related subjects within the applicable renewal training.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/renewal"
   },
   {
     "id": "rcfe-038",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "What is a sound approach to dementia staff training?",
-    "correct": "Cover relevant care skills, communication and safety responsibilities",
+    "topic": "Certification",
+    "reference": "CDSS renewal requirements",
+    "question": "For the standard 40-hour RCFE administrator renewal requirement, how much must be in an approved live course format?",
+    "correct": "At least 20 hours",
     "wrong": [
-      "Focus only on sales terminology",
-      "Replace training with generic reading",
-      "Exclude direct care staff"
+      "At least 10 hours",
+      "At least 30 hours",
+      "All 40 hours"
     ],
-    "explanation": "Best answer: Cover relevant care skills, communication and safety responsibilities. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS states at least 20 of the 40 hours must be approved live training and up to 20 may be approved self-paced training.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/renewal"
   },
   {
     "id": "rcfe-039",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "A resident is unable to find their room. What is helpful?",
-    "correct": "Offer calm guidance and supportive environmental cues",
+    "topic": "Certification",
+    "reference": "CDSS renewal requirements",
+    "question": "How many hours of instruction completed in a single day will the Administrator Certification Bureau accept at most?",
+    "correct": "10 hours",
     "wrong": [
-      "Criticize the resident's memory",
-      "Require independent navigation",
-      "Restrict all activities"
+      "8 hours",
+      "12 hours",
+      "16 hours"
     ],
-    "explanation": "Best answer: Offer calm guidance and supportive environmental cues. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "The CDSS renewal page says the bureau will not accept more than ten hours of instruction completed in one day.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/renewal"
   },
   {
     "id": "rcfe-040",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "Why document triggers and responses to distress?",
-    "correct": "Identify patterns and improve individualized support",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(1)",
+    "question": "An RCFE provides all meals. Ordinarily, what is the minimum number of meals made available to each resident daily?",
+    "correct": "Three meals",
     "wrong": [
-      "Assign blame to the resident",
-      "Replace medical evaluation",
-      "Create a disciplinary record for normal symptoms"
+      "Two meals",
+      "Four meals",
+      "Five meals"
     ],
-    "explanation": "Best answer: Identify patterns and improve individualized support. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "Section 87555(b)(1) generally requires at least three meals when the facility provides all food; the rule describes limited weekend and holiday exceptions.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-041",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "Who may change a prescribed medication regimen?",
-    "correct": "An authorized prescribing professional",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(1)",
+    "question": "For an RCFE providing all meals, what is the maximum interval permitted between the third meal and the next day’s first meal?",
+    "correct": "15 hours",
     "wrong": [
-      "Any caregiver on duty",
-      "The facility's billing manager",
-      "A resident's visitor acting without authority"
+      "12 hours",
+      "14 hours",
+      "18 hours"
     ],
-    "explanation": "Best answer: An authorized prescribing professional. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87555(b)(1) states that no more than 15 hours may pass between the third and first meal.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-042",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "A medication instruction is unclear. What should staff do?",
-    "correct": "Seek clarification from an appropriate licensed professional",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(26)",
+    "question": "What food reserves must an RCFE generally maintain on the premises?",
+    "correct": "At least one week of nonperishable food and two days of perishable food",
     "wrong": [
-      "Choose the most convenient dose",
-      "Use another resident's instructions",
-      "Omit documentation and guess"
+      "Two days of nonperishable food and one week of perishable food",
+      "At least three days of each",
+      "At least one week of each"
     ],
-    "explanation": "Best answer: Seek clarification from an appropriate licensed professional. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87555(b)(26) specifies a minimum one-week supply of nonperishables and a two-day supply of perishables.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-043",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "How should assistance with self-administered medication be provided?",
-    "correct": "Within applicable rules and authorized instructions",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(21)",
+    "question": "Under the RCFE food-service rule, what is the maximum refrigerator temperature?",
+    "correct": "40°F (4°C)",
     "wrong": [
-      "By independently prescribing a dose",
-      "By sharing medications between residents",
-      "By ignoring individual medication records"
+      "32°F (0°C)",
+      "45°F (7°C)",
+      "50°F (10°C)"
     ],
-    "explanation": "Best answer: Within applicable rules and authorized instructions. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87555(b)(21) specifies a maximum refrigerator temperature of 40°F (4°C); freezer requirements differ.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-044",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "A suspected medication error is discovered. What is appropriate?",
-    "correct": "Address safety, seek clinical guidance and report as required",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(21)",
+    "question": "Under the RCFE food-service rule, at what temperature should freezers be maintained?",
+    "correct": "0°F (−17.7°C)",
     "wrong": [
-      "Alter the record to conceal it",
-      "Automatically administer a replacement dose",
-      "Wait until the next scheduled inspection"
+      "32°F (0°C)",
+      "40°F (4°C)",
+      "10°F (−12°C)"
     ],
-    "explanation": "Best answer: Address safety, seek clinical guidance and report as required. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87555(b)(21) specifies 0°F (−17.7°C) for freezers and a maximum of 40°F for refrigerators.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-045",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "How should medication storage be managed?",
-    "correct": "Follow applicable security, labeling and storage requirements",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(6)",
+    "question": "An RCFE is licensed for 16 or more residents. Under the food-service rule, how far ahead must menus be written?",
+    "correct": "At least one week ahead",
     "wrong": [
-      "Store medications together without identification",
-      "Leave all medications accessible to visitors",
-      "Use unlabeled containers for convenience"
+      "At least two days ahead",
+      "At least 30 days ahead",
+      "Only on the day meals are served"
     ],
-    "explanation": "Best answer: Follow applicable security, labeling and storage requirements. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87555(b)(6) requires written menus at least one week in advance for facilities serving 16 or more; a different sample-menu requirement applies to smaller facilities.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-046",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "What should happen when a resident needs a health service beyond staff qualifications?",
-    "correct": "Arrange appropriately qualified and authorized care",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(6)",
+    "question": "An RCFE is licensed for 16 or more residents. How long must dated copies of menus as served be kept?",
+    "correct": "At least 30 days",
     "wrong": [
-      "Assign the task to the most experienced unlicensed worker regardless of scope",
-      "Ask a visitor to perform it",
-      "Treat a training video as authorization"
+      "At least seven days",
+      "At least 14 days",
+      "At least one year"
     ],
-    "explanation": "Best answer: Arrange appropriately qualified and authorized care. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87555(b)(6) requires dated copies of menus as served to be kept for at least 30 days for facilities with 16 or more residents.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-047",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "A resident develops signs of a medical emergency. What is the priority?",
-    "correct": "Activate appropriate emergency response",
+    "topic": "Reporting",
+    "reference": "22 CCR § 87211(a)(1)",
+    "question": "Under section 87211(a)(1), what is the written reporting deadline for the specified resident events?",
+    "correct": "Within seven days after the occurrence",
     "wrong": [
-      "Complete routine paperwork first",
-      "Wait for the next shift",
-      "Use another resident's prescribed medication"
+      "Within one day after the occurrence",
+      "Within 15 working days after the occurrence",
+      "Within 30 days after the occurrence"
     ],
-    "explanation": "Best answer: Activate appropriate emergency response. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87211(a)(1) sets a seven-day written reporting requirement for the specified events. Other immediate or mandated-abuse reports can have different requirements.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEB4F70995B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-048",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "What should staff do after noticing a significant health change?",
-    "correct": "Follow applicable notification, assessment and documentation procedures",
+    "topic": "Reporting",
+    "reference": "22 CCR § 87211(g)",
+    "question": "An RCFE hires a new administrator. Under section 87211(g), when must the department receive written notice of the hiring?",
+    "correct": "Within 30 days after hiring",
     "wrong": [
-      "Treat it as a private staff concern",
-      "Change the service plan without evaluation",
-      "Wait for a complaint"
+      "Within seven days after hiring",
+      "Within 15 working days after hiring",
+      "At the next license renewal"
     ],
-    "explanation": "Best answer: Follow applicable notification, assessment and documentation procedures. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87211(g) requires written notice within 30 days of hiring a new administrator and lists information that must be included.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEB4F70995B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-049",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "Why are medication records important?",
-    "correct": "Support safe assistance and accountability",
+    "topic": "Records",
+    "reference": "22 CCR § 87506(e)",
+    "question": "Under the RCFE resident-records regulation, how long must original records or photographic reproductions be retained after services to a resident terminate?",
+    "correct": "At least three years",
     "wrong": [
-      "Replace all professional instructions",
-      "Allow staff to change prescriptions",
-      "Provide information for public advertising"
+      "At least one year",
+      "At least two years",
+      "At least five years"
     ],
-    "explanation": "Best answer: Support safe assistance and accountability. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87506(e) sets a minimum three-year retention period after services terminate. Other applicable requirements may impose additional obligations.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEDE117F35B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-050",
