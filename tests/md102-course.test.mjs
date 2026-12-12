@@ -18,7 +18,7 @@ test("MD-102 course tracks all five published 2026 study-guide domains", () => {
 test("course stays publicly reachable and permits guest use", () => {
   assert.ok(page.includes("MD102Course"));
   assert.ok(widget.includes("Guest mode"));
-  assert.ok(widget.includes("Sign in with Google (optional)"));
+  assert.ok(widget.includes("Sign in with Google"));
   assert.ok(widget.includes("users"));
   assert.ok(widget.includes("lmsProgress"));
 });

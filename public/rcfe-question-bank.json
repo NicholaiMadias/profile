@@ -2,639 +2,659 @@
   {
     "id": "rcfe-001",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "Who is responsible for facility operation in compliance with the license?",
-    "correct": "The licensee, with qualified administration",
+    "reference": "CDSS Administrator FAQ: https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/faq-administrators",
+    "question": "A prospective RCFE administrator does not hold an exempting nursing home administrator license. What initial training length does CDSS generally list?",
+    "correct": "80 hours.",
     "wrong": [
-      "The resident council alone",
-      "The pharmacy",
-      "The landlord alone"
+      "35 hours.",
+      "40 hours.",
+      "12 hours."
     ],
-    "explanation": "Best answer: The licensee, with qualified administration. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "CDSS identifies an 80-hour initial program for RCFE applicants; a separate 12-hour pathway applies to certain applicants with a valid nursing home administrator license."
   },
   {
     "id": "rcfe-002",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "What training duration applies to initial RCFE administrator certification?",
-    "correct": "80 hours",
+    "reference": "CDSS Administrator FAQ: https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/faq-administrators",
+    "question": "A person holds an ARF administrator certificate and wants to administer an RCFE. What should they verify?",
+    "correct": "The separate RCFE certification qualifications and any applicable exemption.",
     "wrong": [
-      "35 hours",
-      "40 hours",
-      "16 hours"
+      "Whether the ARF certificate automatically covers an RCFE.",
+      "Whether a resident council can transfer the certificate.",
+      "Whether the ARF license can be used at the RCFE."
     ],
-    "explanation": "Best answer: 80 hours. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "CDSS requires applicants to meet qualifications for each facility type separately; a facility license and administrator certificate have different roles."
   },
   {
     "id": "rcfe-003",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "What is the minimum passing percentage for the official administrator exam?",
-    "correct": "70%",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "A learner scores 69 out of 100 on a practice RCFE test. Which statement is accurate?",
+    "correct": "The score is below the 70% practice passing threshold.",
     "wrong": [
-      "60%",
-      "75%",
-      "90%"
+      "The score meets the threshold when all questions were attempted.",
+      "The score meets the threshold if the learner passed training.",
+      "The score is a state-issued certification."
     ],
-    "explanation": "Best answer: 70%. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "69 of 100 equals 69%, below the 70% threshold. A practice result is not an official exam result."
   },
   {
     "id": "rcfe-004",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "What distinguishes an administrator certificate from an RCFE facility license?",
-    "correct": "One qualifies an individual; the other authorizes facility operation",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A referral indicates that a prospective resident may need care beyond a facility’s permitted services. What should happen before admission?",
+    "correct": "Assess the individual’s needs against the facility license, staff capabilities and applicable rules.",
     "wrong": [
-      "Both authorize any healthcare facility",
-      "The certificate replaces the license",
-      "The license certifies every employee"
+      "Accept and depend on the admission agreement to authorize all needed care.",
+      "Accept if the referral source promises that outside staff will always be available.",
+      "Decide solely on whether a room is vacant."
     ],
-    "explanation": "Best answer: One qualifies an individual; the other authorizes facility operation. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "The administrator should determine whether the facility can safely and lawfully meet the person’s needs before admission."
   },
   {
     "id": "rcfe-005",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "When appointing an administrator, what should the licensee verify?",
-    "correct": "Current qualifications applicable to the facility",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident’s condition changes after admission. What is the most appropriate first administrative response?",
+    "correct": "Arrange reassessment and determine whether the facility can meet the changed needs under applicable rules.",
     "wrong": [
-      "Only prior employment dates",
-      "Only a personal reference",
-      "Only a business degree"
+      "Continue the old plan until the next scheduled review.",
+      "Discharge immediately without assessing the change or applicable procedures.",
+      "Rely solely on a different resident’s description of the change."
     ],
-    "explanation": "Best answer: Current qualifications applicable to the facility. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "A meaningful change calls for an assessment and a decision grounded in resident needs, rights, and permitted services."
   },
   {
     "id": "rcfe-006",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "What should an administrator do before changing the facility's licensed capacity?",
-    "correct": "Consult licensing requirements and obtain necessary approval",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A family member requests another resident’s care records. What should staff do?",
+    "correct": "Verify the requestor’s authority before disclosing any protected information.",
     "wrong": [
-      "Accept additional residents first",
-      "Revise the marketing website only",
-      "Notify staff without contacting licensing"
+      "Provide the records because both residents live in the same facility.",
+      "Give an informal summary instead of the records.",
+      "Ask the requesting family to keep the information confidential."
     ],
-    "explanation": "Best answer: Consult licensing requirements and obtain necessary approval. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "A family relationship to one resident does not itself authorize access to another resident’s confidential information."
   },
   {
     "id": "rcfe-007",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "When an administrator's certificate approaches expiration, what is appropriate?",
-    "correct": "Check and complete applicable renewal requirements",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "An applicant earns 69% on the administrator certification exam. What is the best interpretation?",
+    "correct": "The score is below the 70% passing standard.",
     "wrong": [
-      "Wait until the next inspection",
-      "Use a colleague's certificate",
-      "Assume renewal is automatic"
+      "The score passes when the applicant completed training.",
+      "The score passes if no questions were left blank.",
+      "The score passes when rounded to the nearest ten percent."
     ],
-    "explanation": "Best answer: Check and complete applicable renewal requirements. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "CDSS lists 70% as the minimum passing score; completing training or answering every question does not change the cutoff."
   },
   {
     "id": "rcfe-008",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "Where should an administrator check current regulatory changes?",
-    "correct": "Official CDSS regulations and notices",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "An applicant passes the state administrator exam. By when must the certification application be submitted?",
+    "correct": "Within 30 days after passing the exam.",
     "wrong": [
-      "A past training handout only",
-      "A competitor's website",
-      "An informal discussion board"
+      "Within 30 days after starting training.",
+      "Within 60 days after passing the exam.",
+      "Only when a facility offers an administrator job."
     ],
-    "explanation": "Best answer: Official CDSS regulations and notices. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "CDSS instructs applicants to submit the application within 30 days of passing. Check current CDSS instructions for the submission process."
   },
   {
     "id": "rcfe-009",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "A proposed service exceeds the facility's licensed scope. What comes first?",
-    "correct": "Determine whether it is permissible and what authorization is needed",
+    "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
+    "question": "A learner compares a practice test with the state exam. Which statement is most accurate?",
+    "correct": "Practice scores can identify study needs but do not grant certification.",
     "wrong": [
-      "Add it to the admission agreement",
-      "Train one employee and begin",
-      "Advertise it as a medical service"
+      "A 70% practice score is equivalent to passing the state exam.",
+      "A practice test replaces the state application.",
+      "The state exam uses these same questions."
     ],
-    "explanation": "Best answer: Determine whether it is permissible and what authorization is needed. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "An unofficial practice test is a study tool. CDSS administers the actual exam and certification process."
   },
   {
     "id": "rcfe-010",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "How should a facility address a licensing deficiency?",
-    "correct": "Correct the deficiency and document the required response",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A licensing visit identifies a safety deficiency. What should the administrator do after addressing the immediate risk?",
+    "correct": "Complete the required corrective action and document the response according to licensing instructions.",
     "wrong": [
-      "Wait until the next inspection",
-      "Replace the incident records",
-      "Change the policy title only"
+      "Wait for the next visit to determine whether the correction was effective.",
+      "Keep an informal note but omit the required response.",
+      "Submit a response before taking corrective action and make no follow-up check."
     ],
-    "explanation": "Best answer: Correct the deficiency and document the required response. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "A documented response and actual correction are both needed; follow the specific licensing notice and deadline."
   },
   {
     "id": "rcfe-011",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "What is the purpose of a preadmission appraisal?",
-    "correct": "Determine whether the facility can meet the person's needs",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A family wants to admit someone quickly, but the assessment is incomplete. Why is a preadmission appraisal important?",
+    "correct": "It helps determine whether the facility can meet the individual’s needs within its permitted services.",
     "wrong": [
-      "Establish the employee schedule only",
-      "Determine the property's value",
-      "Replace all medical assessment"
+      "It guarantees the resident will never need a reassessment.",
+      "It replaces the admission agreement and medical assessment.",
+      "It determines eligibility based solely on the family’s preference."
     ],
-    "explanation": "Best answer: Determine whether the facility can meet the person's needs. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "An appraisal supports an informed admission decision; it does not replace other required assessments or later review."
   },
   {
     "id": "rcfe-012",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "A prospective resident needs care beyond permitted scope. What should the administrator do?",
-    "correct": "Assess lawful alternatives rather than promise unsupported care",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A prospective resident needs a service the RCFE is not permitted or equipped to provide. Which response is best?",
+    "correct": "Discuss lawful alternatives and verify requirements before promising care.",
     "wrong": [
-      "Admit and reassess after several months",
-      "Accept if a family signs a waiver",
-      "Assume a private caregiver resolves all restrictions"
+      "Promise the service if the family agrees to pay extra.",
+      "Accept and rely on a future waiver without confirming its availability.",
+      "Accept because a referral agency has already screened the resident."
     ],
-    "explanation": "Best answer: Assess lawful alternatives rather than promise unsupported care. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "A referral or private payment does not itself authorize a facility to provide care outside its permitted scope."
   },
   {
     "id": "rcfe-013",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "Which information belongs in an admission agreement?",
-    "correct": "Applicable services, charges and terms",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "An admission agreement lists room charges but omits the services and terms provided. What should the administrator review?",
+    "correct": "The applicable requirements for services, charges, and other admission terms before completing the agreement.",
     "wrong": [
-      "Other residents' health records",
-      "Employee payroll credentials",
-      "The owner's unrelated financial records"
+      "Whether the family received a marketing brochure.",
+      "Whether the facility has a signed wait-list form.",
+      "Only whether the first month’s payment has cleared."
     ],
-    "explanation": "Best answer: Applicable services, charges and terms. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "A resident needs clear terms and charges; review current admission agreement requirements rather than relying on a payment receipt."
   },
   {
     "id": "rcfe-014",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "Why obtain an appropriate medical assessment before admission?",
-    "correct": "Identify relevant health conditions and care needs",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident’s health information suggests a need for additional support. Why obtain the appropriate medical assessment?",
+    "correct": "To identify health conditions and care needs relevant to a safe admission decision.",
     "wrong": [
-      "Replace the licensing review",
-      "Determine the resident's preferred room color",
-      "Allow staff to prescribe medication"
+      "To replace the facility’s responsibility to assess available services.",
+      "To guarantee that the resident can remain regardless of future changes.",
+      "To allow unlicensed staff to independently prescribe treatment."
     ],
-    "explanation": "Best answer: Identify relevant health conditions and care needs. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "Medical information informs the assessment but does not by itself authorize a facility to provide every service."
   },
   {
     "id": "rcfe-015",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "What should happen after a significant change in a resident's condition?",
-    "correct": "Reappraise needs and revise services as applicable",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident who previously dressed independently now needs increasing assistance. Which action best supports continuity?",
+    "correct": "Reassess the resident’s needs and revise assistance arrangements as appropriate.",
     "wrong": [
-      "Retain the original assessment unchanged",
-      "Wait for the annual review regardless of risk",
-      "Replace the agreement with a verbal promise"
+      "Continue the old plan until the annual review regardless of the change.",
+      "Remove all choices from the resident’s routine immediately.",
+      "Rely on the initial appraisal because it was complete when signed."
     ],
-    "explanation": "Best answer: Reappraise needs and revise services as applicable. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "A meaningful change should trigger reassessment and a suitable response rather than relying indefinitely on a prior plan."
   },
   {
     "id": "rcfe-016",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "What should staff use to determine assistance with activities of daily living?",
-    "correct": "Individual assessed abilities and needs",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident can complete part of a dressing task but asks for help with fasteners. What should guide the support offered?",
+    "correct": "The resident’s individual abilities, assessed needs and preferences.",
     "wrong": [
-      "Age alone",
-      "A standardized schedule without exceptions",
-      "Room rate alone"
+      "A uniform practice requiring all residents to receive complete assistance.",
+      "The quickest option for the shift regardless of the resident’s abilities.",
+      "The support plan written for the resident’s roommate."
     ],
-    "explanation": "Best answer: Individual assessed abilities and needs. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "Individualized support can preserve independence while addressing the help actually needed."
   },
   {
     "id": "rcfe-017",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "What should a facility do when evaluating retention of a resident with changing needs?",
-    "correct": "Review applicable retention rules and safe care capacity",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident’s needs change and the family asks whether the resident can stay. What should the administrator evaluate?",
+    "correct": "Current retention requirements and whether appropriate, lawful care can be provided.",
     "wrong": [
-      "Automatically discharge every resident with new needs",
-      "Ignore changes until family objects",
-      "Assume retention is always allowed"
+      "Only whether the account is paid through the current month.",
+      "Only whether the original admission agreement has expired.",
+      "Whether another facility has an opening, without assessing current needs."
     ],
-    "explanation": "Best answer: Review applicable retention rules and safe care capacity. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "Retention depends on applicable requirements and the facility’s ability to meet the resident’s changed needs safely."
   },
   {
     "id": "rcfe-018",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "Who should receive confidential appraisal information?",
-    "correct": "Authorized persons with a legitimate need",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A visitor asks to see an assessment to help plan a surprise for a resident. What should staff do first?",
+    "correct": "Confirm the visitor’s authority and whether the disclosure is permitted.",
     "wrong": [
-      "Every prospective resident",
-      "All visitors",
-      "Unrelated contractors"
+      "Share the entire assessment because the visitor knows the resident.",
+      "Read the diagnosis aloud instead of providing a copy.",
+      "Ask another resident whether the visitor is trustworthy."
     ],
-    "explanation": "Best answer: Authorized persons with a legitimate need. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "A friendly purpose does not establish authority to receive confidential assessment information."
   },
   {
     "id": "rcfe-019",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "How should resident preferences be included in service planning?",
-    "correct": "Consider them alongside assessed needs and safety",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident wants a different daily routine than the one staff usually follow. What is the best response?",
+    "correct": "Discuss the resident’s preference and consider it alongside assessed needs and applicable safety requirements.",
     "wrong": [
-      "Use the same preferences for every resident",
-      "Leave them entirely to staff choice",
-      "Record them only for marketing"
+      "Use the standard routine because individual preferences cannot be considered.",
+      "Automatically grant every requested change without considering safety.",
+      "Ask a different resident to choose the routine."
     ],
-    "explanation": "Best answer: Consider them alongside assessed needs and safety. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "Resident preferences matter, and staff must also address individual support needs and applicable safety requirements."
   },
   {
     "id": "rcfe-020",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "What is important when planning a resident transfer?",
-    "correct": "Appropriate continuity of care and applicable notice requirements",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident is transferring to another setting. Which preparation best supports continuity?",
+    "correct": "Coordinate necessary information and applicable notice and transfer procedures with authorized parties.",
     "wrong": [
-      "Only the convenience of the transport provider",
-      "Removing all documentation",
-      "Withholding information from authorized receiving providers"
+      "Send only billing records because the receiving setting will reassess.",
+      "Delay all coordination until after the resident has moved.",
+      "Provide every resident record to anyone who offers transportation."
     ],
-    "explanation": "Best answer: Appropriate continuity of care and applicable notice requirements. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "A transfer requires attention to lawful procedures, continuity of care, and appropriate information sharing."
   },
   {
     "id": "rcfe-021",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "A resident makes a complaint about care. What is appropriate?",
-    "correct": "Address it without retaliation",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident complains about care and worries staff will treat them differently. What should the administrator do?",
+    "correct": "Address the concern and protect the resident from retaliation.",
     "wrong": [
-      "Reduce optional privileges as punishment",
-      "Require withdrawal of the complaint",
-      "Refuse to document it"
+      "Wait for a second resident to make the same complaint.",
+      "Ask the resident to withdraw the complaint before investigating.",
+      "Discuss the complaint with unrelated residents to verify its popularity."
     ],
-    "explanation": "Best answer: Address it without retaliation. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "Residents need a meaningful way to raise concerns without retaliation."
   },
   {
     "id": "rcfe-022",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "How should personal care be provided?",
-    "correct": "With privacy, dignity and respect",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A caregiver must assist with bathing while another employee requests an unrelated update. Which approach best respects the resident?",
+    "correct": "Provide the assistance privately and share information only with authorized people who need it.",
     "wrong": [
-      "In public whenever convenient",
-      "Without explaining the task",
-      "According to staff preferences alone"
+      "Leave the door open so staff can exchange updates more quickly.",
+      "Ask the resident to wait until all routine updates are complete.",
+      "Discuss the resident’s condition in a shared hallway during care."
     ],
-    "explanation": "Best answer: With privacy, dignity and respect. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "Privacy and dignity apply during personal care; operational convenience does not remove that obligation."
   },
   {
     "id": "rcfe-023",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "A resident declines an optional activity. What should staff do?",
-    "correct": "Respect the choice and offer alternatives",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident declines the group activity but wants to read quietly. What should staff do?",
+    "correct": "Respect the choice and offer appropriate alternatives if the resident wants them.",
     "wrong": [
-      "Require participation to earn meals",
-      "Record refusal as misconduct",
-      "Restrict visitors as a consequence"
+      "Require participation because the activity appears on the schedule.",
+      "Treat the refusal alone as a reason to remove the resident’s reading materials.",
+      "Record attendance as participation because the resident was in the building."
     ],
-    "explanation": "Best answer: Respect the choice and offer alternatives. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "Individual choice supports dignity; staff can offer alternatives without forcing participation."
   },
   {
     "id": "rcfe-024",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "What is an appropriate response to a resident's religious preference?",
-    "correct": "Respect lawful choices and accommodate where appropriate",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident requests an accommodation for religious practice. What should the administrator consider?",
+    "correct": "Respecting the resident’s lawful choice and arranging an appropriate accommodation where possible.",
     "wrong": [
-      "Require participation in the facility's preferred religion",
-      "Allow only group worship",
-      "Use participation as a condition of care"
+      "Whether the request matches the majority preference of other residents.",
+      "Whether staff personally share the resident’s beliefs.",
+      "Whether the request was included in the facility’s original advertisement."
     ],
-    "explanation": "Best answer: Respect lawful choices and accommodate where appropriate. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "An administrator should consider the resident’s rights and practical needs, not the popularity of a belief."
   },
   {
     "id": "rcfe-025",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "How should staff treat a resident's personal property?",
-    "correct": "Respect ownership and applicable protections",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A staff member wants to use a resident’s personal property for a facility event. What is the best first step?",
+    "correct": "Respect ownership and obtain the required permission or authorization.",
     "wrong": [
-      "Redistribute items between residents without consent",
-      "Use property as collateral for complaints",
-      "Discard belongings at staff discretion"
+      "Use it temporarily and tell the resident afterward.",
+      "Ask a different resident for permission.",
+      "Assume consent because the property is inside the facility."
     ],
-    "explanation": "Best answer: Respect ownership and applicable protections. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "Property inside the facility remains subject to resident ownership and applicable protections."
   },
   {
     "id": "rcfe-026",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "What should staff consider before sharing a resident photograph publicly?",
-    "correct": "Consent, privacy and applicable authorization",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A facility wants to post a photograph of a resident online. What should be checked before posting?",
+    "correct": "Whether appropriate consent and any required authorization permit that use.",
     "wrong": [
-      "Only whether the image is flattering",
-      "Whether it promotes the facility",
-      "Whether another resident approves"
+      "Whether the photograph was taken during a public holiday.",
+      "Whether the post will receive positive comments.",
+      "Whether a staff member owns the camera."
     ],
-    "explanation": "Best answer: Consent, privacy and applicable authorization. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "A photograph can identify a resident; the intended public use requires appropriate privacy and authorization checks."
   },
   {
     "id": "rcfe-027",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "What should guide a proposed eviction?",
-    "correct": "Applicable legal grounds, notice and procedure",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "An administrator is considering an eviction. What should guide the process?",
+    "correct": "The applicable legal grounds, notice requirements and procedures.",
     "wrong": [
-      "Staff convenience alone",
-      "An informal verbal demand",
-      "A decision to change the locks"
+      "A verbal request from another resident without further review.",
+      "The facility’s preferred move-out date alone.",
+      "An informal agreement between two employees."
     ],
-    "explanation": "Best answer: Applicable legal grounds, notice and procedure. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "Eviction decisions and notices are governed by applicable rules; follow the relevant procedure and seek current guidance."
   },
   {
     "id": "rcfe-028",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "How should residents be supported in communicating concerns?",
-    "correct": "Provide access to applicable complaint channels",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident wants to raise a concern outside the facility. What is an appropriate response?",
+    "correct": "Provide access to applicable complaint channels without retaliation.",
     "wrong": [
-      "Require complaints to go only to the person complained about",
-      "Remove outside contacts",
-      "Require all complaints to be public"
+      "Require the resident to resolve the concern internally before any outside contact.",
+      "Allow contact only if another resident makes the same complaint.",
+      "Offer to write a complaint but withhold information about external channels."
     ],
-    "explanation": "Best answer: Provide access to applicable complaint channels. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "People need access to appropriate complaint channels and should not be penalized for using them."
   },
   {
     "id": "rcfe-029",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "Two residents disagree over an activity. What is appropriate?",
-    "correct": "Seek a safe resolution respecting both residents",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "Two residents want to use the same shared space at the same time. What should staff try first?",
+    "correct": "Work toward a safe resolution that respects both residents’ preferences and rights.",
     "wrong": [
-      "Favor the higher-paying resident",
-      "Cancel one resident's rights",
-      "Require a family member to decide every disagreement"
+      "Permanently exclude the resident who raised the concern second.",
+      "Assign the space solely by staff preference without speaking to either resident.",
+      "End access to the space for everyone without considering alternatives."
     ],
-    "explanation": "Best answer: Seek a safe resolution respecting both residents. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "A respectful discussion and workable alternatives can address competing preferences while maintaining safety."
   },
   {
     "id": "rcfe-030",
-    "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "What is the appropriate approach to resident choice?",
-    "correct": "Respect autonomy within applicable safety and legal requirements",
+    "topic": "Certification",
+    "reference": "CDSS administrator FAQ",
+    "question": "A prospective RCFE administrator without the nursing-home-license exception completes the required initial certification training. How long is that program?",
+    "correct": "80 hours",
     "wrong": [
-      "Treat all residents as incapable of making choices",
-      "Delegate all choices to management",
-      "Require identical routines"
+      "35 hours",
+      "40 hours",
+      "120 hours"
     ],
-    "explanation": "Best answer: Respect autonomy within applicable safety and legal requirements. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "CDSS lists an 80-hour RCFE initial certification training program; a separate exception applies to certain holders of an active California NHA license.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/faq-administrators"
   },
   {
     "id": "rcfe-031",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "A resident with dementia repeatedly asks the same question. What is helpful?",
-    "correct": "Respond calmly and offer reassuring cues",
+    "topic": "Certification",
+    "reference": "CDSS administrator FAQ",
+    "question": "For the standard 80-hour RCFE initial certification training program, how many hours may be completed in an approved self-paced format?",
+    "correct": "Up to 20 hours",
     "wrong": [
-      "Correct the resident harshly",
-      "Ignore all repeated questions",
-      "Require the resident to memorize the answer"
+      "Up to 10 hours",
+      "Up to 40 hours",
+      "All 80 hours"
     ],
-    "explanation": "Best answer: Respond calmly and offer reassuring cues. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS lists 80 hours total, with up to 20 in the self-paced format; approved training and format requirements apply.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/faq-administrators"
   },
   {
     "id": "rcfe-032",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "A resident becomes distressed during a personal care task. What is a suitable first response?",
-    "correct": "Pause, assess possible triggers and offer reassurance",
+    "topic": "Certification",
+    "reference": "CDSS exam FAQ",
+    "question": "An applicant has just completed the standard initial training program. How many attempts are generally allowed within the exam window?",
+    "correct": "Up to three attempts within 60 days after training completion",
     "wrong": [
-      "Increase verbal pressure",
-      "Treat distress as deliberate misconduct",
-      "Proceed without acknowledging distress"
+      "Three attempts within 30 days after training completion",
+      "Two attempts within 60 days after training completion",
+      "Unlimited attempts within one year"
     ],
-    "explanation": "Best answer: Pause, assess possible triggers and offer reassurance. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS states applicants generally have three attempts to pass within 60 days after completing initial training. Its FAQ describes how to request a deadline extension.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq"
   },
   {
     "id": "rcfe-033",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "What should dementia-related activities emphasize?",
-    "correct": "Individual abilities, interests and meaningful engagement",
+    "topic": "Certification",
+    "reference": "CDSS exam FAQ",
+    "question": "An applicant is notified that they passed the administrator exam. What is the normal deadline to submit the initial certification application?",
+    "correct": "Within 30 days after notification of passing",
     "wrong": [
-      "Competition against cognitive test scores",
-      "Identical complex tasks for everyone",
-      "Activities chosen only by staff"
+      "Within 30 days after completing training",
+      "Within 60 days after notification of passing",
+      "Before scheduling the exam"
     ],
-    "explanation": "Best answer: Individual abilities, interests and meaningful engagement. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS says to apply within 30 days of being notified of a passing result. Check its current guidance if an extension is needed.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq"
   },
   {
     "id": "rcfe-034",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "What is important when evaluating wandering risk?",
-    "correct": "Individual assessment and lawful safety measures",
+    "topic": "Certification",
+    "reference": "CDSS administrator FAQ",
+    "question": "Which minimum qualifications does CDSS generally list for administrator certification?",
+    "correct": "At least 21 years old and a high-school diploma or equivalent",
     "wrong": [
-      "Assume every resident has identical risk",
-      "Use punishment after each attempt",
-      "Lock exits without checking authorization"
+      "At least 18 years old with a high-school diploma",
+      "At least 21 years old with a four-year degree",
+      "At least 25 years old with an associate degree"
     ],
-    "explanation": "Best answer: Individual assessment and lawful safety measures. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS lists a minimum age of 21 and a high-school diploma or equivalent; additional facility-specific qualifications can apply.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/faq-administrators"
   },
   {
     "id": "rcfe-035",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "A resident has an abrupt change in confusion. What should staff do?",
-    "correct": "Seek appropriate clinical evaluation and follow reporting procedures",
+    "topic": "Certification",
+    "reference": "CDSS renewal requirements",
+    "question": "For a standard RCFE administrator certificate renewal, how many continuing education hours are required per renewal cycle?",
+    "correct": "40 hours",
     "wrong": [
-      "Assume it is ordinary dementia progression",
-      "Wait until the next monthly activity review",
-      "Change medication without instructions"
+      "20 hours",
+      "35 hours",
+      "80 hours"
     ],
-    "explanation": "Best answer: Seek appropriate clinical evaluation and follow reporting procedures. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS lists 40 hours for standard RCFE renewal; a separate 20-hour requirement applies to RCFE administrators holding a valid California NHA license.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/renewal"
   },
   {
     "id": "rcfe-036",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "How can the environment support orientation?",
-    "correct": "Clear cues and consistent familiar routines",
+    "topic": "Certification",
+    "reference": "CDSS renewal requirements",
+    "question": "Within the standard RCFE administrator renewal requirement, what minimum must address laws, regulations, policies and procedural standards for that facility type?",
+    "correct": "4 hours",
     "wrong": [
-      "Frequent unexplained room changes",
-      "Remove all clocks and signs",
-      "Use confusing instructions"
+      "2 hours",
+      "8 hours",
+      "12 hours"
     ],
-    "explanation": "Best answer: Clear cues and consistent familiar routines. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS specifies at least four hours in the applicable laws, regulations, policies and procedural standards as part of renewal training.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/renewal"
   },
   {
     "id": "rcfe-037",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "What should staff verify before implementing a restrictive safety measure?",
-    "correct": "Applicable authorization, resident rights and safety requirements",
+    "topic": "Certification",
+    "reference": "CDSS renewal requirements",
+    "question": "Within RCFE administrator renewal training, what is the minimum in subjects related to serving residents with Alzheimer’s disease or other dementias?",
+    "correct": "8 hours",
     "wrong": [
-      "Only whether it reduces staff workload",
-      "Whether family informally approves",
-      "Whether other facilities use it"
+      "4 hours",
+      "12 hours",
+      "16 hours"
     ],
-    "explanation": "Best answer: Applicable authorization, resident rights and safety requirements. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS requires at least eight hours on these dementia-related subjects within the applicable renewal training.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/renewal"
   },
   {
     "id": "rcfe-038",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "What is a sound approach to dementia staff training?",
-    "correct": "Cover relevant care skills, communication and safety responsibilities",
+    "topic": "Certification",
+    "reference": "CDSS renewal requirements",
+    "question": "For the standard 40-hour RCFE administrator renewal requirement, how much must be in an approved live course format?",
+    "correct": "At least 20 hours",
     "wrong": [
-      "Focus only on sales terminology",
-      "Replace training with generic reading",
-      "Exclude direct care staff"
+      "At least 10 hours",
+      "At least 30 hours",
+      "All 40 hours"
     ],
-    "explanation": "Best answer: Cover relevant care skills, communication and safety responsibilities. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "CDSS states at least 20 of the 40 hours must be approved live training and up to 20 may be approved self-paced training.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/renewal"
   },
   {
     "id": "rcfe-039",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "A resident is unable to find their room. What is helpful?",
-    "correct": "Offer calm guidance and supportive environmental cues",
+    "topic": "Certification",
+    "reference": "CDSS renewal requirements",
+    "question": "How many hours of instruction completed in a single day will the Administrator Certification Bureau accept at most?",
+    "correct": "10 hours",
     "wrong": [
-      "Criticize the resident's memory",
-      "Require independent navigation",
-      "Restrict all activities"
+      "8 hours",
+      "12 hours",
+      "16 hours"
     ],
-    "explanation": "Best answer: Offer calm guidance and supportive environmental cues. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "The CDSS renewal page says the bureau will not accept more than ten hours of instruction completed in one day.",
+    "referenceUrl": "https://www.cdss.ca.gov/inforesources/community-care/administrator-certification/administrator-information/renewal"
   },
   {
     "id": "rcfe-040",
-    "topic": "Dementia and cognitive support",
-    "reference": "22 CCR §87705; CDSS dementia care guidance",
-    "question": "Why document triggers and responses to distress?",
-    "correct": "Identify patterns and improve individualized support",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(1)",
+    "question": "An RCFE provides all meals. Ordinarily, what is the minimum number of meals made available to each resident daily?",
+    "correct": "Three meals",
     "wrong": [
-      "Assign blame to the resident",
-      "Replace medical evaluation",
-      "Create a disciplinary record for normal symptoms"
+      "Two meals",
+      "Four meals",
+      "Five meals"
     ],
-    "explanation": "Best answer: Identify patterns and improve individualized support. Review 22 CCR §87705; CDSS dementia care guidance for applicable requirements."
+    "explanation": "Section 87555(b)(1) generally requires at least three meals when the facility provides all food; the rule describes limited weekend and holiday exceptions.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-041",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "Who may change a prescribed medication regimen?",
-    "correct": "An authorized prescribing professional",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(1)",
+    "question": "For an RCFE providing all meals, what is the maximum interval permitted between the third meal and the next day’s first meal?",
+    "correct": "15 hours",
     "wrong": [
-      "Any caregiver on duty",
-      "The facility's billing manager",
-      "A resident's visitor acting without authority"
+      "12 hours",
+      "14 hours",
+      "18 hours"
     ],
-    "explanation": "Best answer: An authorized prescribing professional. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87555(b)(1) states that no more than 15 hours may pass between the third and first meal.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-042",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "A medication instruction is unclear. What should staff do?",
-    "correct": "Seek clarification from an appropriate licensed professional",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(26)",
+    "question": "What food reserves must an RCFE generally maintain on the premises?",
+    "correct": "At least one week of nonperishable food and two days of perishable food",
     "wrong": [
-      "Choose the most convenient dose",
-      "Use another resident's instructions",
-      "Omit documentation and guess"
+      "Two days of nonperishable food and one week of perishable food",
+      "At least three days of each",
+      "At least one week of each"
     ],
-    "explanation": "Best answer: Seek clarification from an appropriate licensed professional. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87555(b)(26) specifies a minimum one-week supply of nonperishables and a two-day supply of perishables.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-043",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "How should assistance with self-administered medication be provided?",
-    "correct": "Within applicable rules and authorized instructions",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(21)",
+    "question": "Under the RCFE food-service rule, what is the maximum refrigerator temperature?",
+    "correct": "40°F (4°C)",
     "wrong": [
-      "By independently prescribing a dose",
-      "By sharing medications between residents",
-      "By ignoring individual medication records"
+      "32°F (0°C)",
+      "45°F (7°C)",
+      "50°F (10°C)"
     ],
-    "explanation": "Best answer: Within applicable rules and authorized instructions. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87555(b)(21) specifies a maximum refrigerator temperature of 40°F (4°C); freezer requirements differ.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-044",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "A suspected medication error is discovered. What is appropriate?",
-    "correct": "Address safety, seek clinical guidance and report as required",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(21)",
+    "question": "Under the RCFE food-service rule, at what temperature should freezers be maintained?",
+    "correct": "0°F (−17.7°C)",
     "wrong": [
-      "Alter the record to conceal it",
-      "Automatically administer a replacement dose",
-      "Wait until the next scheduled inspection"
+      "32°F (0°C)",
+      "40°F (4°C)",
+      "10°F (−12°C)"
     ],
-    "explanation": "Best answer: Address safety, seek clinical guidance and report as required. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87555(b)(21) specifies 0°F (−17.7°C) for freezers and a maximum of 40°F for refrigerators.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-045",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "How should medication storage be managed?",
-    "correct": "Follow applicable security, labeling and storage requirements",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(6)",
+    "question": "An RCFE is licensed for 16 or more residents. Under the food-service rule, how far ahead must menus be written?",
+    "correct": "At least one week ahead",
     "wrong": [
-      "Store medications together without identification",
-      "Leave all medications accessible to visitors",
-      "Use unlabeled containers for convenience"
+      "At least two days ahead",
+      "At least 30 days ahead",
+      "Only on the day meals are served"
     ],
-    "explanation": "Best answer: Follow applicable security, labeling and storage requirements. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87555(b)(6) requires written menus at least one week in advance for facilities serving 16 or more; a different sample-menu requirement applies to smaller facilities.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-046",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "What should happen when a resident needs a health service beyond staff qualifications?",
-    "correct": "Arrange appropriately qualified and authorized care",
+    "topic": "Food service",
+    "reference": "22 CCR § 87555(b)(6)",
+    "question": "An RCFE is licensed for 16 or more residents. How long must dated copies of menus as served be kept?",
+    "correct": "At least 30 days",
     "wrong": [
-      "Assign the task to the most experienced unlicensed worker regardless of scope",
-      "Ask a visitor to perform it",
-      "Treat a training video as authorization"
+      "At least seven days",
+      "At least 14 days",
+      "At least one year"
     ],
-    "explanation": "Best answer: Arrange appropriately qualified and authorized care. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87555(b)(6) requires dated copies of menus as served to be kept for at least 30 days for facilities with 16 or more residents.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEE18C9CD5B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-047",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "A resident develops signs of a medical emergency. What is the priority?",
-    "correct": "Activate appropriate emergency response",
+    "topic": "Reporting",
+    "reference": "22 CCR § 87211(a)(1)",
+    "question": "Under section 87211(a)(1), what is the written reporting deadline for the specified resident events?",
+    "correct": "Within seven days after the occurrence",
     "wrong": [
-      "Complete routine paperwork first",
-      "Wait for the next shift",
-      "Use another resident's prescribed medication"
+      "Within one day after the occurrence",
+      "Within 15 working days after the occurrence",
+      "Within 30 days after the occurrence"
     ],
-    "explanation": "Best answer: Activate appropriate emergency response. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87211(a)(1) sets a seven-day written reporting requirement for the specified events. Other immediate or mandated-abuse reports can have different requirements.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEB4F70995B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-048",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "What should staff do after noticing a significant health change?",
-    "correct": "Follow applicable notification, assessment and documentation procedures",
+    "topic": "Reporting",
+    "reference": "22 CCR § 87211(g)",
+    "question": "An RCFE hires a new administrator. Under section 87211(g), when must the department receive written notice of the hiring?",
+    "correct": "Within 30 days after hiring",
     "wrong": [
-      "Treat it as a private staff concern",
-      "Change the service plan without evaluation",
-      "Wait for a complaint"
+      "Within seven days after hiring",
+      "Within 15 working days after hiring",
+      "At the next license renewal"
     ],
-    "explanation": "Best answer: Follow applicable notification, assessment and documentation procedures. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87211(g) requires written notice within 30 days of hiring a new administrator and lists information that must be included.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEB4F70995B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-049",
-    "topic": "Medication assistance and health services",
-    "reference": "22 CCR §87465; §§87600 et seq.",
-    "question": "Why are medication records important?",
-    "correct": "Support safe assistance and accountability",
+    "topic": "Records",
+    "reference": "22 CCR § 87506(e)",
+    "question": "Under the RCFE resident-records regulation, how long must original records or photographic reproductions be retained after services to a resident terminate?",
+    "correct": "At least three years",
     "wrong": [
-      "Replace all professional instructions",
-      "Allow staff to change prescriptions",
-      "Provide information for public advertising"
+      "At least one year",
+      "At least two years",
+      "At least five years"
     ],
-    "explanation": "Best answer: Support safe assistance and accountability. Review 22 CCR §87465; §§87600 et seq. for applicable requirements."
+    "explanation": "Section 87506(e) sets a minimum three-year retention period after services terminate. Other applicable requirements may impose additional obligations.",
+    "referenceUrl": "https://govt.westlaw.com/calregs/Document/IEDE117F35B6111EC9451000D3A7C4BC3"
   },
   {
     "id": "rcfe-050",

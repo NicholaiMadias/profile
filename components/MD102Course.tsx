@@ -176,7 +176,7 @@ export default function MD102Course() {
             <button type="button" onClick={() => void logout()}>Sign out</button></div>
         ) : (
           <div id="sign-in" className={styles.authPanel}>
-            <button type="button" disabled={authBusy} onClick={() => void login()}>Sign in with Google (optional)</button>
+            <button className={styles.signIn} type="button" disabled={authBusy} onClick={() => void login()}>Sign in with Google</button>
             <form onSubmit={emailAuth} className={styles.authForm}>
               <label>Email <input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
               {authMode !== "reset" && <label>Password <input key={authMode} name="password" type="password" autoComplete={authMode === "register" ? "new-password" : "current-password"} required minLength={authMode === "register" ? 6 : undefined} /></label>}
@@ -191,7 +191,7 @@ export default function MD102Course() {
             <p>Guest access remains available below. Account sign-in does not unlock extension or administrator privileges.</p>
           </div>
         ) : (
-          <span className={styles.account}>Sign-in not configured · guest learning available</span>
+          <div id="sign-in"><button className={styles.signIn} type="button" onClick={() => setAuthMessage("Sign-in is temporarily unavailable. You can continue learning as a guest.")}>Sign in</button><p role="status">{authMessage}</p></div>
         )}
       </div>
       <progress max={md102Lessons.length} value={completed} aria-label="Course completion" className={styles.progress}/>

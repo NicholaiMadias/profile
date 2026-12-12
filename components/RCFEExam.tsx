@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-type Question = {id:string; topic:string; question:string; correct:string; wrong:string[]; explanation:string; reference:string};
+import ExamResultSave from "./ExamResultSave";
+type Question = {id:string; topic:string; question:string; correct:string; wrong:string[]; explanation:string; reference:string; referenceUrl?:string};
 type Item = Question & {options:string[]};
 type Answers = Record<string,string>;
 const TOTAL=100, DURATION=120*60*1000;
@@ -18,13 +19,14 @@ export default function RCFEExam(){
  const q=items[index];
  function choose(value:string){if(finished||Date.now()>=deadline){setFinished(true);return;}setAnswers(old=>({...old,[q.id]:value}));}
  return <section aria-label="RCFE practice exam" className="feature-card">
- <p>Keep this tab open during your exam; refreshing or closing it resets your progress.</p>
+ {!finished && <p>Keep this tab open during your exam; refreshing or closing it resets your progress.</p>}
  {error&&<p role="alert">{error}</p>}
- {!items.length?<><p>{bank.length?bank.length+" questions available; each attempt randomly selects 100.":"Loading question bank…"}</p><button disabled={bank.length<TOTAL} onClick={()=>start()}>Start 120-minute exam</button></>:finished?<div>
+ {!items.length?<><p>{bank.length?bank.length+" questions available; each attempt randomly selects 100.":"Loading question bank…"}</p><button disabled={bank.length<TOTAL} onClick={()=>start()}>Start 120-minute exam</button><ExamResultSave score={null} total={TOTAL}/></>:finished?<div>
  <h2>Results: {score} / {TOTAL} ({Math.round(score/TOTAL*100)}%)</h2><p role="status">{score>=70?"Practice pass":"More practice recommended"} · {Object.keys(answers).length} answered. Unanswered questions count as incorrect.</p>
+ <ExamResultSave score={score} total={TOTAL}/>
  <h3>Topic performance</h3><ul>{topics.map(([topic,r])=><li key={topic}>{topic}: {r.correct}/{r.total}</li>)}</ul>
  <button onClick={()=>start(true)}>Practice weak topics (100 questions)</button>{" "}<button onClick={()=>start()}>New randomized exam</button>
- <details><summary>Review answers and explanations</summary><ol>{items.map(item=><li key={item.id}><p><strong>{item.question}</strong></p><p>Your answer: {answers[item.id]??"Unanswered"} · {answers[item.id]===item.correct?"Correct":"Incorrect"}</p><p>{item.explanation}</p><p>Study reference: {item.reference}</p></li>)}</ol></details>
+ <details><summary>Review answers and explanations</summary><ol>{items.map(item=><li key={item.id}><p><strong>{item.question}</strong></p><p>Your answer: {answers[item.id]??"Unanswered"} · {answers[item.id]===item.correct?"Correct":"Incorrect"}</p><p>Correct answer: {item.correct}</p><p>{item.explanation}</p><p>Study reference: {item.referenceUrl && (item.referenceUrl.startsWith("https://www.cdss.ca.gov/") || item.referenceUrl.startsWith("https://govt.westlaw.com/calregs/")) ? <a href={item.referenceUrl} target="_blank" rel="noopener noreferrer">{item.reference} ↗</a> : item.reference}</p></li>)}</ol></details>
  </div>:<div>
  <p><strong>Time remaining: {Math.floor(remaining/60)}:{String(remaining%60).padStart(2,"0")}</strong> · Answered {Object.keys(answers).length}/{TOTAL}</p>
  <progress max={TOTAL} value={Object.keys(answers).length} aria-label="Questions answered"/>
