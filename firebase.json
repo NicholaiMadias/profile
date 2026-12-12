@@ -153,6 +153,24 @@
             "value": "max-age=31536000"
           }
         ]
+      },
+      {
+        "source": "/_next/static/chunks/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "/nexus-knowledge.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, must-revalidate"
+          }
+        ]
       }
     ]
   }

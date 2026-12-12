@@ -64,7 +64,14 @@ export default function BlogPage() {
       </nav>
     </header>
       <ArticleIndex />
-    <article className="blog-article blog-featured-card"><header><p className="blog-meta">AI Engineering · Nexus Evolution</p><h2>Nexus Evolution Journal</h2><p className="blog-deck">Experiments, reusable engineering knowledge, and lessons from building reliable AI agents.</p></header><p><Link className="button-link" href="/journal">Explore the journal &rarr;</Link></p></article>
+    <article className="blog-article blog-featured-card" aria-labelledby="consolidation-title">
+      <header>
+        <p className="blog-meta"><time dateTime="2026-12-11">December 11, 2026</time> · AI Engineering</p>
+        <h2 id="consolidation-title">Why I Am Consolidating Repositories, Sites, and Apps for AI-Assisted Work</h2>
+        <p className="blog-deck">Coordination overhead, governance, and human review all get easier when public work shares one hub and private agent work shares one workspace.</p>
+      </header>
+      <p><Link className="button-link" href="/blog/consolidating-repos-for-ai-assisted-work">Read the consolidation essay &rarr;</Link></p>
+    </article>
 
     <article className="blog-article blog-featured-card" aria-labelledby="ai-coworkers-title">
       <header>
@@ -74,6 +81,8 @@ export default function BlogPage() {
       </header>
       <p><Link className="button-link" href="/blog/from-task-bots-to-ai-coworkers">Read the article &rarr;</Link></p>
     </article>
+
+    <article className="blog-article blog-featured-card"><header><p className="blog-meta">AI Engineering · Nexus Evolution</p><h2>Nexus Evolution Journal</h2><p className="blog-deck">Experiments, reusable engineering knowledge, and lessons from building reliable AI agents.</p></header><p><Link className="button-link" href="/journal">Explore the journal &rarr;</Link></p></article>
 
     <article className="blog-article blog-featured-card" aria-labelledby="noopept-title">
       <header>
