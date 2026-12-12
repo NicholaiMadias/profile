@@ -119,262 +119,262 @@
   {
     "id": "rcfe-010",
     "topic": "Licensing and certification",
-    "reference": "22 CCR §87405; CDSS Administrator Certification",
-    "question": "How should a facility address a licensing deficiency?",
-    "correct": "Correct the deficiency and document the required response",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A licensing visit identifies a safety deficiency. What should the administrator do after addressing the immediate risk?",
+    "correct": "Complete the required corrective action and document the response according to licensing instructions.",
     "wrong": [
-      "Wait until the next inspection",
-      "Replace the incident records",
-      "Change the policy title only"
+      "Wait for the next visit to determine whether the correction was effective.",
+      "Keep an informal note but omit the required response.",
+      "Submit a response before taking corrective action and make no follow-up check."
     ],
-    "explanation": "Best answer: Correct the deficiency and document the required response. Review 22 CCR §87405; CDSS Administrator Certification for applicable requirements."
+    "explanation": "A documented response and actual correction are both needed; follow the specific licensing notice and deadline."
   },
   {
     "id": "rcfe-011",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "What is the purpose of a preadmission appraisal?",
-    "correct": "Determine whether the facility can meet the person's needs",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A family wants to admit someone quickly, but the assessment is incomplete. Why is a preadmission appraisal important?",
+    "correct": "It helps determine whether the facility can meet the individual’s needs within its permitted services.",
     "wrong": [
-      "Establish the employee schedule only",
-      "Determine the property's value",
-      "Replace all medical assessment"
+      "It guarantees the resident will never need a reassessment.",
+      "It replaces the admission agreement and medical assessment.",
+      "It determines eligibility based solely on the family’s preference."
     ],
-    "explanation": "Best answer: Determine whether the facility can meet the person's needs. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "An appraisal supports an informed admission decision; it does not replace other required assessments or later review."
   },
   {
     "id": "rcfe-012",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "A prospective resident needs care beyond permitted scope. What should the administrator do?",
-    "correct": "Assess lawful alternatives rather than promise unsupported care",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A prospective resident needs a service the RCFE is not permitted or equipped to provide. Which response is best?",
+    "correct": "Discuss lawful alternatives and verify requirements before promising care.",
     "wrong": [
-      "Admit and reassess after several months",
-      "Accept if a family signs a waiver",
-      "Assume a private caregiver resolves all restrictions"
+      "Promise the service if the family agrees to pay extra.",
+      "Accept and rely on a future waiver without confirming its availability.",
+      "Accept because a referral agency has already screened the resident."
     ],
-    "explanation": "Best answer: Assess lawful alternatives rather than promise unsupported care. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "A referral or private payment does not itself authorize a facility to provide care outside its permitted scope."
   },
   {
     "id": "rcfe-013",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "Which information belongs in an admission agreement?",
-    "correct": "Applicable services, charges and terms",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "An admission agreement lists room charges but omits the services and terms provided. What should the administrator review?",
+    "correct": "The applicable requirements for services, charges, and other admission terms before completing the agreement.",
     "wrong": [
-      "Other residents' health records",
-      "Employee payroll credentials",
-      "The owner's unrelated financial records"
+      "Whether the family received a marketing brochure.",
+      "Whether the facility has a signed wait-list form.",
+      "Only whether the first month’s payment has cleared."
     ],
-    "explanation": "Best answer: Applicable services, charges and terms. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "A resident needs clear terms and charges; review current admission agreement requirements rather than relying on a payment receipt."
   },
   {
     "id": "rcfe-014",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "Why obtain an appropriate medical assessment before admission?",
-    "correct": "Identify relevant health conditions and care needs",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident’s health information suggests a need for additional support. Why obtain the appropriate medical assessment?",
+    "correct": "To identify health conditions and care needs relevant to a safe admission decision.",
     "wrong": [
-      "Replace the licensing review",
-      "Determine the resident's preferred room color",
-      "Allow staff to prescribe medication"
+      "To replace the facility’s responsibility to assess available services.",
+      "To guarantee that the resident can remain regardless of future changes.",
+      "To allow unlicensed staff to independently prescribe treatment."
     ],
-    "explanation": "Best answer: Identify relevant health conditions and care needs. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "Medical information informs the assessment but does not by itself authorize a facility to provide every service."
   },
   {
     "id": "rcfe-015",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "What should happen after a significant change in a resident's condition?",
-    "correct": "Reappraise needs and revise services as applicable",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident who previously dressed independently now needs increasing assistance. Which action best supports continuity?",
+    "correct": "Reassess the resident’s needs and revise assistance arrangements as appropriate.",
     "wrong": [
-      "Retain the original assessment unchanged",
-      "Wait for the annual review regardless of risk",
-      "Replace the agreement with a verbal promise"
+      "Continue the old plan until the annual review regardless of the change.",
+      "Remove all choices from the resident’s routine immediately.",
+      "Rely on the initial appraisal because it was complete when signed."
     ],
-    "explanation": "Best answer: Reappraise needs and revise services as applicable. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "A meaningful change should trigger reassessment and a suitable response rather than relying indefinitely on a prior plan."
   },
   {
     "id": "rcfe-016",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "What should staff use to determine assistance with activities of daily living?",
-    "correct": "Individual assessed abilities and needs",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident can complete part of a dressing task but asks for help with fasteners. What should guide the support offered?",
+    "correct": "The resident’s individual abilities, assessed needs and preferences.",
     "wrong": [
-      "Age alone",
-      "A standardized schedule without exceptions",
-      "Room rate alone"
+      "A uniform practice requiring all residents to receive complete assistance.",
+      "The quickest option for the shift regardless of the resident’s abilities.",
+      "The support plan written for the resident’s roommate."
     ],
-    "explanation": "Best answer: Individual assessed abilities and needs. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "Individualized support can preserve independence while addressing the help actually needed."
   },
   {
     "id": "rcfe-017",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "What should a facility do when evaluating retention of a resident with changing needs?",
-    "correct": "Review applicable retention rules and safe care capacity",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident’s needs change and the family asks whether the resident can stay. What should the administrator evaluate?",
+    "correct": "Current retention requirements and whether appropriate, lawful care can be provided.",
     "wrong": [
-      "Automatically discharge every resident with new needs",
-      "Ignore changes until family objects",
-      "Assume retention is always allowed"
+      "Only whether the account is paid through the current month.",
+      "Only whether the original admission agreement has expired.",
+      "Whether another facility has an opening, without assessing current needs."
     ],
-    "explanation": "Best answer: Review applicable retention rules and safe care capacity. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "Retention depends on applicable requirements and the facility’s ability to meet the resident’s changed needs safely."
   },
   {
     "id": "rcfe-018",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "Who should receive confidential appraisal information?",
-    "correct": "Authorized persons with a legitimate need",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A visitor asks to see an assessment to help plan a surprise for a resident. What should staff do first?",
+    "correct": "Confirm the visitor’s authority and whether the disclosure is permitted.",
     "wrong": [
-      "Every prospective resident",
-      "All visitors",
-      "Unrelated contractors"
+      "Share the entire assessment because the visitor knows the resident.",
+      "Read the diagnosis aloud instead of providing a copy.",
+      "Ask another resident whether the visitor is trustworthy."
     ],
-    "explanation": "Best answer: Authorized persons with a legitimate need. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "A friendly purpose does not establish authority to receive confidential assessment information."
   },
   {
     "id": "rcfe-019",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "How should resident preferences be included in service planning?",
-    "correct": "Consider them alongside assessed needs and safety",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident wants a different daily routine than the one staff usually follow. What is the best response?",
+    "correct": "Discuss the resident’s preference and consider it alongside assessed needs and applicable safety requirements.",
     "wrong": [
-      "Use the same preferences for every resident",
-      "Leave them entirely to staff choice",
-      "Record them only for marketing"
+      "Use the standard routine because individual preferences cannot be considered.",
+      "Automatically grant every requested change without considering safety.",
+      "Ask a different resident to choose the routine."
     ],
-    "explanation": "Best answer: Consider them alongside assessed needs and safety. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "Resident preferences matter, and staff must also address individual support needs and applicable safety requirements."
   },
   {
     "id": "rcfe-020",
     "topic": "Admission and assessment",
-    "reference": "22 CCR §§87455–87464",
-    "question": "What is important when planning a resident transfer?",
-    "correct": "Appropriate continuity of care and applicable notice requirements",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident is transferring to another setting. Which preparation best supports continuity?",
+    "correct": "Coordinate necessary information and applicable notice and transfer procedures with authorized parties.",
     "wrong": [
-      "Only the convenience of the transport provider",
-      "Removing all documentation",
-      "Withholding information from authorized receiving providers"
+      "Send only billing records because the receiving setting will reassess.",
+      "Delay all coordination until after the resident has moved.",
+      "Provide every resident record to anyone who offers transportation."
     ],
-    "explanation": "Best answer: Appropriate continuity of care and applicable notice requirements. Review 22 CCR §§87455–87464 for applicable requirements."
+    "explanation": "A transfer requires attention to lawful procedures, continuity of care, and appropriate information sharing."
   },
   {
     "id": "rcfe-021",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "A resident makes a complaint about care. What is appropriate?",
-    "correct": "Address it without retaliation",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident complains about care and worries staff will treat them differently. What should the administrator do?",
+    "correct": "Address the concern and protect the resident from retaliation.",
     "wrong": [
-      "Reduce optional privileges as punishment",
-      "Require withdrawal of the complaint",
-      "Refuse to document it"
+      "Wait for a second resident to make the same complaint.",
+      "Ask the resident to withdraw the complaint before investigating.",
+      "Discuss the complaint with unrelated residents to verify its popularity."
     ],
-    "explanation": "Best answer: Address it without retaliation. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "Residents need a meaningful way to raise concerns without retaliation."
   },
   {
     "id": "rcfe-022",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "How should personal care be provided?",
-    "correct": "With privacy, dignity and respect",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A caregiver must assist with bathing while another employee requests an unrelated update. Which approach best respects the resident?",
+    "correct": "Provide the assistance privately and share information only with authorized people who need it.",
     "wrong": [
-      "In public whenever convenient",
-      "Without explaining the task",
-      "According to staff preferences alone"
+      "Leave the door open so staff can exchange updates more quickly.",
+      "Ask the resident to wait until all routine updates are complete.",
+      "Discuss the resident’s condition in a shared hallway during care."
     ],
-    "explanation": "Best answer: With privacy, dignity and respect. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "Privacy and dignity apply during personal care; operational convenience does not remove that obligation."
   },
   {
     "id": "rcfe-023",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "A resident declines an optional activity. What should staff do?",
-    "correct": "Respect the choice and offer alternatives",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident declines the group activity but wants to read quietly. What should staff do?",
+    "correct": "Respect the choice and offer appropriate alternatives if the resident wants them.",
     "wrong": [
-      "Require participation to earn meals",
-      "Record refusal as misconduct",
-      "Restrict visitors as a consequence"
+      "Require participation because the activity appears on the schedule.",
+      "Treat the refusal alone as a reason to remove the resident’s reading materials.",
+      "Record attendance as participation because the resident was in the building."
     ],
-    "explanation": "Best answer: Respect the choice and offer alternatives. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "Individual choice supports dignity; staff can offer alternatives without forcing participation."
   },
   {
     "id": "rcfe-024",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "What is an appropriate response to a resident's religious preference?",
-    "correct": "Respect lawful choices and accommodate where appropriate",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident requests an accommodation for religious practice. What should the administrator consider?",
+    "correct": "Respecting the resident’s lawful choice and arranging an appropriate accommodation where possible.",
     "wrong": [
-      "Require participation in the facility's preferred religion",
-      "Allow only group worship",
-      "Use participation as a condition of care"
+      "Whether the request matches the majority preference of other residents.",
+      "Whether staff personally share the resident’s beliefs.",
+      "Whether the request was included in the facility’s original advertisement."
     ],
-    "explanation": "Best answer: Respect lawful choices and accommodate where appropriate. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "An administrator should consider the resident’s rights and practical needs, not the popularity of a belief."
   },
   {
     "id": "rcfe-025",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "How should staff treat a resident's personal property?",
-    "correct": "Respect ownership and applicable protections",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A staff member wants to use a resident’s personal property for a facility event. What is the best first step?",
+    "correct": "Respect ownership and obtain the required permission or authorization.",
     "wrong": [
-      "Redistribute items between residents without consent",
-      "Use property as collateral for complaints",
-      "Discard belongings at staff discretion"
+      "Use it temporarily and tell the resident afterward.",
+      "Ask a different resident for permission.",
+      "Assume consent because the property is inside the facility."
     ],
-    "explanation": "Best answer: Respect ownership and applicable protections. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "Property inside the facility remains subject to resident ownership and applicable protections."
   },
   {
     "id": "rcfe-026",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "What should staff consider before sharing a resident photograph publicly?",
-    "correct": "Consent, privacy and applicable authorization",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A facility wants to post a photograph of a resident online. What should be checked before posting?",
+    "correct": "Whether appropriate consent and any required authorization permit that use.",
     "wrong": [
-      "Only whether the image is flattering",
-      "Whether it promotes the facility",
-      "Whether another resident approves"
+      "Whether the photograph was taken during a public holiday.",
+      "Whether the post will receive positive comments.",
+      "Whether a staff member owns the camera."
     ],
-    "explanation": "Best answer: Consent, privacy and applicable authorization. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "A photograph can identify a resident; the intended public use requires appropriate privacy and authorization checks."
   },
   {
     "id": "rcfe-027",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "What should guide a proposed eviction?",
-    "correct": "Applicable legal grounds, notice and procedure",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "An administrator is considering an eviction. What should guide the process?",
+    "correct": "The applicable legal grounds, notice requirements and procedures.",
     "wrong": [
-      "Staff convenience alone",
-      "An informal verbal demand",
-      "A decision to change the locks"
+      "A verbal request from another resident without further review.",
+      "The facility’s preferred move-out date alone.",
+      "An informal agreement between two employees."
     ],
-    "explanation": "Best answer: Applicable legal grounds, notice and procedure. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "Eviction decisions and notices are governed by applicable rules; follow the relevant procedure and seek current guidance."
   },
   {
     "id": "rcfe-028",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "How should residents be supported in communicating concerns?",
-    "correct": "Provide access to applicable complaint channels",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "A resident wants to raise a concern outside the facility. What is an appropriate response?",
+    "correct": "Provide access to applicable complaint channels without retaliation.",
     "wrong": [
-      "Require complaints to go only to the person complained about",
-      "Remove outside contacts",
-      "Require all complaints to be public"
+      "Require the resident to resolve the concern internally before any outside contact.",
+      "Allow contact only if another resident makes the same complaint.",
+      "Offer to write a complaint but withhold information about external channels."
     ],
-    "explanation": "Best answer: Provide access to applicable complaint channels. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "People need access to appropriate complaint channels and should not be penalized for using them."
   },
   {
     "id": "rcfe-029",
     "topic": "Resident rights and grievance handling",
-    "reference": "22 CCR §§87468–87468.2, 87224",
-    "question": "Two residents disagree over an activity. What is appropriate?",
-    "correct": "Seek a safe resolution respecting both residents",
+    "reference": "CDSS Adult and Senior Care licensing regulations and resources: https://www.cdss.ca.gov/inforesources/community-care-licensing",
+    "question": "Two residents want to use the same shared space at the same time. What should staff try first?",
+    "correct": "Work toward a safe resolution that respects both residents’ preferences and rights.",
     "wrong": [
-      "Favor the higher-paying resident",
-      "Cancel one resident's rights",
-      "Require a family member to decide every disagreement"
+      "Permanently exclude the resident who raised the concern second.",
+      "Assign the space solely by staff preference without speaking to either resident.",
+      "End access to the space for everyone without considering alternatives."
     ],
-    "explanation": "Best answer: Seek a safe resolution respecting both residents. Review 22 CCR §§87468–87468.2, 87224 for applicable requirements."
+    "explanation": "A respectful discussion and workable alternatives can address competing preferences while maintaining safety."
   },
   {
     "id": "rcfe-030",
