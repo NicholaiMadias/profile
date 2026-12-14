@@ -155,6 +155,7 @@ export function ProfilePage() {
           <nav className={styles.sectionNav} aria-label="Profile sections">
             <a href="#expertise">Expertise</a>
             <a href="#approach">Approach</a>
+            <a href="#community">Community</a>
             <a href="#certifications">Certifications</a>
             <a href="#contact">Contact</a>
           </nav>
@@ -203,6 +204,25 @@ export function ProfilePage() {
       <section className={`${styles.wrap} ${styles.section} ${styles.career}`} id="experience" aria-labelledby="experience-heading">
         <div><p className={styles.eyebrow}>Experience</p><h2 id="experience-heading">Professional experience</h2><p className={styles.careerIntro}>A career spanning platform operations, enterprise support, software development, network administration, and security.</p></div>
         <div className={styles.timeline}>{experience.map(job => <article className={styles.role} key={job.company + job.dates}><p className={styles.dates}>{job.dates}</p><div><h3>{job.role}</h3><p className={styles.organization}>{job.company}</p><p>{job.summary}</p></div></article>)}</div>
+      </section>
+
+      <section className={`${styles.wrap} ${styles.community}`} id="community" aria-labelledby="community-heading">
+        <figure className={styles.communityFigure}>
+          <img
+            src="/Images/community-drawing-activity.webp"
+            alt="Children seated around a long wooden table, drawing and coloring with colored pencils under an open-air bamboo shelter with a corrugated tin roof."
+            width={1200}
+            height={1600}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Children drawing together at a community activity under a bamboo shelter.</figcaption>
+        </figure>
+        <div className={styles.communityCopy}>
+          <p className={styles.eyebrow}>Community</p>
+          <h2 id="community-heading">Community outreach</h2>
+          <p>Alongside platform engineering, my work with Amazing Grace Home Living includes building digital resources for housing, education, and community outreach.</p>
+        </div>
       </section>
 
       <section className={`${styles.wrap} ${styles.credentials}`} id="education" aria-labelledby="education-heading">
