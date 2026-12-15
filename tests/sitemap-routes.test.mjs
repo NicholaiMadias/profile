@@ -13,6 +13,7 @@ test("the sitemap lists public routes once and skips private entry points", asyn
     "/agent/app",
     "/privacy",
     "/arcade/tower-defense",
+    "/arcade/grovehold",
     "/bible-study",
     "/journal",
     "/gallery",

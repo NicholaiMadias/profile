@@ -10,6 +10,12 @@ export const metadata = pageMetadata("/arcade", {
 
 const games = [
   {
+    title: "Grovehold",
+    type: "Co-op Strategy",
+    copy: "Build a settlement with AI teammates and raise towers against rival factions. Co-op projects or wave defense; no ads and no paid advantages.",
+    href: "/arcade/grovehold",
+  },
+  {
     title: "Nation Builder",
     type: "Learning Sim",
     copy: "An educational nation-building sim for learning management, science and development skills; no ads, no paid advantages.",
