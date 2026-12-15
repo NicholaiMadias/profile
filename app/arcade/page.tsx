@@ -8,6 +8,7 @@ export const metadata = pageMetadata("/arcade", {
 });
 
 const games = [
+  { title: 'Vault Case Files', type: 'Google Vault Challenge', copy: 'Solve eDiscovery scenarios and practice holds, retention, search, and exports.', href: '/arcade/vault-casefiles' },
   { title: 'Seven Stars', type: 'Puzzles & Learning', copy: 'Explore seven challenges, earn points, and unlock collectibles.', href: '/seven-stars' },
   { title: 'Nexus Defense', type: 'Tower Defense', copy: 'Place turrets and defend the Core across all three tactical stages.', href: '/arcade/tower-defense' },
   { title: 'Code Matrix', type: 'Puzzle & Typing', copy: 'Play a 7×7 match-3 board in Classic, Signal Blitz, or Tile Mission, or type through a warm-up, a 30-second race, and Signal Drill.', href: '/arcade/code-matrix' },
