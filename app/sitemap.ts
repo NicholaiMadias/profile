@@ -38,6 +38,7 @@ const publicRoutes = [
   "/nexus",
   "/arcade",
   "/arcade/nation-builder",
+  "/arcade/grovehold",
   "/arcade/code-matrix",
   "/arcade/match3",
   "/arcade/relay-protocol",

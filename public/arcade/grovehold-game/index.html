@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Grovehold</title>
+    <meta
+      name="description"
+      content="Build a settlement with AI teammates and hold it against rival factions. Co-op projects or wave defense."
+    />
+    <link rel="stylesheet" href="/arcade/grovehold-game/grovehold.css" />
+  </head>
+  <body>
+    <div class="shell" id="shell" data-tab="map">
+      <header class="top">
+        <div class="brand">
+          <p class="eyebrow">Settlement pact</p>
+          <h1>Grovehold</h1>
+        </div>
+        <div class="resources" aria-live="polite">
+          <span>Timber <strong id="resource-timber">0</strong></span>
+          <span>Stone <strong id="resource-stone">0</strong></span>
+          <span>Food <strong id="resource-food">0</strong></span>
+          <span>Hearth <strong id="hearth-hp">0</strong></span>
+        </div>
+        <p class="wave" id="wave-label">Choose a mode</p>
+        <div class="top-actions">
+          <button type="button" id="pause-button" aria-pressed="false">Pause</button>
+          <button type="button" id="mute-button" aria-pressed="false">Sound on</button>
+          <button type="button" id="help-button">Help</button>
+          <button type="button" id="settings-button">Chat model</button>
+        </div>
+      </header>
+
+      <div class="stage" id="stage">
+        <canvas id="map" width="640" height="480" aria-label="Grovehold map. Tap a tile to gather or build."></canvas>
+        <p class="status" id="status" role="status"></p>
+        <div class="tutorial" id="tutorial">
+          <div class="card">
+            <h2 id="tut-title">Tutorial</h2>
+            <p id="tut-body"></p>
+            <div class="row">
+              <button type="button" id="tut-next">Next</button>
+              <button type="button" id="tut-accept" hidden>Accept</button>
+              <button type="button" id="tut-dismiss" hidden>Not this</button>
+              <button type="button" id="tut-coop" hidden>Co-op build</button>
+              <button type="button" id="tut-defense" hidden>Defense</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side" id="side">
+        <div class="mate-list" id="mates" role="tablist" aria-label="Teammates"></div>
+        <section class="suggestion" id="suggestion" aria-live="polite"></section>
+        <div class="commands" id="commands" role="group" aria-label="Quick commands"></div>
+        <form id="chat-form" class="chat-form">
+          <label id="chat-label" for="chat-input">Tell Bram</label>
+          <div class="row">
+            <input id="chat-input" name="chat" maxlength="200" autocomplete="off" placeholder="Ask for timber, a wall, a tower…" />
+            <button type="submit">Send</button>
+          </div>
+        </form>
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+        <section class="project" id="project-wrap">
+          <h2>Shared project</h2>
+          <ul id="project"></ul>
+        </section>
+      </aside>
+
+      <div class="buildbar" id="buildbar" role="group" aria-label="Buildings"></div>
+
+      <div class="tabs" id="tabs" role="tablist" aria-label="Panels">
+        <button type="button" data-tab="map" aria-selected="true">Map</button>
+        <button type="button" data-tab="kin" aria-selected="false">Kin <span id="kin-badge"></span></button>
+        <button type="button" data-tab="log" aria-selected="false">Log</button>
+      </div>
+
+      <section class="logbar" id="logbar" aria-label="Event log">
+        <p class="rival" id="rival"></p>
+        <div id="event-log"></div>
+      </section>
+
+      <div class="overlay" id="menu">
+        <div class="card menu-card">
+          <p class="eyebrow">Play together</p>
+          <h2>Hold the grove</h2>
+          <p>
+            Bram builds, Sera defends, and Pell scouts. Gather timber and stone, raise walls and
+            towers, and tell them what you want. They remember what you accept or turn down for
+            this visit.
+          </p>
+          <p>No ads. No paid advantages. The built-in teammates run on this device.</p>
+          <div class="row">
+            <button type="button" id="start-tutorial">Tutorial</button>
+            <button type="button" id="start-coop">Co-op build</button>
+            <button type="button" id="start-defense">Defense</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="outcome">
+        <div class="card">
+          <h2 id="outcome-title">Grovehold</h2>
+          <p id="outcome-body"></p>
+          <div class="row">
+            <button type="button" id="outcome-retry">Play again</button>
+            <button type="button" id="outcome-menu">Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="help">
+        <div class="card">
+          <h2>How to play</h2>
+          <p>Tap a grove or rock to gather. Choose a building, then tap grass to place it.</p>
+          <p>
+            Quick commands and typed chat go to the selected teammate. Phrases such as “timber”,
+            “wall on the north”, “tower”, “scout”, “repair”, and “wait” are read on this device.
+          </p>
+          <p>
+            In co-op there are no enemies. Finish the shared project. In defense, Ashfen and the
+            Mire Covenant scout the lane your walls and towers cover least, then attack. If a lane
+            holds, they treat it as costly and try another.
+          </p>
+          <p>Pause with the Pause button or the P key. M mutes. Keys 1–7 pick buildings. Esc clears the tool.</p>
+          <p>
+            Teammate memory lasts for this visit only. Optional model chat is off unless you turn
+            it on under Chat model, and it stays in this browser.
+          </p>
+          <button type="button" id="help-close">Close</button>
+        </div>
+      </div>
+
+      <div class="overlay" id="settings">
+        <div class="card">
+          <h2>Optional teammate chat</h2>
+          <p>
+            Off unless you turn it on. A key typed here stays in this browser only (localStorage).
+            Grovehold does not send it to Nicholai.online. Free-text chat is sent only to the
+            OpenAI-compatible endpoint you enter, from your own browser. Quick commands never use
+            it. Many providers block browser requests; if that happens, teammates keep the built-in reply.
+          </p>
+          <label class="check"><input type="checkbox" id="llm-enabled" /> Use my own model for free-text chat</label>
+          <label for="llm-base">Endpoint</label>
+          <input id="llm-base" type="url" placeholder="https://api.openai.com/v1" autocomplete="off" />
+          <label for="llm-model">Model</label>
+          <input id="llm-model" type="text" placeholder="gpt-4o-mini" autocomplete="off" />
+          <label for="llm-key">API key</label>
+          <input id="llm-key" type="password" autocomplete="off" />
+          <div class="row">
+            <button type="button" id="settings-save">Save on this device</button>
+            <button type="button" id="settings-forget">Forget key</button>
+            <button type="button" id="settings-close">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="legal">
+      Grovehold is Apache-2.0.
+      <a href="/arcade/grovehold-game/LICENSE">License</a>
+      ·
+      <a href="/arcade/grovehold-game/NOTICE">Notice</a>
+    </p>
+    <script type="module" src="/arcade/grovehold-game/main.js"></script>
+  </body>
+</html>

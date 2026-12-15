@@ -22,6 +22,7 @@ const pages = [
   "/seven-stars",
   "/toolbox",
   "/arcade/nation-builder",
+  "/arcade/grovehold",
   "/arcade/code-matrix",
   "/arcade/relay-protocol",
   "/arcade/match3",
@@ -64,6 +65,14 @@ const files = [
   "arcade/nation-builder-game/assets/music/menu.mp3",
   "arcade/nation-builder-game/assets/music/play.mp3",
   "arcade/nation-builder-game/assets/music/tense.mp3",
+  "arcade/grovehold-game/index.html",
+  "arcade/grovehold-game/main.js",
+  "arcade/grovehold-game/grovehold.css",
+  "arcade/grovehold-game/ai.js",
+  "arcade/grovehold-game/sim.js",
+  "arcade/grovehold-game/audio.js",
+  "arcade/grovehold-game/LICENSE",
+  "arcade/grovehold-game/NOTICE",
 ];
 
 export async function checkStaticExport(directory) {
@@ -93,7 +102,10 @@ export async function checkStaticExport(directory) {
     if (!found) missing.push(name);
   }
 
-  const nationBuilderPage = ["arcade/nation-builder.html", "arcade/nation-builder/index.html"];
+  const nationBuilderPage = [
+    "arcade/nation-builder.html",
+    "arcade/nation-builder/index.html",
+  ];
   for (const candidate of nationBuilderPage) {
     try {
       const page = await readFile(join(directory, candidate), "utf8");
@@ -103,6 +115,38 @@ export async function checkStaticExport(directory) {
       break;
     } catch (error) {
       if (error.code !== "ENOENT") throw error;
+    }
+  }
+
+  const groveholdPage = [
+    "arcade/grovehold.html",
+    "arcade/grovehold/index.html",
+  ];
+  for (const candidate of groveholdPage) {
+    try {
+      const page = await readFile(join(directory, candidate), "utf8");
+      if (!page.includes('src="/arcade/grovehold-game"')) {
+        missing.push("/arcade/grovehold iframe");
+      }
+      if (page.includes("grovehold-game/index.html")) {
+        missing.push("/arcade/grovehold explicit index.html");
+      }
+      break;
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+  }
+
+  if (!missing.includes("/arcade/grovehold-game/index.html")) {
+    const game = await readFile(
+      join(directory, "arcade/grovehold-game/index.html"),
+      "utf8",
+    );
+    if (!game.includes('src="/arcade/grovehold-game/main.js"')) {
+      missing.push("/arcade/grovehold-game/index.html script");
+    }
+    if (!game.includes('href="/arcade/grovehold-game/grovehold.css"')) {
+      missing.push("/arcade/grovehold-game/index.html style");
     }
   }
 
