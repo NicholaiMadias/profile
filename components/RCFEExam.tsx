@@ -6,6 +6,36 @@ type Item = Question & {options:string[]};
 type Answers = Record<string,string>;
 const TOTAL=100, DURATION=120*60*1000;
 function shuffle<T>(items:T[]):T[] { const a=[...items]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a; }
+
+function Flashcards({bank}:{bank:Question[]}){
+ const [deck,setDeck]=useState<Question[]>([]);
+ const [pos,setPos]=useState(0),[revealed,setRevealed]=useState(false);
+ const [known,setKnown]=useState<string[]>([]),[missed,setMissed]=useState<string[]>([]);
+ function begin(){
+  const groups=new Map<string,Question[]>();
+  const seen=new Set<string>();
+  for(const q of bank){const key=q.question.trim().toLowerCase();if(seen.has(key))continue;seen.add(key);const group=groups.get(q.topic)??[];group.push(q);groups.set(q.topic,group);}
+  const buckets=Array.from(groups.values()).map(g=>shuffle(g));
+  const selected:Question[]=[];
+  while(selected.length<75&&buckets.some(g=>g.length)){for(const g of buckets){if(selected.length===75)break;const card=g.pop();if(card)selected.push(card);}}
+  setDeck(shuffle(selected));setPos(0);setRevealed(false);setKnown([]);setMissed([]);
+ }
+ const card=deck[pos];
+ function move(delta:number){setPos(p=>Math.max(0,Math.min(deck.length-1,p+delta)));setRevealed(false);}
+ function rate(ok:boolean){if(!card||!revealed)return;setKnown(old=>ok?[...old.filter(id=>id!==card.id),card.id]:old.filter(id=>id!==card.id));setMissed(old=>!ok?[...old.filter(id=>id!==card.id),card.id]:old.filter(id=>id!==card.id));if(pos<deck.length-1)move(1);}
+ return <section aria-label="RCFE flashcard study" style={{border:"1px solid currentColor",borderRadius:"12px",padding:"1rem",marginBottom:"1rem"}}>
+ <h2>RCFE study flashcards</h2><p>Study 75 cards drawn from the practice question bank. No timer; study ratings stay in this tab.</p>
+ {!card?<button disabled={bank.length<75} onClick={begin}>Start 75 flashcards</button>:<>
+ <p role="status">Card {pos+1} of {deck.length} · Known {known.length} · Review {missed.length}</p>
+ <p>{card.topic}</p><p><strong>{card.question}</strong></p>
+ <button aria-expanded={revealed} onClick={()=>setRevealed(v=>!v)}>{revealed?"Hide answer":"Reveal answer"}</button>
+ {revealed&&<div><p><strong>{card.correct}</strong></p><p>{card.explanation}</p><p>Study reference: {card.referenceUrl && (card.referenceUrl.startsWith("https://www.cdss.ca.gov/")||card.referenceUrl.startsWith("https://govt.westlaw.com/calregs/"))?<a href={card.referenceUrl} target="_blank" rel="noopener noreferrer">{card.reference}</a>:card.reference}</p><button onClick={()=>rate(true)}>Know it</button>{" "}<button onClick={()=>rate(false)}>Review again</button></div>}
+ <p><button disabled={pos===0} onClick={()=>move(-1)}>Previous card</button>{" "}<button disabled={pos===deck.length-1} onClick={()=>move(1)}>Next card</button>{" "}<button onClick={()=>{setDeck(shuffle(deck));setPos(0);setRevealed(false);}}>Shuffle cards</button></p>
+ <p><button disabled={!missed.some(id=>deck.some(q=>q.id===id))} onClick={()=>{setDeck(deck.filter(q=>missed.includes(q.id)));setPos(0);setRevealed(false);}}>Review missed cards</button>{" "}<button onClick={begin}>New 75-card session</button></p>
+ </>}
+ </section>;
+}
+
 export default function RCFEExam(){
  const [bank,setBank]=useState<Question[]>([]), [items,setItems]=useState<Item[]>([]), [answers,setAnswers]=useState<Answers>({});
  const [deadline,setDeadline]=useState(0), [now,setNow]=useState(0), [finished,setFinished]=useState(false), [index,setIndex]=useState(0);
@@ -21,7 +51,7 @@ export default function RCFEExam(){
  return <section aria-label="RCFE practice exam" className="feature-card">
  {!finished && <p>Keep this tab open during your exam; refreshing or closing it resets your progress.</p>}
  {error&&<p role="alert">{error}</p>}
- {!items.length?<><p>{bank.length?bank.length+" questions available; each attempt randomly selects 100.":"Loading question bank…"}</p><button disabled={bank.length<TOTAL} onClick={()=>start()}>Start 120-minute exam</button><ExamResultSave score={null} total={TOTAL}/></>:finished?<div>
+ {!items.length?<><Flashcards bank={bank}/><p>{bank.length?bank.length+" questions available; each attempt randomly selects 100.":"Loading question bank…"}</p><button disabled={bank.length<TOTAL} onClick={()=>start()}>Start 120-minute exam</button><ExamResultSave score={null} total={TOTAL}/></>:finished?<div>
  <h2>Results: {score} / {TOTAL} ({Math.round(score/TOTAL*100)}%)</h2><p role="status">{score>=70?"Practice pass":"More practice recommended"} · {Object.keys(answers).length} answered. Unanswered questions count as incorrect.</p>
  <ExamResultSave score={score} total={TOTAL}/>
  <h3>Topic performance</h3><ul>{topics.map(([topic,r])=><li key={topic}>{topic}: {r.correct}/{r.total}</li>)}</ul>
