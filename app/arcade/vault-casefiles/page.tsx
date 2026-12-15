@@ -8,5 +8,5 @@ export const metadata = pageMetadata('/arcade/vault-casefiles', {
 });
 
 export default function VaultCaseFilesPage() {
-  return <main className="container page narrow"><Link className="text-link" href="/arcade">← All games & Arcade</Link><VaultGame /></main>;
+  return <div className="container page narrow"><Link className="text-link" href="/arcade">← All games & Arcade</Link><VaultGame /></div>;
 }
