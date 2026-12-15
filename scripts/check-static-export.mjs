@@ -3,35 +3,76 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const pages = [
-  "/", "/admin", "/profile", "/blog", "/blog/from-task-bots-to-ai-coworkers", "/journal", "/academy/arf", "/academy/rcfe", "/tools", "/tools/enterprise-endpoint", "/gallery", "/arcade",
-  "/bible-study", "/resume", "/work", "/work/enterprise-endpoint-automation", "/seven-stars", "/toolbox",
-  "/arcade/code-matrix", "/arcade/relay-protocol", "/arcade/match3",
-  "/arcade/tower-defense", "/arcade/classics/multiverse",
-  "/arcade/classics/matrix-lore", "/arcade/classics/noah-and-norea",
+  "/",
+  "/admin",
+  "/profile",
+  "/blog",
+  "/blog/from-task-bots-to-ai-coworkers",
+  "/journal",
+  "/academy/arf",
+  "/academy/rcfe",
+  "/tools",
+  "/tools/enterprise-endpoint",
+  "/gallery",
+  "/arcade",
+  "/bible-study",
+  "/resume",
+  "/work",
+  "/work/enterprise-endpoint-automation",
+  "/seven-stars",
+  "/toolbox",
+  "/arcade/nation-builder",
+  "/arcade/code-matrix",
+  "/arcade/relay-protocol",
+  "/arcade/match3",
+  "/arcade/tower-defense",
+  "/arcade/classics/multiverse",
+  "/arcade/classics/matrix-lore",
+  "/arcade/classics/noah-and-norea",
   "/nexus-os/matrix-of-conscience",
 ];
 
 const files = [
-  "sitemap.xml", "nexus-knowledge.json", "arf-question-bank.json", "rcfe-question-bank.json", "matrix-lore-expanded.html",
+  "sitemap.xml",
+  "nexus-knowledge.json",
+  "arf-question-bank.json",
+  "rcfe-question-bank.json",
+  "matrix-lore-expanded.html",
   "Matrix of Conscience_ Multiverse Arcade.html",
   "Noah & Norea_ Cleansing the Gloom.html",
-  "gallery/photo.jpg", "gallery/clip-1.mp4", "gallery/clip-2.mp4", "gallery/clip-3.mp4",
+  "gallery/photo.jpg",
+  "gallery/clip-1.mp4",
+  "gallery/clip-2.mp4",
+  "gallery/clip-3.mp4",
   "favicon.ico",
-  "nexus-preview/nexus-os.html", "nexus-preview/nexus-os-assets/style.css",
+  "nexus-preview/nexus-os.html",
+  "nexus-preview/nexus-os-assets/style.css",
   "nexus-preview/nexus-os-assets/client.js",
-  "downloads/nexus-assistant-preview.zip", "downloads/nexus-os-preview.zip",
-  "workspace/index.html", "workspace/workspace.js", "workspace/workspace.css",
-  "workspace/json-workbench.js", "workspace/text-stats.js",
+  "downloads/nexus-assistant-preview.zip",
+  "downloads/nexus-os-preview.zip",
+  "workspace/index.html",
+  "workspace/workspace.js",
+  "workspace/workspace.css",
+  "workspace/json-workbench.js",
+  "workspace/text-stats.js",
   "tools/enterprise-endpoint/command-center.html",
   "tools/enterprise-endpoint/command-center-assets/app.js",
   "tools/enterprise-endpoint/command-center-assets/style.css",
+  "arcade/nation-builder-game/index.html",
+  "arcade/nation-builder-game/LICENSE",
+  "arcade/nation-builder-game/NOTICE",
+  "arcade/nation-builder-game/assets/music/menu.mp3",
+  "arcade/nation-builder-game/assets/music/play.mp3",
+  "arcade/nation-builder-game/assets/music/tense.mp3",
 ];
 
 export async function checkStaticExport(directory) {
   const entries = [
     ...pages.map((page) => [
       page,
-      page === "/" ? ["index.html"] : [`${page.slice(1)}.html`, `${page.slice(1)}/index.html`],
+      page === "/"
+        ? ["index.html"]
+        : [`${page.slice(1)}.html`, `${page.slice(1)}/index.html`],
     ]),
     ...files.map((file) => [`/${file}`, [file]]),
   ];
@@ -52,8 +93,40 @@ export async function checkStaticExport(directory) {
     if (!found) missing.push(name);
   }
 
+  if (!missing.includes("/arcade/nation-builder-game/index.html")) {
+    const game = await readFile(
+      join(directory, "arcade/nation-builder-game/index.html"),
+      "utf8",
+    );
+    if (!game.includes('"/arcade/nation-builder-game/_next/')) {
+      missing.push("/arcade/nation-builder-game/index.html base path");
+    }
+    const pageScript = game.match(
+      /\/arcade\/nation-builder-game\/_next\/static\/chunks\/app\/page-[^"]+\.js/,
+    );
+    if (!pageScript) {
+      missing.push("/arcade/nation-builder-game/index.html page script");
+    } else {
+      const script = await readFile(
+        join(directory, pageScript[0].slice(1)),
+        "utf8",
+      );
+      if (!script.includes('"/arcade/nation-builder-game"')) {
+        missing.push("/arcade/nation-builder-game music base path");
+      }
+      for (const track of ["menu.mp3", "play.mp3", "tense.mp3"]) {
+        if (!script.includes(`/assets/music/${track}`)) {
+          missing.push(`/arcade/nation-builder-game music ${track}`);
+        }
+      }
+    }
+  }
+
   if (!missing.includes("/nexus-preview/nexus-os.html")) {
-    const preview = await readFile(join(directory, "nexus-preview/nexus-os.html"), "utf8");
+    const preview = await readFile(
+      join(directory, "nexus-preview/nexus-os.html"),
+      "utf8",
+    );
     for (const asset of ["style.css", "client.js"]) {
       if (!preview.includes(`"/nexus-preview/nexus-os-assets/${asset}"`)) {
         missing.push(`/nexus-preview/nexus-os.html link to ${asset}`);
@@ -63,12 +136,17 @@ export async function checkStaticExport(directory) {
   return { checked: entries.length, missing };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(resolve(process.argv[1])).href
+) {
   const { checked, missing } = await checkStaticExport(
-    resolve(process.argv[2] ?? join(import.meta.dirname, "..", "out"))
+    resolve(process.argv[2] ?? join(import.meta.dirname, "..", "out")),
   );
   if (missing.length) {
-    console.error(`Static export is missing or has invalid references:\n- ${missing.join("\n- ")}`);
+    console.error(
+      `Static export is missing or has invalid references:\n- ${missing.join("\n- ")}`,
+    );
     process.exitCode = 1;
   } else {
     console.log(`Verified ${checked} static export pages and assets.`);
