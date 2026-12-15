@@ -93,6 +93,19 @@ export async function checkStaticExport(directory) {
     if (!found) missing.push(name);
   }
 
+  const nationBuilderPage = ["arcade/nation-builder.html", "arcade/nation-builder/index.html"];
+  for (const candidate of nationBuilderPage) {
+    try {
+      const page = await readFile(join(directory, candidate), "utf8");
+      if (!page.includes('src="/arcade/nation-builder-game"')) {
+        missing.push("/arcade/nation-builder iframe");
+      }
+      break;
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+  }
+
   if (!missing.includes("/arcade/nation-builder-game/index.html")) {
     const game = await readFile(
       join(directory, "arcade/nation-builder-game/index.html"),

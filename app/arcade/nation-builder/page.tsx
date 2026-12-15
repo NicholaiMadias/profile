@@ -26,7 +26,7 @@ export default function NationBuilderPage() {
       </div>
       <iframe
         title="Nation Builder"
-        src="/arcade/nation-builder-game/index.html"
+        src="/arcade/nation-builder-game"
         allowFullScreen
         style={{
           display: "block",
