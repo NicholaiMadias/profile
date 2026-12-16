@@ -4,6 +4,31 @@
   "buildCommand": "npm run check",
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://opendoorsdigital.org/about",
+      "permanent": false
+    },
+    {
+      "source": "/profile",
+      "destination": "https://opendoorsdigital.org/about",
+      "permanent": false
+    },
+    {
+      "source": "/resume",
+      "destination": "https://opendoorsdigital.org/about#experience",
+      "permanent": false
+    },
+    {
+      "source": "/Nicholai-Madias-Resume.pdf",
+      "destination": "https://opendoorsdigital.org/about#experience",
+      "permanent": false
+    },
+    {
+      "source": "/blog/windows-11-intune-cis-powershell-hardening",
+      "destination": "https://opendoorsdigital.org/blog/windows-11-intune-cis-powershell-hardening",
+      "permanent": false
+    },
+    {
       "source": "/tools/nexus-os.html",
       "destination": "/nexus-preview/nexus-os.html",
       "permanent": false
