@@ -2,7 +2,8 @@
 
 ## Primary production target
 
-- Intended primary: https://nicholai.online
+- Public engineering portfolio: https://opendoorsdigital.org/about
+- Legacy production host for the unmigrated Nexus, Arcade, and Academy routes: `nicholai.online`. This does not change the origin or deploy target.
 - Independent ministry deployment: https://voiceofjesusministry.net
 - This repository is a Next.js 16 static-export project (`next.config.ts` sets `output: "export"`), **not a Vite project**. Build output is `out/`, not `dist/`.
 - The existing Firebase Hosting workflow deploys a project named `amazing-grace-hl`; that alone does **not** prove the domain `nicholai.online` points there. Verify Firebase/Vercel/GitHub Pages ownership, DNS, certificates, canonical redirects and current live provider before changing or publishing.
