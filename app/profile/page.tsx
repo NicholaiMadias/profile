@@ -13,16 +13,18 @@ const preview = {
   alt: `Nicholai Maro Madias, ${headline}`,
 };
 
+const portfolioUrl = "https://opendoorsdigital.org/about";
+
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/" },
+  alternates: { canonical: portfolioUrl },
   openGraph: {
     title,
     description,
     type: "website",
-    url: "/",
-    siteName: "Nicholai.online",
+    url: portfolioUrl,
+    siteName: "Open Doors Digital",
     images: [preview],
   },
   twitter: {
@@ -37,10 +39,10 @@ const githubProfile = "https://github.com/NicholaiMadias";
 
 const person = {
   "@type": "Person",
-  "@id": "https://nicholai.online/#person",
+  "@id": `${portfolioUrl}#person`,
   name: "Nicholai Maro Madias",
   jobTitle: headline,
-  url: "https://nicholai.online/",
+  url: portfolioUrl,
   email: "nicholaimadias@gmail.com",
   telephone: "+1-727-621-3516",
   address: {
@@ -59,8 +61,8 @@ const person = {
 const profileJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  "@id": "https://nicholai.online/#profile",
-  url: "https://nicholai.online/",
+  "@id": `${portfolioUrl}#profile`,
+  url: portfolioUrl,
   name: title,
   description,
   mainEntity: person,

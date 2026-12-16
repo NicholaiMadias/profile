@@ -29,4 +29,4 @@ The synthetic unit tests inject a fake analyzer, so they run without downloading
 
 **Presidio:** https://microsoft.github.io/presidio/
 
-**Blog article:** https://nicholai.online/blog/phi-redaction-proxy
+**Case study:** https://opendoorsdigital.org/case-studies/#phi-redaction-proxy

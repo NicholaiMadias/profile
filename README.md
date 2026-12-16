@@ -1,22 +1,22 @@
-# Nicholai.online — Platform Engineering Portfolio
+# Nicholai Madias | Platform Engineering Portfolio
 
-[Live portfolio](https://nicholai.online) · [GitHub profile](https://github.com/NicholaiMadias) · [Security policy](SECURITY.md)
+[Live portfolio](https://opendoorsdigital.org/about) · [GitHub profile](https://github.com/NicholaiMadias) · [Security policy](SECURITY.md)
 
-Nicholai Maro Madias is a Registered Agent and System Administrator (Senior Platform Engineer) and infrastructure architect with 15+ years in enterprise IT. His work includes endpoint and identity administration for HCLTech’s Verizon assignment and Microsoft 365 migrations to Google Workspace for Infosys’s Google assignment. The portfolio’s [professional experience](https://nicholai.online/profile#experience) lists roles, clients, dates, and education.
+Nicholai Maro Madias is a Registered Agent and System Administrator (Senior Platform Engineer) and infrastructure architect with 15+ years in enterprise IT. His work includes endpoint and identity administration for HCLTech’s Verizon assignment and Microsoft 365 migrations to Google Workspace for Infosys’s Google assignment. The portfolio’s [professional experience](https://opendoorsdigital.org/about#experience) lists roles, clients, dates, and education.
 
-This Next.js project powers Nicholai.online. Start with the [engineering case studies](https://nicholai.online/profile) or try the [endpoint automation toolkit](https://nicholai.online/tools/enterprise-endpoint). The site also includes certification practice, browser tools, and the local-first Nexus browser companion.
+The public portfolio has moved to Open Doors Digital. Start with the [engineering case studies](https://opendoorsdigital.org/case-studies/) or try the [endpoint automation toolkit](https://opendoorsdigital.org/toolkit/). This repository still contains the separate certification, arcade, and Nexus projects.
 
 ## Explore the project
 
-| Area | Live path | Scope |
+| Area | Website or source | Scope |
 | --- | --- | --- |
-| Engineering profile | [Profile](https://nicholai.online/profile) | Experience, platform tooling, and selected case studies |
-| Certification Academy | [Academy](https://nicholai.online/academy) | Unofficial A+, Network+, and Security+ practice; Microsoft Intune pathway |
-| Endpoint Engineering | [Enterprise Endpoint Toolkit](https://nicholai.online/tools/enterprise-endpoint) | Reporting, deployment and automation reference |
-| Public Agent Nexus | [Agent](https://nicholai.online/agent) | Guided learning and public agent overview |
-| Nexus companion | [Nexus](https://nicholai.online/nexus) | Local-first extension and companion; see [privacy/limitations](nexus-public/README.md) |
-| Browser tools | [Tools](https://nicholai.online/tools) | JSON Workbench, text analysis, and on-device study notes |
-| Interactive learning | [Arcade](https://nicholai.online/arcade) | Games and the Matrix of Conscience campaign journal |
+| Engineering profile | [Profile](https://opendoorsdigital.org/about) | Experience, platform tooling, and selected case studies |
+| Certification Academy | [Academy source](app/academy/) | Unofficial A+, Network+, and Security+ practice; Microsoft Intune pathway |
+| Endpoint Engineering | [Enterprise Endpoint Toolkit](https://opendoorsdigital.org/toolkit/) | Reporting, deployment and automation reference |
+| Public Agent Nexus | [Agent source](app/agent/) | Guided learning and public agent overview |
+| Nexus companion | [Nexus source](nexus-public/) | Local-first extension and companion; see [privacy/limitations](nexus-public/README.md) |
+| Browser tools | [Tools source](app/tools/) · [Open Doors Workbench](https://opendoorsdigital.org/workbench/) | Browser tools and AI workflow experiments |
+| Interactive learning | [Arcade source](app/arcade/) | Games and the Matrix of Conscience campaign journal |
 
 Some tools and features are experimental. A linked learning experience is not an official certification or an assertion of live cloud integration.
 
