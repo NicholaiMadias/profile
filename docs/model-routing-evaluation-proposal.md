@@ -6,14 +6,14 @@ For verified quota remaining from 35% through 50%, use request-count targets:
 
 | Route | Share |
 | --- | ---: |
-| Luna Medium | 20% |
-| Terra Medium | 30% |
+| Luna Medium | up to 3% |
+| Terra Medium | 27% |
 | Sol Medium | 2% |
 | Astra Medium | 1% |
-| Local | 20% |
+| Local Nexus | target 40% |
 | Flexible pool | 27% |
 
-The flexible pool selects Terra Medium, Luna Medium, or Local based on the task. Treat these as allocation targets across requests, not guaranteed percentages for a small sample or limits on token spend. Confirm actual model and effort mappings before any live use. A verified quota, budget and privacy checks must independently approve any selected route; unknown quota or cost must fail closed.
+The flexible pool selects Terra Medium, Luna Medium, or Local Nexus based on the task, with Luna capped at 3% of total requests across fixed and flexible allocations. If Luna uses less than 3%, allocate the unused share to Terra or Local Nexus. Track whether Local Nexus reaches its 40% goal. Treat these as allocation targets across requests, not guaranteed percentages for a small sample or limits on token spend. Confirm actual model and effort mappings before any live use. A verified quota, budget and privacy checks must independently approve any selected route; unknown quota or cost must fail closed.
 
 ## Evaluation and feedback
 
