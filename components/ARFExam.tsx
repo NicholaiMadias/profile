@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import ExamResultsHistory from "./ExamResultsHistory";
 type Question = {id:string; topic:string; question:string; correct:string; wrong:string[]; explanation:string; reference:string};
 type Item = Question & {options:string[]};
 type Answers = Record<string,string>;
@@ -20,8 +21,9 @@ export default function ARFExam(){
  return <section aria-label="ARF practice exam" className="feature-card">
  <p>Keep this tab open during your exam; refreshing or closing it resets your progress.</p>
  {error&&<p role="alert">{error}</p>}
- {!items.length?<><p>{bank.length?bank.length+" questions available; each attempt randomly selects 75.":"Loading question bank…"}</p><button disabled={bank.length<TOTAL} onClick={()=>start()}>Start 90-minute exam</button></>:finished?<div>
+ {!items.length?<><p>{bank.length?bank.length+" questions available; each attempt randomly selects 75.":"Loading question bank…"}</p><button disabled={bank.length<TOTAL} onClick={()=>start()}>Start 90-minute exam</button><ExamResultsHistory exam="arf" score={null}/></>:finished?<div>
  <h2>Results: {score} / {TOTAL} ({Math.round(score/TOTAL*100)}%)</h2><p role="status">{score>=53?"Practice pass":"More practice recommended"} · {Object.keys(answers).length} answered. Unanswered questions count as incorrect.</p>
+ <ExamResultsHistory exam="arf" score={score} attemptId={deadline}/>
  <h3>Topic performance</h3><ul>{topics.map(([topic,r])=><li key={topic}>{topic}: {r.correct}/{r.total}</li>)}</ul>
  <button onClick={()=>start(true)}>Practice weak topics (75 questions)</button>{" "}<button onClick={()=>start()}>New randomized exam</button>
  <details><summary>Review answers and explanations</summary><ol>{items.map(item=><li key={item.id}><p><strong>{item.question}</strong></p><p>Your answer: {answers[item.id]??"Unanswered"} · {answers[item.id]===item.correct?"Correct":"Incorrect"}</p><p>{item.explanation}</p><p>Study reference: {item.reference}</p></li>)}</ol></details>
