@@ -1,32 +1,40 @@
 # Open Doors Digital logo
 
-**Official logo: concept B, Light Through** (picked by Nicholai on Dec 17, 2026). Use the files in [`open-doors-digital/`](open-doors-digital/):
+**Official logo: the overlapping Ds** (Nicholai's own design, Dec 17, 2026): a chrome "O" and two overlapping chrome "D"s with light-blue glass door panels, with "pen", "oors" and "igital" in thin silver letters. It replaces the earlier pick, concept B. The files in [`open-doors-digital/`](open-doors-digital/) are redrawn as vector art by `build_odd_logo.py`.
 
 | Use | File |
 | --- | --- |
-| Google OAuth consent screen logo (120 x 120) | `open-doors-digital/png/google-consent-screen-logo-120.png` |
-| Workspace Marketplace icons | `open-doors-digital/png/logo-icon-{32,48,96,128}.png` |
-| Favicon | `open-doors-digital/logo-icon-tile.svg`, or `png/logo-icon-{16,32}.png` |
-| Profiles and app stores | `open-doors-digital/png/logo-icon-512.png` |
-| Header on a dark page | `open-doors-digital/logo-wordmark-on-dark.svg` |
-| Header on a white page | `open-doors-digital/logo-wordmark-on-light.svg` |
-| Icon alone on dark or white | `open-doors-digital/logo-icon-on-dark.svg`, `logo-icon-on-light.svg` |
+| Full logo, his stacked layout | `logo-stacked-on-dark.svg`, `logo-stacked-on-light.svg` |
+| Website header and wide spaces | `logo-horizontal-on-dark.svg`, `logo-horizontal-on-light.svg` |
+| Mini logo (the overlapping Ds alone) | `mark.svg` (transparent), `mark-tile.svg` (dark tile) |
+| Mini logo at 48 px and below | `mark-small.svg`, `mark-small-tile.svg` (thicker lines, flat colour) |
+| Favicon | `favicon.svg`, `png/mark-tile-16.png`, `png/mark-tile-32.png` |
+| Google OAuth consent screen logo (120 x 120) | `png/google-consent-screen-logo-120.png` |
+| Workspace Marketplace icons | `png/mark-tile-{32,48,96,128}.png` |
+| Apple touch icon, profiles | `png/mark-tile-180.png`, `png/mark-tile-512.png` |
 
-Individual apps (Open Doors Unzip, Open Doors PDF Signer, Nexus Assist) keep their own app icons for their Marketplace and store listings. This logo is for Open Doors Digital itself and for any consent screen that shows the Open Doors Digital name.
+The mini logo has three drawings for different sizes, so it stays readable: full chrome and glass from 96 px up, thicker flat lines at 32 and 48 px, and at 16 px the glass fills the inside of each D.
 
-The live site (opendoorsdigital.org) does not use it yet.
+The website drafts in `public/opendoorsdigital-preview/` use `brand/mark.svg` in the header and `brand/favicon.svg` (with 16 and 32 px PNG fallbacks and a 180 px Apple touch icon) as the favicon. Rebuild everything with:
+
+```sh
+python3 -m pip install cairosvg fonttools
+python3 docs/brand/build_odd_logo.py
+```
+
+Individual apps (Open Doors Unzip, Open Doors PDF Signer, Nexus Assist) keep their own app icons for their store listings.
 
 ## The three concepts
 
-Three original open-door logo concepts were drawn for the site's black and neon-green style. A and C are kept here for reference.
+Three earlier open-door concepts, drawn before Nicholai shared his own design. Kept for reference only.
 
 | Concept | Idea |
 | --- | --- |
 | A, Ajar (`concepts/a-ajar`) | Outlined door frame, door swung open, light on the floor. Line style. |
-| B, Light Through (`concepts/b-light-through`), **picked** | Solid lit arched doorway with the door opened inward. Boldest shape. |
+| B, Light Through (`concepts/b-light-through`), picked first, then replaced | Solid lit arched doorway with the door opened inward. Boldest shape. |
 | C, Pixel Door (`concepts/c-pixel-door`) | Door on a 16 x 16 pixel grid that breaks into pixels as it opens. Sharpest at 16 px. |
 
-Open `preview.html` in a browser to compare them side by side. Rebuilding (below) does not update `open-doors-digital/`; copy the B files there again if B changes.
+Open `preview.html` in a browser to compare them side by side.
 
 ## Files in each concept folder
 
@@ -52,7 +60,7 @@ Open `preview.html` in a browser to compare them side by side. Rebuilding (below
 
 The wordmark is set in Inter (SIL Open Font License) and converted to outlines, so the SVGs need no font.
 
-## Rebuilding
+## Rebuilding the concepts
 
 ```sh
 python3 -m pip install cairosvg fonttools
