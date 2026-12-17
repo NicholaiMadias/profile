@@ -9,8 +9,7 @@ submitting. The steps below are the owner's, in order.
 | Nexus Assist 1.1.0 (no vault) | Chrome Web Store | `npm run package:nexus-store` writes `dist/nexus-assist-store-1.1.0.zip` | [nexus-assist-chrome-web-store.md](nexus-assist-chrome-web-store.md) |
 
 Policy pages are served by this site on nicholai.online, the domain the Open
-Doors Unzip kit also uses, so one Search Console verification covers all three
-apps and nothing has to be pasted into ChatGPT Sites:
+Doors Unzip kit also uses, so nothing has to be pasted into ChatGPT Sites:
 
 - https://nicholai.online/pdf-signer (home), `/pdf-signer/privacy`, `/pdf-signer/terms`
 - https://nicholai.online/nexus-assist/privacy
@@ -21,15 +20,16 @@ Screenshots still need the apps running, so they are part of the test steps.
 
 ## Owner steps, in order
 
-1. **Merge this pull request**, so the policy pages go live on nicholai.online.
-2. **Verify nicholai.online in Google Search Console** with the Google account
-   that will own the apps (the same step as in the Unzip kit). Choose "HTML
-   file" and send Claude the file name, and Claude adds it to the site; or add
-   the DNS TXT record yourself.
-3. **Create a Google Cloud project for the PDF Signer** (free; accepting
-   Google Cloud's terms) and enable the Google Drive API and the Google
-   Workspace Marketplace SDK. Set up the OAuth consent screen as External with
-   the fields in the PDF Signer draft.
+1. **Policy pages live**: done on December 17 (pull request 172).
+2. **Make your own account an owner of nicholai.online** in Google Search
+   Console: signed in as the account that verified it, add your own account
+   under Settings, Users and permissions. This one step covers the signer and
+   Open Doors Unzip.
+3. **Create the Open Doors PDF Signer Cloud project** with your own account
+   (free; accepting Google Cloud's terms), enable the Google Drive API and the
+   Google Workspace Marketplace SDK, and set up its OAuth consent screen as
+   External with the fields in the PDF Signer draft. Open Doors Unzip gets its
+   own Open Doors Digital project, and amazing-grace-hl is not changed.
 4. **Create the Apps Script project and test it**: `clasp login`, `clasp create`
    and `clasp push` in `workspace-addons/pdf-signer/`, or paste the four files
    into a new project at script.google.com. Link it to the Cloud project, deploy
@@ -45,8 +45,8 @@ Screenshots still need the apps running, so they are part of the test steps.
    screenshots, then upload the same ZIP, fill in the listing and privacy tabs
    from the draft and submit.
 
-Costs: none apart from the US$5 Chrome Web Store fee. The Cloud project,
-OAuth consent and Marketplace listing are free at this size.
+Costs: none apart from the US$5 Chrome Web Store fee. The OAuth consent and
+Marketplace listing are free, and these APIs cost nothing at this size.
 
 Not included on purpose: the Nexus Vault password manager (needs an independent
 security review and browser testing first) and Open Doors Unzip (its own kit is
