@@ -21,15 +21,15 @@ Screenshots still need the apps running, so they are part of the test steps.
 ## Owner steps, in order
 
 1. **Policy pages live**: done on December 17 (pull request 172).
-2. **Verify nicholai.online in Google Search Console with your own account**,
-   the one that owns the `amazing-grace-hl` project. It is already verified
-   under another account; Search Console gives each account its own file or
-   tag, and it can be added to the site next to the first one.
-3. **Set up the signer in the `amazing-grace-hl` Cloud project**: confirm its
-   project number on the dashboard, enable the Google Drive API and the Google
-   Workspace Marketplace SDK, and add nicholai.online and the three scopes to
-   the consent screen. That screen is shared with your websites' sign-in; see
-   the PDF Signer draft before changing its name or links.
+2. **Make your own account an owner of nicholai.online** in Google Search
+   Console: signed in as the account that verified it, add your own account
+   under Settings, Users and permissions. This one step covers the signer and
+   Open Doors Unzip.
+3. **Create the Open Doors PDF Signer Cloud project** with your own account
+   (free; accepting Google Cloud's terms), enable the Google Drive API and the
+   Google Workspace Marketplace SDK, and set up its OAuth consent screen as
+   External with the fields in the PDF Signer draft. Open Doors Unzip gets its
+   own Open Doors Digital project, and amazing-grace-hl is not changed.
 4. **Create the Apps Script project and test it**: `clasp login`, `clasp create`
    and `clasp push` in `workspace-addons/pdf-signer/`, or paste the four files
    into a new project at script.google.com. Link it to the Cloud project, deploy

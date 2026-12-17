@@ -13,32 +13,24 @@ Tests: `node --test tests/workspace-signer-addon.test.mjs`.
 
 ## Cloud project
 
-Use the existing `amazing-grace-hl` project, which Nicholai owns with his own
-Google account and which already holds Firebase and the Google sign-in for his
-websites. Its project number is on the project's dashboard; confirm it there
-before linking the Apps Script project.
+Create a new project named **Open Doors PDF Signer**, owned by Nicholai's own
+Google account (free; accepting Google Cloud's terms). Agreed plan, December 17:
 
-What sharing that project means:
+- `amazing-grace-hl` stays as it is, for Amazing Grace's Firebase and website
+  sign-in, so its sign-in screen is not part of any Marketplace review.
+- Open Doors Unzip goes in its own new project, **Open Doors Digital**
+  (`docs/open-doors-unzip/MARKETPLACE.md`). Each project holds one Marketplace
+  listing and one sign-in screen, so each app keeps its own name and review.
+- Both apps use nicholai.online as their authorized domain. Nicholai's own
+  account has to be an owner of nicholai.online in Search Console (add it under
+  Settings, Users and permissions while signed in as the account that verified
+  it). If the consent screen still rejects the domain, verify it directly with
+  his own account. One owner step covers both apps.
 
-- The OAuth consent screen belongs to the whole project. Its app name, logo,
-  support email and home, privacy and terms links show to everyone who signs in
-  to any app in it, the websites included. Either keep the current brand and
-  add nicholai.online as a second authorized domain (signer users then see the
-  existing app name), or rename it for all apps at once. Changing the brand
-  sends it back through Google's brand check.
-- A project holds one Marketplace listing, so Open Doors Unzip needs a
-  different project if it is listed too.
-- The authorized domain has to be verified in Search Console by an owner or
-  editor of this project. nicholai.online is verified under a different account
-  today, so the project owner verifies it too (Search Console gives each
-  account its own file or tag).
-- Adding the three scopes below is fine on a project already in production:
-  they are non-sensitive.
+The add-on needs no client ID or API key: link the Apps Script project to this
+project by its project number, shown on the project dashboard.
 
 ## OAuth consent screen
-
-These fields apply if you rename the consent screen for the signer. If you keep
-the current brand, add only the authorized domain and the scopes.
 
 - User type: External
 - App name: Open Doors PDF Signer
@@ -73,8 +65,7 @@ expected. Google still reviews the brand, the domain and the privacy policy.
 - Works with: Drive
 - OAuth scopes: the three above, exactly as in `appsscript.json`
 - Developer information: Open Doors Digital, https://opendoorsdigital.org/
-- Open Doors Unzip needs a different project: each project has one
-  Marketplace listing.
+- Open Doors Unzip is listed separately, from the Open Doors Digital project.
 
 ## Marketplace SDK: Store listing
 
