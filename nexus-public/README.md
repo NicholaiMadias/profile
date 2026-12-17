@@ -1,4 +1,6 @@
-# Nexus Assist 1.1.0
+# Nexus AI 1.2.0
+
+Previously released as Nexus Assist.
 
 This is a local-first, experimental Chrome extension and companion. It is not a
 hosted account service. The included PDF tool adds a visible mark locally; it
@@ -33,6 +35,16 @@ cropped pages are supported. You can choose to remember the signature in this
 Chrome profile and forget it again at any time. PDF contents, signature and
 output remain on your device. Check the resulting file. An existing digital
 signature may be invalidated.
+
+## Unzip
+
+The Unzip tool works without the companion. It opens ZIP, RAR, 7z, TAR, GZ, BZ2
+and XZ files, previews what's inside, and saves the files you choose to your
+computer. Password-protected ZIP and RAR files are supported; password-protected
+7z files and archives split into parts are not. Nothing is uploaded.
+
+The `extension/unzip` folder is generated and is separate from the Open Doors
+Unzip website in `public/unzip`, which opens ZIP files from Google Drive.
 
 ## Nexus Vault password manager
 

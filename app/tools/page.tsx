@@ -7,7 +7,7 @@ import { JsonWorkbench } from "../../components/JsonWorkbench";
 export const metadata = pageMetadata("/tools", {
   title: "Tools | Nicholai Maro Madias",
   description:
-    "Browser-based JSON and text tools, verified-feedback Adaptive Agent experiments, the public Toolbox for endpoint reporting, and Nexus Assist for Chrome and Brave.",
+    "Browser-based JSON and text tools, verified-feedback Adaptive Agent experiments, the public Toolbox for endpoint reporting, and Nexus AI for Chrome and Brave.",
 });
 
 const toolboxSource = "https://github.com/Amazing-Grace-Home-Living/Toolbox";
@@ -35,7 +35,7 @@ export default function ToolsPage() {
         <p className="eyebrow">TOOLS / LOCAL-FIRST</p>
         <h1>Tools that stay on your machine.</h1>
         <p className="lede">
-          Format JSON, analyze text, or keep study notes in your browser. Try the public Toolbox with sample endpoint data, or download Nexus Assist when you need its local companion.
+          Format JSON, analyze text, or keep study notes in your browser. Try the public Toolbox with sample endpoint data, or download Nexus AI when you need its local companion.
         </p>
         <nav className="tools-jump" aria-label="Tools navigation">
           <Link href="/seven-stars">Seven Stars game</Link>
@@ -46,7 +46,7 @@ export default function ToolsPage() {
           <Link href="/agent">Agent Nexus</Link>
           <a href="/nexus-browser">Browser Team Lab</a>
           <Link href="/academy">Certification Academy</Link>
-          <a href="#nexus-assistant">Nexus Assist 1.0.1</a>
+          <a href="#nexus-assistant">Nexus AI 1.2.0</a>
           <a href="/nexus-preview/nexus-os.html">Nexus OS Preview</a>
           <a href="#review-studio">Review Studio</a>
           <a href="#install">Install</a>
@@ -190,7 +190,7 @@ export default function ToolsPage() {
       <section id="connect-ai" className="tools-section" aria-labelledby="connect-ai-title">
         <p className="eyebrow">YOUR PROVIDER / YOUR KEY</p>
         <h2 id="connect-ai-title">Connect your AI provider</h2>
-        <p>Use the extracted Nexus Assist companion to store an OpenAI API key in its local vault. Open a terminal in the companion folder and use your extension ID and workspace path.</p>
+        <p>Use the extracted Nexus AI companion to store an OpenAI API key in its local vault. Open a terminal in the companion folder and use your extension ID and workspace path.</p>
         <pre className="tools-code" tabIndex={0}><code>{`node vault.mjs set openai
 npm start -- --extension-id YOUR_EXTENSION_ID --cwd "C:\\path\\to\\your\\workspace" --integrations openai`}</code></pre>
         <p>For Gemini or DeepSeek, use their provider name in both commands. API access and billing depend on the provider. The companion displays a separate connection token for the sidebar.</p>
@@ -207,13 +207,13 @@ npm start -- --extension-id YOUR_EXTENSION_ID --cwd "C:\\path\\to\\your\\workspa
       <section id="nexus-assistant" className="tools-feature" aria-labelledby="nexus-title">
         <div>
           <p className="eyebrow">CHROME & BRAVE / VERSION 1.0.1</p>
-          <h2 id="nexus-title">Nexus Assist 1.0.1</h2>
+          <h2 id="nexus-title">Nexus AI 1.2.0</h2>
           <p>
             Start with LM Studio on your computer. Refresh local models in the extension, choose a Model ID, and save your profile. Ollama and cloud providers are optional. Read the active tab or open a file, then review and save an AI draft.
           </p>
           <div className="tools-actions">
             <a className="tools-button" href="/downloads/nexus-assistant-preview.zip" download>
-              Download Nexus Assist 1.0.1 (.zip)
+              Download Nexus AI 1.2.0 (.zip)
             </a>
             <Link className="tools-button secondary" href="/blog/nexus-assist-deployment">
               Deploy the agent
@@ -237,12 +237,12 @@ npm start -- --extension-id YOUR_EXTENSION_ID --cwd "C:\\path\\to\\your\\workspa
         <p>Review Markdown specifications, add inline comments, answer embedded questions, and export structured feedback. The ZIP includes a local launcher and feedback summarizer. Review Studio does not automatically modify code or deploy changes.</p>
         <pre className="tools-code" tabIndex={0}><code>{`node review-studio.mjs open plan.md feedback.md\nnode review-studio.mjs summarize feedback.md summary.md`}</code></pre>
         <p className="tools-fineprint">Requires Node.js and npm. Uses the archived, MIT-licensed markdown-review@0.0.9 package downloaded on first use. Review sensitive documents carefully.</p>
-        <a className="tools-button" href="/downloads/nexus-assistant-preview.zip" download>Download Nexus Assist + Review Studio (.zip)</a>
+        <a className="tools-button" href="/downloads/nexus-assistant-preview.zip" download>Download Nexus AI + Review Studio (.zip)</a>
       </section>
 
       <section id="install" className="tools-section" aria-labelledby="install-title">
         <p className="eyebrow">SET UP IN FOUR STEPS</p>
-        <h2 id="install-title">Install Nexus Assist</h2>
+        <h2 id="install-title">Install Nexus AI</h2>
         <ol className="tools-steps">
           {steps.map(([title, text]) => (
             <li key={title}>

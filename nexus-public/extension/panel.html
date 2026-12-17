@@ -3,14 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nexus Assist 1.1</title>
+  <title>Nexus AI</title>
   <link rel="stylesheet" href="panel.css">
 </head>
 <body>
-  <header><span class="eyebrow">NEXUS / PRIVATE WORKSPACE</span><h1>Nexus Assist 1.1</h1></header>
+  <header><span class="eyebrow">NEXUS / PRIVATE WORKSPACE</span><h1>Nexus AI</h1></header>
   <main>
+    <section aria-labelledby="tools-title">
+      <h2 id="tools-title">File tools</h2>
+      <div class="tool-links">
+        <a href="signature.html" target="_blank"><strong>Sign a PDF</strong><span>Add your signature and download a copy</span></a>
+        <a href="unzip/unzip.html" target="_blank"><strong>Unzip</strong><span>Open ZIP, RAR, 7z and TAR files</span></a>
+      </div>
+      <p class="hint">Both work without the companion. Your files stay on this device.</p>
+    </section>
     <section aria-labelledby="connection-title">
-      <h2 id="connection-title">Connect your computer</h2><p>Extension ID <code id="extension-id"></code></p><p><a href="host-panel.html">Open Codex, model discovery &amp; PowerShell controls →</a></p><p><a href="signature.html" target="_blank">Sign a PDF locally →</a></p><p><a href="vault.html">Open Nexus Vault password manager →</a></p>
+      <h2 id="connection-title">Connect your computer</h2><p>Extension ID <code id="extension-id"></code></p><p><a href="host-panel.html">Open Codex, model discovery &amp; PowerShell controls →</a></p><p><a href="vault.html">Open Nexus Vault password manager →</a></p>
       <p><a href="https://nicholai.online/blog/nexus-assist-deployment" target="_blank" rel="noopener noreferrer">Deployment and token setup</a></p>
       <label>Bridge token<input id="token" type="password" autocomplete="off" placeholder="From your running companion"></label>
       <button id="connect" type="button">Connect bridge</button><button id="lock" type="button">Lock</button>

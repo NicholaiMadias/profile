@@ -1,7 +1,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
-// Only files deliberately listed here may be published in the Nexus Assist ZIP.
+// Only files deliberately listed here may be published in the Nexus AI ZIP.
 // Keep this list in sync with the extension and companion entry points.
 const extension = [
   'background.js', 'browser-agent.js', 'host-panel.css', 'host-panel.html',
@@ -10,6 +10,27 @@ const extension = [
   'signature.js', 'vault-crypto.js', 'vault-drive.js', 'vault-fill.js',
   'vault-model.js', 'vault.css', 'vault.html', 'vault.js', 'workspace.js',
   'icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png',
+  // Unzip tool. Generated from the Open Doors Unzip desktop project.
+  'unzip/app.css',
+  'unzip/icons/icon.svg',
+  'unzip/js/app.js',
+  'unzip/js/archive.js',
+  'unzip/js/config.js',
+  'unzip/js/drive.js',
+  'unzip/nexus.css',
+  'unzip/unzip.html',
+  'unzip/vendor/font.LICENSE.txt',
+  'unzip/vendor/font.woff2',
+  'unzip/vendor/libarchive.LICENSE.txt',
+  'unzip/vendor/libarchive.js',
+  'unzip/vendor/libarchive.wasm',
+  'unzip/vendor/rar-worker.js',
+  'unzip/vendor/unrar-js.LICENSE.txt',
+  'unzip/vendor/unrar.LICENSE.txt',
+  'unzip/vendor/unrar.wasm',
+  'unzip/vendor/worker-bundle.js',
+  'unzip/vendor/zip.LICENSE.txt',
+  'unzip/vendor/zip.min.js',
 ];
 const companion = [
   'assistant.mjs', 'bridge.mjs', 'bridge/cline.mjs', 'bridge/providers.mjs',

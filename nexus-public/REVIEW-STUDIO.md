@@ -1,6 +1,6 @@
 # Nexus Review Studio — local review workflow
 
-Review Studio adds a human approval step to Nexus Assist. The public download and private Agent Nexus use the same local CLI workflow.
+Review Studio adds a human approval step to Nexus AI. The public download and private Agent Nexus use the same local CLI workflow.
 
 ## Open a document for review
 
@@ -26,4 +26,4 @@ The summary preserves submitted headings and comments for inspection. It **does 
 - The upstream dependency is MIT licensed; see https://github.com/rwoll/markdown-review.
 - `npx` downloads the review dependency on first use; internet access and npm are required. Only review material you are allowed to expose to locally installed software.
 - Keep credentials out of review documents and feedback. Do not add arbitrary file execution, browser automation, or GitHub write permissions to the review process.
-- Public Nexus Assist and private Agent Nexus are separate distributions and keep their existing authentication models.
+- Public Nexus AI and private Agent Nexus are separate distributions and keep their existing authentication models.
