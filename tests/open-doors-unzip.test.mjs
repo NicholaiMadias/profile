@@ -216,3 +216,12 @@ test("unzip pages use absolute /unzip paths, since the host serves /unzip withou
   assert.equal(manifest.start_url, "/unzip");
   assert.ok(manifest.icons.every((i) => i.src.startsWith("/unzip/")));
 });
+
+test("Search Console verification file is served at the exact address Google checks", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const vercel = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+  const rule = (vercel.rewrites || []).find((r) => r.source === "/google1afd64b671da5fb1.html");
+  assert.ok(rule, "rewrite for the verification file");
+  const body = await readFile(new URL(`../public${rule.destination}`, import.meta.url), "utf8");
+  assert.equal(body, "google-site-verification: google1afd64b671da5fb1.html");
+});
