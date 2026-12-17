@@ -5,6 +5,11 @@ The app is live at https://nicholai.online/unzip (Vercel project `profile`,
 domain `nicholai.online`). The steps below need Nicholai's Google sign-in,
 acceptance of Google's terms, or a submission, so only he can do them.
 
+One limit of sharing a project: the Marketplace SDK holds one app listing per
+Cloud project. If the PDF signer add-on later gets its own Marketplace
+listing, it needs either its own project or to be listed together with
+Open Doors Unzip as one app.
+
 ## Values to copy
 
 | Field | Value |
@@ -27,6 +32,7 @@ acceptance of Google's terms, or a submission, so only he can do them.
 | Category | Productivity |
 | Icons | `listing/icon-32.png`, `icon-48.png`, `icon-96.png`, `icon-128.png`; Drive UI integration also takes `public/unzip/icons/icon-16.png` to `icon-256.png` |
 | Card banner (220x140) | `listing/card-banner-220x140.png` |
+| Cloud project | `amazing-grace-hl` (existing; owned by Nicholai's own account) |
 | Screenshots (1280x800) | Made after step 7, because Google requires at least one showing the Drive integration |
 
 The site serves the app at `/unzip` with no trailing slash, so use the
@@ -34,28 +40,37 @@ addresses exactly as written above.
 
 ## Your steps, in order
 
-1. **Merge the pull request that fixes the live page.** The first version used
-   relative paths, and the site redirects `/unzip/` to `/unzip`, so the live
-   page currently loads without its script and styles.
-2. **Verify `nicholai.online` in Google Search Console** with the Google
-   account that will own the app. Either add the DNS TXT record Google shows
-   (where the domain's DNS is managed), or choose "HTML file" and send Claude
-   the file name Google gives you; Claude can add that file to the site.
-3. **Create a Google Cloud project** named "Open Doors Unzip" (this means
-   accepting Google Cloud's terms). Then enable three APIs: Google Drive API,
-   Google Picker API and Google Workspace Marketplace SDK. None of them charge
-   for this app.
-4. **Set up the OAuth consent screen** (Google Auth Platform): External, app
-   name, support email, logo `listing/icon-128.png`, the home, privacy and
-   terms links, authorized domain, and the two scopes above. Add your own
-   Google account as a test user while you test.
-5. **Create the keys:** an OAuth client ID of type "Web application" with the
-   JavaScript origin above, and an API key restricted to HTTP referrer
-   `https://nicholai.online/unzip*` and to the Google Picker API only. Copy the
-   project *number* from the project dashboard. Send Claude the client ID, the
-   API key and the project number; they are public values, not secrets.
-   Claude puts them in `public/unzip/config.js` in a pull request for you to
-   merge.
+The app lives in the existing Cloud project `amazing-grace-hl`, which
+Nicholai owns with his own Google account and which already holds Firebase
+and the Google sign-in for his websites. Do steps 2 to 10 signed in with that
+account, not the shared gulfnexus account.
+
+1. **Done (Dec 17): `nicholai.online` verified in Search Console** under
+   gulfnexus with the HTML file method. Keep
+   `public/google1afd64b671da5fb1.txt` and its rewrite in `vercel.json`;
+   removing them would undo the verification.
+2. **Make your own account an owner of `nicholai.online` in Search Console.**
+   Google checks that each authorized domain on the consent screen was
+   verified by an owner or editor of the Cloud project. Signed in as
+   gulfnexus, open Settings > Users and permissions > Add user, enter your own
+   address and choose Owner.
+3. **Enable three APIs in `amazing-grace-hl`:** Google Drive API, Google
+   Picker API and Google Workspace Marketplace SDK. None of them charge for
+   this app. No new project is needed.
+4. **Update the existing OAuth consent screen** (Google Auth Platform): add
+   `nicholai.online` under authorized domains (keep the domains already
+   there) and add the two scopes above under Data access. Your own account
+   can be a test user while you test. The app name, logo and links on this
+   screen belong to the whole project, so people signing in to Open Doors
+   Unzip see the same name as people signing in to your websites.
+5. **Create the keys in `amazing-grace-hl`:** a new OAuth client ID of type
+   "Web application" named "Open Doors Unzip", with the JavaScript origin
+   above, and a new API key restricted to HTTP referrer
+   `https://nicholai.online/unzip*` and to the Google Picker API only. Leave
+   the existing Firebase clients and keys as they are. Copy the project
+   *number* from the project dashboard. Send Claude the client ID, the API key
+   and the project number; they are public values, not secrets. Claude puts
+   them in `public/unzip/config.js` in a pull request for you to merge.
 6. **Drive UI integration** (Google Drive API > Drive UI integration): name,
    short and long descriptions from below, icons, Open URL, MIME types and
    extensions from the table. Tick "Shared drives support". Leave "Creating
@@ -68,8 +83,9 @@ addresses exactly as written above.
    install, integration "Drive app", the two scopes, developer details and
    trader status (your decision; it shows to users in the European Economic
    Area).
-9. **OAuth consent screen:** switch the app to "In production" and complete
-   Google's brand verification if it asks.
+9. **OAuth consent screen:** keep it "In production". If Google asks for brand
+   verification, that review covers the whole `amazing-grace-hl` project,
+   including your websites' sign-in screen.
 10. **Store listing:** paste the text below, upload icons, banner and
     screenshots, add the support links, then press **Submit for review**.
     Google emails the developer email about the review.
