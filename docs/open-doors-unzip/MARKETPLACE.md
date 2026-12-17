@@ -58,8 +58,8 @@ shared gulfnexus account.
    Google Picker API and Google Workspace Marketplace SDK. None of them charge
    for this app.
 4. **Set up the OAuth consent screen** (Google Auth Platform): External, app
-   name "Open Doors Unzip", support email, logo `listing/icon-128.png` (or the
-   new Open Doors Digital logo once it exists), the home, privacy and terms
+   name "Open Doors Unzip", support email, logo `listing/brand/consent-logo-120.png` (the Open
+   Doors Digital door mark, 120x120, from Nicholai's Dec 17 logo), the home, privacy and terms
    links, authorized domain, and the two scopes above. Add your own Google
    account as a test user while you test.
 5. **Create the keys:** an OAuth client ID of type "Web application" with the
