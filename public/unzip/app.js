@@ -430,6 +430,13 @@ async function writeToDirectory(dirHandle, entry, blob) {
   for (const part of entry.path.split('/').slice(0, -1)) {
     dir = await dir.getDirectoryHandle(part, { create: true });
   }
+  // Never silently replace an existing file in a previously used folder.
+  try {
+    await dir.getFileHandle(entry.name);
+    throw new Error(`A file named ${entry.name} already exists; choose an empty destination folder.`);
+  } catch (error) {
+    if (error.name !== 'NotFoundError') throw error;
+  }
   const file = await dir.getFileHandle(entry.name, { create: true });
   const writable = await file.createWritable();
   await writable.write(blob);
