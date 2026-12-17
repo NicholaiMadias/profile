@@ -1,7 +1,7 @@
 # Put the new home and Toolbox pages on opendoorsdigital.org (ChatGPT Sites)
 
 opendoorsdigital.org is served by ChatGPT Sites, so these pages are applied there,
-not deployed from GitHub. The draft files are in this branch:
+not deployed from GitHub. The draft files are on the main branch:
 
 - Home page: [`public/opendoorsdigital-preview/index.html`](../../public/opendoorsdigital-preview/index.html)
 - Toolbox page (`/tools/`): [`public/opendoorsdigital-preview/tools/index.html`](../../public/opendoorsdigital-preview/tools/index.html)
@@ -42,7 +42,7 @@ Keep the About page as it is; a separate update for it is waiting on review.
 ## Prompt for ChatGPT
 
 > Update the opendoorsdigital.org site using the draft files in
-> https://github.com/NicholaiMadias/profile/tree/claude/opendoorsdigital-home-and-toolbox/public/opendoorsdigital-preview
+> https://github.com/NicholaiMadias/profile/tree/main/public/opendoorsdigital-preview
 > (index.html for the home page, tools/index.html for /tools/, and site.css).
 >
 > 1. Home page: change the hero button that now reads "Software" to read
