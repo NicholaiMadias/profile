@@ -86,11 +86,17 @@ test('items are validated and URLs normalised to http(s) only', () => {
 
 test('login matching prefers the exact origin and never offers https logins on http pages', () => {
   const login = (title, url) => validateItem({ ...newItem('login'), title, url });
-  const items = [login('Site', 'https://www.example.com'), login('Accounts', 'https://accounts.example.com'),
-    login('Other', 'https://example.org'), login('UK', 'https://shop.example.co.uk')];
-  assert.deepEqual(matchLogins(items, 'https://www.example.com/sign-in').map(item => item.title), ['Site', 'Accounts']);
+  const items = [login('Site', 'https://www.example.com'), login('Root', 'https://example.com'),
+    login('Accounts', 'https://accounts.example.com'), login('Other', 'https://example.org'),
+    login('UK', 'https://example.co.uk')];
+  assert.deepEqual(matchLogins(items, 'https://www.example.com/sign-in').map(item => item.title), ['Site', 'Root']);
+  assert.deepEqual(matchLogins(items, 'https://accounts.example.com/').map(item => item.title), ['Accounts', 'Root']);
   assert.deepEqual(matchLogins(items, 'http://www.example.com/').map(item => item.title), []);
-  assert.deepEqual(matchLogins(items, 'https://www.example.co.uk/').map(item => item.title), ['UK']);
+  assert.deepEqual(matchLogins(items, 'https://shop.example.co.uk/').map(item => item.title), ['UK']);
+  // Sibling subdomains on shared hosting belong to different people.
+  const shared = [login('Alice', 'https://alice.github.io/login')];
+  assert.deepEqual(matchLogins(shared, 'https://evil.github.io/login'), []);
+  assert.deepEqual(matchLogins(shared, 'https://alice.github.io/other').map(item => item.title), ['Alice']);
   assert.deepEqual(matchLogins(items, 'chrome://settings'), []);
   assert.equal(siteKey('a.b.example.com'), 'example.com');
   assert.equal(siteKey('x.example.co.uk'), 'example.co.uk');

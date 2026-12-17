@@ -80,5 +80,7 @@ Keep the About page as it is; a separate update for it is waiting on review.
 - PDF Signer: Available now. The Google Drive add-on is in testing
   (pull request #168) and is not on the Marketplace yet.
 - Nexus Assist: Preview. Nexus Vault is merged in source (pull request #166)
-  but the current download zip does not include it until it is rebuilt.
+  but is not in any download. Pages must not say the download includes it; it
+  ships only after an independent security review
+  (docs/nexus-vault/SECURITY-REVIEW.md).
 - Open Doors Unzip: Coming soon (pull request #167).

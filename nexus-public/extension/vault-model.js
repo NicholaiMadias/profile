@@ -60,7 +60,15 @@ export function siteKey(hostname) {
   return TWO_PART_SUFFIXES.has(lastTwo) ? labels.slice(-3).join('.') : lastTwo;
 }
 
-/** Logins whose saved site matches the page. Exact origin first, then same site. */
+// True when one host is the other or a subdomain of it (www.example.com and
+// example.com). Sibling subdomains do not match: on shared hosting such as
+// github.io or herokuapp.com they belong to different people, and this file
+// has no full public suffix list to tell those apart.
+function sameOrParentHost(a, b) {
+  return a === b || a.endsWith(`.${b}`) || b.endsWith(`.${a}`);
+}
+
+/** Logins whose saved site matches the page. Exact origin first, then parent or subdomain. */
 export function matchLogins(items, pageUrl) {
   let page;
   try { page = new URL(pageUrl); } catch { return []; }
@@ -73,7 +81,8 @@ export function matchLogins(items, pageUrl) {
     // Never offer an https login on an http page.
     if (saved.protocol === 'https:' && page.protocol !== 'https:') continue;
     if (saved.origin === page.origin) scored.push([0, item]);
-    else if (siteKey(saved.hostname) === siteKey(page.hostname)) scored.push([1, item]);
+    else if (siteKey(saved.hostname) === siteKey(page.hostname)
+        && sameOrParentHost(saved.hostname.toLowerCase(), page.hostname.toLowerCase())) scored.push([1, item]);
   }
   return scored.sort((a, b) => a[0] - b[0] || a[1].title.localeCompare(b[1].title)).map(([, item]) => item);
 }
