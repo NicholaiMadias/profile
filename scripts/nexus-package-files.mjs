@@ -9,6 +9,7 @@ const extension = [
   'profiles.js', 'signature-layout.js', 'signature.css', 'signature.html',
   'signature.js', 'vault-crypto.js', 'vault-drive.js', 'vault-fill.js',
   'vault-model.js', 'vault.css', 'vault.html', 'vault.js', 'workspace.js',
+  'icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png',
 ];
 const companion = [
   'assistant.mjs', 'bridge.mjs', 'bridge/cline.mjs', 'bridge/providers.mjs',

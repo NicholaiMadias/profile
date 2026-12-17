@@ -16,6 +16,7 @@
     "check": "npm run typecheck && npm test && npm run build && npm run check:export",
     "check:export": "node scripts/check-static-export.mjs",
     "package:nexus": "node scripts/package-nexus.mjs",
+    "package:nexus-store": "node scripts/package-nexus-store.mjs",
     "text:stats": "node scripts/text-stats.mjs",
     "security:audit": "node scripts/security-audit.js"
   },
