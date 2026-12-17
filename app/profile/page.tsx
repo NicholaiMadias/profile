@@ -222,6 +222,7 @@ export function ProfilePage() {
           <p className={styles.eyebrow}>Community</p>
           <h2 id="community-heading">Community outreach</h2>
           <p>Alongside platform engineering, my work with Amazing Grace Home Living includes building digital resources for housing, education, and community outreach.</p>
+          <div className={styles.actions}><a className={styles.primary} href="https://voiceofjesusministry.net" target="_blank" rel="noopener">Support the fundraiser at Voice of Jesus Ministry</a></div>
         </div>
       </section>
 
