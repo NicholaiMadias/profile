@@ -1,14 +1,32 @@
-# Open Doors Digital logo concepts
+# Open Doors Digital logo
 
-Three original open-door logo concepts for Open Doors Digital, drawn for the site's black and neon-green style. None of them is live yet: nothing in `public/` or on opendoorsdigital.org uses these files until one concept is picked.
+**Official logo: concept B, Light Through** (picked by Nicholai on Dec 17, 2026). Use the files in [`open-doors-digital/`](open-doors-digital/):
+
+| Use | File |
+| --- | --- |
+| Google OAuth consent screen logo (120 x 120) | `open-doors-digital/png/google-consent-screen-logo-120.png` |
+| Workspace Marketplace icons | `open-doors-digital/png/logo-icon-{32,48,96,128}.png` |
+| Favicon | `open-doors-digital/logo-icon-tile.svg`, or `png/logo-icon-{16,32}.png` |
+| Profiles and app stores | `open-doors-digital/png/logo-icon-512.png` |
+| Header on a dark page | `open-doors-digital/logo-wordmark-on-dark.svg` |
+| Header on a white page | `open-doors-digital/logo-wordmark-on-light.svg` |
+| Icon alone on dark or white | `open-doors-digital/logo-icon-on-dark.svg`, `logo-icon-on-light.svg` |
+
+Individual apps (Open Doors Unzip, Open Doors PDF Signer, Nexus Assist) keep their own app icons for their Marketplace and store listings. This logo is for Open Doors Digital itself and for any consent screen that shows the Open Doors Digital name.
+
+The live site (opendoorsdigital.org) does not use it yet.
+
+## The three concepts
+
+Three original open-door logo concepts were drawn for the site's black and neon-green style. A and C are kept here for reference.
 
 | Concept | Idea |
 | --- | --- |
 | A, Ajar (`concepts/a-ajar`) | Outlined door frame, door swung open, light on the floor. Line style. |
-| B, Light Through (`concepts/b-light-through`) | Solid lit arched doorway with the door opened inward. Boldest shape. |
+| B, Light Through (`concepts/b-light-through`), **picked** | Solid lit arched doorway with the door opened inward. Boldest shape. |
 | C, Pixel Door (`concepts/c-pixel-door`) | Door on a 16 x 16 pixel grid that breaks into pixels as it opens. Sharpest at 16 px. |
 
-Open `preview.html` in a browser to compare them side by side.
+Open `preview.html` in a browser to compare them side by side. Rebuilding (below) does not update `open-doors-digital/`; copy the B files there again if B changes.
 
 ## Files in each concept folder
 
