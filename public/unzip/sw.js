@@ -1,20 +1,20 @@
 // Open Doors Unzip: offline support for the installed app.
 // Caches only this app's own files. Google sign-in and Drive requests
 // are never cached or touched.
-const CACHE = 'open-doors-unzip-v1';
+// The host serves the app at /unzip (no trailing slash), so every path is absolute.
+const CACHE = 'open-doors-unzip-v2';
 const SHELL = [
-  './',
-  './index.html',
-  './styles.css',
-  './app.js',
-  './archive.js',
-  './drive.js',
-  './config.js',
-  './icon.svg',
-  './manifest.webmanifest',
-  './vendor/zip/zip-core-external.min.js',
-  './vendor/zip/zip-web-worker.js',
-  './vendor/zip/zip-module.wasm',
+  '/unzip',
+  '/unzip/styles.css',
+  '/unzip/app.js',
+  '/unzip/archive.js',
+  '/unzip/drive.js',
+  '/unzip/config.js',
+  '/unzip/icon.svg',
+  '/unzip/manifest.webmanifest',
+  '/unzip/vendor/zip/zip-core-external.min.js',
+  '/unzip/vendor/zip/zip-web-worker.js',
+  '/unzip/vendor/zip/zip-module.wasm',
 ];
 
 self.addEventListener('install', (event) => {
@@ -34,11 +34,12 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || !url.pathname.startsWith(new URL('./', self.registration.scope).pathname)) return;
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname !== '/unzip' && !url.pathname.startsWith('/unzip/')) return;
   event.respondWith(
     fetch(request)
       .then((response) => {
-        if (response.ok && response.type === 'basic') {
+        if (response.ok && response.type === 'basic' && !response.redirected) {
           const copy = response.clone();
           caches.open(CACHE).then((cache) => cache.put(request, copy));
         }

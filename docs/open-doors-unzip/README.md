@@ -18,10 +18,10 @@ paid API, so hosting it costs nothing beyond the static site it sits on.
 | `public/unzip/drive.js` | Google sign-in, Drive download and upload, Google Picker |
 | `public/unzip/config.js` | Client ID, API key and project number (empty until set up) |
 | `public/unzip/sw.js`, `manifest.webmanifest` | Installable app and offline support |
-| `public/unzip/privacy.html`, `terms.html` | Draft policy pages for the Marketplace listing |
+| `public/unzip/privacy.html`, `terms.html`, `support.html` | Privacy policy, terms and help pages for the Marketplace listing |
 | `public/unzip/vendor/zip/` | zip.js 2.27.0 browser build (BSD-3-Clause), copied by `scripts/vendor-zipjs.mjs` |
 | `tests/open-doors-unzip.test.mjs` | Tests, run with `npm test` |
-| `docs/open-doors-unzip/MARKETPLACE.md` | Draft listing text, scope justification and submission checklist |
+| `docs/open-doors-unzip/MARKETPLACE.md`, `listing/` | Listing text, values, scope justification, owner checklist, icons and banner |
 
 The app is served from `/unzip/` by this site's static export. It needs no
 build step of its own; `npm run build` copies `public/unzip/` into `out/unzip/`.
@@ -38,7 +38,7 @@ Try it locally:
 
 ```bash
 npm run build && npx http-server out -p 8080
-# then open http://localhost:8080/unzip/
+# then open http://localhost:8080/unzip
 ```
 
 ## Safety limits
@@ -59,55 +59,19 @@ Change the numbers in `DEFAULT_LIMITS` if needed.
 
 ## Google Drive setup (owner steps)
 
-These steps create the Google Cloud project that the app signs in with. None of
-them cost money for this app: the Drive API, the Picker API and the Marketplace
-SDK have no charge, and the app has no server. Google may still ask for a
-billing account when you create a project; this app does not need one.
+The ordered steps, with every value filled in for https://nicholai.online/unzip,
+are in [MARKETPLACE.md](MARKETPLACE.md). None of them cost money for this app:
+the Drive API, the Picker API and the Marketplace SDK have no charge, and the
+app has no server. Once the client ID, API key and project number are in
+`public/unzip/config.js`, the Drive buttons appear.
 
-1. **Choose the address.** Decide where the app will live, for example
-   `https://opendoorsdigital.org/unzip/`. Google requires a domain you have
-   verified in Google Search Console, and the address can't be `localhost`.
-2. **Create a Google Cloud project** (for example "Open Doors Unzip") in the
-   Cloud console.
-3. **Enable APIs:** Google Drive API, Google Picker API and Google Workspace
-   Marketplace SDK.
-4. **OAuth consent screen (Google Auth Platform):** user type External; app name
-   "Open Doors Unzip"; support email; app logo (`public/unzip/icons/icon-128.png`);
-   home page, privacy policy and terms links on your verified domain; authorized
-   domain = that domain. Scopes: `.../auth/drive.file` and `.../auth/drive.install`.
-5. **Create an OAuth client ID** of type "Web application". Under authorized
-   JavaScript origins add your production origin (for example
-   `https://opendoorsdigital.org`) and, for testing, `http://localhost:8080`.
-   No redirect URIs are needed; the app uses the Google Identity Services token
-   popup.
-6. **Create an API key.** Restrict it to "HTTP referrers" for your domain (and
-   `http://localhost:8080/*` while testing) and to the Google Picker API only.
-7. **Fill in `public/unzip/config.js`:** `clientId`, `apiKey`, and `appId` (the
-   project *number* from the project's dashboard, not the project ID). These
-   values are public by design; they are not secrets.
-8. **Drive UI integration** (APIs & Services > Google Drive API > Drive UI
-   integration):
-   - Application name: Open Doors Unzip; short and long descriptions from
-     `MARKETPLACE.md`.
-   - Icons: upload `icons/icon-16.png` up to `icons/icon-256.png`.
-   - Open URL: `https://YOUR-DOMAIN/unzip/` (Drive adds `?state=...` itself).
-   - Default MIME types: `application/zip,application/x-zip-compressed`.
-   - Default file extensions: `zip`.
-   - Leave "Creating files" and "Importing" unchecked. Check "Shared drives
-     support".
-9. **Marketplace SDK > App configuration:** app integration "Drive app";
-   OAuth scopes `https://www.googleapis.com/auth/drive.file` and
-   `https://www.googleapis.com/auth/drive.install`; developer details.
-   A consumer Gmail account can only publish publicly, which means Google
-   reviews the listing first.
-10. **Test before publishing.** While the consent screen is in "Testing", add
-    your own accounts as test users, open a zip from Drive with "Open with",
-    and run through the checks in `MARKETPLACE.md`.
-11. **Store listing and submission** are in `MARKETPLACE.md`.
+The host serves the app at `/unzip` without a trailing slash, so the pages use
+absolute `/unzip/...` paths, and `vercel.json` sends a `Service-Worker-Allowed`
+header so the offline worker can cover `/unzip`.
 
 ## How the Drive flow works
 
-- From Drive's **Open with** menu, Drive opens `/unzip/?state={...}` with the
+- From Drive's **Open with** menu, Drive opens `/unzip?state={...}` with the
   file ID. The page shows "Open from Google Drive"; the click starts Google's
   sign-in popup (browsers block popups that don't follow a click).
 - From the page itself, **Choose a zip from Google Drive** opens the Google
@@ -116,9 +80,9 @@ billing account when you create a project; this app does not need one.
   the app may write there), in My Drive, or in a folder picked with the Picker.
   It creates one new folder named after the zip and rebuilds the zip's folders
   inside it. Large files use resumable uploads, and rate-limit errors are retried.
-- The app only ever asks for `drive.file`, so it can't see the rest of the
-  user's Drive. `drive.install` is listed only so Drive can show the app in
-  "Open with" after a Marketplace install.
+- The app asks for `drive.file`, so it can't see the rest of the user's Drive,
+  and `drive.install`, which only lets Drive list it under "Open with" for zip
+  files (this also makes "Open with" testable before the Marketplace listing).
 
 ## Updating zip.js
 

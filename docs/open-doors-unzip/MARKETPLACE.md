@@ -1,13 +1,82 @@
-# Open Doors Unzip: Google Workspace Marketplace draft
+# Open Doors Unzip: Google Workspace Marketplace kit
 
-Draft text and notes for the Marketplace listing and Google's review. Review
-everything here before you paste it into the Google Cloud console.
+Everything needed to publish Open Doors Unzip, with the values filled in.
+The app is live at https://nicholai.online/unzip (Vercel project `profile`,
+domain `nicholai.online`). The steps below need Nicholai's Google sign-in,
+acceptance of Google's terms, or a submission, so only he can do them.
 
-## Store listing
+## Values to copy
 
-**App name:** Open Doors Unzip
+| Field | Value |
+| --- | --- |
+| App name | Open Doors Unzip |
+| Home page | https://nicholai.online/unzip |
+| Privacy policy | https://nicholai.online/unzip/privacy |
+| Terms of service | https://nicholai.online/unzip/terms |
+| Support | https://nicholai.online/unzip/support |
+| Authorized domain | nicholai.online |
+| Authorized JavaScript origin | https://nicholai.online (add http://localhost:8080 only while testing locally) |
+| Drive Open URL | https://nicholai.online/unzip |
+| Default MIME types | application/zip, application/x-zip-compressed |
+| Default file extensions | zip |
+| OAuth scopes | https://www.googleapis.com/auth/drive.file and https://www.googleapis.com/auth/drive.install |
+| Developer name | Open Doors Digital |
+| Developer website | https://opendoorsdigital.org |
+| Support and developer email | Nicholai@opendoorsdigital.org (change it here and on the three pages if you prefer another) |
+| Pricing | Free of charge |
+| Category | Productivity |
+| Icons | `listing/icon-32.png`, `icon-48.png`, `icon-96.png`, `icon-128.png`; Drive UI integration also takes `public/unzip/icons/icon-16.png` to `icon-256.png` |
+| Card banner (220x140) | `listing/card-banner-220x140.png` |
+| Screenshots (1280x800) | Made after step 7, because Google requires at least one showing the Drive integration |
 
-**Short description (up to 200 characters):**
+The site serves the app at `/unzip` with no trailing slash, so use the
+addresses exactly as written above.
+
+## Your steps, in order
+
+1. **Merge the pull request that fixes the live page.** The first version used
+   relative paths, and the site redirects `/unzip/` to `/unzip`, so the live
+   page currently loads without its script and styles.
+2. **Verify `nicholai.online` in Google Search Console** with the Google
+   account that will own the app. Either add the DNS TXT record Google shows
+   (where the domain's DNS is managed), or choose "HTML file" and send Claude
+   the file name Google gives you; Claude can add that file to the site.
+3. **Create a Google Cloud project** named "Open Doors Unzip" (this means
+   accepting Google Cloud's terms). Then enable three APIs: Google Drive API,
+   Google Picker API and Google Workspace Marketplace SDK. None of them charge
+   for this app.
+4. **Set up the OAuth consent screen** (Google Auth Platform): External, app
+   name, support email, logo `listing/icon-128.png`, the home, privacy and
+   terms links, authorized domain, and the two scopes above. Add your own
+   Google account as a test user while you test.
+5. **Create the keys:** an OAuth client ID of type "Web application" with the
+   JavaScript origin above, and an API key restricted to HTTP referrer
+   `https://nicholai.online/unzip*` and to the Google Picker API only. Copy the
+   project *number* from the project dashboard. Send Claude the client ID, the
+   API key and the project number; they are public values, not secrets.
+   Claude puts them in `public/unzip/config.js` in a pull request for you to
+   merge.
+6. **Drive UI integration** (Google Drive API > Drive UI integration): name,
+   short and long descriptions from below, icons, Open URL, MIME types and
+   extensions from the table. Tick "Shared drives support". Leave "Creating
+   files" and "Importing" unticked.
+7. **Test:** open https://nicholai.online/unzip, choose a zip from Drive, and
+   extract it. Signing in adds the app to Drive's "Open with" menu for your
+   account, so test that too. Claude then makes the screenshots.
+8. **Marketplace SDK > App configuration:** visibility Public (a Gmail account
+   can only publish publicly, so Google reviews it), Individual + Admin
+   install, integration "Drive app", the two scopes, developer details and
+   trader status (your decision; it shows to users in the European Economic
+   Area).
+9. **OAuth consent screen:** switch the app to "In production" and complete
+   Google's brand verification if it asks.
+10. **Store listing:** paste the text below, upload icons, banner and
+    screenshots, add the support links, then press **Submit for review**.
+    Google emails the developer email about the review.
+
+## Store listing text
+
+**Short description** (under 200 characters):
 Open, preview and extract zip files in Google Drive, including password-protected zips. Free, with no ads, and your files never pass through our servers.
 
 **Detailed description:**
@@ -24,80 +93,55 @@ just what you need.
 - Save files to your computer instead, if you prefer.
 
 Private by design: zips are opened in your own browser. The app has no server,
-keeps no copy of your files and never sees your passwords. It asks only for
-access to the files you open with it and the files it creates, not your whole
-Drive.
+keeps no copy of your files and never sees your passwords. It can only reach
+the files you open with it and the files it creates, not your whole Drive.
 
 Free and ad-free, with no account to create.
 
-**Category:** Productivity (or Utilities, if offered)
+**Drive UI integration short description:** Open and extract zip files, including password-protected ones.
 
-**Pricing:** Free
+**Drive UI integration long description:** Open Doors Unzip shows what's inside a zip file in your Drive, previews files, and extracts the files you choose into a new Drive folder. It also opens password-protected zips. Everything runs in your browser.
 
-**Graphics needed (owner to prepare):**
-- App icons 32x32, 48x48, 96x96 and 128x128: `public/unzip/icons/`
-- Card banner 220x140
-- At least one screenshot (1280x800 recommended): the file list of an opened
-  zip, the password prompt, and the "Saved to Drive" result.
+## Scope justification
 
-**Links (on your verified domain):**
-- Terms of service: `https://YOUR-DOMAIN/unzip/terms.html`
-- Privacy policy: `https://YOUR-DOMAIN/unzip/privacy.html`
-- Support: an address or page you monitor (not filled in yet)
-
-## OAuth scopes and justification
-
-| Scope | Sensitivity | Why the app needs it |
+| Scope | Google's sensitivity | Why the app needs it |
 | --- | --- | --- |
-| `https://www.googleapis.com/auth/drive.file` | Non-sensitive | Download the zip the user opens with the app, and create the folder and files the user chooses to extract. The app can't see other files. |
-| `https://www.googleapis.com/auth/drive.install` | Non-sensitive | Lets the app appear in Drive's "Open with" menu for zip files after the user installs it. |
+| `drive.file` | Non-sensitive | Download the zip the user opens with the app, and create the folder and files the user chooses to extract. It can't see other files. |
+| `drive.install` | Non-sensitive | Lets Drive show the app in the "Open with" menu for zip files. Gives no file access. |
 
-Because both scopes are non-sensitive, Google's documentation says the app
-does not need the sensitive or restricted scope verification or a third-party
-security assessment. Brand verification of the consent screen (name, logo,
-domain) still applies to public apps.
-
-**Justification text for the consent screen:**
+Text for the consent screen or reviewer:
 Open Doors Unzip opens zip files that the user selects in Google Drive and saves
-the files the user chooses to extract into a new Drive folder. It uses the
-drive.file scope so it can only access those files, and drive.install so it can
+the files the user chooses to extract into a new Drive folder. It uses
+drive.file so it can only access those files, and drive.install so it can
 appear in Drive's Open with menu. All processing happens in the user's browser;
 no file data is sent to or stored on our servers.
 
-**Demo video outline (if Google asks for one):**
+Google's Drive scope guide lists `drive.file` as non-sensitive, so the
+sensitive and restricted scope verification and third-party security
+assessment should not apply. Brand verification of the consent screen still can.
+
+**Demo video outline** (only if Google asks):
 1. In Drive, right-click a zip > Open with > Open Doors Unzip.
-2. Show the Google consent screen naming the drive.file permission.
-3. Browse the file list, preview a file, unlock a password-protected zip.
+2. Show Google's consent screen with the two permissions.
+3. Browse the list, preview a file, unlock a password-protected zip.
 4. Extract to Drive and open the new folder.
 
-## Privacy notes for the reviewer
+## Notes for the reviewer
 
 - No server: the app is static files. Drive calls go from the browser to Google.
-- No storage of Google data: the access token lives in page memory only; no
-  cookies, localStorage or IndexedDB hold user data. The service worker caches
-  only the app's own files.
-- No analytics or advertising SDKs on the app's pages.
+- No storage of Google data: the access token lives in page memory only; the
+  service worker caches only the app's own files.
+- No analytics or advertising on the app's pages.
 - The privacy policy includes the Google API Services User Data Policy
   "Limited Use" statement.
 
 ## Pre-submission checks
 
-- [ ] Domain verified in Search Console and listed as an authorized domain.
-- [ ] `config.js` filled in; API key restricted to the domain and Picker API.
-- [ ] Privacy and terms pages reviewed, support email added, published.
-- [ ] Open with from Drive works for: a normal zip, a ZipCrypto zip, an AES zip,
-      a zip in a shared drive, a zip shared with you by someone else.
-- [ ] Extract lands next to the zip when you own that folder, and in My Drive or
-      a picked folder otherwise.
-- [ ] A wrong password shows the "didn't work" message and nothing is created.
+- [ ] Live page loads with styles and opens a local zip.
+- [ ] Open with from Drive works for: a normal zip, a ZipCrypto zip, an AES
+      zip, a zip in a shared drive, and a zip someone shared with you.
+- [ ] Extract lands next to the zip when you own that folder, and in My Drive
+      or a picked folder otherwise.
+- [ ] A wrong password shows the "didn't work" message and creates nothing.
 - [ ] Cancel during a long extraction stops it and links to the partial folder.
 - [ ] Works in Chrome, Edge, Firefox and Safari, and on a phone-sized screen.
-- [ ] Screenshots and banner uploaded; listing reviewed in preview.
-
-## Things only the owner can do
-
-- Create the Cloud project and accept Google Cloud's terms.
-- Verify the domain in Search Console.
-- Fill in and publish the consent screen, including brand verification.
-- Decide trader status and developer details for the listing.
-- Submit the listing for Google's review.

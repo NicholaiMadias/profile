@@ -1,6 +1,6 @@
 // Open Doors Unzip: Google Drive integration.
 //
-// Uses only the drive.file scope: the app can see the zip the user opens
+// Uses the drive.file scope for files: the app can see the zip the user opens
 // with it (from Drive's "Open with" menu or the file picker) and the files
 // and folders it creates. It cannot browse the rest of the user's Drive.
 // Calls go straight from the browser to Google; there is no app server.
@@ -8,6 +8,8 @@
 const DRIVE_API = 'https://www.googleapis.com/drive/v3';
 const UPLOAD_API = 'https://www.googleapis.com/upload/drive/v3';
 export const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+// Lets Drive list the app under "Open with" for zip files. Gives no file access.
+export const INSTALL_SCOPE = 'https://www.googleapis.com/auth/drive.install';
 export const FOLDER_MIME = 'application/vnd.google-apps.folder';
 export const ZIP_MIME_TYPES = [
   'application/zip',
@@ -88,7 +90,7 @@ export function createDriveClient(config) {
     await loadScript('https://accounts.google.com/gsi/client');
     tokenClient = google.accounts.oauth2.initTokenClient({
       client_id: config.clientId,
-      scope: DRIVE_SCOPE,
+      scope: `${DRIVE_SCOPE} ${INSTALL_SCOPE}`,
       hint: hint || undefined,
       callback: () => {},
     });

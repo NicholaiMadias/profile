@@ -87,6 +87,19 @@
           "value": "max-age=31536000"
         }
       ]
+    },
+    {
+      "source": "/unzip/sw.js",
+      "headers": [
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/unzip"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
     }
   ]
 }
