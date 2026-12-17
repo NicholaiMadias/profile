@@ -202,3 +202,17 @@ test("Drive launch state is parsed safely", () => {
   assert.equal(readDriveState("?state=not-json"), null);
   assert.equal(readDriveState(""), null);
 });
+
+test("unzip pages use absolute /unzip paths, since the host serves /unzip without a trailing slash", async () => {
+  const { readFile } = await import("node:fs/promises");
+  for (const page of ["index.html", "privacy.html", "terms.html", "support.html"]) {
+    const html = await readFile(new URL(`../public/unzip/${page}`, import.meta.url), "utf8");
+    const refs = [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+    const relative = refs.filter((r) => !/^(\/unzip(\/|$)|https:\/\/|mailto:|#)/.test(r));
+    assert.deepEqual(relative, [], `${page} has relative links`);
+    assert.doesNotMatch(html, /support email to be added|Draft for review/);
+  }
+  const manifest = JSON.parse(await readFile(new URL("../public/unzip/manifest.webmanifest", import.meta.url), "utf8"));
+  assert.equal(manifest.start_url, "/unzip");
+  assert.ok(manifest.icons.every((i) => i.src.startsWith("/unzip/")));
+});

@@ -2,20 +2,40 @@
   "name": "Open Doors Unzip",
   "short_name": "Unzip",
   "description": "Open, preview and extract zip files, including password-protected ones, on your device or in Google Drive.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/unzip",
+  "scope": "/unzip",
   "display": "standalone",
   "background_color": "#f6f8fb",
   "theme_color": "#1f5f8b",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "/unzip/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/unzip/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/unzip/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ],
   "file_handlers": [
     {
-      "action": "./",
-      "accept": { "application/zip": [".zip"], "application/x-zip-compressed": [".zip"] }
+      "action": "/unzip",
+      "accept": {
+        "application/zip": [
+          ".zip"
+        ],
+        "application/x-zip-compressed": [
+          ".zip"
+        ]
+      }
     }
   ]
 }

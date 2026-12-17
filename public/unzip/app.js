@@ -716,7 +716,8 @@ function wire() {
   }
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    // Scope /unzip needs the Service-Worker-Allowed header set in vercel.json.
+    navigator.serviceWorker.register('/unzip/sw.js', { scope: '/unzip' }).catch(() => {});
   }
 }
 
