@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Doors Unzip: open and extract zip files in Google Drive</title>
+  <meta name="description" content="Free, ad-free zip viewer and extractor for Google Drive and your computer. Opens password-protected zips. Your files never pass through our servers.">
+  <meta name="theme-color" content="#1f5f8b">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Open Doors Unzip home">
+      <img src="icon.svg" alt="" width="32" height="32">
+      <span>Open Doors Unzip</span>
+    </a>
+    <div class="account" id="account" hidden>
+      <span id="account-label">Connected to Google Drive</span>
+      <button type="button" class="link-button" id="sign-out">Disconnect</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="start" class="panel start" aria-labelledby="start-title">
+      <h1 id="start-title">Open a zip file</h1>
+      <p class="lead">See what's inside, preview files, and extract all or just the ones you need. Password-protected zips work too.</p>
+
+      <div id="drive-launch" class="callout" hidden>
+        <p id="drive-launch-text">Ready to open your file from Google Drive.</p>
+        <button type="button" class="primary" id="drive-launch-button">Open from Google Drive</button>
+      </div>
+
+      <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-describedby="drop-hint">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm4 18H6V4h2v2h2v2H8v2h2v2H8v2h2v2h2v-2h-2v-2h2v-2h-2V8h2V6h-2V4h2.17L18 8.83V20Z"/></svg>
+        <strong>Drop a zip file here</strong>
+        <span id="drop-hint">or press to choose one from this device</span>
+        <input type="file" id="file-input" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+      </div>
+
+      <div class="start-actions">
+        <button type="button" class="secondary" id="pick-drive" hidden>Choose a zip from Google Drive</button>
+      </div>
+
+      <ul class="promise">
+        <li><strong>Private:</strong> zips are opened in your browser. No copy is sent to us.</li>
+        <li><strong>Free and ad-free:</strong> no sign-up, no ads, no tracking.</li>
+        <li><strong>Drive-friendly:</strong> extracted files go into a new folder in your Drive, keeping the zip's folder layout.</li>
+      </ul>
+    </section>
+
+    <section id="viewer" class="panel" hidden aria-labelledby="archive-name">
+      <div class="viewer-head">
+        <div>
+          <h1 id="archive-name">archive.zip</h1>
+          <p id="archive-summary" class="muted"></p>
+        </div>
+        <button type="button" class="link-button" id="open-another">Open another zip</button>
+      </div>
+
+      <div id="notice" class="notice" role="status" hidden></div>
+
+      <div class="toolbar" role="toolbar" aria-label="Actions">
+        <label class="check"><input type="checkbox" id="select-all"> <span>Select all</span></label>
+        <span id="selection-count" class="muted" aria-live="polite"></span>
+        <span class="spacer"></span>
+        <button type="button" class="secondary" id="unlock" hidden>Enter password</button>
+        <button type="button" class="secondary" id="download">Download</button>
+        <button type="button" class="primary" id="extract-drive" hidden>Extract to Google Drive</button>
+      </div>
+
+      <div id="progress" class="progress" hidden>
+        <div class="progress-row">
+          <span id="progress-text">Working…</span>
+          <button type="button" class="link-button" id="cancel">Cancel</button>
+        </div>
+        <progress id="progress-bar" max="100" value="0"></progress>
+      </div>
+
+      <div id="result" class="result" role="status" hidden></div>
+
+      <div id="tree" class="tree" aria-label="Files in this zip"></div>
+    </section>
+
+    <section id="loading" class="panel loading" hidden aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loading-text">Opening…</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Open Doors Unzip by Open Doors Digital</span>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </footer>
+
+  <dialog id="password-dialog" aria-labelledby="password-title">
+    <form method="dialog" id="password-form">
+      <h2 id="password-title">This zip is password protected</h2>
+      <p class="muted" id="password-detail">Enter the password the sender gave you. It stays on this device.</p>
+      <label for="password-input">Password</label>
+      <div class="password-row">
+        <input type="password" id="password-input" autocomplete="off" spellcheck="false" required>
+        <button type="button" class="link-button" id="password-toggle" aria-pressed="false">Show</button>
+      </div>
+      <p id="password-error" class="error" role="alert" hidden>That password didn't work. Check it and try again.</p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" value="cancel" id="password-cancel">Cancel</button>
+        <button type="submit" class="primary" id="password-submit">Unlock</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="destination-dialog" aria-labelledby="destination-title">
+    <form method="dialog" id="destination-form">
+      <h2 id="destination-title">Where should the files go?</h2>
+      <p class="muted">A new folder named <strong id="destination-folder-name"></strong> will be created there.</p>
+      <fieldset>
+        <legend class="visually-hidden">Destination</legend>
+        <label class="radio" id="destination-beside-row"><input type="radio" name="destination" value="beside" checked> <span>In the same folder as the zip</span></label>
+        <label class="radio"><input type="radio" name="destination" value="root"> <span>In My Drive</span></label>
+        <label class="radio" id="destination-pick-row"><input type="radio" name="destination" value="pick"> <span>Choose a folder…</span></label>
+      </fieldset>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" id="destination-cancel">Cancel</button>
+        <button type="submit" class="primary" value="ok">Extract</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="preview-dialog" class="preview" aria-labelledby="preview-title">
+    <div class="preview-head">
+      <h2 id="preview-title">Preview</h2>
+      <div>
+        <button type="button" class="secondary" id="preview-download">Download</button>
+        <button type="button" class="link-button" id="preview-close">Close</button>
+      </div>
+    </div>
+    <div id="preview-body" class="preview-body"></div>
+  </dialog>
+
+  <noscript><p class="panel">Open Doors Unzip needs JavaScript to open zip files in your browser.</p></noscript>
+</body>
+</html>
