@@ -7,7 +7,8 @@ const extension = [
   'background.js', 'browser-agent.js', 'host-panel.css', 'host-panel.html',
   'host-panel.js', 'manifest.json', 'panel.css', 'panel.html', 'panel.js',
   'profiles.js', 'signature-layout.js', 'signature.css', 'signature.html',
-  'signature.js', 'workspace.js',
+  'signature.js', 'vault-crypto.js', 'vault-drive.js', 'vault-fill.js',
+  'vault-model.js', 'vault.css', 'vault.html', 'vault.js', 'workspace.js',
 ];
 const companion = [
   'assistant.mjs', 'bridge.mjs', 'bridge/cline.mjs', 'bridge/providers.mjs',

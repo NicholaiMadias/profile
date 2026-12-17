@@ -1,18 +1,20 @@
 {
   "manifest_version": 3,
   "name": "Nexus Assist",
-  "version": "1.0.1",
-  "description": "Local-first AI profiles, coding tasks, and PDF signatures.",
+  "version": "1.1.0",
+  "description": "Local-first AI profiles, coding tasks, PDF signatures and an encrypted password vault.",
   "permissions": [
     "storage",
     "activeTab",
     "scripting",
-    "sidePanel"
+    "sidePanel",
+    "identity"
   ],
   "host_permissions": [
     "http://127.0.0.1/*",
     "https://www.googleapis.com/*",
-    "https://firestore.googleapis.com/*"
+    "https://firestore.googleapis.com/*",
+    "https://api.pwnedpasswords.com/*"
   ],
   "action": {
     "default_title": "Nexus Assist"
@@ -25,6 +27,10 @@
     "service_worker": "background.js"
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:8787 https://www.googleapis.com https://firestore.googleapis.com"
-  }
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:8787 https://www.googleapis.com https://firestore.googleapis.com https://api.pwnedpasswords.com"
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ]
 }

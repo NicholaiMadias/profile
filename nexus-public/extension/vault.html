@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexus Vault</title>
+  <link rel="stylesheet" href="panel.css">
+  <link rel="stylesheet" href="vault.css">
+</head>
+<body>
+  <header><span class="eyebrow">NEXUS / PASSWORD MANAGER</span><h1>Nexus Vault</h1></header>
+  <main>
+    <p id="vault-status" role="status" aria-live="polite"></p>
+
+    <section id="setup-view" hidden aria-labelledby="setup-title">
+      <h2 id="setup-title">Create your vault</h2>
+      <p>Your vault is encrypted on this device with your master password and a Secret Key. Neither leaves your device unencrypted, so nobody else, including Open Doors Digital and Google, can read it. If you lose both, the vault cannot be recovered.</p>
+      <form id="create-form">
+        <label>Master password<input id="create-password" type="password" autocomplete="new-password" minlength="12" required></label>
+        <p id="create-strength" class="hint">Use at least 12 characters. A short sentence works well.</p>
+        <label>Repeat master password<input id="create-confirm" type="password" autocomplete="new-password" minlength="12" required></label>
+        <button type="submit">Create vault</button>
+      </form>
+      <details>
+        <summary>I already have a Nexus Vault</summary>
+        <form id="restore-form">
+          <label>Secret Key from your Emergency Kit<input id="restore-secret" autocomplete="off" spellcheck="false" required placeholder="NX1-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-X"></label>
+          <label>Master password<input id="restore-password" type="password" autocomplete="current-password" required></label>
+          <div class="row">
+            <button type="submit" value="drive">Restore from Google Drive</button>
+            <label class="file-button">Restore from backup file<input id="restore-file" type="file" accept=".json,application/json"></label>
+          </div>
+        </form>
+      </details>
+    </section>
+
+    <section id="kit-view" hidden aria-labelledby="kit-title">
+      <h2 id="kit-title">Save your Emergency Kit</h2>
+      <p>This Secret Key is shown once. You need it, with your master password, to open your vault on another device.</p>
+      <p class="secret-key" id="kit-secret"></p>
+      <button type="button" id="kit-download">Download Emergency Kit</button>
+      <label class="check"><input type="checkbox" id="kit-confirm"> I saved my Emergency Kit somewhere safe</label>
+      <button type="button" id="kit-done" disabled>Open my vault</button>
+    </section>
+
+    <section id="locked-view" hidden aria-labelledby="locked-title">
+      <h2 id="locked-title">Vault locked</h2>
+      <form id="unlock-form">
+        <label>Master password<input id="unlock-password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Unlock</button>
+      </form>
+    </section>
+
+    <section id="vault-view" hidden aria-labelledby="vault-title">
+      <div class="row">
+        <h2 id="vault-title" class="grow">Your items</h2>
+        <button type="button" id="new-item">New item</button>
+        <button type="button" id="lock">Lock</button>
+      </div>
+      <div class="row">
+        <label class="grow">Search<input id="search" type="search" autocomplete="off"></label>
+        <label>Show<select id="filter"><option value="all">All items</option><option value="tab">Matches this tab</option><option value="weak">Weak or reused</option><option value="login">Logins</option><option value="note">Secure notes</option><option value="card">Payment cards</option><option value="identity">Identities</option></select></label>
+      </div>
+      <ul id="item-list" class="item-list" aria-live="polite"></ul>
+
+      <form id="item-form" hidden>
+        <h3 id="item-form-title">Edit item</h3>
+        <div class="grid">
+          <label>Type<select name="type"><option value="login">Login</option><option value="note">Secure note</option><option value="card">Payment card</option><option value="identity">Identity</option></select></label>
+          <label>Name<input name="title" required maxlength="200"></label>
+          <label data-for="login">Website<input name="url" inputmode="url" maxlength="2000" placeholder="example.com"></label>
+          <label data-for="login">Username or email<input name="username" autocomplete="off" maxlength="500"></label>
+          <label data-for="login" class="wide">Password
+            <span class="row tight"><input name="password" type="password" autocomplete="new-password" maxlength="1000" class="grow"><button type="button" id="toggle-password">Show</button><button type="button" id="generate">Generate</button></span>
+            <span id="item-strength" class="hint"></span>
+          </label>
+          <label data-for="card">Name on card<input name="cardholder" autocomplete="off" maxlength="200"></label>
+          <label data-for="card">Card number<input name="cardNumber" autocomplete="off" inputmode="numeric" maxlength="40"></label>
+          <label data-for="card">Expiry (MM/YY)<input name="expiry" autocomplete="off" maxlength="10"></label>
+          <label data-for="identity">Full name<input name="fullName" autocomplete="off" maxlength="200"></label>
+          <label data-for="identity">Email<input name="email" type="email" autocomplete="off" maxlength="320"></label>
+          <label data-for="identity">Phone<input name="phone" autocomplete="off" maxlength="40"></label>
+          <label data-for="identity" class="wide">Address<textarea name="address" rows="2" maxlength="1000"></textarea></label>
+          <label class="wide">Notes<textarea name="notes" rows="3" maxlength="10000"></textarea></label>
+        </div>
+        <details id="generator">
+          <summary>Generator settings</summary>
+          <div class="grid">
+            <label>Length<input id="gen-length" type="number" min="8" max="128" value="20"></label>
+            <span class="checks">
+              <label class="check"><input type="checkbox" id="gen-upper" checked> A–Z</label>
+              <label class="check"><input type="checkbox" id="gen-lower" checked> a–z</label>
+              <label class="check"><input type="checkbox" id="gen-digits" checked> 2–9</label>
+              <label class="check"><input type="checkbox" id="gen-symbols" checked> Symbols</label>
+            </span>
+          </div>
+        </details>
+        <div class="row">
+          <button type="submit">Save item</button>
+          <button type="button" id="cancel-edit">Cancel</button>
+          <button type="button" id="breach-check" data-for="login">Check if breached</button>
+          <button type="button" id="delete-item" class="danger">Delete</button>
+        </div>
+        <p class="hint" data-for="login">Breach check sends only the first 5 characters of the password's SHA-1 hash to Have I Been Pwned. The password itself never leaves this device.</p>
+      </form>
+
+      <details>
+        <summary>Sync, backup and settings</summary>
+        <h3>Google Drive sync</h3>
+        <p class="hint">The encrypted vault is saved in a hidden app folder in your own Google Drive. It uses your Drive storage, not ours, and the extension cannot see your other Drive files.</p>
+        <button type="button" id="sync">Sync with Google Drive</button>
+        <p id="sync-status" class="hint"></p>
+        <h3>Backup and moving</h3>
+        <button type="button" id="export-backup">Download encrypted backup</button>
+        <button type="button" id="export-csv">Export logins as CSV (not encrypted)</button>
+        <label>Import logins from CSV (Chrome, Google Password Manager, Bitwarden, 1Password)<input id="import-csv" type="file" accept=".csv,text/csv"></label>
+        <h3>Security</h3>
+        <label>Lock after inactivity<select id="auto-lock"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="60">1 hour</option></select></label>
+        <form id="change-password-form">
+          <label>Current master password<input id="current-password" type="password" autocomplete="current-password" required></label>
+          <label>New master password<input id="new-password" type="password" autocomplete="new-password" minlength="12" required></label>
+          <button type="submit">Change master password</button>
+        </form>
+        <button type="button" id="show-kit">Download Emergency Kit again</button>
+      </details>
+    </section>
+  </main>
+  <script type="module" src="vault.js"></script>
+</body>
+</html>
