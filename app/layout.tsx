@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: 'Nicholai Maro Madias | Registered Agent and System Administrator (Senior Platform Engineer)',
   description: 'Registered Agent and System Administrator (Senior Platform Engineer) focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.',
   metadataBase: new URL('https://nicholai.online'),
+  verification: {
+    google: 'c1JTxDKqR2ueEiGZGCEMioU6Km8hzu1jXyMCh6HNHp8',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '32x32' },

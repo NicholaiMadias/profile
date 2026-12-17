@@ -225,3 +225,9 @@ test("Search Console verification file is served at the exact address Google che
   const body = await readFile(new URL(`../public${rule.destination}`, import.meta.url), "utf8");
   assert.equal(body, "google-site-verification: google1afd64b671da5fb1.html");
 });
+
+test("Search Console meta tag is in the site's head metadata", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  assert.match(layout, /verification:\s*\{\s*google:\s*'c1JTxDKqR2ueEiGZGCEMioU6Km8hzu1jXyMCh6HNHp8'/);
+});
