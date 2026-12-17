@@ -1,0 +1,34 @@
+{
+  "timeZone": "America/New_York",
+  "runtimeVersion": "V8",
+  "exceptionLogging": "STACKDRIVER",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/drive.addons.metadata.readonly",
+    "https://www.googleapis.com/auth/drive.file",
+    "https://www.googleapis.com/auth/script.external_request"
+  ],
+  "urlFetchWhitelist": [
+    "https://www.googleapis.com/drive/v3/",
+    "https://www.googleapis.com/upload/drive/v3/"
+  ],
+  "webapp": {
+    "access": "ANYONE",
+    "executeAs": "USER_ACCESSING"
+  },
+  "addOns": {
+    "common": {
+      "name": "Open Doors PDF Signer",
+      "logoUrl": "https://www.gstatic.com/images/icons/material/system/2x/draw_black_48dp.png",
+      "layoutProperties": { "primaryColor": "#141414", "secondaryColor": "#39ff14" },
+      "homepageTrigger": { "runFunction": "onHomepage" },
+      "openLinkUrlPrefixes": [
+        "https://script.google.com/macros/s/",
+        "https://opendoorsdigital.org/"
+      ]
+    },
+    "drive": {
+      "homepageTrigger": { "runFunction": "onHomepage" },
+      "onItemsSelectedTrigger": { "runFunction": "onDriveItemsSelected" }
+    }
+  }
+}

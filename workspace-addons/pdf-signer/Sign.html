@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #050505; color: #e9ffe4; }
+    header, main { padding: 20px; max-width: 760px; margin: 0 auto; }
+    header { border-bottom: 1px solid #1f5f17; }
+    h1 { font-size: 24px; margin: 4px 0 0; color: #39ff14; font-weight: 600; }
+    h2 { font-size: 18px; color: #39ff14; font-weight: 500; }
+    .eyebrow { color: #8dff73; letter-spacing: .14em; font-size: 11px; }
+    section { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #1d1d1d; }
+    label { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+    .check { flex-direction: row; align-items: center; gap: 8px; }
+    .check input { width: auto; }
+    input, select, button { font: inherit; padding: 9px; border-radius: 5px; border: 1px solid #2f6f25; background: #0e0e0e; color: #e9ffe4; }
+    button { cursor: pointer; border-color: #39ff14; margin-top: 10px; }
+    button:hover { background: #12300d; }
+    button:disabled { opacity: .5; cursor: wait; }
+    :focus-visible { outline: 2px solid #39ff14; outline-offset: 2px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    canvas { display: block; width: min(100%, 600px); height: auto; border: 1px solid #2f6f25; background: #fff; touch-action: none; margin-top: 8px; }
+    .hint { color: #a9c9a1; font-size: 13px; }
+    #status { color: #39ff14; min-height: 1.5em; }
+    [hidden] { display: none !important; }
+    a { color: #8dff73; }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><span class="eyebrow">OPEN DOORS DIGITAL / PDF SIGNER</span><h1>Sign a PDF from Google Drive</h1></header>
+  <main>
+    <p id="file-info" role="status">Loading your PDF…</p>
+    <p class="hint">Your PDF is signed in this browser tab. The signed copy is saved to your Drive and your original stays unchanged. This adds a visible mark, not a certificate-based digital signature, and editing a signed PDF can invalidate an existing digital signature.</p>
+    <form id="signature-form">
+      <section>
+        <h2>1. Create your signature</h2>
+        <label>Signature style <select id="style"><option value="draw">Draw</option><option value="script">Script</option><option value="handwritten">Handwritten</option><option value="serif">Serif</option></select></label>
+        <div id="draw-controls">
+          <canvas id="drawing" width="600" height="160" aria-label="Signature drawing area"></canvas>
+          <button type="button" id="clear-drawing">Clear drawing</button>
+        </div>
+        <label id="typed-controls" hidden>Type your name <input id="typed-name" maxlength="80" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" id="add-name"> Print my name under the signature</label>
+        <label id="printed-name-field" hidden>Printed name <input id="printed-name" maxlength="80" autocomplete="name"></label>
+        <label class="check"><input type="checkbox" id="add-date"> Add today's date</label>
+        <p class="hint">Preview</p>
+        <canvas id="signature-preview" width="600" height="160" aria-label="Signature preview"></canvas>
+      </section>
+      <section>
+        <h2>2. Position the mark</h2>
+        <p class="hint">Percentages of the page as you see it, from its left and bottom edges.</p>
+        <div class="grid">
+          <label>Pages to sign <input id="pages" value="last" required placeholder="1, 3-4, last" autocomplete="off"></label>
+          <label>Left edge (%) <input id="left" type="number" min="0" max="99" value="10" required></label>
+          <label>Bottom edge (%) <input id="bottom" type="number" min="0" max="99" value="10" required></label>
+          <label>Signature width (%) <input id="width" type="number" min="1" max="100" value="30" required></label>
+        </div>
+      </section>
+      <button id="save" type="submit" disabled>Save signed copy to Drive</button>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p id="result" hidden><a id="result-link" target="_blank" rel="noopener noreferrer">Open the signed copy</a></p>
+    </form>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"
+    integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous"></script>
+  <?!= include('Layout'); ?>
+  <script>
+    var FILE_ID = <?= fileId ?>;
+    var SIGNATURE_HEIGHT = 160, LINE_HEIGHT = 40;
+    var $ = function (id) { return document.getElementById(id); };
+    var drawing = $('drawing'), preview = $('signature-preview');
+    var drawContext = drawing.getContext('2d'), previewContext = preview.getContext('2d');
+    var hasDrawing = false, drawingActive = false, pdfBytes = null, pageCount = 0;
+
+    function status(text) { $('status').textContent = text || ''; }
+
+    function base64ToBytes(base64) {
+      var binary = atob(base64), bytes = new Uint8Array(binary.length);
+      for (var i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+    function bytesToBase64(bytes) {
+      var chunks = [], size = 0x8000;
+      for (var i = 0; i < bytes.length; i += size) chunks.push(String.fromCharCode.apply(null, bytes.subarray(i, i + size)));
+      return btoa(chunks.join(''));
+    }
+    function call(name) {
+      var args = Array.prototype.slice.call(arguments, 1);
+      return new Promise(function (resolve, reject) {
+        var runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(function (error) { reject(error); });
+        runner[name].apply(runner, args);
+      });
+    }
+
+    function extraLines() {
+      var lines = [];
+      if ($('add-name').checked && $('printed-name').value.trim()) lines.push($('printed-name').value.trim());
+      if ($('add-date').checked) lines.push('Date: ' + signingDate());
+      return lines;
+    }
+    function hasSignature() { return $('style').value === 'draw' ? hasDrawing : Boolean($('typed-name').value.trim()); }
+    function updatePreview() {
+      var lines = extraLines();
+      preview.height = SIGNATURE_HEIGHT + lines.length * LINE_HEIGHT;
+      previewContext.clearRect(0, 0, preview.width, preview.height);
+      if ($('style').value === 'draw') previewContext.drawImage(drawing, 0, 0);
+      else {
+        var fonts = { script: '"Brush Script MT", cursive', handwritten: '"Comic Sans MS", cursive', serif: 'Georgia, serif' };
+        previewContext.fillStyle = '#141414';
+        previewContext.font = '64px ' + fonts[$('style').value];
+        previewContext.textBaseline = 'middle';
+        previewContext.fillText($('typed-name').value.trim(), 15, 80, 570);
+      }
+      previewContext.fillStyle = '#141414';
+      previewContext.font = '26px Helvetica, Arial, sans-serif';
+      previewContext.textBaseline = 'middle';
+      lines.forEach(function (line, index) { previewContext.fillText(line, 15, SIGNATURE_HEIGHT + LINE_HEIGHT * index + LINE_HEIGHT / 2, 570); });
+    }
+    function pointer(event) {
+      var box = drawing.getBoundingClientRect();
+      return { x: (event.clientX - box.left) * drawing.width / box.width, y: (event.clientY - box.top) * drawing.height / box.height };
+    }
+    drawing.addEventListener('pointerdown', function (event) {
+      drawingActive = true;
+      drawing.setPointerCapture(event.pointerId);
+      var point = pointer(event);
+      drawContext.beginPath(); drawContext.moveTo(point.x, point.y); drawContext.lineTo(point.x + 0.1, point.y);
+      drawContext.lineWidth = 3; drawContext.lineCap = 'round'; drawContext.strokeStyle = '#141414'; drawContext.stroke();
+      hasDrawing = true; updatePreview();
+    });
+    drawing.addEventListener('pointermove', function (event) {
+      if (!drawingActive) return;
+      var point = pointer(event);
+      drawContext.lineTo(point.x, point.y); drawContext.stroke(); updatePreview();
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (name) { drawing.addEventListener(name, function () { drawingActive = false; }); });
+    $('clear-drawing').addEventListener('click', function () { drawContext.clearRect(0, 0, drawing.width, drawing.height); hasDrawing = false; updatePreview(); });
+    $('style').addEventListener('change', function () {
+      var draw = $('style').value === 'draw';
+      $('draw-controls').hidden = !draw; $('typed-controls').hidden = draw; updatePreview();
+    });
+    $('typed-name').addEventListener('input', updatePreview);
+    $('add-name').addEventListener('change', function () { $('printed-name-field').hidden = !$('add-name').checked; updatePreview(); });
+    $('printed-name').addEventListener('input', updatePreview);
+    $('add-date').addEventListener('change', updatePreview);
+
+    async function load() {
+      if (!FILE_ID) { $('file-info').textContent = 'Open the signer from the add-on in Google Drive, with one PDF selected.'; return; }
+      try {
+        var file = await call('getPdf', FILE_ID);
+        pdfBytes = base64ToBytes(file.data);
+        var doc = await PDFLib.PDFDocument.load(pdfBytes);
+        pageCount = doc.getPageCount();
+        $('file-info').textContent = file.name + ' · ' + pageCount + ' page(s) loaded.';
+        $('save').disabled = false;
+      } catch (error) {
+        $('file-info').textContent = (error && error.message) || 'Unable to open this PDF. It may be invalid or encrypted.';
+      }
+    }
+
+    $('signature-form').addEventListener('submit', async function (event) {
+      event.preventDefault();
+      $('save').disabled = true;
+      $('result').hidden = true;
+      try {
+        if (!pdfBytes) throw new Error('The PDF has not loaded.');
+        if (!hasSignature()) throw new Error('Create a signature first.');
+        updatePreview();
+        var indexes = parsePageList($('pages').value, pageCount);
+        var doc = await PDFLib.PDFDocument.load(pdfBytes);
+        var image = await doc.embedPng(preview.toDataURL('image/png'));
+        var options = { left: Number($('left').value), bottom: Number($('bottom').value), width: Number($('width').value), imageWidth: image.width, imageHeight: image.height };
+        var placements = indexes.map(function (index) {
+          var page = doc.getPage(index);
+          try { return [page, placementOnPage(Object.assign({ box: page.getCropBox(), rotation: page.getRotation().angle }, options))]; }
+          catch (error) { throw new Error('Page ' + (index + 1) + ': ' + error.message); }
+        });
+        placements.forEach(function (pair) { pair[0].drawImage(image, Object.assign({}, pair[1], { rotate: PDFLib.degrees(pair[1].rotate) })); });
+        status('Saving the signed copy to Drive…');
+        var saved = await call('saveSigned', FILE_ID, bytesToBase64(await doc.save()));
+        status('Saved ' + saved.name + '. ' + (saved.note || 'It is in the same folder as the original.') + ' Open it and check the placement.');
+        if (saved.url) { $('result-link').href = saved.url; $('result').hidden = false; }
+      } catch (error) {
+        status((error && error.message) || 'Could not create the signed PDF.');
+      } finally {
+        $('save').disabled = !pdfBytes;
+      }
+    });
+
+    updatePreview();
+    load();
+  </script>
+</body>
+</html>
