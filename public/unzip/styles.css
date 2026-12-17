@@ -123,6 +123,8 @@ dialog fieldset { border: 0; padding: 0; margin: 0.5rem 0; }
 .password-row { display: flex; gap: 0.5rem; }
 .password-row input { flex: 1; font: inherit; padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.25rem; }
+.overwrite-actions { flex-wrap: wrap; }
+.overwrite-path { overflow-wrap: anywhere; }
 
 dialog.preview { width: min(1000px, 100% - 2rem); height: min(85vh, 900px); display: none; flex-direction: column; padding: 1rem; }
 dialog.preview[open] { display: flex; }

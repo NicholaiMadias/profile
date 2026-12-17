@@ -132,6 +132,17 @@
     </form>
   </dialog>
 
+  <dialog id="overwrite-dialog" aria-labelledby="overwrite-title" aria-describedby="overwrite-text">
+    <h2 id="overwrite-title">This file already exists</h2>
+    <p id="overwrite-text"><strong id="overwrite-path" class="overwrite-path"></strong> is already in the destination folder. Replace it with the file from the zip?</p>
+    <div class="dialog-actions overwrite-actions">
+      <button type="button" class="secondary" id="overwrite-cancel" data-choice="cancel">Cancel extraction</button>
+      <button type="button" class="secondary" id="overwrite-skip" data-choice="skip">Skip</button>
+      <button type="button" class="secondary" id="overwrite-replace-all" data-choice="replace-all">Replace all</button>
+      <button type="button" class="primary" id="overwrite-replace" data-choice="replace">Replace</button>
+    </div>
+  </dialog>
+
   <dialog id="preview-dialog" class="preview" aria-labelledby="preview-title">
     <div class="preview-head">
       <h2 id="preview-title">Preview</h2>

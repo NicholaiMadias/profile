@@ -10,6 +10,13 @@ import {
 } from './archive.js';
 import { createDriveClient, readDriveState, driveFolderUrl, DriveError } from './drive.js';
 import { GOOGLE_CONFIG } from './config.js';
+import {
+  OVERWRITE_CHOICES,
+  SkippedFileError,
+  createOverwritePolicy,
+  existingFileHandle,
+  isSkippedFileError,
+} from './overwrite.js';
 
 const $ = (id) => document.getElementById(id);
 const drive = createDriveClient(GOOGLE_CONFIG);
@@ -405,13 +412,67 @@ function showResult(nodes, tone = 'ok') {
   el.hidden = false;
 }
 
-function failureList(failed) {
-  if (!failed.length) return [];
-  const p = document.createElement('p');
-  p.textContent = `${failed.length} ${failed.length === 1 ? 'file was' : 'files were'} skipped: ` +
+function failureList(allFailed) {
+  const failed = allFailed.filter((f) => !isSkippedFileError(f.error));
+  const skipped = allFailed.filter((f) => isSkippedFileError(f.error));
+  const nodes = [];
+  if (failed.length) {
+    const p = document.createElement('p');
+    p.textContent = `${failed.length} ${failed.length === 1 ? 'file was' : 'files were'} skipped: ` +
     failed.slice(0, 5).map((f) => `${f.entry.name} (${f.error.message})`).join('; ') +
     (failed.length > 5 ? '…' : '');
-  return [p];
+    nodes.push(p);
+  }
+  if (skipped.length) {
+    const p = document.createElement('p');
+    p.textContent = `${skipped.length} existing ${skipped.length === 1 ? 'file was' : 'files were'} kept and not replaced: ` +
+      skipped.slice(0, 5).map((f) => f.entry.path).join('; ') +
+      (skipped.length > 5 ? '…' : '');
+    nodes.push(p);
+  }
+  return nodes;
+}
+
+// Ask before replacing a file that already exists in the destination folder.
+function askOverwrite(path) {
+  const dialog = $('overwrite-dialog');
+  $('overwrite-path').textContent = path;
+  const previousFocus = document.activeElement;
+  return new Promise((resolve) => {
+    let choice = OVERWRITE_CHOICES.CANCEL;
+    const buttons = dialog.querySelectorAll('[data-choice]');
+    const onClick = (event) => {
+      choice = event.currentTarget.dataset.choice;
+      dialog.close();
+    };
+    const onKeydown = (event) => {
+      // Keep keyboard focus inside the prompt while it is open.
+      if (event.key !== 'Tab') return;
+      const list = [...buttons];
+      const index = list.indexOf(document.activeElement);
+      const next = event.shiftKey ? index - 1 : index + 1;
+      if (index === -1 || next < 0 || next >= list.length) {
+        event.preventDefault();
+        list[event.shiftKey ? list.length - 1 : 0].focus();
+      }
+    };
+    const onClose = () => {
+      dialog.removeEventListener('close', onClose);
+      dialog.removeEventListener('keydown', onKeydown);
+      for (const b of buttons) b.removeEventListener('click', onClick);
+      if (previousFocus && typeof previousFocus.focus === 'function' && previousFocus !== document.body) {
+        previousFocus.focus();
+      }
+      resolve(choice);
+    };
+    for (const b of buttons) b.addEventListener('click', onClick);
+    dialog.addEventListener('keydown', onKeydown);
+    dialog.addEventListener('close', onClose);
+    dialog.returnValue = '';
+    dialog.showModal();
+    // Start on the safe choice, so pressing Enter by accident never replaces a file.
+    $('overwrite-skip').focus();
+  });
 }
 
 function triggerDownload(blob, name) {
@@ -425,17 +486,15 @@ function triggerDownload(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
-async function writeToDirectory(dirHandle, entry, blob) {
+async function writeToDirectory(dirHandle, entry, blob, overwrite) {
   let dir = dirHandle;
   for (const part of entry.path.split('/').slice(0, -1)) {
     dir = await dir.getDirectoryHandle(part, { create: true });
   }
-  // Never silently replace an existing file in a previously used folder.
-  try {
-    await dir.getFileHandle(entry.name);
-    throw new Error(`A file named ${entry.name} already exists; choose an empty destination folder.`);
-  } catch (error) {
-    if (error.name !== 'NotFoundError') throw error;
+  // If a file with this name is already there, ask before replacing it.
+  // Only NotFoundError means the name is free; any other error is rethrown.
+  if (await existingFileHandle(dir, entry.name)) {
+    if ((await overwrite.decide(entry.path)) === 'skip') throw new SkippedFileError(entry.path);
   }
   const file = await dir.getFileHandle(entry.name, { create: true });
   const writable = await file.createWritable();
@@ -461,11 +520,14 @@ async function downloadSelected() {
 
   let write;
   let where = 'your Downloads folder';
+  let toFolder = false;
+  const overwrite = createOverwritePolicy(askOverwrite);
   if ('showDirectoryPicker' in window) {
     try {
       const root = await window.showDirectoryPicker({ mode: 'readwrite', id: 'open-doors-unzip' });
       const folder = await root.getDirectoryHandle(folderNameFor(state.source.name), { create: true });
-      write = (entry, blob) => writeToDirectory(folder, entry, blob);
+      write = (entry, blob) => writeToDirectory(folder, entry, blob, overwrite);
+      toFolder = true;
       where = `the folder “${folder.name}” on this device`;
     } catch (error) {
       if (error?.name === 'AbortError') return;
@@ -487,9 +549,14 @@ async function downloadSelected() {
       onProgress: progressHandler('Extracting'),
       continueOnError: true,
     });
-    showResult([text(`Saved ${extracted} ${extracted === 1 ? 'file' : 'files'} to ${where}.`), ...failureList(failed)], failed.length ? 'warn' : 'ok');
+    const failures = failureList(failed);
+    showResult([text(`Saved ${extracted} ${extracted === 1 ? 'file' : 'files'} to ${where}.`), ...failures], failures.length ? 'warn' : 'ok');
   } catch (error) {
-    showResult([text(friendlyError(error))], error.code === ERRORS.CANCELLED ? 'warn' : 'error');
+    const nodes = [text(friendlyError(error))];
+    if (toFolder && error.code === ERRORS.CANCELLED) {
+      nodes.push(text(`Files saved to ${where} before it stopped were kept, including any that replaced existing files.`));
+    }
+    showResult(nodes, error.code === ERRORS.CANCELLED ? 'warn' : 'error');
   } finally {
     endWork();
   }

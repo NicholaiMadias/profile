@@ -9,6 +9,7 @@ const SHELL = [
   '/unzip/app.js',
   '/unzip/archive.js',
   '/unzip/drive.js',
+  '/unzip/overwrite.js',
   '/unzip/config.js',
   '/unzip/icon.svg',
   '/unzip/manifest.webmanifest',

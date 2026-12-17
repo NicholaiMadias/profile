@@ -231,3 +231,137 @@ test("Search Console meta tag is in the site's head metadata", async () => {
   const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
   assert.match(layout, /verification:\s*\{\s*google:\s*'c1JTxDKqR2ueEiGZGCEMioU6Km8hzu1jXyMCh6HNHp8'/);
 });
+
+// ---------- Existing files: ask before replacing ----------
+import {
+  OVERWRITE_CHOICES,
+  SkippedFileError,
+  createOverwritePolicy,
+  existingFileHandle,
+  isSkippedFileError,
+} from "../public/unzip/overwrite.js";
+
+function notFound() {
+  const e = new Error("not found");
+  e.name = "NotFoundError";
+  return e;
+}
+
+/** In-memory stand-in for a FileSystemDirectoryHandle. */
+function fakeDir(initial = {}) {
+  const files = new Map(Object.entries(initial));
+  const errors = new Map();
+  const dir = {
+    files,
+    errors,
+    writes: [],
+    async getDirectoryHandle() {
+      return dir;
+    },
+    async getFileHandle(name, options = {}) {
+      if (errors.has(name)) throw errors.get(name);
+      if (!files.has(name)) {
+        if (!options.create) throw notFound();
+        files.set(name, "");
+      }
+      return {
+        kind: "file",
+        name,
+        async createWritable() {
+          let buffer = ""; // createWritable truncates by default
+          return {
+            async write(blob) {
+              buffer = typeof blob === "string" ? blob : await blob.text();
+            },
+            async close() {
+              files.set(name, buffer);
+              dir.writes.push(name);
+            },
+          };
+        },
+      };
+    },
+  };
+  return dir;
+}
+
+test("existingFileHandle: only NotFoundError means the name is free", async () => {
+  const dir = fakeDir({ "a.txt": "old" });
+  assert.equal((await existingFileHandle(dir, "a.txt")).name, "a.txt");
+  assert.equal(await existingFileHandle(dir, "b.txt"), null);
+  for (const name of ["NotAllowedError", "SecurityError", "TypeMismatchError", "AbortError"]) {
+    const err = new Error(name);
+    err.name = name;
+    dir.errors.set("c.txt", err);
+    await assert.rejects(existingFileHandle(dir, "c.txt"), (e) => e === err);
+  }
+  const plain = new Error("no name");
+  dir.errors.set("c.txt", plain);
+  await assert.rejects(existingFileHandle(dir, "c.txt"), (e) => e === plain);
+});
+
+test("overwrite policy asks once per file and remembers Replace all", async () => {
+  const asked = [];
+  const answers = [OVERWRITE_CHOICES.REPLACE, OVERWRITE_CHOICES.SKIP, OVERWRITE_CHOICES.REPLACE_ALL];
+  const policy = createOverwritePolicy(async (path) => {
+    asked.push(path);
+    return answers.shift();
+  });
+  assert.equal(await policy.decide("a.txt"), "replace");
+  assert.equal(await policy.decide("b.txt"), "skip");
+  assert.equal(await policy.decide("c.txt"), "replace");
+  assert.equal(await policy.decide("d.txt"), "replace");
+  assert.equal(await policy.decide("e.txt"), "replace");
+  assert.deepEqual(asked, ["a.txt", "b.txt", "c.txt"]);
+  assert.equal(policy.replaceAll, true);
+  // A new extraction starts fresh.
+  assert.equal(createOverwritePolicy(async () => "skip").replaceAll, false);
+});
+
+test("overwrite policy: cancel, dismissal or an unknown answer stops extraction without replacing", async () => {
+  for (const answer of [OVERWRITE_CHOICES.CANCEL, "", undefined, "yes"]) {
+    const policy = createOverwritePolicy(async () => answer);
+    await assert.rejects(policy.decide("a.txt"), { name: "AbortError" });
+    assert.equal(policy.replaceAll, false);
+  }
+});
+
+test("skipped files are recognised after the archive core wraps writer errors", async () => {
+  const archive = await openArchive(zip, await makeZip(SAMPLE));
+  const result = await archive.extract(null, async (entry) => {
+    if (entry.name === "readme.txt") throw new SkippedFileError(entry.path);
+  }, { continueOnError: true });
+  assert.equal(result.extracted, 2);
+  assert.equal(result.failed.length, 1);
+  assert.equal(isSkippedFileError(result.failed[0].error), true);
+  assert.equal(isSkippedFileError(new Error("other")), false);
+  await archive.close();
+});
+
+test("cancelling from the overwrite prompt stops extraction even with continueOnError", async () => {
+  const archive = await openArchive(zip, await makeZip(SAMPLE));
+  const policy = createOverwritePolicy(async () => OVERWRITE_CHOICES.CANCEL);
+  let writes = 0;
+  await assert.rejects(
+    archive.extract(null, async () => {
+      writes += 1;
+      await policy.decide("x");
+    }, { continueOnError: true }),
+    { code: ERRORS.CANCELLED }
+  );
+  assert.equal(writes, 1);
+  await archive.close();
+});
+
+test("the page asks before replacing and no longer refuses existing files", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const app = await readFile(new URL("../public/unzip/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../public/unzip/index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(app, /choose an empty destination folder/);
+  assert.match(app, /existingFileHandle\(dir, entry\.name\)/);
+  assert.match(app, /createOverwritePolicy\(askOverwrite\)/);
+  for (const choice of ["replace", "replace-all", "skip", "cancel"]) {
+    assert.match(html, new RegExp('data-choice="' + choice + '"'));
+  }
+  assert.match(html, /<dialog id="overwrite-dialog" aria-labelledby="overwrite-title" aria-describedby="overwrite-text">/);
+});
