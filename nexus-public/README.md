@@ -1,4 +1,4 @@
-# Nexus Assist 1.0.1
+# Nexus Assist 1.1.0
 
 This is a local-first, experimental Chrome extension and companion. It is not a
 hosted account service. The included PDF tool adds a visible mark locally; it
@@ -27,10 +27,64 @@ requests.
 The toolbar opens the side panel where supported and falls back to an extension tab if the side panel is unavailable.
 
 The PDF tool works without the companion. Choose a PDF, draw or type a
-signature, choose its page and placement, and download a copy. PDF contents,
-signature and output remain on your device. Check the resulting file; rotated
-or cropped pages are not supported. An existing digital signature may be
-invalidated.
+signature, optionally add your printed name and today's date, choose the pages
+(for example `1, 3-4, last`) and placement, and download a copy. Rotated and
+cropped pages are supported. You can choose to remember the signature in this
+Chrome profile and forget it again at any time. PDF contents, signature and
+output remain on your device. Check the resulting file. An existing digital
+signature may be invalidated.
+
+## Nexus Vault password manager
+
+Open **Nexus Vault** from the side panel. The vault is a free, zero-knowledge
+password manager:
+
+- Create a master password (12+ characters). The extension also makes a
+  **Secret Key** and shows it once as an Emergency Kit. You need both to open the
+  vault on another device; nobody can recover the vault if both are lost.
+- Items (logins, secure notes, payment cards, identities) are encrypted one by
+  one on your device with AES-256-GCM. The key is derived from the master
+  password (PBKDF2-SHA256, 600,000 iterations) combined with the Secret Key
+  (HKDF). Only ciphertext is stored in Chrome or uploaded.
+- Password generator, weak and reused password report, and an optional breach
+  check that sends only the first 5 characters of the password's SHA-1 hash to
+  Have I Been Pwned.
+- **Fill** puts a saved login into the current tab's sign-in form. Chrome asks
+  you to allow that one site the first time. Copy clears the clipboard after
+  30 seconds where the browser allows it.
+- The vault locks after inactivity (1 to 60 minutes, default 5).
+- Import logins from a Chrome, Google Password Manager, Bitwarden or 1Password
+  CSV. Export an encrypted backup at any time, or a plaintext CSV after a
+  warning.
+
+### Google Drive sync (optional)
+
+Sync stores the encrypted vault in the hidden app folder of your own Google
+Drive (`drive.appdata` scope only; the extension cannot see your other files).
+It needs a Google OAuth client for your extension, which only the publisher can
+create:
+
+1. Give the extension a stable ID (add a `key` to `manifest.json`, or publish it
+   to the Chrome Web Store and use that ID).
+2. In Google Cloud console, enable the Google Drive API, configure the OAuth
+   consent screen, and create an OAuth client of type **Chrome extension** with
+   that ID.
+3. Add to `manifest.json`:
+
+   ```json
+   "oauth2": {
+     "client_id": "YOUR_CLIENT_ID.apps.googleusercontent.com",
+     "scopes": ["https://www.googleapis.com/auth/drive.appdata"]
+   }
+   ```
+
+Without these steps the vault works on one device with encrypted backup files.
+
+Security notes: this is an early build. Have the cryptography independently
+reviewed before recommending it to others. Argon2id (as in the design plan) is
+not available in WebCrypto; the vault header records its key derivation
+settings so a reviewed Argon2id build can be added later without breaking
+existing vaults. Passkeys and Android/iOS autofill are not included yet.
 
 ## Models and coding tasks
 

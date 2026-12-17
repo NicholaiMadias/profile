@@ -1,0 +1,20 @@
+[hidden] { display: none !important; }
+h3 { font-size: 16px; font-weight: 500; margin: 18px 0 8px; }
+.tight { gap: 6px; margin: 0; align-items: center; }
+.tight button { margin-top: 0; }
+.check { flex-direction: row; align-items: center; gap: 8px; margin-top: 10px; }
+.check input { width: auto; }
+.checks { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: end; }
+.secret-key { font: 600 18px/1.4 ui-monospace, monospace; letter-spacing: .04em; padding: 12px; border: 1px dashed #c8a76b; overflow-wrap: anywhere; user-select: all; }
+.item-list { list-style: none; padding: 0; margin: 0 0 16px; }
+.item-list li { display: flex; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid #2a2a2a; }
+.item-list .item-main { flex: 1; min-width: 0; }
+.item-list .item-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-list .item-sub { display: block; color: #b9b4a9; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-list button { margin-top: 0; padding: 6px 10px; font-size: 12px; }
+.badge { font-size: 11px; color: #0b0b0b; background: #e8c68b; border-radius: 3px; padding: 1px 5px; margin-left: 6px; }
+.file-button { display: inline-flex; margin-top: 10px; padding: 10px; border: 1px solid #c8a76b; border-radius: 5px; cursor: pointer; }
+.file-button input { display: none; }
+.danger { border-color: #c87a6b; }
+#item-form { padding: 16px; border: 1px solid #333; border-radius: 6px; margin-bottom: 20px; }
+#vault-status { color: #e8c68b; min-height: 1.5em; }
