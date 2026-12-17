@@ -107,9 +107,8 @@ the signer as its own small extension.
 - Data is not used or transferred for purposes unrelated to the single purpose.
 - Data is not used or transferred to determine creditworthiness or for lending.
 
-**Privacy policy URL:** https://opendoorsdigital.org/privacy/nexus-assist/
-(paste text in `public/opendoorsdigital-preview/privacy/nexus-assist/index.html`;
-the page has to be live before you submit).
+**Privacy policy URL:** https://nicholai.online/nexus-assist/privacy
+(`public/nexus-assist/privacy.html`; live once this pull request is merged).
 
 ## Distribution tab
 
@@ -126,7 +125,7 @@ in the README linked above. No test account is needed.
 
 ## Before you submit
 
-- [ ] The privacy policy page is live at the URL above.
+- [ ] The privacy policy page is live at the URL above (after the merge).
 - [ ] Load `dist/nexus-assist-store-1.1.0.zip` unpacked once (extract it, then
       Load unpacked in `chrome://extensions`) and check the side panel, the PDF
       signer and a companion connection.

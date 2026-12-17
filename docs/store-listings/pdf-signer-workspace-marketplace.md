@@ -19,11 +19,11 @@ Tests: `node --test tests/workspace-signer-addon.test.mjs`.
   account)
 - App logo: `workspace-addons/pdf-signer/listing/icon-128.png` (uploading a logo
   adds a brand check by Google, which is normal)
-- App home page: https://opendoorsdigital.org/tools/
-- Privacy policy: https://opendoorsdigital.org/privacy/pdf-signer/
-- Terms of service: https://opendoorsdigital.org/terms/
-- Authorized domain: opendoorsdigital.org (verify it in Google Search Console
-  with the same Google account)
+- App home page: https://nicholai.online/pdf-signer
+- Privacy policy: https://nicholai.online/pdf-signer/privacy
+- Terms of service: https://nicholai.online/pdf-signer/terms
+- Authorized domain: nicholai.online, the same verified domain as Open Doors
+  Unzip, so one Search Console verification covers both apps
 - Developer contact: your address
 
 ### Scopes and justifications
@@ -46,6 +46,8 @@ expected. Google still reviews the brand, the domain and the privacy policy.
 - Works with: Drive
 - OAuth scopes: the three above, exactly as in `appsscript.json`
 - Developer information: Open Doors Digital, https://opendoorsdigital.org/
+- Use a separate Cloud project from Open Doors Unzip: each Marketplace listing
+  has its own project.
 
 ## Marketplace SDK: Store listing
 
@@ -93,12 +95,12 @@ signature and does not verify identity.
   3. Drive showing the signed copy next to the original.
 
 **Support links:**
-- Terms of service: https://opendoorsdigital.org/terms/
-- Privacy policy: https://opendoorsdigital.org/privacy/pdf-signer/
+- Terms of service: https://nicholai.online/pdf-signer/terms
+- Privacy policy: https://nicholai.online/pdf-signer/privacy
 - Support: https://opendoorsdigital.org/#contact
 
 ## Optional before submitting
 
 `appsscript.json` uses a Google Material icon as `logoUrl`. Once
-`icon-96.png` is on opendoorsdigital.org, point `logoUrl` at it so the Drive side
+`icon-96.png` is hosted on nicholai.online, point `logoUrl` at it so the Drive side
 panel shows the same logo as the listing.
