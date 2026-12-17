@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-label="Open Doors Digital">
+  <path d="M28 52 H42 L52 61 H22 Z" fill="#39ff14" opacity=".35"/>
+  <rect x="22" y="16" width="20" height="36" fill="#39ff14" opacity=".22"/>
+  <path d="M19 55 V13 H45 V55" fill="none" stroke="#39ff14" stroke-width="6" stroke-linejoin="miter"/>
+  <path d="M22 16 L33 20.5 V49.5 L22 52 Z M27.3 35 A2.2 2.2 0 1 0 31.7 35 A2.2 2.2 0 1 0 27.3 35 Z" fill="#39ff14" fill-rule="evenodd"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18.1 366.6 567.9 567.9" width="32" height="32" role="img" aria-label="Open Doors Digital"><defs>
+  <linearGradient id="mchrome" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#c9d1d6"/>
+    <stop offset=".5" stop-color="#8e99a0"/><stop offset=".72" stop-color="#eef2f4"/>
+    <stop offset="1" stop-color="#9aa5ac"/>
+  </linearGradient>
+  <linearGradient id="mglass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#e4fafd"/><stop offset=".45" stop-color="#9fdbe5"/>
+    <stop offset="1" stop-color="#5eb2c2"/>
+  </linearGradient>
+  <linearGradient id="msilver" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#b8c2c8"/>
+    <stop offset="1" stop-color="#e3e8eb"/>
+  </linearGradient>
+  <linearGradient id="mgraphite" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5d6a72"/><stop offset="1" stop-color="#2f383e"/>
+  </linearGradient>
+</defs><rect x="18.071428571428555" y="366.57142857142856" width="567.8571428571429" height="567.8571428571429" rx="124.92857142857143" fill="#0f171b"/><path d="M180 464 L230 482 L230 658 L180 672 Z" fill="#8fd3df" stroke="#3c8f9f" stroke-width="5"/><path d="M158 442 H240 A112 126.0 0 0 1 240 694 H158 Z" fill="none" stroke="#3a454c" stroke-width="52" stroke-linejoin="miter"/><path d="M158 442 H240 A112 126.0 0 0 1 240 694 H158 Z" fill="none" stroke="#d3dadf" stroke-width="44" stroke-linejoin="miter"/><path d="M274 629 L324 647 L324 823 L274 837 Z" fill="#8fd3df" stroke="#3c8f9f" stroke-width="5"/><path d="M252 607 H334 A112 126.0 0 0 1 334 859 H252 Z" fill="none" stroke="#3a454c" stroke-width="52" stroke-linejoin="miter"/><path d="M252 607 H334 A112 126.0 0 0 1 334 859 H252 Z" fill="none" stroke="#d3dadf" stroke-width="44" stroke-linejoin="miter"/></svg>

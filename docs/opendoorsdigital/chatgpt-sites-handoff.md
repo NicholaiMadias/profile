@@ -28,6 +28,11 @@ not deployed from GitHub. The draft files are on the main branch:
    screen recorder, Endpoint Toolkit, AI Workbench, the combined extension,
    and the companion links (setup, integrations and vault, learning). It adds
    Open Doors Unzip (coming soon) and the Meeting Bridge preview.
+4. **New logo (header and favicon):** the "OD" badge in the header becomes the
+   overlapping-D mini logo (`public/opendoorsdigital-preview/brand/mark.svg`),
+   with "Open Doors Digital" beside it in a light weight. The browser tab icon
+   becomes `brand/favicon.svg`, with `favicon-32.png`, `favicon-16.png` and
+   `apple-touch-icon.png` as fallbacks. Upload these files to the site.
 
 Keep the About page as it is; a separate update for it is waiting on review.
 
@@ -58,10 +63,17 @@ Keep the About page as it is; a separate update for it is waiting on review.
 >    tools/index.html, titled "Toolbox | Open Doors Digital". Keep the site's
 >    existing header, navigation, fonts and footer where they already exist,
 >    and add "Toolbox" to the main navigation.
-> 4. Do not change the About page or any other page. Keep all existing
+> 4. Logo: upload the files in public/opendoorsdigital-preview/brand/ to the
+>    site. On every page, replace the "OD" badge in the header with
+>    brand/mark.svg (44 x 44 px, empty alt text, "Open Doors Digital" stays as
+>    text beside it in a light weight), and set the favicon to
+>    brand/favicon.svg with favicon-32.png, favicon-16.png and
+>    apple-touch-icon.png as fallbacks, as in the draft index.html head.
+> 5. Apart from the header logo and favicon, do not change the About page or
+>    any other page. Keep all existing
 >    download files and URLs working. Check colour contrast and keyboard focus,
 >    and test at phone and desktop widths before publishing.
-> 5. Show me the changed pages before publishing.
+> 6. Show me the changed pages before publishing.
 
 ## Status labels to keep accurate
 
