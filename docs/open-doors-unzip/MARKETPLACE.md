@@ -5,6 +5,12 @@ The app is live at https://nicholai.online/unzip (Vercel project `profile`,
 domain `nicholai.online`). The steps below need Nicholai's Google sign-in,
 acceptance of Google's terms, or a submission, so only he can do them.
 
+Each Marketplace app needs its own Cloud project, because one project's
+Marketplace SDK holds one listing. Open Doors Unzip uses a new project named
+"Open Doors Digital"; the PDF Signer add-on gets its own project, and the
+existing `amazing-grace-hl` project (Firebase and website sign-in) stays as
+it is.
+
 ## Values to copy
 
 | Field | Value |
@@ -27,6 +33,7 @@ acceptance of Google's terms, or a submission, so only he can do them.
 | Category | Productivity |
 | Icons | `listing/icon-32.png`, `icon-48.png`, `icon-96.png`, `icon-128.png`; Drive UI integration also takes `public/unzip/icons/icon-16.png` to `icon-256.png` |
 | Card banner (220x140) | `listing/card-banner-220x140.png` |
+| Cloud project | New project "Open Doors Digital", owned by Nicholai's own account |
 | Screenshots (1280x800) | Made after step 7, because Google requires at least one showing the Drive integration |
 
 The site serves the app at `/unzip` with no trailing slash, so use the
@@ -34,21 +41,27 @@ addresses exactly as written above.
 
 ## Your steps, in order
 
-1. **Merge the pull request that fixes the live page.** The first version used
-   relative paths, and the site redirects `/unzip/` to `/unzip`, so the live
-   page currently loads without its script and styles.
-2. **Verify `nicholai.online` in Google Search Console** with the Google
-   account that will own the app. Either add the DNS TXT record Google shows
-   (where the domain's DNS is managed), or choose "HTML file" and send Claude
-   the file name Google gives you; Claude can add that file to the site.
-3. **Create a Google Cloud project** named "Open Doors Unzip" (this means
+Do steps 2 to 10 signed in with Nicholai's own Google account, not the
+shared gulfnexus account.
+
+1. **Done (Dec 17): `nicholai.online` verified in Search Console** under
+   gulfnexus with the HTML file method. Keep
+   `public/google1afd64b671da5fb1.txt` and its rewrite in `vercel.json`;
+   removing them would undo the verification.
+2. **Make your own account an owner of `nicholai.online` in Search Console.**
+   Google checks that each authorized domain on the consent screen was
+   verified by an owner or editor of the Cloud project. Signed in as
+   gulfnexus, open Settings > Users and permissions > Add user, enter your own
+   address and choose Owner. This one step also covers the PDF Signer project.
+3. **Create a Google Cloud project** named "Open Doors Digital" (this means
    accepting Google Cloud's terms). Then enable three APIs: Google Drive API,
    Google Picker API and Google Workspace Marketplace SDK. None of them charge
    for this app.
 4. **Set up the OAuth consent screen** (Google Auth Platform): External, app
-   name, support email, logo `listing/icon-128.png`, the home, privacy and
-   terms links, authorized domain, and the two scopes above. Add your own
-   Google account as a test user while you test.
+   name "Open Doors Unzip", support email, logo `docs/brand/open-doors-digital/png/google-consent-screen-logo-120.png`
+   (the official Open Doors Digital logo, concept B, from PR #178), the home, privacy and terms
+   links, authorized domain, and the two scopes above. Add your own Google
+   account as a test user while you test.
 5. **Create the keys:** an OAuth client ID of type "Web application" with the
    JavaScript origin above, and an API key restricted to HTTP referrer
    `https://nicholai.online/unzip*` and to the Google Picker API only. Copy the
