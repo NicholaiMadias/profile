@@ -4,7 +4,7 @@ const preview = {
   url: "/portfolio-preview.png",
   width: 1200,
   height: 630,
-  alt: "Nicholai Maro Madias, Registered Agent and System Administrator (Senior Platform Engineer)",
+  alt: "Nicholai Maro Madias, Senior Enterprise AI Platform Administrator",
 };
 
 export function pageMetadata(
