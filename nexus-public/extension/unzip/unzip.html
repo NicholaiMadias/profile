@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Nexus AI · Unzip</title>
+<meta name="description" content="Open ZIP, RAR, 7z and TAR files from Google Drive or your computer. No ads. Files are unpacked in your browser.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#075e66">
+<link rel="preload" href="vendor/font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="nexus.css">
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="home" type="button"><img src="icons/icon.svg" alt="" width="28" height="30"><span>Nexus AI · Unzip</span></button>
+  <a class="back" href="../panel.html">Back to Nexus AI</a>
+  <div class="account" id="account" hidden><span id="who"></span><button class="link" id="signout" type="button">Disconnect Drive</button></div>
+</header>
+
+<main id="main">
+  <section id="view-home" class="home">
+    <div class="pitch">
+      <h1>See what’s inside, then take what you need.</h1>
+      <p>Open ZIP, RAR, 7z and TAR files, look through them, and save the files you want. No ads, and your files are unpacked right here in your browser.</p>
+      <div class="actions">
+        <button class="btn" id="from-drive" hidden type="button">Choose from Google Drive</button>
+        <button class="btn" id="from-computer" type="button">Choose from this computer</button>
+      </div>
+      <p class="hint">Or drop a file anywhere on this page. Nothing to hand? <button class="link" id="sample" type="button">Open a sample archive</button></p>
+    </div>
+    <svg class="art" viewBox="0 0 440 470" aria-hidden="true">
+      <path d="M70 30h250v410H70z" fill="var(--light)"/>
+      <path d="M70 440h250l90 30H0z" fill="var(--light)" opacity=".35"/>
+      <g class="sheets">
+        <g transform="rotate(-9 190 250)"><rect x="110" y="165" width="130" height="165" rx="6" fill="var(--sheet)"/><path d="M128 190h72M128 208h92M128 226h92M128 244h58" stroke="var(--sheet-ink)" stroke-width="6" stroke-linecap="round"/></g>
+        <g transform="rotate(6 220 300)"><rect x="120" y="255" width="170" height="122" rx="6" fill="var(--sheet)"/><path d="M130 265h150v102H130z" fill="#9fd3dc"/><circle cx="246" cy="292" r="13" fill="#ffc93c"/><path d="m130 350 48-48 40 38 30-22 32 30v19H130z" fill="#075e66"/></g>
+      </g>
+      <path d="M320 30v410l-84-34V66z" fill="var(--door)"/>
+      <path d="M236 66 320 30v410l-84-34z" fill="none" stroke="var(--door-edge)" stroke-width="3"/>
+      <g fill="var(--teeth)"><path d="M239 88h17v10h-17zM239 112h17v10h-17zM239 136h17v10h-17zM239 160h17v10h-17zM239 184h17v10h-17zM239 284h17v10h-17zM239 308h17v10h-17zM239 332h17v10h-17zM239 356h17v10h-17zM239 380h17v10h-17z"/><rect x="232" y="206" width="46" height="24" rx="12"/><rect x="243" y="222" width="18" height="50" rx="9"/></g>
+      <path d="M56 440V16h278v424" fill="none" stroke="var(--frame)" stroke-width="14"/>
+    </svg>
+  </section>
+
+  <section id="view-loading" class="center" hidden aria-live="polite">
+    <div class="bar wide"><i id="load-bar"></i></div>
+    <h2 id="load-title">Opening</h2>
+    <p id="load-detail"></p>
+    <button class="btn" id="load-cancel" type="button">Cancel</button>
+  </section>
+
+  <section id="view-error" class="center" hidden>
+    <h2 id="err-title">We couldn’t open that file</h2>
+    <p id="err-text"></p>
+    <div class="actions"><button class="btn primary" id="err-action" type="button"></button><button class="btn" id="err-home" type="button">Choose another file</button></div>
+  </section>
+
+  <section id="view-archive" hidden>
+    <div class="title">
+      <div><h1 id="a-name"></h1><p id="a-meta"></p></div>
+      <div class="actions">
+        <button class="btn" id="save-computer" type="button">Save to computer</button>
+        <button class="btn primary" id="save-drive" type="button">Save to Drive</button>
+      </div>
+    </div>
+    <p class="notice" id="notice" hidden></p>
+    <div class="tools">
+      <nav id="crumbs" aria-label="Folder"></nav>
+      <label class="search"><span class="sr">Search this archive</span><input id="q" type="search" placeholder="Search this archive" autocomplete="off"></label>
+    </div>
+    <table>
+      <thead><tr>
+        <th class="c-check"><input type="checkbox" id="all" aria-label="Select everything shown"></th>
+        <th class="c-name" data-col="name"><button type="button" data-sort="name">Name</button></th>
+        <th class="c-size" data-col="size"><button type="button" data-sort="size">Size</button></th>
+        <th class="c-date" data-col="date"><button type="button" data-sort="date">Modified</button></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden></p>
+    <button class="btn" id="more" type="button" hidden>Show more</button>
+    <p class="hint" id="junk" hidden></p>
+  </section>
+</main>
+
+
+
+<div class="job" id="job" role="status" hidden>
+  <div class="job-text"><strong id="job-title"></strong><span id="job-detail"></span></div>
+  <div class="bar"><i id="job-bar"></i></div>
+  <div class="job-act"><a class="btn primary" id="job-link" target="_blank" rel="noopener" hidden>Open folder</a><button class="btn primary" id="job-do" type="button" hidden></button><button class="btn" id="job-close" type="button">Cancel</button></div>
+</div>
+
+<dialog id="preview" aria-labelledby="p-name">
+  <header><h2 id="p-name"></h2><div><button class="btn" id="p-prev" type="button">Previous</button><button class="btn" id="p-next" type="button">Next</button><button class="btn" id="p-save" type="button">Download</button><button class="btn" id="p-close" type="button">Close</button></div></header>
+  <div id="p-body" tabindex="-1"></div>
+</dialog>
+
+<dialog id="ask" aria-labelledby="ask-title">
+  <form method="dialog" id="ask-form">
+    <h2 id="ask-title"></h2><p id="ask-text"></p>
+    <label id="pw-wrap">Password<input id="pw" type="password" autocomplete="off"></label>
+    <p class="bad" id="ask-bad" role="alert" hidden></p>
+    <div class="actions"><button class="btn primary" id="ask-ok" type="submit"></button><button class="btn" id="ask-no" type="button">Cancel</button></div>
+  </form>
+</dialog>
+
+<div id="drop" hidden><p>Drop to open</p></div>
+<input type="file" id="file" hidden>
+<noscript><p style="padding:24px">Open Doors Unzip unpacks files in your browser, so it needs JavaScript turned on.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

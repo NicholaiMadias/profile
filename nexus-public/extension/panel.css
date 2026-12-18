@@ -29,3 +29,8 @@ a { color: #e8c68b; }
 
 .learning-link { display: inline-block; padding: 10px 12px; border: 1px solid #c8a76b; border-radius: 6px; font-weight: 600; }
 .learning-link:hover { background: #393124; }
+
+.tool-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tool-links a { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid #c8a76b; border-radius: 6px; text-decoration: none; }
+.tool-links a:hover { background: #393124; }
+.tool-links span { color: #b9b4a9; font-size: 13px; }

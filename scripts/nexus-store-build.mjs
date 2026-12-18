@@ -1,7 +1,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
-// Chrome Web Store build of Nexus Assist. The password vault stays out of the
+// Chrome Web Store build of Nexus AI. The password vault stays out of the
 // store build until it has had an independent security review and browser
 // testing, so its files, its link and the permissions only it needs are removed.
 export const VAULT_FILES = [
@@ -15,6 +15,26 @@ export const STORE_EXTENSION_FILES = [
   'profiles.js', 'signature-layout.js', 'signature.css', 'signature.html',
   'signature.js', 'workspace.js',
   'icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png',
+  'unzip/app.css',
+  'unzip/icons/icon.svg',
+  'unzip/js/app.js',
+  'unzip/js/archive.js',
+  'unzip/js/config.js',
+  'unzip/js/drive.js',
+  'unzip/nexus.css',
+  'unzip/unzip.html',
+  'unzip/vendor/font.LICENSE.txt',
+  'unzip/vendor/font.woff2',
+  'unzip/vendor/libarchive.LICENSE.txt',
+  'unzip/vendor/libarchive.js',
+  'unzip/vendor/libarchive.wasm',
+  'unzip/vendor/rar-worker.js',
+  'unzip/vendor/unrar-js.LICENSE.txt',
+  'unzip/vendor/unrar.LICENSE.txt',
+  'unzip/vendor/unrar.wasm',
+  'unzip/vendor/worker-bundle.js',
+  'unzip/vendor/zip.LICENSE.txt',
+  'unzip/vendor/zip.min.js',
 ];
 
 const VENDOR_FILES = [
@@ -25,7 +45,7 @@ const VENDOR_FILES = [
 const VAULT_LINK = '<p><a href="vault.html">Open Nexus Vault password manager →</a></p>';
 const VAULT_ONLY_HOSTS = ['https://api.pwnedpasswords.com/*'];
 export const STORE_DESCRIPTION =
-  'Side panel for your own local AI models and coding companion, plus a private on-device PDF signer.';
+  'Side panel for your own local AI models and coding companion, plus a private PDF signer and archive opener.';
 
 export function storeManifest(manifest) {
   const result = structuredClone(manifest);
