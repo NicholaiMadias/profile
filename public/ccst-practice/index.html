@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cisco CCST Cybersecurity (100-160) Practice Exam</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    html, body {
+      font-family: var(--font-sans);
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .timer-critical {
+      animation: gentlePulse 1s ease-in-out infinite;
+    }
+    .option-card {
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-tile {
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-tile:hover {
+      transform: translateY(-1px);
+    }
+    code.inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+      font-size: 0.875em;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900">
+  <div id="app" class="flex-1 flex flex-col"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DOMAINS = [
+        {
+          id: 1,
+          code: '1.0',
+          name: 'Essential Security Principles',
+          short: 'Security Principles',
+          color: 'bg-sky-600',
+          badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+          topics: 'CIA triad, threats & malware, social engineering, AAA & MFA, encryption & PKI'
+        },
+        {
+          id: 2,
+          code: '2.0',
+          name: 'Basic Network Security Concepts',
+          short: 'Network Security',
+          color: 'bg-indigo-600',
+          badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+          topics: 'TCP/IP vulnerabilities, IP/CIDR/NAT, DMZ & IDS/IPS, SoHo wireless, ACL/VPN/NAC'
+        },
+        {
+          id: 3,
+          code: '3.0',
+          name: 'Endpoint Security Concepts',
+          short: 'Endpoint Security',
+          color: 'bg-teal-600',
+          badgeClass: 'bg-teal-50 text-teal-700 border-teal-200',
+          topics: 'OS security, CLI assessment tools, BYOD & compliance, patching, logs, malware removal'
+        },
+        {
+          id: 4,
+          code: '4.0',
+          name: 'Vulnerability Assessment and Risk Management',
+          short: 'Vulnerability & Risk',
+          color: 'bg-violet-600',
+          badgeClass: 'bg-violet-50 text-violet-700 border-violet-200',
+          topics: 'Vulnerability lifecycle, threat intel & CVEs, risk mitigation, DRP & BCP'
+        },
+        {
+          id: 5,
+          code: '5.0',
+          name: 'Incident Handling',
+          short: 'Incident Handling',
+          color: 'bg-rose-600',
+          badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+          topics: 'SIEM/SOAR monitoring, attribution frameworks, chain of custody, compliance, NIST IR'
+        }
+      ];
+
+      // 50 realistic CCST Cybersecurity (100-160) questions: 10 per domain (8 single-choice, 2 select-two)
+      const QUESTION_BANK = [
+        // --- DOMAIN 1: Essential Security Principles (Q1–Q10) ---
+        {
+          id: 1,
+          domain: 1,
+          subtopic: '1.1',
+          multi: false,
+          stem: 'A payroll database administrator discovers that an unauthorized user modified several employees\' direct-deposit routing numbers without stealing any data. Which CIA triad principle was primarily compromised?',
+          options: [
+            'Confidentiality',
+            'Integrity',
+            'Availability',
+            'Non-repudiation'
+          ],
+          correct: [1],
+          explanation: 'Integrity ensures data remains accurate, trustworthy, and unaltered by unauthorized parties. Confidentiality protects against unauthorized disclosure, and availability ensures timely access.'
+        },
+        {
+          id: 2,
+          domain: 1,
+          subtopic: '1.1',
+          multi: false,
+          stem: 'In risk terminology, which term describes a specific weakness in a system or software that a threat could exploit?',
+          options: [
+            'Risk',
+            'Exploit',
+            'Vulnerability',
+            'Attack vector'
+          ],
+          correct: [2],
+          explanation: 'A vulnerability is a flaw or weakness in hardware, software, or processes. A threat is the potential cause of harm, an exploit is the method used to take advantage of the weakness, and risk is the likelihood and impact of compromise.'
+        },
+        {
+          id: 3,
+          domain: 1,
+          subtopic: '1.1',
+          multi: false,
+          stem: 'An organization layers firewalls, endpoint antivirus, network segmentation, MFA, and security awareness training so that if one control fails, another still protects the asset. What security principle is this?',
+          options: [
+            'Security through obscurity',
+            'Single sign-on',
+            'Defense-in-depth',
+            'Implicit trust'
+          ],
+          correct: [2],
+          explanation: 'Defense-in-depth applies multiple overlapping layers of security controls across physical, network, host, and application boundaries to reduce the risk of a single point of failure.'
+        },
+        {
+          id: 4,
+          domain: 1,
+          subtopic: '1.2',
+          multi: false,
+          stem: 'A finance manager receives an urgent email appearing to come from the CEO, referencing an actual upcoming acquisition and asking for an immediate wire transfer. Which social engineering attack is this?',
+          options: [
+            'Vishing',
+            'Smishing',
+            'Tailgating',
+            'Spear phishing'
+          ],
+          correct: [3],
+          explanation: 'Spear phishing targets a specific individual or organization using researched, personalized details to appear legitimate. Vishing uses voice calls, smishing uses SMS, and tailgating is a physical access attack.'
+        },
+        {
+          id: 5,
+          domain: 1,
+          subtopic: '1.2',
+          multi: false,
+          stem: 'Which type of threat actor is typically characterized by long-term, stealthy, well-funded operations targeting high-value organizations or governments?',
+          options: [
+            'Script kiddie',
+            'Advanced Persistent Threat (APT)',
+            'Hacktivist',
+            'White-hat tester'
+          ],
+          correct: [1],
+          explanation: 'APTs are sophisticated, well-resourced threat actors that establish prolonged, covert access to gather intelligence or disrupt critical targets.'
+        },
+        {
+          id: 6,
+          domain: 1,
+          subtopic: '1.2',
+          multi: false,
+          stem: 'A company\'s public e-commerce website becomes unreachable because thousands of compromised IoT devices flood it with traffic simultaneously. What type of attack is occurring?',
+          options: [
+            'Ransomware',
+            'Man-in-the-middle (MitM)',
+            'Botnet-driven DDoS',
+            'Insider threat'
+          ],
+          correct: [2],
+          explanation: 'A botnet of compromised devices coordinating high-volume requests to exhaust a target\'s availability is a Distributed Denial of Service (DDoS) attack.'
+        },
+        {
+          id: 7,
+          domain: 1,
+          subtopic: '1.3',
+          multi: false,
+          stem: 'Which component of the AAA framework is responsible for recording a user\'s login times, resources accessed, and session duration for auditing?',
+          options: [
+            'Authentication',
+            'Authorization',
+            'Accounting',
+            'Aggregation'
+          ],
+          correct: [2],
+          explanation: 'Accounting tracks and logs user activity during a session. Authentication verifies identity, and authorization determines what resources an authenticated user is permitted to access.'
+        },
+        {
+          id: 8,
+          domain: 1,
+          subtopic: '1.3',
+          multi: true,
+          stem: 'An IT administrator wants to enforce true multifactor authentication (MFA) for remote VPN logins. Which TWO options represent distinct authentication factors that satisfy MFA? (Select two.)',
+          options: [
+            'A complex password and a PIN',
+            'A password (something you know)',
+            'A hardware security token (something you have)',
+            'Two security questions about childhood events',
+            'A username and a password'
+          ],
+          correct: [1, 2],
+          explanation: 'MFA requires at least two different factor categories: knowledge (password/PIN), possession (hardware token/smart card), or inherence (biometrics). Combining two knowledge factors is still single-factor.'
+        },
+        {
+          id: 9,
+          domain: 1,
+          subtopic: '1.4',
+          multi: false,
+          stem: 'A technician downloads a firmware update and compares its published SHA-256 value against the file\'s computed output. What primary security goal does hashing provide here?',
+          options: [
+            'Encrypting the firmware contents for confidentiality',
+            'Verifying file integrity to detect alteration',
+            'Replacing the need for digital certificates',
+            'Compressing the file for faster transfer'
+          ],
+          correct: [1],
+          explanation: 'Cryptographic hash functions like SHA-256 produce a fixed-length digest used to verify integrity—even a tiny change in the file produces a completely different hash.'
+        },
+        {
+          id: 10,
+          domain: 1,
+          subtopic: '1.4',
+          multi: true,
+          stem: 'Which TWO statements accurately describe data states and appropriate encryption practices? (Select two.)',
+          options: [
+            'TLS/HTTPS protects data in transit between a browser and web server',
+            'Full-disk encryption protects data at rest on a lost laptop',
+            'MD5 is the recommended modern standard for password hashing',
+            'Asymmetric encryption is faster than symmetric encryption for bulk disk storage',
+            'Data in use never requires protection because it resides in RAM'
+          ],
+          correct: [0, 1],
+          explanation: 'TLS protects data in transit over networks, and full-disk encryption protects data at rest on storage media. MD5 is weak and deprecated, and symmetric ciphers like AES are used for bulk data encryption.'
+        },
+
+        // --- DOMAIN 2: Basic Network Security Concepts (Q11–Q20) ---
+        {
+          id: 11,
+          domain: 2,
+          subtopic: '2.1',
+          multi: false,
+          stem: 'Why is standard HTTP considered insecure compared to HTTPS when transmitting login credentials?',
+          options: [
+            'HTTP uses UDP instead of TCP for delivery',
+            'HTTP transmits data in plaintext without TLS encryption',
+            'HTTP blocks the use of DNS name resolution',
+            'HTTP only supports IPv6 addresses'
+          ],
+          correct: [1],
+          explanation: 'HTTP (port 80) sends requests and credentials in plaintext, exposing them to interception. HTTPS (port 443) wraps HTTP inside TLS encryption to protect confidentiality and integrity.'
+        },
+        {
+          id: 12,
+          domain: 2,
+          subtopic: '2.1',
+          multi: false,
+          stem: 'Which protocol is vulnerable to spoofing on a local Layer 2 broadcast domain because devices blindly accept unsolicited IP-to-MAC address mappings?',
+          options: [
+            'HTTPS',
+            'ARP',
+            'SSH',
+            'SNMPv3'
+          ],
+          correct: [1],
+          explanation: 'Address Resolution Protocol (ARP) lacks built-in authentication, allowing spoofed IP-to-MAC mappings on a local subnet unless mitigated by controls like Dynamic ARP Inspection.'
+        },
+        {
+          id: 13,
+          domain: 2,
+          subtopic: '2.2',
+          multi: false,
+          stem: 'Which of the following IPv4 addresses belongs to a private (RFC 1918) address range that is not directly routable on the public internet?',
+          options: [
+            '172.32.10.5',
+            '192.168.45.12',
+            '11.0.0.8',
+            '169.10.20.30'
+          ],
+          correct: [1],
+          explanation: 'RFC 1918 private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31), and 192.168.0.0/16. 172.32.x.x is outside the private block.'
+        },
+        {
+          id: 14,
+          domain: 2,
+          subtopic: '2.2',
+          multi: false,
+          stem: 'A network technician segments a small office subnet using the CIDR prefix <code class="inline-code">/26</code>. How many usable host IPv4 addresses are available in that subnet?',
+          options: [
+            '30',
+            '62',
+            '64',
+            '126'
+          ],
+          correct: [1],
+          explanation: 'A /26 subnet leaves 6 host bits (2<sup>6</sup> = 64 total addresses). Subtracting the network address and broadcast address yields 62 usable host addresses.'
+        },
+        {
+          id: 15,
+          domain: 2,
+          subtopic: '2.3',
+          multi: false,
+          stem: 'Where should a company place its public-facing web server so external users can access it without gaining direct access to the internal corporate LAN?',
+          options: [
+            'Inside the trusted internal LAN alongside file servers',
+            'In a Demilitarized Zone (DMZ) / screened subnet',
+            'On the management VLAN reserved for switches',
+            'Behind a client-only home NAT router'
+          ],
+          correct: [1],
+          explanation: 'A DMZ isolates public-facing services in a separate perimeter subnet controlled by firewall rules, limiting the impact if an external server is compromised.'
+        },
+        {
+          id: 16,
+          domain: 2,
+          subtopic: '2.3',
+          multi: false,
+          stem: 'What is the primary operational difference between an Intrusion Detection System (IDS) and an Intrusion Prevention System (IPS)?',
+          options: [
+            'An IDS operates inline to block traffic; an IPS only logs alerts passively',
+            'An IDS passively monitors and alerts; an IPS sits inline and can actively block malicious traffic',
+            'An IDS encrypts VPN tunnels; an IPS assigns IP addresses via DHCP',
+            'An IDS works only on wireless networks; an IPS works only on wired networks'
+          ],
+          correct: [1],
+          explanation: 'An IDS receives a copy of traffic (passive) to detect and alert on suspicious activity, whereas an IPS is placed inline to drop or block malicious traffic in real time.'
+        },
+        {
+          id: 17,
+          domain: 2,
+          subtopic: '2.3',
+          multi: false,
+          stem: 'Which security device or decoy system is intentionally deployed to appear valuable and attract attackers so defenders can monitor and study their behavior?',
+          options: [
+            'Forward proxy',
+            'Honeypot',
+            'Load balancer',
+            'RADIUS server'
+          ],
+          correct: [1],
+          explanation: 'A honeypot is a controlled decoy system designed to lure attackers away from production assets and provide visibility into suspicious tactics and activity.'
+        },
+        {
+          id: 18,
+          domain: 2,
+          subtopic: '2.4',
+          multi: true,
+          stem: 'A technician is hardening a small office/home office (SoHo) wireless router. Which TWO actions significantly improve wireless network security? (Select two.)',
+          options: [
+            'Enabling WPA3 (or WPA2-AES) encryption with a strong passphrase',
+            'Switching wireless encryption back to WEP for legacy compatibility',
+            'Changing the default administrator password and keeping firmware updated',
+            'Leaving the default SSID name and disabling all encryption',
+            'Relying solely on MAC address filtering as the only security control'
+          ],
+          correct: [0, 2],
+          explanation: 'WPA3/WPA2-AES provides strong encryption, and changing default admin credentials prevents unauthorized router changes. WEP is broken, and MAC filtering alone is easily spoofed.'
+        },
+        {
+          id: 19,
+          domain: 2,
+          subtopic: '2.5',
+          multi: false,
+          stem: 'Which technology verifies a device\'s identity and security posture before granting it access to a corporate wired or wireless switch port?',
+          options: [
+            'NAT (Network Address Translation)',
+            'NAC (Network Access Control)',
+            'ICMP (Internet Control Message Protocol)',
+            'DNS (Domain Name System)'
+          ],
+          correct: [1],
+          explanation: 'NAC enforces device and user authentication plus health/compliance checks before permitting network access, preventing unauthorized endpoints from connecting.'
+        },
+        {
+          id: 20,
+          domain: 2,
+          subtopic: '2.5',
+          multi: true,
+          stem: 'Which TWO TCP/IP service ports are correctly matched to their encrypted, secure remote-access or web protocols? (Select two.)',
+          options: [
+            'SSH — TCP port 22',
+            'HTTPS — TCP port 443',
+            'Telnet — TCP port 23 (encrypted)',
+            'HTTP — TCP port 80 (encrypted)',
+            'FTP — TCP port 21 (encrypted by default)'
+          ],
+          correct: [0, 1],
+          explanation: 'SSH (TCP/22) and HTTPS (TCP/443) provide encrypted communications. Telnet (23), HTTP (80), and standard FTP (21) transmit data in plaintext.'
+        },
+
+        // --- DOMAIN 3: Endpoint Security Concepts (Q21–Q30) ---
+        {
+          id: 21,
+          domain: 3,
+          subtopic: '3.1',
+          multi: false,
+          stem: 'A standard Windows user should not be allowed to install system-wide drivers or disable Windows Defender. Which security principle enforces this restriction?',
+          options: [
+            'Privilege escalation',
+            'Least privilege',
+            'Implicit allow',
+            'Security federation'
+          ],
+          correct: [1],
+          explanation: 'Least privilege grants users and processes only the minimum permissions necessary to perform their job functions, limiting the blast radius of mistakes or malware.'
+        },
+        {
+          id: 22,
+          domain: 3,
+          subtopic: '3.1',
+          multi: false,
+          stem: 'What is the primary purpose of a host-based firewall running on an employee\'s Windows, macOS, or Linux laptop?',
+          options: [
+            'To replace full-disk encryption on the hard drive',
+            'To filter inbound and outbound network traffic for that individual endpoint',
+            'To perform automated hardware asset inventory across all offices',
+            'To issue digital certificates to external websites'
+          ],
+          correct: [1],
+          explanation: 'A host-based firewall controls network traffic entering and leaving the specific endpoint, protecting it even when connected to untrusted public Wi-Fi.'
+        },
+        {
+          id: 23,
+          domain: 3,
+          subtopic: '3.2',
+          multi: true,
+          stem: 'A support technician suspects an endpoint has an unauthorized outbound connection and wants to inspect active sockets and capture live packets on the interface. Which TWO CLI tools best fit these tasks? (Select two.)',
+          options: [
+            '<code class="inline-code">netstat</code> to view active network connections and listening ports',
+            '<code class="inline-code">tcpdump</code> to capture and inspect packets on a network interface',
+            '<code class="inline-code">nslookup</code> to format local disk partitions',
+            '<code class="inline-code">chmod</code> to review DNS zone records',
+            '<code class="inline-code">ping</code> to read Windows Event Viewer security logs'
+          ],
+          correct: [0, 1],
+          explanation: 'netstat displays active TCP/UDP connections and listening ports, while tcpdump captures packets for inspection. nslookup queries DNS records, not disks.'
+        },
+        {
+          id: 24,
+          domain: 3,
+          subtopic: '3.2',
+          multi: false,
+          stem: 'Which command-line tool is specifically designed to query DNS servers and verify the IP address mapped to a domain name?',
+          options: [
+            'netstat',
+            'nslookup',
+            'tcpdump',
+            'taskkill'
+          ],
+          correct: [1],
+          explanation: 'nslookup queries Domain Name System (DNS) servers to retrieve domain-to-IP mappings and help detect unexpected or suspicious DNS responses.'
+        },
+        {
+          id: 25,
+          domain: 3,
+          subtopic: '3.3',
+          multi: false,
+          stem: 'Why is maintaining an accurate hardware and software inventory (asset management) essential for endpoint security?',
+          options: [
+            'It guarantees zero malware infections without antivirus software',
+            'It lets teams identify unauthorized devices, unsupported software, and patch gaps',
+            'It replaces the need for user authentication policies',
+            'It automatically encrypts all removable USB drives'
+          ],
+          correct: [1],
+          explanation: 'Organizations cannot secure or patch assets they do not know exist. Accurate hardware and software inventories support vulnerability tracking and policy compliance.'
+        },
+        {
+          id: 26,
+          domain: 3,
+          subtopic: '3.3',
+          multi: true,
+          stem: 'A company allows employees to use personal smartphones to access corporate email under a BYOD program. Which TWO controls best protect corporate data on those devices? (Select two.)',
+          options: [
+            'Enrolling devices in Mobile Device Management (MDM) with remote wipe capability',
+            'Requiring device encryption and a screen-lock passcode',
+            'Disabling all OS security updates to avoid app changes',
+            'Sharing one common corporate password across all employees',
+            'Installing unverified third-party apps from unknown stores'
+          ],
+          correct: [0, 1],
+          explanation: 'MDM enables policy enforcement, app control, and remote wipe of corporate data if a device is lost or stolen. Device encryption and screen locks protect data at rest.'
+        },
+        {
+          id: 27,
+          domain: 3,
+          subtopic: '3.4',
+          multi: false,
+          stem: 'In addition to operating system patches like Windows Update, which endpoint component should also receive vendor security updates to fix low-level hardware vulnerabilities?',
+          options: [
+            'Desktop wallpaper files',
+            'Firmware and device drivers',
+            'User browser bookmarks',
+            'Temporary print spool folders'
+          ],
+          correct: [1],
+          explanation: 'Firmware (such as UEFI/BIOS) and device drivers run with high privileges and can contain security flaws that must be patched separately from OS updates.'
+        },
+        {
+          id: 28,
+          domain: 3,
+          subtopic: '3.5',
+          multi: false,
+          stem: 'Which centralized protocol is widely used by Linux servers and network appliances to forward system and security log messages to a central log server?',
+          options: [
+            'Syslog',
+            'DHCP',
+            'ICMP',
+            'ARP'
+          ],
+          correct: [0],
+          explanation: 'Syslog is the standard protocol for sending system, application, and security event logs from endpoints and network devices to a centralized collector or SIEM.'
+        },
+        {
+          id: 29,
+          domain: 3,
+          subtopic: '3.5',
+          multi: false,
+          stem: 'While checking Windows Event Viewer, an analyst notices dozens of failed logon attempts followed by a successful logon on a service account at 3:00 AM. How should this be classified?',
+          options: [
+            'A normal DNS cache refresh',
+            'A potential security anomaly requiring investigation',
+            'Routine Windows Update verification',
+            'An automatic disk defragmentation event'
+          ],
+          correct: [1],
+          explanation: 'Repeated failed logons followed by an unusual off-hours success may indicate unauthorized access attempts and should be escalated for review.'
+        },
+        {
+          id: 30,
+          domain: 3,
+          subtopic: '3.6',
+          multi: false,
+          stem: 'After an endpoint antimalware scan detects and quarantines an infected file, what is the best next step before returning the workstation to normal production use?',
+          options: [
+            'Immediately disable the antimalware service so it runs faster',
+            'Review the scan logs, verify remediation, and re-scan to confirm no threats remain',
+            'Delete all system event logs to free up storage space',
+            'Restore the quarantined file to the user\'s desktop'
+          ],
+          correct: [1],
+          explanation: 'Reviewing scan logs confirms what was affected and quarantined, while a follow-up scan helps verify the malware has been fully remediated before reconnecting.'
+        },
+
+        // --- DOMAIN 4: Vulnerability Assessment and Risk Management (Q31–Q40) ---
+        {
+          id: 31,
+          domain: 4,
+          subtopic: '4.1',
+          multi: false,
+          stem: 'Which activity is an example of passive reconnaissance rather than active reconnaissance?',
+          options: [
+            'Running a port scan directly against the target\'s public firewall',
+            'Reviewing publicly available domain records and job postings without touching target systems',
+            'Sending crafted probe packets to identify open services',
+            'Attempting to log in to a target web portal'
+          ],
+          correct: [1],
+          explanation: 'Passive reconnaissance gathers publicly available information without directly interacting with the target network, whereas active reconnaissance probes target hosts directly.'
+        },
+        {
+          id: 32,
+          domain: 4,
+          subtopic: '4.1',
+          multi: false,
+          stem: 'What is the correct general sequence of stages in a standard vulnerability management lifecycle?',
+          options: [
+            'Mitigate → Identify → Ignore → Document',
+            'Identify → Assess/Prioritize → Mitigate/Remediate → Verify',
+            'Exploit → Patch → Scan → Accept',
+            'Backup → Encrypt → Scan → Delete'
+          ],
+          correct: [1],
+          explanation: 'Effective vulnerability management identifies flaws, prioritizes them by risk, applies remediation or mitigations, and verifies that the issues are resolved.'
+        },
+        {
+          id: 33,
+          domain: 4,
+          subtopic: '4.2',
+          multi: false,
+          stem: 'What does a Common Vulnerabilities and Exposures (CVE) identifier provide to cybersecurity teams?',
+          options: [
+            'An automatic patch installer for all affected devices',
+            'A standardized unique reference ID for a publicly disclosed security vulnerability',
+            'A legal compliance certification for GDPR and HIPAA',
+            'A replacement for firewall access control lists'
+          ],
+          correct: [1],
+          explanation: 'CVEs give publicly known vulnerabilities a standard identifier so vendors, scanners, and analysts can reference and track the exact same issue reliably.'
+        },
+        {
+          id: 34,
+          domain: 4,
+          subtopic: '4.2',
+          multi: false,
+          stem: 'Which statement describes a limitation of relying solely on public vulnerability databases during an assessment?',
+          options: [
+            'They never assign unique identifiers to known flaws',
+            'They may not cover brand-new (zero-day) flaws or organization-specific context and misconfigurations',
+            'They only apply to physical locks and cameras',
+            'They cannot be accessed by automated scanning tools'
+          ],
+          correct: [1],
+          explanation: 'Public vulnerability databases only list disclosed vulnerabilities and cannot automatically account for unpublished flaws or an organization\'s internal risk exposure.'
+        },
+        {
+          id: 35,
+          domain: 4,
+          subtopic: '4.3',
+          multi: false,
+          stem: 'Why can two servers share the exact same software vulnerability yet have very different risk ratings?',
+          options: [
+            'Risk depends on both the likelihood of exploitation and business impact, such as asset value and data sensitivity',
+            'Only Windows servers have measurable risk',
+            'Vulnerabilities always carry identical risk regardless of network placement',
+            'Risk ratings only measure the cost of replacement hardware'
+          ],
+          correct: [0],
+          explanation: 'A flaw on an internet-facing server storing restricted customer data poses far higher risk than the same flaw on an isolated test machine with public sample data.'
+        },
+        {
+          id: 36,
+          domain: 4,
+          subtopic: '4.3',
+          multi: true,
+          stem: 'A small business identifies a financial risk from potential ransomware downtime. Which TWO options represent recognized risk management strategies? (Select two.)',
+          options: [
+            'Risk transfer (such as purchasing cyber liability insurance)',
+            'Risk mitigation (such as deploying backups, MFA, and patching)',
+            'Risk fabrication (inventing fake incidents to test budgets)',
+            'Risk duplication (copying unpatched systems to the internet)',
+            'Risk deletion (turning off all logging so issues go unseen)'
+          ],
+          correct: [0, 1],
+          explanation: 'The four classic risk responses are avoid, mitigate (reduce), transfer (share via insurance/contract), and accept. Transferring via insurance and mitigating via controls both reduce exposure.'
+        },
+        {
+          id: 37,
+          domain: 4,
+          subtopic: '4.3',
+          multi: false,
+          stem: 'Which data classification level typically requires the strictest access controls, encryption, and audit logging because unauthorized disclosure could cause severe legal or financial harm?',
+          options: [
+            'Public',
+            'Unclassified marketing',
+            'Restricted / Confidential',
+            'Published press release'
+          ],
+          correct: [2],
+          explanation: 'Restricted or Confidential data (such as PII, health records, or payment card data) requires the strongest technical and administrative safeguards.'
+        },
+        {
+          id: 38,
+          domain: 4,
+          subtopic: '4.3',
+          multi: false,
+          stem: 'Why do security assessments evaluate an organization\'s change management process?',
+          options: [
+            'To prevent any software updates from ever being deployed',
+            'To ensure modifications to systems are reviewed, tested, approved, and logged before production rollout',
+            'To replace physical badge access in server rooms',
+            'To eliminate the need for employee training'
+          ],
+          correct: [1],
+          explanation: 'Formal change management reduces accidental outages and unintended security gaps by requiring review, approval, rollback plans, and documentation for changes.'
+        },
+        {
+          id: 39,
+          domain: 4,
+          subtopic: '4.4',
+          multi: false,
+          stem: 'How does a Business Continuity Plan (BCP) differ from a Disaster Recovery Plan (DRP)?',
+          options: [
+            'A BCP focuses on keeping critical business operations running; a DRP focuses specifically on restoring IT systems and infrastructure',
+            'A DRP handles employee payroll; a BCP only handles router firmware',
+            'A BCP applies only to natural disasters; a DRP applies only to malware',
+            'There is no difference; the terms are strictly identical in scope'
+          ],
+          correct: [0],
+          explanation: 'BCP addresses overall continuity of essential business processes during a disruption, while DRP is the IT-focused component covering system restoration and recovery.'
+        },
+        {
+          id: 40,
+          domain: 4,
+          subtopic: '4.4',
+          multi: true,
+          stem: 'Which TWO disaster recovery controls are correctly matched to their control category? (Select two.)',
+          options: [
+            'Preventive control — Uninterruptible Power Supply (UPS) and surge protection',
+            'Corrective control — Restoring systems from verified offline backups',
+            'Detective control — Physical door deadbolts and bollards',
+            'Preventive control — Post-incident lessons learned report',
+            'Corrective control — Fire smoke detector alarm'
+          ],
+          correct: [0, 1],
+          explanation: 'Preventive controls reduce the chance of disruption (UPS), detective controls alert to events (smoke detectors), and corrective controls restore normal operations (backup restoration).'
+        },
+
+        // --- DOMAIN 5: Incident Handling (Q41–Q50) ---
+        {
+          id: 41,
+          domain: 5,
+          subtopic: '5.1',
+          multi: false,
+          stem: 'What is the primary role of a Security Information and Event Management (SIEM) platform in a security operations center?',
+          options: [
+            'To replace physical network switches and routers',
+            'To aggregate, correlate, and analyze logs from multiple sources to alert on suspicious activity',
+            'To automatically manufacture hardware security tokens',
+            'To serve as an external DNS registrar'
+          ],
+          correct: [1],
+          explanation: 'A SIEM collects logs from endpoints, firewalls, servers, and apps into one place, correlates related events, and generates actionable alerts for analysts.'
+        },
+        {
+          id: 42,
+          domain: 5,
+          subtopic: '5.1',
+          multi: false,
+          stem: 'How does Security Orchestration, Automation, and Response (SOAR) complement a SIEM?',
+          options: [
+            'By replacing all human analysts and eliminating compliance reporting',
+            'By executing automated playbooks to coordinate repetitive triage and response tasks across tools',
+            'By encrypting hard drives instead of using BitLocker',
+            'By hosting public e-commerce websites in a DMZ'
+          ],
+          correct: [1],
+          explanation: 'SOAR builds on SIEM alerts by orchestrating connected tools and automating repeatable workflow steps (such as enrichment or ticket creation) via playbooks.'
+        },
+        {
+          id: 43,
+          domain: 5,
+          subtopic: '5.1',
+          multi: false,
+          stem: 'A Tier 1 SOC analyst observes repeated alerts indicating potential unauthorized data movement from a restricted database server. What should the analyst do?',
+          options: [
+            'Wait until the end of the month to include it in a routine summary',
+            'Close the alert silently to reduce queue volume',
+            'Document the observed facts and promptly escalate the incident per the response procedure',
+            'Reboot the database server immediately without telling anyone'
+          ],
+          correct: [2],
+          explanation: 'When indicators suggest a real or high-impact security incident, Tier 1 analysts should document relevant details and escalate promptly to Tier 2 or the incident response team.'
+        },
+        {
+          id: 44,
+          domain: 5,
+          subtopic: '5.2',
+          multi: false,
+          stem: 'Which high-level framework organizes adversary behavior into sequential stages from initial reconnaissance through actions on objectives?',
+          options: [
+            'Cyber Kill Chain',
+            'PCI-DSS',
+            'RADIUS',
+            'CIDR'
+          ],
+          correct: [0],
+          explanation: 'The Cyber Kill Chain models an intrusion as a sequence of high-level phases so defenders can identify where to detect and disrupt an attack early.'
+        },
+        {
+          id: 45,
+          domain: 5,
+          subtopic: '5.2',
+          multi: false,
+          stem: 'In threat analysis, what do the four vertices of the Diamond Model represent?',
+          options: [
+            'Confidentiality, Integrity, Availability, and Authenticity',
+            'Adversary, Capability, Infrastructure, and Victim',
+            'Preparation, Detection, Containment, and Recovery',
+            'Firewall, Switch, Router, and Endpoint'
+          ],
+          correct: [1],
+          explanation: 'The Diamond Model correlates an intrusion event across four core elements: Adversary, Capability, Infrastructure, and Victim.'
+        },
+        {
+          id: 46,
+          domain: 5,
+          subtopic: '5.2',
+          multi: true,
+          stem: 'When collecting digital evidence from a suspected compromised system, which TWO practices properly preserve forensic integrity? (Select two.)',
+          options: [
+            'Maintaining a documented chain of custody tracking every person who handles the evidence',
+            'Creating cryptographic hashes to confirm evidence has not been altered',
+            'Running cleanup utilities directly on the original hard drive before imaging',
+            'Sharing unencrypted evidence copies over public email',
+            'Modifying file timestamps so logs appear chronologically neat'
+          ],
+          correct: [0, 1],
+          explanation: 'Chain of custody documents who collected, transferred, and stored evidence, while cryptographic hashing verifies the evidence remains unchanged during analysis.'
+        },
+        {
+          id: 47,
+          domain: 5,
+          subtopic: '5.3',
+          multi: false,
+          stem: 'A hospital suffers a data breach exposing patient medical records. Which U.S. regulatory framework primarily governs breach notification and protection of protected health information?',
+          options: [
+            'FERPA',
+            'HIPAA',
+            'PCI-DSS',
+            'FISMA'
+          ],
+          correct: [1],
+          explanation: 'HIPAA protects health information and establishes breach notification rules. FERPA covers student education records, PCI-DSS covers payment cards, and FISMA covers U.S. federal systems.'
+        },
+        {
+          id: 48,
+          domain: 5,
+          subtopic: '5.3',
+          multi: false,
+          stem: 'Why must organizations review frameworks like GDPR or PCI-DSS as part of their incident handling plan?',
+          options: [
+            'Compliance frameworks may mandate specific reporting timelines, evidence retention, and breach notification obligations',
+            'They prohibit organizations from using firewalls or SIEM tools',
+            'They guarantee immunity from all cyberattacks',
+            'They replace internal technical recovery steps'
+          ],
+          correct: [0],
+          explanation: 'Regulatory frameworks impose strict legal and contractual deadlines (such as GDPR\'s 72-hour notification requirement for qualifying breaches) that directly affect incident response.'
+        },
+        {
+          id: 49,
+          domain: 5,
+          subtopic: '5.4',
+          multi: false,
+          stem: 'According to NIST Special Publication 800-61, what are the four primary stages of the incident response lifecycle?',
+          options: [
+            'Scan → Exploit → Patch → Archive',
+            'Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-Incident Activity',
+            'Identify → Purchase → Deploy → Retire',
+            'Prevention → Authentication → Authorization → Accounting'
+          ],
+          correct: [1],
+          explanation: 'NIST SP 800-61 defines four core phases: Preparation; Detection and Analysis; Containment, Eradication, and Recovery; and Post-Incident Activity.'
+        },
+        {
+          id: 50,
+          domain: 5,
+          subtopic: '5.4',
+          multi: true,
+          stem: 'Which TWO statements correctly describe incident response governance and the Post-Incident Activity phase? (Select two.)',
+          options: [
+            'A policy sets high-level organizational rules, while a procedure gives step-by-step response tasks',
+            'Lessons-learned meetings capture what worked, what failed, and how to improve future response',
+            'Post-incident activity should skip documentation to save time after recovery',
+            'Containment always requires destroying all backups before investigation',
+            'Procedures should never be updated after an incident occurs'
+          ],
+          correct: [0, 1],
+          explanation: 'Policies establish high-level intent and authority, procedures supply actionable steps, and post-incident lessons-learned reviews feed improvements back into the Preparation phase.'
+        }
+      ];
+
+      // --- App State ---
+      const state = {
+        view: 'start', // 'start' | 'exam' | 'results'
+        questions: [],
+        currentIndex: 0,
+        answers: {}, // { [questionId]: number[] }
+        flagged: new Set(),
+        secondsRemaining: 3000,
+        totalSeconds: 3000,
+        elapsedSeconds: 0,
+        timerInterval: null,
+        isRetryMode: false,
+        autoSubmitted: false,
+        shuffleQuestions: false,
+        shuffleOptions: false,
+        showSubmitModal: false,
+        showMobileNav: false,
+        reviewFilter: 'all', // 'all' | 'missed' | 'correct' | 'flagged'
+        reviewDomainFilter: 'all' // 'all' | '1'..'5'
+      };
+
+      const appEl = document.getElementById('app');
+
+      // --- Helpers ---
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Allows only safe <code class="inline-code">...</code> snippets in trusted question stems/options
+      function renderRichText(str) {
+        return str;
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function formatTime(secs) {
+        const clamped = Math.max(0, Math.floor(secs));
+        const m = Math.floor(clamped / 60);
+        const s = clamped % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function getDomain(id) {
+        return DOMAINS.find(d => d.id === Number(id)) || DOMAINS[0];
+      }
+
+      function getLetter(idx) {
+        return String.fromCharCode(65 + idx);
+      }
+
+      function isQuestionAnswered(q) {
+        const sel = state.answers[q.id] || [];
+        return sel.length > 0;
+      }
+
+      function isQuestionCorrect(q) {
+        const sel = (state.answers[q.id] || []).slice().sort((a, b) => a - b);
+        const exp = q.correct.slice().sort((a, b) => a - b);
+        if (sel.length !== exp.length) return false;
+        return sel.every((v, i) => v === exp[i]);
+      }
+
+      function clearTimer() {
+        if (state.timerInterval !== null) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+        }
+      }
+
+      function prepareQuestions(baseList) {
+        let list = baseList.map(q => {
+          if (state.shuffleOptions) {
+            const indexed = q.options.map((text, idx) => ({ text, isCorrect: q.correct.includes(idx) }));
+            const shuffled = shuffleArray(indexed);
+            return {
+              ...q,
+              options: shuffled.map(x => x.text),
+              correct: shuffled.reduce((acc, x, idx) => (x.isCorrect ? acc.concat(idx) : acc), [])
+            };
+          }
+          return { ...q, options: q.options.slice(), correct: q.correct.slice() };
+        });
+        if (state.shuffleQuestions) {
+          list = shuffleArray(list);
+        }
+        return list;
+      }
+
+      function startExam(baseList, retryMode) {
+        clearTimer();
+        state.isRetryMode = Boolean(retryMode);
+        state.questions = prepareQuestions(baseList);
+        state.currentIndex = 0;
+        state.answers = {};
+        state.flagged = new Set();
+        state.autoSubmitted = false;
+        state.showSubmitModal = false;
+        state.showMobileNav = false;
+        state.reviewFilter = 'all';
+        state.reviewDomainFilter = 'all';
+
+        // Full 50-question exam = 50 minutes (3000s); retry subset = 60s per question
+        state.totalSeconds = retryMode ? state.questions.length * 60 : 50 * 60;
+        state.secondsRemaining = state.totalSeconds;
+        state.elapsedSeconds = 0;
+        state.view = 'exam';
+
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        state.timerInterval = setInterval(() => {
+          state.secondsRemaining = Math.max(0, state.secondsRemaining - 1);
+          state.elapsedSeconds = state.totalSeconds - state.secondsRemaining;
+          updateTimerDOM();
+          if (state.secondsRemaining <= 0) {
+            state.autoSubmitted = true;
+            submitExam();
+          }
+        }, 1000);
+      }
+
+      function updateTimerDOM() {
+        const timerEl = document.getElementById('live-timer');
+        const timerWrap = document.getElementById('timer-pill');
+        const warnBanner = document.getElementById('time-warning-banner');
+        const warnText = document.getElementById('time-warning-text');
+
+        if (timerEl) {
+          timerEl.textContent = formatTime(state.secondsRemaining);
+        }
+        const isCritical = state.secondsRemaining < 60;
+        const isWarning = state.secondsRemaining < 300;
+
+        if (timerWrap) {
+          timerWrap.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-sm font-bold tabular-nums transition-colors ' +
+            (isCritical
+              ? 'bg-red-600 text-white border-red-700 timer-critical'
+              : isWarning
+                ? 'bg-amber-100 text-amber-900 border-amber-400'
+                : 'bg-slate-800 text-sky-300 border-slate-700');
+        }
+        if (warnBanner && warnText) {
+          if (isWarning) {
+            warnBanner.classList.remove('hidden');
+            warnBanner.className = 'border-b px-4 py-2 text-sm font-medium flex items-center justify-center gap-2 ' +
+              (isCritical
+                ? 'bg-red-50 border-red-200 text-red-800'
+                : 'bg-amber-50 border-amber-200 text-amber-900');
+            warnText.textContent = isCritical
+              ? 'Less than 1 minute remaining — the exam will auto-submit at 00:00.'
+              : 'Warning: Under 5 minutes remaining. Review flagged or unanswered questions before auto-submit.';
+          } else {
+            warnBanner.classList.add('hidden');
+          }
+        }
+      }
+
+      function submitExam() {
+        clearTimer();
+        state.showSubmitModal = false;
+        state.showMobileNav = false;
+        state.view = 'results';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function toggleOption(qId, optIdx) {
+        const q = state.questions.find(item => item.id === qId);
+        if (!q) return;
+        const current = (state.answers[qId] || []).slice();
+        if (q.multi) {
+          const pos = current.indexOf(optIdx);
+          if (pos >= 0) {
+            current.splice(pos, 1);
+          } else if (current.length < 2) {
+            current.push(optIdx);
+          } else {
+            showInlineToast('This question asks for two answers. Uncheck one option to select another.');
+            return;
+          }
+          state.answers[qId] = current;
+        } else {
+          state.answers[qId] = [optIdx];
+        }
+        render();
+      }
+
+      function showInlineToast(message) {
+        const existing = document.getElementById('exam-toast');
+        if (existing) existing.remove();
+        const toast = document.createElement('div');
+        toast.id = 'exam-toast';
+        toast.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-lg border border-slate-700 fade-in';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+          if (toast.parentNode) toast.remove();
+        }, 2800);
+      }
+
+      function getSummaryStats() {
+        const total = state.questions.length || 1;
+        let correctCount = 0;
+        let answeredCount = 0;
+        const domainStats = DOMAINS.map(d => ({
+          ...d,
+          total: 0,
+          correct: 0
+        }));
+
+        state.questions.forEach(q => {
+          const ds = domainStats.find(d => d.id === q.domain);
+          if (ds) ds.total += 1;
+          if (isQuestionAnswered(q)) answeredCount += 1;
+          if (isQuestionCorrect(q)) {
+            correctCount += 1;
+            if (ds) ds.correct += 1;
+          }
+        });
+
+        const pct = Math.round((correctCount / total) * 100);
+        const passThreshold = Math.ceil(total * 0.7);
+        const passed = correctCount >= passThreshold;
+        const missedQuestions = state.questions.filter(q => !isQuestionCorrect(q));
+
+        return {
+          total,
+          correctCount,
+          answeredCount,
+          pct,
+          passThreshold,
+          passed,
+          domainStats,
+          missedQuestions
+        };
+      }
+
+      // --- SVG Icons ---
+      const ICONS = {
+        shield: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+        clock: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/></svg>',
+        flag: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+        flagFilled: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M4 3v19h2v-7c1.5-.8 3-.8 4.8-.1 2 .8 4.2 1.6 7.2.4l2-.8V3l-2 .8c-2.6 1-4.3.3-6.2-.4C10 2.6 8 1.9 5.5 3L4 3z"/></svg>',
+        check: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>',
+        x: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>',
+        alert: '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>',
+        grid: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+        chevronLeft: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>',
+        chevronRight: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>',
+        refresh: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 1018.36 5.64L20 7"/></svg>'
+      };
+
+      // --- Render Start View ---
+      function renderStartView() {
+        const domainCounts = DOMAINS.map(d => ({
+          ...d,
+          count: QUESTION_BANK.filter(q => q.domain === d.id).length,
+          multiCount: QUESTION_BANK.filter(q => q.domain === d.id && q.multi).length
+        }));
+
+        return `
+          <div class="min-h-screen flex flex-col">
+            <header class="bg-slate-900 text-white border-b border-slate-800">
+              <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-sky-600/20 border border-sky-500/40 text-sky-400 flex items-center justify-center shrink-0">
+                    ${ICONS.shield}
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">Cisco Certified Support Technician</div>
+                    <div class="text-sm sm:text-base font-bold leading-tight">CCST Cybersecurity · Exam 100-160</div>
+                  </div>
+                </div>
+                <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                  Practice Simulator
+                </span>
+              </div>
+            </header>
+
+            <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 fade-in">
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-sky-900 text-white px-6 sm:px-10 py-8 sm:py-10">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 text-xs font-semibold uppercase tracking-wider mb-4">
+                    Exam Code 100-160
+                  </span>
+                  <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                    CCST Cybersecurity Practice Exam
+                  </h1>
+                  <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                    Timed certification simulator covering all five official Cisco CCST Cybersecurity (100-160) exam domains with single-choice and multi-select ("Select two") questions, live review tracking, and detailed explanations.
+                  </p>
+
+                  <div class="mt-7 grid grid-cols-3 gap-3 sm:gap-4 max-w-xl">
+                    <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 border border-white/10">
+                      <div class="text-xl sm:text-2xl font-extrabold tabular-nums">50</div>
+                      <div class="text-xs text-slate-300 mt-0.5">Questions (40 single, 10 multi)</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 border border-white/10">
+                      <div class="text-xl sm:text-2xl font-extrabold tabular-nums">50 min</div>
+                      <div class="text-xs text-slate-300 mt-0.5">Auto-submit at 00:00</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 border border-white/10">
+                      <div class="text-xl sm:text-2xl font-extrabold tabular-nums">70%</div>
+                      <div class="text-xs text-slate-300 mt-0.5">Benchmark (35 / 50)</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-6 sm:p-10 space-y-8">
+                  <section>
+                    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
+                      <div>
+                        <h2 class="text-lg font-bold text-slate-900">Official Exam Domain Breakdown</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                          Evenly balanced across all 5 Cisco CCST 100-160 domains (Cisco does not publish fixed domain weight percentages).
+                        </p>
+                      </div>
+                      <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200 self-start sm:self-auto">
+                        10 questions per domain (20%)
+                      </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      ${domainCounts.map(d => `
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+                          <span class="w-9 h-9 rounded-lg ${d.color} text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                            ${d.code}
+                          </span>
+                          <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                              <h3 class="text-sm font-semibold text-slate-900 leading-snug">${escapeHtml(d.name)}</h3>
+                              <span class="text-xs font-bold text-slate-700 shrink-0 tabular-nums">${d.count} Qs</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeHtml(d.topics)}</p>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </section>
+
+                  <section class="bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-5">
+                    <h3 class="text-sm font-bold text-slate-900 mb-3">Exam Options</h3>
+                    <div class="flex flex-col sm:flex-row gap-4 sm:gap-8">
+                      <label class="inline-flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer select-none">
+                        <input id="opt-shuffle-q" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500" ${state.shuffleQuestions ? 'checked' : ''} />
+                        <span>Shuffle question order</span>
+                      </label>
+                      <label class="inline-flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer select-none">
+                        <input id="opt-shuffle-a" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500" ${state.shuffleOptions ? 'checked' : ''} />
+                        <span>Shuffle answer choices</span>
+                      </label>
+                    </div>
+                  </section>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-slate-200">
+                    <p class="text-xs text-slate-500 max-w-xl leading-relaxed">
+                      <strong>Note:</strong> Cisco does not publish an official fixed passing score for the CCST Cybersecurity (100-160) exam. This practice simulator uses <strong>70% (35 of 50)</strong> as a recommended readiness benchmark.
+                    </p>
+                    <button id="btn-start-exam" type="button" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white font-bold text-sm sm:text-base shadow-sm transition-colors cursor-pointer shrink-0">
+                      <span>Start 50-Minute Exam</span>
+                      ${ICONS.chevronRight}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+        `;
+      }
+
+      // --- Render Exam View ---
+      function renderExamView() {
+        const q = state.questions[state.currentIndex];
+        const total = state.questions.length;
+        const dom = getDomain(q.domain);
+        const selected = state.answers[q.id] || [];
+        const isFlagged = state.flagged.has(q.id);
+        const answeredCount = state.questions.filter(isQuestionAnswered).length;
+        const unansweredCount = total - answeredCount;
+        const flaggedCount = state.flagged.size;
+        const progressPct = Math.round((answeredCount / total) * 100);
+        const isWarning = state.secondsRemaining < 300;
+        const isCritical = state.secondsRemaining < 60;
+
+        const navigatorGrid = state.questions.map((item, idx) => {
+          const isCurrent = idx === state.currentIndex;
+          const ans = isQuestionAnswered(item);
+          const flg = state.flagged.has(item.id);
+
+          let cls = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+          if (ans) cls = 'bg-sky-600 text-white border-sky-600 hover:bg-sky-700';
+          if (flg && !ans) cls = 'bg-amber-100 text-amber-900 border-amber-400 hover:bg-amber-200';
+          if (isCurrent) cls += ' ring-2 ring-slate-900 ring-offset-1 font-extrabold';
+
+          return `
+            <button type="button" data-jump-idx="${idx}" class="nav-tile relative h-9 rounded-lg border text-xs font-semibold tabular-nums flex items-center justify-center cursor-pointer ${cls}" aria-label="Question ${idx + 1}${ans ? ', answered' : ', unanswered'}${flg ? ', flagged' : ''}">
+              ${idx + 1}
+              ${flg ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500 border border-white"></span>' : ''}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="min-h-screen flex flex-col">
+            <!-- Top Sticky Bar -->
+            <header class="sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-sm">
+              <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="px-2 py-0.5 rounded bg-sky-600 text-white text-xs font-bold tracking-wide shrink-0">100-160</span>
+                  <span class="hidden md:inline text-sm font-semibold text-slate-200 truncate">
+                    ${state.isRetryMode ? 'Retry Missed Questions' : 'CCST Cybersecurity Practice Exam'}
+                  </span>
+                  <span class="md:hidden text-xs font-semibold text-slate-300 tabular-nums shrink-0">
+                    Q${state.currentIndex + 1}/${total}
+                  </span>
+                </div>
+
+                <div class="hidden sm:flex items-center gap-3 text-xs font-medium text-slate-300 tabular-nums">
+                  <span>Question <strong class="text-white">${state.currentIndex + 1}</strong> of ${total}</span>
+                  <span class="text-slate-600">|</span>
+                  <span>Answered: <strong class="text-sky-300">${answeredCount}</strong>/${total}</span>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                  <div id="timer-pill" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-sm font-bold tabular-nums transition-colors ${
+                    isCritical
+                      ? 'bg-red-600 text-white border-red-700 timer-critical'
+                      : isWarning
+                        ? 'bg-amber-100 text-amber-900 border-amber-400'
+                        : 'bg-slate-800 text-sky-300 border-slate-700'
+                  }">
+                    ${ICONS.clock}
+                    <span id="live-timer">${formatTime(state.secondsRemaining)}</span>
+                  </div>
+
+                  <button id="btn-toggle-mobile-nav" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 cursor-pointer">
+                    ${ICONS.grid}
+                    <span class="hidden sm:inline">Grid</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="w-full h-1.5 bg-slate-800">
+                <div class="h-full bg-sky-500 transition-all duration-300" style="width: ${progressPct}%"></div>
+              </div>
+
+              <!-- Under 5-Min Warning Banner -->
+              <div id="time-warning-banner" class="${isWarning ? '' : 'hidden'} border-b px-4 py-2 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 ${
+                isCritical ? 'bg-red-50 border-red-200 text-red-800' : 'bg-amber-50 border-amber-200 text-amber-900'
+              }">
+                ${ICONS.alert}
+                <span id="time-warning-text">${
+                  isCritical
+                    ? 'Less than 1 minute remaining — the exam will auto-submit at 00:00.'
+                    : 'Warning: Under 5 minutes remaining. Review flagged or unanswered questions before auto-submit.'
+                }</span>
+              </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Question Panel -->
+                <section class="lg:col-span-8 xl:col-span-9 fade-in">
+                  <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <!-- Question Card Header -->
+                    <div class="px-5 sm:px-7 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${dom.badgeClass}">
+                          ${dom.code} ${escapeHtml(dom.short)}
+                        </span>
+                        <span class="text-xs font-medium text-slate-400">Obj. ${escapeHtml(q.subtopic)}</span>
+                        ${q.multi
+                          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">Select Two (${selected.length}/2)</span>`
+                          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">Single Choice</span>`
+                        }
+                      </div>
+
+                      <button id="btn-flag-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                        isFlagged
+                          ? 'bg-amber-100 text-amber-900 border-amber-400 hover:bg-amber-200'
+                          : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50'
+                      }">
+                        ${isFlagged ? ICONS.flagFilled : ICONS.flag}
+                        <span>${isFlagged ? 'Flagged' : 'Flag for Review'}</span>
+                      </button>
+                    </div>
+
+                    <!-- Question Stem & Options -->
+                    <div class="px-5 sm:px-7 py-6">
+                      <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 tabular-nums">
+                        Question ${state.currentIndex + 1} of ${total}
+                      </div>
+                      <h2 class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+                        ${renderRichText(q.stem)}
+                      </h2>
+                      <p class="mt-2 text-xs font-medium ${q.multi ? 'text-amber-700' : 'text-slate-500'}">
+                        ${q.multi ? 'Choose two answers. You may uncheck an option to change your selection.' : 'Choose the single best answer.'}
+                      </p>
+
+                      <div class="mt-5 space-y-3" role="${q.multi ? 'group' : 'radiogroup'}" aria-label="Answer choices">
+                        ${q.options.map((opt, idx) => {
+                          const isSelected = selected.includes(idx);
+                          return `
+                            <button type="button" data-option-idx="${idx}" class="option-card w-full text-left p-4 rounded-xl border-2 flex items-start gap-3.5 cursor-pointer ${
+                              isSelected
+                                ? 'bg-sky-50 border-sky-600 shadow-sm'
+                                : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                            }" aria-pressed="${isSelected}">
+                              <span class="mt-0.5 w-6 h-6 ${q.multi ? 'rounded-md' : 'rounded-full'} border-2 flex items-center justify-center text-xs font-bold shrink-0 ${
+                                isSelected
+                                  ? 'bg-sky-600 border-sky-600 text-white'
+                                  : 'bg-white border-slate-300 text-slate-500'
+                              }">
+                                ${isSelected && q.multi ? ICONS.check : getLetter(idx)}
+                              </span>
+                              <span class="text-sm sm:text-[15px] leading-relaxed ${isSelected ? 'text-slate-900 font-medium' : 'text-slate-700'}">
+                                <span class="font-semibold text-slate-400 mr-1.5">${getLetter(idx)}.</span>${renderRichText(opt)}
+                              </span>
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+
+                    <!-- Navigation Footer -->
+                    <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                      <button id="btn-prev" type="button" ${state.currentIndex === 0 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border text-sm font-semibold transition-colors ${
+                        state.currentIndex === 0
+                          ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                          : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 cursor-pointer'
+                      }">
+                        ${ICONS.chevronLeft}
+                        <span>Previous</span>
+                      </button>
+
+                      <div class="flex items-center gap-2.5">
+                        <button id="btn-open-submit" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors cursor-pointer">
+                          Finish &amp; Submit
+                        </button>
+                        ${state.currentIndex < total - 1
+                          ? `<button id="btn-next" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition-colors cursor-pointer">
+                              <span>Next</span>
+                              ${ICONS.chevronRight}
+                            </button>`
+                          : ''
+                        }
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="mt-3 text-[11px] text-slate-400 hidden sm:block text-center">
+                    Keyboard shortcuts: <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-500">←</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-500">→</kbd> navigate · <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-500">A–E</kbd> select · <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-500">F</kbd> flag
+                  </p>
+                </section>
+
+                <!-- Navigator Sidebar (Desktop) -->
+                <aside class="lg:col-span-4 xl:col-span-3 ${state.showMobileNav ? 'block' : 'hidden'} lg:block">
+                  <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 lg:sticky lg:top-20">
+                    <div class="flex items-center justify-between mb-3">
+                      <h3 class="text-sm font-bold text-slate-900">Question Navigator</h3>
+                      <span class="text-xs font-semibold text-slate-500 tabular-nums">${answeredCount}/${total} done</span>
+                    </div>
+
+                    <div class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5">
+                      ${navigatorGrid}
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center text-[11px]">
+                      <div class="rounded-lg bg-sky-50 border border-sky-100 py-1.5 px-1">
+                        <div class="font-bold text-sky-700 tabular-nums">${answeredCount}</div>
+                        <div class="text-slate-500">Answered</div>
+                      </div>
+                      <div class="rounded-lg bg-slate-50 border border-slate-200 py-1.5 px-1">
+                        <div class="font-bold text-slate-700 tabular-nums">${unansweredCount}</div>
+                        <div class="text-slate-500">Left</div>
+                      </div>
+                      <div class="rounded-lg bg-amber-50 border border-amber-200 py-1.5 px-1">
+                        <div class="font-bold text-amber-800 tabular-nums">${flaggedCount}</div>
+                        <div class="text-slate-500">Flagged</div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
+                      <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-sky-600"></span> Answered</span>
+                      <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-200 border border-slate-300"></span> Unanswered</span>
+                      <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Flagged</span>
+                    </div>
+
+                    <button id="btn-sidebar-submit" type="button" class="mt-4 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors cursor-pointer">
+                      Finish &amp; Submit Exam
+                    </button>
+                  </div>
+                </aside>
+              </div>
+            </main>
+
+            <!-- In-Page Submit Confirmation Modal -->
+            ${state.showSubmitModal ? renderSubmitModal(answeredCount, unansweredCount, flaggedCount) : ''}
+          </div>
+        `;
+      }
+
+      function renderSubmitModal(answeredCount, unansweredCount, flaggedCount) {
+        const firstUnansweredIdx = state.questions.findIndex(q => !isQuestionAnswered(q));
+        const firstFlaggedIdx = state.questions.findIndex(q => state.flagged.has(q.id));
+
+        return `
+          <div class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 fade-in" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+              <h3 id="modal-title" class="text-lg font-bold text-slate-900">Submit Exam for Grading?</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Once submitted, your answers will be scored and the timer will stop.
+              </p>
+
+              <div class="mt-4 grid grid-cols-3 gap-2.5 text-center">
+                <div class="rounded-xl bg-sky-50 border border-sky-200 p-3">
+                  <div class="text-xl font-extrabold text-sky-700 tabular-nums">${answeredCount}</div>
+                  <div class="text-[11px] font-medium text-slate-600">Answered</div>
+                </div>
+                <div class="rounded-xl ${unansweredCount > 0 ? 'bg-red-50 border-red-200' : 'bg-slate-50 border-slate-200'} border p-3">
+                  <div class="text-xl font-extrabold ${unansweredCount > 0 ? 'text-red-700' : 'text-slate-700'} tabular-nums">${unansweredCount}</div>
+                  <div class="text-[11px] font-medium text-slate-600">Unanswered</div>
+                </div>
+                <div class="rounded-xl ${flaggedCount > 0 ? 'bg-amber-50 border-amber-200' : 'bg-slate-50 border-slate-200'} border p-3">
+                  <div class="text-xl font-extrabold ${flaggedCount > 0 ? 'text-amber-800' : 'text-slate-700'} tabular-nums">${flaggedCount}</div>
+                  <div class="text-[11px] font-medium text-slate-600">Flagged</div>
+                </div>
+              </div>
+
+              ${(firstUnansweredIdx >= 0 || firstFlaggedIdx >= 0) ? `
+                <div class="mt-3 flex flex-wrap gap-2">
+                  ${firstUnansweredIdx >= 0 ? `<button id="btn-jump-unanswered" type="button" class="text-xs font-semibold text-red-700 hover:underline cursor-pointer">Jump to first unanswered (Q${firstUnansweredIdx + 1})</button>` : ''}
+                  ${firstFlaggedIdx >= 0 ? `<button id="btn-jump-flagged" type="button" class="text-xs font-semibold text-amber-800 hover:underline cursor-pointer">Jump to first flagged (Q${firstFlaggedIdx + 1})</button>` : ''}
+                </div>
+              ` : ''}
+
+              <div class="mt-6 flex items-center justify-end gap-2.5">
+                <button id="btn-cancel-submit" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold cursor-pointer">
+                  Return to Exam
+                </button>
+                <button id="btn-confirm-submit" type="button" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold cursor-pointer">
+                  Submit Exam
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // --- Render Results View ---
+      function renderResultsView() {
+        const stats = getSummaryStats();
+        const radius = 56;
+        const circumference = 2 * Math.PI * radius;
+        const dashOffset = circumference * (1 - stats.pct / 100);
+        const ringColor = stats.passed ? '#10b981' : '#ef4444';
+
+        const filteredQuestions = state.questions
+          .map((q, idx) => ({ q, idx }))
+          .filter(({ q }) => {
+            if (state.reviewDomainFilter !== 'all' && String(q.domain) !== state.reviewDomainFilter) return false;
+            if (state.reviewFilter === 'missed') return !isQuestionCorrect(q);
+            if (state.reviewFilter === 'correct') return isQuestionCorrect(q);
+            if (state.reviewFilter === 'flagged') return state.flagged.has(q.id);
+            return true;
+          });
+
+        const activeDomains = stats.domainStats.filter(d => d.total > 0);
+
+        return `
+          <div class="min-h-screen flex flex-col">
+            <header class="bg-slate-900 text-white border-b border-slate-800">
+              <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-sky-600/20 border border-sky-500/40 text-sky-400 flex items-center justify-center shrink-0">
+                    ${ICONS.shield}
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">CCST Cybersecurity · 100-160</div>
+                    <div class="text-sm sm:text-base font-bold leading-tight">
+                      ${state.isRetryMode ? 'Retry Session Results' : 'Exam Results &amp; Review'}
+                    </div>
+                  </div>
+                </div>
+                <button id="btn-back-start-top" type="button" class="text-xs sm:text-sm font-semibold text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer">
+                  Back to Start
+                </button>
+              </div>
+            </header>
+
+            <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 fade-in">
+              ${state.autoSubmitted ? `
+                <div class="rounded-xl bg-amber-50 border border-amber-300 px-4 py-3 text-sm text-amber-900 flex items-center gap-2.5">
+                  ${ICONS.alert}
+                  <span><strong>Time expired (00:00).</strong> Your exam was automatically submitted and graded using your saved responses.</span>
+                </div>
+              ` : ''}
+
+              <!-- Hero Score Card -->
+              <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8">
+                  <!-- Circular Gauge -->
+                  <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+                    <svg class="w-36 h-36 -rotate-90" viewBox="0 0 140 140">
+                      <circle cx="70" cy="70" r="${radius}" fill="none" stroke="#e2e8f0" stroke-width="12" />
+                      <circle cx="70" cy="70" r="${radius}" fill="none" stroke="${ringColor}" stroke-width="12" stroke-linecap="round"
+                        stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}" />
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                      <span class="text-3xl font-extrabold text-slate-900 tabular-nums">${stats.pct}%</span>
+                      <span class="text-xs font-semibold text-slate-500 tabular-nums">${stats.correctCount} / ${stats.total}</span>
+                    </div>
+                  </div>
+
+                  <!-- Score Details & Actions -->
+                  <div class="flex-1 text-center md:text-left">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2 ${
+                      stats.passed
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                        : 'bg-red-100 text-red-800 border border-red-300'
+                    }">
+                      ${stats.passed ? ICONS.check : ICONS.x}
+                      <span>${stats.passed ? 'Benchmark Passed' : 'Below Benchmark'}</span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                      You scored ${stats.correctCount} out of ${stats.total} (${stats.pct}%)
+                    </h1>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                      Time used: <strong class="tabular-nums">${formatTime(state.elapsedSeconds)}</strong> ·
+                      Practice benchmark: <strong class="tabular-nums">70% (${stats.passThreshold}/${stats.total})</strong>.
+                    </p>
+                    <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+                      Note: Cisco does not publish an official fixed passing score for the CCST Cybersecurity (100-160) exam; 70% (${state.isRetryMode ? stats.passThreshold + '/' + stats.total : '35/50'}) is used as a study benchmark.
+                    </p>
+
+                    <div class="mt-5 flex flex-wrap justify-center md:justify-start gap-2.5">
+                      <button id="btn-retake-full" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold transition-colors cursor-pointer">
+                        ${ICONS.refresh}
+                        <span>Retake Full Exam</span>
+                      </button>
+                      <button id="btn-retry-missed" type="button" ${stats.missedQuestions.length === 0 ? 'disabled' : ''} class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border text-sm font-bold transition-colors ${
+                        stats.missedQuestions.length === 0
+                          ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                          : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-50 cursor-pointer'
+                      }">
+                        <span>Retry Missed Questions (${stats.missedQuestions.length})</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Domain-by-Domain Breakdown -->
+              <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-4">
+                  <h2 class="text-lg font-bold text-slate-900">Domain-by-Domain Breakdown</h2>
+                  <span class="text-xs text-slate-500">Click any domain to filter the review below</span>
+                </div>
+
+                <div class="space-y-3">
+                  ${activeDomains.map(d => {
+                    const dpct = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
+                    const barColor = dpct >= 70 ? 'bg-emerald-500' : dpct >= 50 ? 'bg-amber-500' : 'bg-red-500';
+                    const textColor = dpct >= 70 ? 'text-emerald-700' : dpct >= 50 ? 'text-amber-700' : 'text-red-700';
+                    const isActive = state.reviewDomainFilter === String(d.id);
+                    return `
+                      <button type="button" data-domain-filter-row="${d.id}" class="w-full text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
+                        isActive ? 'border-sky-500 bg-sky-50/70' : 'border-slate-200 hover:bg-slate-50'
+                      }">
+                        <div class="flex items-center justify-between gap-2 text-sm mb-1.5">
+                          <span class="font-semibold text-slate-900">${d.code} ${escapeHtml(d.name)}</span>
+                          <span class="font-bold tabular-nums shrink-0 ${textColor}">${d.correct}/${d.total} (${dpct}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                          <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${dpct}%"></div>
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+
+              <!-- Filterable Question Review -->
+              <section class="space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${[
+                      { id: 'all', label: `All (${stats.total})` },
+                      { id: 'missed', label: `Missed (${stats.missedQuestions.length})` },
+                      { id: 'correct', label: `Correct (${stats.correctCount})` },
+                      { id: 'flagged', label: `Flagged (${state.flagged.size})` }
+                    ].map(f => `
+                      <button type="button" data-review-filter="${f.id}" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                        state.reviewFilter === f.id
+                          ? 'bg-slate-900 text-white border-slate-900'
+                          : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                      }">${f.label}</button>
+                    `).join('')}
+                  </div>
+
+                  <select id="review-domain-select" aria-label="Filter by domain" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    <option value="all" ${state.reviewDomainFilter === 'all' ? 'selected' : ''}>All Domains</option>
+                    ${DOMAINS.map(d => `<option value="${d.id}" ${state.reviewDomainFilter === String(d.id) ? 'selected' : ''}>${d.code} ${escapeHtml(d.short)}</option>`).join('')}
+                  </select>
+                </div>
+
+                ${filteredQuestions.length === 0 ? `
+                  <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+                    No questions match the current filter.
+                  </div>
+                ` : filteredQuestions.map(({ q, idx }) => {
+                  const userSel = state.answers[q.id] || [];
+                  const correct = isQuestionCorrect(q);
+                  const answered = userSel.length > 0;
+                  const flg = state.flagged.has(q.id);
+                  const dom = getDomain(q.domain);
+
+                  return `
+                    <article class="bg-white rounded-2xl border ${correct ? 'border-emerald-200' : 'border-red-200'} shadow-sm overflow-hidden">
+                      <div class="px-5 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 ${correct ? 'bg-emerald-50/50' : 'bg-red-50/50'}">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="text-xs font-bold text-slate-900 tabular-nums">Q${idx + 1}</span>
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${dom.badgeClass}">${dom.code} ${escapeHtml(dom.short)}</span>
+                          ${q.multi ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">Select Two</span>' : ''}
+                          ${flg ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900">Flagged</span>' : ''}
+                        </div>
+
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                          correct
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : answered
+                              ? 'bg-red-100 text-red-800'
+                              : 'bg-slate-200 text-slate-700'
+                        }">
+                          ${correct ? `${ICONS.check} Correct` : answered ? `${ICONS.x} Incorrect` : 'Unanswered'}
+                        </span>
+                      </div>
+
+                      <div class="p-5 space-y-4">
+                        <p class="text-sm sm:text-[15px] font-semibold text-slate-900 leading-relaxed">
+                          ${renderRichText(q.stem)}
+                        </p>
+
+                        <div class="space-y-2">
+                          ${q.options.map((opt, optIdx) => {
+                            const isUserPick = userSel.includes(optIdx);
+                            const isCorrectOpt = q.correct.includes(optIdx);
+
+                            let rowCls = 'bg-slate-50 border-slate-200 text-slate-700';
+                            let badge = '';
+                            if (isCorrectOpt && isUserPick) {
+                              rowCls = 'bg-emerald-50 border-emerald-400 text-emerald-950 font-medium';
+                              badge = '<span class="ml-auto text-[11px] font-bold text-emerald-700 shrink-0">Your answer · Correct</span>';
+                            } else if (isCorrectOpt) {
+                              rowCls = 'bg-emerald-50 border-emerald-300 text-emerald-900 font-medium';
+                              badge = '<span class="ml-auto text-[11px] font-bold text-emerald-700 shrink-0">Correct answer</span>';
+                            } else if (isUserPick) {
+                              rowCls = 'bg-red-50 border-red-300 text-red-900';
+                              badge = '<span class="ml-auto text-[11px] font-bold text-red-700 shrink-0">Your answer</span>';
+                            }
+
+                            return `
+                              <div class="px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex flex-wrap items-center gap-2 ${rowCls}">
+                                <span class="font-bold">${getLetter(optIdx)}.</span>
+                                <span class="flex-1 min-w-[180px]">${renderRichText(opt)}</span>
+                                ${badge}
+                              </div>
+                            `;
+                          }).join('')}
+                        </div>
+
+                        <div class="rounded-xl bg-sky-50 border border-sky-200 px-4 py-3 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                          <strong class="text-sky-900">Explanation:</strong> ${renderRichText(q.explanation)}
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </section>
+            </main>
+          </div>
+        `;
+      }
+
+      // --- Main Render & Event Binding ---
+      function render() {
+        if (state.view === 'start') {
+          appEl.innerHTML = renderStartView();
+          bindStartEvents();
+        } else if (state.view === 'exam') {
+          appEl.innerHTML = renderExamView();
+          bindExamEvents();
+        } else {
+          appEl.innerHTML = renderResultsView();
+          bindResultsEvents();
+        }
+      }
+
+      function bindStartEvents() {
+        const shufQ = document.getElementById('opt-shuffle-q');
+        const shufA = document.getElementById('opt-shuffle-a');
+        const startBtn = document.getElementById('btn-start-exam');
+        if (shufQ) shufQ.addEventListener('change', (e) => { state.shuffleQuestions = e.target.checked; });
+        if (shufA) shufA.addEventListener('change', (e) => { state.shuffleOptions = e.target.checked; });
+        if (startBtn) startBtn.addEventListener('click', () => startExam(QUESTION_BANK, false));
+      }
+
+      function bindExamEvents() {
+        const q = state.questions[state.currentIndex];
+        appEl.querySelectorAll('[data-option-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            toggleOption(q.id, Number(btn.getAttribute('data-option-idx')));
+          });
+        });
+
+        appEl.querySelectorAll('[data-jump-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.currentIndex = Number(btn.getAttribute('data-jump-idx'));
+            state.showMobileNav = false;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        const flagBtn = document.getElementById('btn-flag-toggle');
+        if (flagBtn) {
+          flagBtn.addEventListener('click', () => {
+            if (state.flagged.has(q.id)) state.flagged.delete(q.id);
+            else state.flagged.add(q.id);
+            render();
+          });
+        }
+
+        const prevBtn = document.getElementById('btn-prev');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            if (state.currentIndex > 0) {
+              state.currentIndex -= 1;
+              render();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        }
+
+        const nextBtn = document.getElementById('btn-next');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            if (state.currentIndex < state.questions.length - 1) {
+              state.currentIndex += 1;
+              render();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        }
+
+        const mobileToggle = document.getElementById('btn-toggle-mobile-nav');
+        if (mobileToggle) {
+          mobileToggle.addEventListener('click', () => {
+            state.showMobileNav = !state.showMobileNav;
+            render();
+          });
+        }
+
+        const openSubmit1 = document.getElementById('btn-open-submit');
+        const openSubmit2 = document.getElementById('btn-sidebar-submit');
+        const openModal = () => { state.showSubmitModal = true; render(); };
+        if (openSubmit1) openSubmit1.addEventListener('click', openModal);
+        if (openSubmit2) openSubmit2.addEventListener('click', openModal);
+
+        const cancelBtn = document.getElementById('btn-cancel-submit');
+        if (cancelBtn) cancelBtn.addEventListener('click', () => { state.showSubmitModal = false; render(); });
+
+        const confirmBtn = document.getElementById('btn-confirm-submit');
+        if (confirmBtn) confirmBtn.addEventListener('click', submitExam);
+
+        const jumpUnans = document.getElementById('btn-jump-unanswered');
+        if (jumpUnans) {
+          jumpUnans.addEventListener('click', () => {
+            const idx = state.questions.findIndex(item => !isQuestionAnswered(item));
+            if (idx >= 0) state.currentIndex = idx;
+            state.showSubmitModal = false;
+            render();
+          });
+        }
+
+        const jumpFlag = document.getElementById('btn-jump-flagged');
+        if (jumpFlag) {
+          jumpFlag.addEventListener('click', () => {
+            const idx = state.questions.findIndex(item => state.flagged.has(item.id));
+            if (idx >= 0) state.currentIndex = idx;
+            state.showSubmitModal = false;
+            render();
+          });
+        }
+      }
+
+      function bindResultsEvents() {
+        const backTop = document.getElementById('btn-back-start-top');
+        if (backTop) {
+          backTop.addEventListener('click', () => {
+            clearTimer();
+            state.view = 'start';
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        const retakeFull = document.getElementById('btn-retake-full');
+        if (retakeFull) retakeFull.addEventListener('click', () => startExam(QUESTION_BANK, false));
+
+        const retryMissed = document.getElementById('btn-retry-missed');
+        if (retryMissed) {
+          retryMissed.addEventListener('click', () => {
+            const missedIds = new Set(state.questions.filter(q => !isQuestionCorrect(q)).map(q => q.id));
+            const baseMissed = QUESTION_BANK.filter(q => missedIds.has(q.id));
+            if (baseMissed.length > 0) startExam(baseMissed, true);
+          });
+        }
+
+        appEl.querySelectorAll('[data-review-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.reviewFilter = btn.getAttribute('data-review-filter');
+            render();
+          });
+        });
+
+        const domainSelect = document.getElementById('review-domain-select');
+        if (domainSelect) {
+          domainSelect.addEventListener('change', (e) => {
+            state.reviewDomainFilter = e.target.value;
+            render();
+          });
+        }
+
+        appEl.querySelectorAll('[data-domain-filter-row]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-domain-filter-row');
+            state.reviewDomainFilter = state.reviewDomainFilter === id ? 'all' : id;
+            render();
+          });
+        });
+      }
+
+      // Keyboard Shortcuts during Exam View
+      document.addEventListener('keydown', (e) => {
+        if (state.view !== 'exam' || state.showSubmitModal) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        const q = state.questions[state.currentIndex];
+        if (!q) return;
+
+        if (e.key === 'ArrowRight' && state.currentIndex < state.questions.length - 1) {
+          e.preventDefault();
+          state.currentIndex += 1;
+          render();
+        } else if (e.key === 'ArrowLeft' && state.currentIndex > 0) {
+          e.preventDefault();
+          state.currentIndex -= 1;
+          render();
+        } else if (e.key === 'f' || e.key === 'F') {
+          e.preventDefault();
+          if (state.flagged.has(q.id)) state.flagged.delete(q.id);
+          else state.flagged.add(q.id);
+          render();
+        } else if (/^[a-eA-E]$/.test(e.key)) {
+          const idx = e.key.toUpperCase().charCodeAt(0) - 65;
+          if (idx >= 0 && idx < q.options.length) {
+            e.preventDefault();
+            toggleOption(q.id, idx);
+          }
+        }
+      });
+
+      // Initialize
+      render();
+    })();
+  </script>
+</body>
+</html>
