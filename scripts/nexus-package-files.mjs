@@ -12,7 +12,7 @@ const extension = [
   'icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png',
 ];
 const companion = [
-  'assistant.mjs', 'bridge.mjs', 'bridge/claude-cap.mjs', 'bridge/cline.mjs', 'bridge/providers.mjs',
+  'assistant.mjs', 'bridge.mjs', 'bridge/claude-cap.mjs', 'bridge/cline.mjs', 'bridge/nexus-lite.mjs', 'bridge/providers.mjs',
   'bridge/secret-manager.mjs', 'integrations.json', 'LICENSE', 'lmstudio.mjs',
   'package-lock.json', 'package.json', 'public/app.js', 'public/index.html',
   'public/nexus-mark.svg', 'public/style.css', 'session-store.mjs',

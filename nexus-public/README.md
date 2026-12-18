@@ -139,6 +139,28 @@ The package license is included in `LICENSE`. The companion includes
 BSD-3-Clause-licensed source; see `companion/LICENSE`. The PDF library's license
 is included in `extension/vendor`.
 
+## Nexus Lite in the sidebar
+
+Nexus Lite is the local Nexus model: Qwen3 running on the companion computer,
+with its own system prompt. It answers simple tasks itself (short summaries,
+rewording, checklists and tables, tagging, pulling fields out of text, status
+notes) and says when Claude, ChatGPT, Gemini or Grok should take over. It runs
+on your computer, so it needs no API key and costs nothing per message. New
+installs start with a Nexus Lite profile.
+
+1. In LM Studio, download Qwen3 4B (Q4_K_M) on a laptop or desktop, load it and
+   start the Developer server on port 1234. Ollama works too: set the profile's
+   base URL to `http://127.0.0.1:11434/v1`.
+2. Connect the companion, choose **Nexus Lite · local, free** in **Project
+   profiles**, click **Refresh local models**, pick the Qwen model ID and save.
+3. Ask as usual. When Nexus Lite says a task needs another model, a
+   **Switch to** button selects your saved Claude, ChatGPT (OpenAI) or Gemini
+   profile. Nothing is sent until you confirm the provider and press Send.
+
+The prompt lives in `companion/bridge/nexus-lite.mjs` and is a copy of
+`local/nexus-lite/system-prompt.txt` in the agent repository (v2, Dec 17, 2026).
+This changes the prompt only; the model's weights are not changed.
+
 ## Claude in the sidebar
 
 Choose **Claude · cloud, $10 monthly cap** as a profile's provider to chat with

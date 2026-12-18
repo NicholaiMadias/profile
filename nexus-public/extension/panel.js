@@ -88,13 +88,15 @@ async function bridge(path, body, apiRoot = '/api/profile') {
 
 $('discover-models').addEventListener('click', async () => {
   const provider = form.elements.provider.value;
-  if (!['lmstudio', 'ollama'].includes(provider)) {
-    $('status').textContent = 'Choose LM Studio or Ollama to discover local models.';
+  if (!['lmstudio', 'ollama', 'nexuslite'].includes(provider)) {
+    $('status').textContent = 'Choose Nexus Lite, LM Studio or Ollama to discover local models.';
     return;
   }
   $('discover-models').disabled = true;
   try {
-    const result = await bridge('/models', undefined, '/api/' + provider);
+    const server = provider === 'nexuslite' && /:11434\//.test(form.elements.baseURL.value) ? 'ollama'
+      : provider === 'nexuslite' ? 'lmstudio' : provider;
+    const result = await bridge('/models', undefined, '/api/' + server);
     const models = result.models.filter(model => typeof model.id === 'string');
     $('local-models').replaceChildren(...models.map(model => new Option(model.id, model.id)));
     if (models.length === 1) form.elements.model.value = models[0].id;
@@ -276,6 +278,28 @@ $('browser-form').addEventListener('submit', async event => {
 $('browser-stop').addEventListener('click', () => {
   if (browserController) { browserController.abort(); $('browser-status').textContent = 'Stop requested. Previous actions cannot be undone.'; }
 });
+// When Nexus Lite suggests another model, offer to switch to a saved profile for it.
+// Switching only selects the profile; nothing is sent until you confirm the provider and press Send.
+const HANDOFF_PROVIDERS = { claude: 'anthropic', chatgpt: 'openai', gemini: 'gemini' };
+function offerHandoff(route) {
+  document.getElementById('handoff')?.remove();
+  const provider = route?.action === 'escalate' ? HANDOFF_PROVIDERS[route.target] : null;
+  const target = provider && profiles.find(profile => profile.provider === provider);
+  if (!target) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.id = 'handoff';
+  button.textContent = `Switch to ${target.name}`;
+  button.addEventListener('click', async () => {
+    selectedId = target.id;
+    showProfiles();
+    await persist();
+    button.remove();
+    $('status').textContent = `Switched to ${target.name}. Confirm its provider, then Send to ask it.`;
+  });
+  $('answer').after(button);
+}
+
 $('chat-form').addEventListener('submit', async event => {
   event.preventDefault();
   if (busy) return;
@@ -284,12 +308,14 @@ $('chat-form').addEventListener('submit', async event => {
   $('send').disabled = true;
   $('status').textContent = `Sending to ${PROVIDERS[selected().provider].label}… Keep this window open.`;
   $('answer').textContent = '';
+  offerHandoff(null);
   try {
     const profile = validateProfile(selected());
     if ($('send-provider').value !== profile.provider) throw new Error('The confirmed provider must match the saved profile.');
     const project = Object.fromEntries(['type', 'repository', 'branch', 'domain', 'registrar', 'dns', 'hosting', 'customRegistrar', 'customDns'].map(key => [key, profile[key]]));
     const result = await bridge('/chat', { profile, project, page, prompt: $('prompt').value });
     $('answer').textContent = result.text;
+    offerHandoff(result.route);
     const cost = Number.isFinite(result.costDollars) ? ` · about $${result.costDollars.toFixed(4)}` : '';
     $('status').textContent = `Completed · ${result.provider} / ${result.model}${cost}`;
     $('send-provider').value = '';
@@ -302,7 +328,7 @@ try {
   await setupWorkspace();
   const saved = await chrome.storage.local.get(['profiles', 'selectedId']);
   profiles = saved.profiles?.length ? saved.profiles : [{
-    ...newProfile(), name: 'Nexus Local'
+    ...newProfile('nexuslite'), name: 'Nexus Lite'
   }];
   selectedId = profiles.some(profile => profile.id === saved.selectedId) ? saved.selectedId : profiles[0].id;
   showProfiles();
