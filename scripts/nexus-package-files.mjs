@@ -1,5 +1,6 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { VAULT_FILES, storeManifest, storePanelHtml } from './nexus-store-build.mjs';
 
 // Only files deliberately listed here may be published in the Nexus Assist ZIP.
 // Keep this list in sync with the extension and companion entry points.
@@ -7,8 +8,7 @@ const extension = [
   'background.js', 'browser-agent.js', 'host-panel.css', 'host-panel.html',
   'host-panel.js', 'manifest.json', 'panel.css', 'panel.html', 'panel.js',
   'profiles.js', 'signature-layout.js', 'signature.css', 'signature.html',
-  'signature.js', 'vault-crypto.js', 'vault-drive.js', 'vault-fill.js',
-  'vault-model.js', 'vault.css', 'vault.html', 'vault.js', 'workspace.js',
+  'signature.js', 'workspace.js',
   'icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png',
 ];
 const companion = [
@@ -30,6 +30,19 @@ export const NEXUS_ASSIST_FILES = [
   ...companion.map(file => [`nexus-public/companion/${file}`, `companion/${file}`]),
 ];
 
+// The Nexus Vault password manager stays out of the public download, as it does from
+// the Chrome Web Store build, until it has had an independent security review. Its
+// files, its sidebar link and the permissions only it needs are removed here.
+export function assertNoVault(entries) {
+  for (const [name, content] of Object.entries(entries)) {
+    if (!name.startsWith('extension/')) continue;
+    if (VAULT_FILES.some(file => name === `extension/${file}`)) throw new Error(`Vault file in public download: ${name}`);
+    if (/\.(html|js|json)$/.test(name) && /vault\.html|vault\.js|pwnedpasswords/.test(Buffer.from(content).toString())) {
+      throw new Error(`Public download still refers to the vault: ${name}`);
+    }
+  }
+}
+
 export async function collectNexusAssistFiles(projectRoot) {
   const entries = {};
   for (const [source, destination] of NEXUS_ASSIST_FILES) {
@@ -38,7 +51,14 @@ export async function collectNexusAssistFiles(projectRoot) {
     if (!metadata.isFile() || metadata.isSymbolicLink()) {
       throw new Error(`Nexus package source must be a regular file: ${source}`);
     }
-    entries[destination] = new Uint8Array(await fs.readFile(file));
+    let content = await fs.readFile(file);
+    if (destination === 'extension/manifest.json') {
+      content = Buffer.from(`${JSON.stringify(storeManifest(JSON.parse(content.toString())), null, 2)}\n`);
+    } else if (destination === 'extension/panel.html') {
+      content = Buffer.from(storePanelHtml(content.toString()));
+    }
+    entries[destination] = new Uint8Array(content);
   }
+  assertNoVault(entries);
   return entries;
 }

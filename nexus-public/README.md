@@ -57,6 +57,10 @@ password manager:
   CSV. Export an encrypted backup at any time, or a plaintext CSV after a
   warning.
 
+The vault is not in the public download or the Chrome Web Store build until it
+has had an independent security review. To try it, load `nexus-public/extension`
+from a clone of this repository as an unpacked extension.
+
 ### Google Drive sync (optional)
 
 Sync stores the encrypted vault in the hidden app folder of your own Google

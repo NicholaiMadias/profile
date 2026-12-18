@@ -39,3 +39,8 @@ tsconfig.tsbuildinfo
 replace-imports.cjs
 replace-imports.js
 verification.txt
+
+# Local vault and secret files never belong in the repository or the public download.
+local.vault.env
+*.vault.env
+vault.json
