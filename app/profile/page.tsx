@@ -3,9 +3,9 @@ import { caseStudies } from "../../lib/case-studies";
 import { certifications } from "../../lib/certifications";
 import styles from "./profile.module.css";
 
-const headline = "Registered Agent and System Administrator (Senior Platform Engineer)";
+const headline = "Senior Enterprise AI Platform Administrator";
 const title = `Nicholai Maro Madias | ${headline}`;
-const description = "Registered Agent and System Administrator (Senior Platform Engineer) focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.";
+const description = "Senior Enterprise AI Platform Administrator focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.";
 const preview = {
   url: "/portfolio-preview.png",
   width: 1200,
@@ -43,7 +43,7 @@ const person = {
   name: "Nicholai Maro Madias",
   jobTitle: headline,
   url: portfolioUrl,
-  email: "nicholaimadias@gmail.com",
+  email: "nicholai@opendoorsdigital.org",
   telephone: "+1-727-621-3516",
   address: {
     "@type": "PostalAddress",
@@ -143,13 +143,13 @@ export function ProfilePage() {
       <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="profile-heading">
         <div>
           <p className={styles.eyebrow}>Nicholai Maro Madias</p>
-          <h1 id="profile-heading">Registered Agent and System Administrator <em>(Senior Platform Engineer)</em></h1>
+          <h1 id="profile-heading">Senior Enterprise AI Platform Administrator</h1>
           <p className={styles.intro}>I support enterprise endpoints and identity with Intune, Workspace ONE, and Entra ID. I also configure Google Workspace migrations and automate provisioning, diagnostics, and reporting with PowerShell and Python.</p>
           <div className={styles.actions}>
             <a className={styles.secondary} href="#experience">View experience</a>
             <a className={styles.primary} href="/resume">View résumé</a>
             <a className={styles.secondary} href="/Nicholai-Madias-Resume.pdf" download>Download résumé</a>
-            <a className={styles.secondary} href="mailto:nicholaimadias@gmail.com">Email Nicholai</a>
+            <a className={styles.secondary} href="mailto:nicholai@opendoorsdigital.org">Email Nicholai</a>
           </div>
           <p className={styles.availability}><span aria-hidden="true" /><span>Palm Harbor, Florida · Open to opportunities</span></p>
           <nav className={styles.sectionNav} aria-label="Profile sections">
@@ -180,7 +180,7 @@ export function ProfilePage() {
 
       <div className={styles.strip}>
         <dl className={`${styles.wrap} ${styles.metrics}`}>
-          <div><dt>Experience</dt><dd>15+ years in enterprise IT</dd></div>
+          <div><dt>Experience</dt><dd>15 years in tech roles</dd></div>
           <div><dt>HCLTech · Verizon</dt><dd>~70,000 employees supported</dd></div>
           <div><dt>Infosys · Google</dt><dd>~400,000 migration accounts</dd></div>
           <div><dt>Automation</dt><dd>PowerShell · Python · APIs</dd></div>
@@ -258,7 +258,7 @@ export function ProfilePage() {
       </section>
 
       <section className={styles.contact} id="contact" aria-labelledby="contact-heading">
-        <div className={`${styles.wrap} ${styles.contactInner}`}><p className={styles.eyebrow}>Let’s connect</p><h2 id="contact-heading">Contact Nicholai</h2><p>For platform engineering roles, endpoint projects, or Google Workspace migrations, reach me by email or LinkedIn.</p><div className={styles.actions}><a className={styles.primary} href="mailto:nicholaimadias@gmail.com">Email Nicholai</a><a className={styles.secondary} href="https://www.linkedin.com/in/nicholaimadias/" target="_blank" rel="noreferrer">LinkedIn</a><a className={styles.secondary} href="tel:+17276213516">(727) 621-3516</a></div></div>
+        <div className={`${styles.wrap} ${styles.contactInner}`}><p className={styles.eyebrow}>Let’s connect</p><h2 id="contact-heading">Contact Nicholai</h2><p>For platform engineering roles, endpoint projects, or Google Workspace migrations, reach me by email or LinkedIn.</p><div className={styles.actions}><a className={styles.primary} href="mailto:nicholai@opendoorsdigital.org">Email Nicholai</a><a className={styles.secondary} href="https://www.linkedin.com/in/nicholaimadias/" target="_blank" rel="noreferrer">LinkedIn</a><a className={styles.secondary} href="tel:+17276213516">(727) 621-3516</a></div></div>
       </section>
     </div>
   );
