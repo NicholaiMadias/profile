@@ -12,7 +12,12 @@ test('Nexus package contains only explicitly selected files', async () => {
     for (const [source] of NEXUS_ASSIST_FILES) {
       const file = path.join(fixture, source);
       await fs.mkdir(path.dirname(file), { recursive: true });
-      await fs.writeFile(file, `fixture:${source}`);
+      // The build rewrites these two, so the fixture needs the real files.
+      const real = ['nexus-public/extension/manifest.json', 'nexus-public/extension/panel.html'].includes(source);
+      await fs.writeFile(file, real ? await fs.readFile(new URL(`../${source}`, import.meta.url)) : `fixture:${source}`);
+    }
+    for (const file of ['vault.html', 'vault.js', 'vault-crypto.js']) {
+      await fs.writeFile(path.join(fixture, 'nexus-public/extension', file), 'vault fixture');
     }
     for (const source of [
       'nexus-public/companion/credentials.json',
@@ -31,7 +36,13 @@ test('Nexus package contains only explicitly selected files', async () => {
       'fixture:nexus-public/companion/public/nexus-mark.svg');
     for (const name of Object.keys(entries)) {
       assert.doesNotMatch(name, /credentials\.json|vault\.json|private-key\.pem|\.env/);
+      assert.doesNotMatch(name, /^extension\/vault/);
     }
+    const panel = Buffer.from(entries['extension/panel.html']).toString();
+    assert.doesNotMatch(panel, /vault\.html/);
+    const manifest = JSON.parse(Buffer.from(entries['extension/manifest.json']).toString());
+    assert.ok(!manifest.permissions.includes('identity'));
+    assert.doesNotMatch(JSON.stringify(manifest), /pwnedpasswords|password vault/);
   } finally {
     // mkdtemp creates this directory directly under the system temporary directory.
     if (path.dirname(path.resolve(fixture)) !== tempRoot || !path.basename(fixture).startsWith('codex-nexus-package-')) {
