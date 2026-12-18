@@ -129,15 +129,61 @@ your own project. Firebase rules must permit creating documents in
 `nexusDrafts`. Backups are write-only from the sidebar. Retrieve them through
 Drive or your Firebase project.
 
-For Gemini or DeepSeek, you can also set a temporary API token in the sidebar
-after saving the provider profile. Lock clears that token. OpenAI continues to
-use the host vault or environment.
+For Gemini, DeepSeek or Claude, you can also set a temporary API token in the
+sidebar after saving the provider profile. Lock clears that token. OpenAI
+continues to use the host vault or environment.
 Do not treat this experimental build as a substitute for a reviewed production
 signing or automation service.
 
 The package license is included in `LICENSE`. The companion includes
 BSD-3-Clause-licensed source; see `companion/LICENSE`. The PDF library's license
 is included in `extension/vendor`.
+
+## Claude in the sidebar
+
+Choose **Claude · cloud, $10 monthly cap** as a profile's provider to chat with
+Claude in the sidebar, next to OpenAI (ChatGPT's API) and your local Nexus
+model. The browser agent can use the same profile. Claude needs your own
+Anthropic API key from the Claude Console; a Claude.ai subscription does not
+include API use.
+
+1. Store the key in the encrypted vault and start the companion with it:
+
+   ```powershell
+   node vault.mjs set anthropic
+   npm start -- --extension-id YOUR_EXTENSION_ID --cwd 'C:\path\to\your\workspace' --integrations anthropic
+   ```
+
+   Or skip the vault: save the Claude profile, then paste the key into
+   **Temporary API token** in the sidebar. Lock clears it.
+2. In **Project profiles**, choose the Claude provider and enter a model ID:
+   `claude-haiku-5-5` (cheapest), `claude-sonnet-5-5` or `claude-opus-5-5`
+   (most capable of the three). The price list in
+   `companion/bridge/claude-cap.mjs` has a few more; any other ID is refused
+   because the companion can't price it.
+3. Set **Reasoning** to Low for everyday chat. Higher settings let Claude think
+   longer, which uses more of the output limit and costs more.
+
+**Spending cap.** Every Claude request, chat or browser-agent step, first
+reserves its largest possible cost (the whole request counted as tokens, plus
+the full output limit) in a ledger on this computer, and is refused if that
+would take the month past $10 (America/New_York calendar months). After the
+reply, the reservation is replaced by the cost Anthropic reports. A request that
+fails before Claude runs (for example a wrong key) is released; a timeout keeps
+its reservation. If the ledger can't be read, Claude is paused until you fix or
+remove the file. **Connect bridge** shows this month's Claude spend.
+
+- Ledger: `%USERPROFILE%\.nexus-assist\claude-ledger.json` (Windows) or
+  `~/.nexus-assist/claude-ledger.json`; set `NEXUS_CLAUDE_LEDGER` to move it.
+- `NEXUS_CLAUDE_MONTHLY_CAP_USD` can lower the cap on this computer. It cannot
+  raise it above $10.
+- The ledger counts only this companion. The monthly spend limit in your
+  Anthropic Console is the backstop across every tool that uses the key.
+- For `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-opus-5` and
+  `claude-fable-5-2`, requests turn on Anthropic's server-side fallback: if
+  Claude declines a request, the API can rerun it once on another Claude model
+  in the same call. Both runs can be billed, so the reservation covers both and
+  is kept whole when that happens.
 
 ## Markdown Review Studio
 

@@ -1,7 +1,8 @@
 const HOSTED_KEYS = {
   openai: 'OPENAI_API_KEY',
   gemini: 'GEMINI_API_KEY',
-  deepseek: 'DEEPSEEK_API_KEY'
+  deepseek: 'DEEPSEEK_API_KEY',
+  anthropic: 'ANTHROPIC_API_KEY'
 };
 
 export async function loadHostedSecrets({ project, mappings, existingEnv = {}, auth, fetchImpl = fetch }) {
@@ -12,7 +13,7 @@ export async function loadHostedSecrets({ project, mappings, existingEnv = {}, a
   const parsed = mappings.map(mapping => {
     const parts = mapping.split('=');
     if (parts.length !== 2 || !Object.hasOwn(HOSTED_KEYS, parts[0]) || !/^[A-Za-z0-9_-]{1,255}$/.test(parts[1])) {
-      throw new Error('Secret mappings must use openai=NAME, gemini=NAME, or deepseek=NAME.');
+      throw new Error('Secret mappings must use openai=NAME, gemini=NAME, deepseek=NAME, or anthropic=NAME.');
     }
     return { provider: parts[0], secret: parts[1], env: HOSTED_KEYS[parts[0]] };
   });

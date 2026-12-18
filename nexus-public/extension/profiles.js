@@ -3,6 +3,7 @@ export const PROVIDERS = {
   openai: { label: 'OpenAI · cloud', baseURL: 'https://api.openai.com/v1', model: '', credential: 'OPENAI_API_KEY on bridge' },
   deepseek: { label: 'DeepSeek · cloud', baseURL: 'https://api.deepseek.com/v1', model: 'deepseek-chat', credential: 'DEEPSEEK_API_KEY on bridge' },
   gemini: { label: 'Gemini · cloud', baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai', model: '', credential: 'GEMINI_API_KEY on bridge' },
+  anthropic: { label: 'Claude · cloud, $10 monthly cap', baseURL: 'https://api.anthropic.com/v1', model: '', credential: 'ANTHROPIC_API_KEY on bridge, or a temporary token below. Model IDs: claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5' },
   ollama: { label: 'Ollama · local or cloud model', baseURL: 'http://127.0.0.1:11434/v1', model: 'qwen2.5:7b', credential: 'Run ollama pull qwen2.5:7b on the companion computer' }
 };
 

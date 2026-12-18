@@ -1,5 +1,6 @@
 import http from 'node:http';
 import {complete} from './bridge/providers.mjs';
+import {createClaudeLedger} from './bridge/claude-cap.mjs';
 import {createCline} from './bridge/cline.mjs';
 import {loadHostedSecrets} from './bridge/secret-manager.mjs';
 import {createTerminal} from './terminal.mjs';
@@ -52,7 +53,7 @@ export class CodexConnection {
  fail(error){this.closed=true;for(const p of this.pending.values()){clearTimeout(p.timer);p.reject(error);}this.pending.clear();this.requests.clear();}
  close(){this.fail(Error('Companion stopped.'));this.child?.kill();}
 }
-export async function createBridge({cwd,port=8787,token=randomBytes(32).toString('base64url'),connectionFactory=options=>new CodexConnection(options),command=process.env.CODEX_BIN||'codex',integrationEnv={},integrationMetadata=null,tokenTtlMs=2*60*60*1000,initialTokenExpiresAt,onTokenRotate,lmStudio=createLMStudio(),lmSecret=process.env.LM_STUDIO_API_TOKEN,ollama=createLMStudio({base:process.env.OLLAMA_URL||'http://127.0.0.1:11434/v1',token:'',label:'Ollama'}),terminalEnabled=false,clineEnabled=false,clineBin,clineFactory=createCline,extensionIds=[],terminalFactory=createTerminal,profileFetch=fetch}={}){
+export async function createBridge({cwd,port=8787,token=randomBytes(32).toString('base64url'),connectionFactory=options=>new CodexConnection(options),command=process.env.CODEX_BIN||'codex',integrationEnv={},integrationMetadata=null,tokenTtlMs=2*60*60*1000,initialTokenExpiresAt,onTokenRotate,lmStudio=createLMStudio(),lmSecret=process.env.LM_STUDIO_API_TOKEN,ollama=createLMStudio({base:process.env.OLLAMA_URL||'http://127.0.0.1:11434/v1',token:'',label:'Ollama'}),terminalEnabled=false,clineEnabled=false,clineBin,clineFactory=createCline,extensionIds=[],terminalFactory=createTerminal,profileFetch=fetch,claudeLedger=createClaudeLedger()}={}){
  cwd=resolve(cwd||process.cwd());if(!(await stat(cwd)).isDirectory())throw Error('Workspace must be a directory.');
  const terminal=terminalFactory({cwd,enabled:terminalEnabled});
  const cline=clineFactory({cwd,enabled:clineEnabled,executable:clineBin});
@@ -89,7 +90,8 @@ export async function createBridge({cwd,port=8787,token=randomBytes(32).toString
    try{
     let body={};if(req.method==='POST'){if(!req.headers['content-type']?.startsWith('application/json')){json({error:'JSON required.'},415);return;}let bytes=0;const chunks=[];for await(const part of req){bytes+=part.length;if(bytes>65536){json({error:'Request too large.'},413);return;}chunks.push(part);}body=JSON.parse(Buffer.concat(chunks).toString()||'{}');}
     if(req.method==='GET'&&path==='/api/profile/health'){
-     json({status:'ready',configured:{openai:!!(integrationEnv.OPENAI_API_KEY||process.env.OPENAI_API_KEY),gemini:!!(integrationEnv.GEMINI_API_KEY||process.env.GEMINI_API_KEY),deepseek:!!(integrationEnv.DEEPSEEK_API_KEY||process.env.DEEPSEEK_API_KEY)}});return;
+     let claude;try{claude=await claudeLedger.status();}catch(e){claude={error:e.message};}
+     json({status:'ready',configured:{openai:!!(integrationEnv.OPENAI_API_KEY||process.env.OPENAI_API_KEY),gemini:!!(integrationEnv.GEMINI_API_KEY||process.env.GEMINI_API_KEY),deepseek:!!(integrationEnv.DEEPSEEK_API_KEY||process.env.DEEPSEEK_API_KEY),anthropic:!!(integrationEnv.ANTHROPIC_API_KEY||process.env.ANTHROPIC_API_KEY)},claude});return;
     }
     if (req.method === 'POST' && ['/api/profile/chat', '/api/profile/browser-step'].includes(path)) {
      const env = { ...process.env, ...integrationEnv };
@@ -97,15 +99,15 @@ export async function createBridge({cwd,port=8787,token=randomBytes(32).toString
      const { apiKey, ...request } = body;
      if (apiKey !== undefined) {
       const provider = request.profile?.provider;
-      const keyVariable = { gemini: 'GEMINI_API_KEY', deepseek: 'DEEPSEEK_API_KEY' }[provider];
-      if (!trustedExtension || !['gemini', 'deepseek'].includes(provider)
+      const keyVariable = { gemini: 'GEMINI_API_KEY', deepseek: 'DEEPSEEK_API_KEY', anthropic: 'ANTHROPIC_API_KEY' }[provider];
+      if (!trustedExtension || !keyVariable
         || typeof apiKey !== 'string' || !/^[!-~]{8,4096}$/.test(apiKey)) {
        json({ error: 'Invalid temporary provider token.' }, 400);
        return;
       }
       env[keyVariable] = apiKey;
      }
-     const result = await complete({ ...request, browserAgent }, { fetchImpl: profileFetch, env });
+     const result = await complete({ ...request, browserAgent }, { fetchImpl: profileFetch, env, claudeLedger });
      if (apiKey) result.text = result.text.replaceAll(apiKey, '[REDACTED]');
      json(result);
      return;
