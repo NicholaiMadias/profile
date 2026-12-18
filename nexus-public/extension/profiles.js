@@ -1,4 +1,5 @@
 export const PROVIDERS = {
+  nexuslite: { label: 'Nexus Lite · local, free', baseURL: 'http://127.0.0.1:1234/v1', model: '', credential: 'Qwen3 loaded in LM Studio on the companion computer (or Ollama at http://127.0.0.1:11434/v1). No API key or cost' },
   lmstudio: { label: 'LM Studio · local', baseURL: 'http://127.0.0.1:1234/v1', model: '', credential: 'Local server' },
   openai: { label: 'OpenAI · cloud', baseURL: 'https://api.openai.com/v1', model: '', credential: 'OPENAI_API_KEY on bridge' },
   deepseek: { label: 'DeepSeek · cloud', baseURL: 'https://api.deepseek.com/v1', model: 'deepseek-chat', credential: 'DEEPSEEK_API_KEY on bridge' },
