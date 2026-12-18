@@ -36,7 +36,7 @@ function showProfiles() {
 
 function providerNotice() {
   const provider = PROVIDERS[form.elements.provider.value];
-  const cloudProvider = ['openai', 'gemini', 'deepseek'].includes(form.elements.provider.value);
+  const cloudProvider = ['openai', 'gemini', 'deepseek', 'anthropic'].includes(form.elements.provider.value);
   form.elements.baseURL.readOnly = cloudProvider;
   form.elements.baseURL.setAttribute('aria-readonly', String(cloudProvider));
   $('credential').textContent = `Credentials · ${provider.credential}`;
@@ -111,7 +111,10 @@ $('connect').addEventListener('click', async () => {
     if (token) await chrome.storage.session.set({ bridgeToken: token });
     $('token').value = '';
     const result = await bridge('/health');
-    $('connection').textContent = `Connected. OpenAI key ${result.configured.openai ? 'available' : 'missing'}; Gemini key ${result.configured.gemini ? 'available' : 'missing'}; DeepSeek key ${result.configured.deepseek ? 'available' : 'missing'}.`;
+    const claude = result.claude?.error ? `Claude paused: ${result.claude.error}`
+      : result.claude ? `Claude used $${result.claude.spentDollars.toFixed(2)} of $${result.claude.capDollars} this month`
+      : 'Claude cap unknown';
+    $('connection').textContent = `Connected. OpenAI key ${result.configured.openai ? 'available' : 'missing'}; Gemini key ${result.configured.gemini ? 'available' : 'missing'}; DeepSeek key ${result.configured.deepseek ? 'available' : 'missing'}; Claude key ${result.configured.anthropic ? 'available' : 'missing'}. ${claude}.`;
     await refreshCline();
   } catch (error) { $('connection').textContent = error.message; }
 });
@@ -121,8 +124,8 @@ $('provider-key-form').addEventListener('submit', async event => {
   const token = $('provider-key').value.trim();
   $('provider-key').value = '';
   const provider = selected()?.provider;
-  if (!token || !['gemini', 'deepseek'].includes(provider)) {
-    $('connection').textContent = 'Save a Gemini or DeepSeek profile, then enter its API token.';
+  if (!token || !['gemini', 'deepseek', 'anthropic'].includes(provider)) {
+    $('connection').textContent = 'Save a Gemini, DeepSeek or Claude profile, then enter its API token.';
     return;
   }
   try {
@@ -287,7 +290,8 @@ $('chat-form').addEventListener('submit', async event => {
     const project = Object.fromEntries(['type', 'repository', 'branch', 'domain', 'registrar', 'dns', 'hosting', 'customRegistrar', 'customDns'].map(key => [key, profile[key]]));
     const result = await bridge('/chat', { profile, project, page, prompt: $('prompt').value });
     $('answer').textContent = result.text;
-    $('status').textContent = `Completed · ${result.provider} / ${result.model}`;
+    const cost = Number.isFinite(result.costDollars) ? ` · about $${result.costDollars.toFixed(4)}` : '';
+    $('status').textContent = `Completed · ${result.provider} / ${result.model}${cost}`;
     $('send-provider').value = '';
   } catch (error) { $('status').textContent = error.message; }
   finally { busy = false; pendingRequest = null; $('send').disabled = false; }

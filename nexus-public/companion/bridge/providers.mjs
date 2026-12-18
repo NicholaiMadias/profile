@@ -1,4 +1,5 @@
 import {validateAssistantMessage} from '../assistant.mjs';
+import {CLAUDE_RATES,reservationFor,usageCost} from './claude-cap.mjs';
 
 export const PROVIDERS = {
   lmstudio: { baseURL: 'http://127.0.0.1:1234/v1', env: 'LM_STUDIO_API_TOKEN' },
@@ -8,8 +9,13 @@ export const PROVIDERS = {
   gemini: {
     baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai',
     env: 'GEMINI_API_KEY'
-  }
+  },
+  // Claude (Anthropic Messages API). Paid per token and always held to the monthly cap in claude-cap.mjs.
+  anthropic: { baseURL: 'https://api.anthropic.com/v1', env: 'ANTHROPIC_API_KEY' }
 };
+
+export const ANTHROPIC_VERSION = '2026-10-21';
+const CLOUD = ['openai', 'gemini', 'deepseek', 'anthropic'];
 
 export function resolveProvider(profile, env = process.env) {
   const provider = PROVIDERS[profile?.provider];
@@ -26,14 +32,14 @@ export function resolveProvider(profile, env = process.env) {
   }
   // Cloud destinations are fixed. Profile edits cannot redirect cloud credentials.
   const key = provider.env ? env[provider.env]?.trim() : undefined;
-  if (['openai', 'gemini', 'deepseek'].includes(profile.provider) && !key) {
+  if (CLOUD.includes(profile.provider) && !key) {
     throw new Error(`Set ${provider.env} on the bridge computer, then restart the bridge.`);
   }
   return { baseURL, key };
 }
 
 export async function complete({ profile, prompt, page, project, browserAgent = false }, {
-  fetchImpl = fetch, env = process.env
+  fetchImpl = fetch, env = process.env, claudeLedger = null
 } = {}) {
   const { baseURL, key } = resolveProvider(profile, env);
   if (typeof profile.model !== 'string' || !profile.model.trim() || profile.model.length > 160) {
@@ -85,6 +91,9 @@ export async function complete({ profile, prompt, page, project, browserAgent = 
       body.reasoning = { effort: profile.reasoning };
     }
   }
+  if (profile.provider === 'anthropic') {
+    return completeClaude({ profile, instructions, context, prompt, outputLimit, baseURL, key, fetchImpl, claudeLedger });
+  }
   const headers = { 'Content-Type': 'application/json' };
   if (key) headers.Authorization = `Bearer ${key}`;
   const response = await fetchImpl(baseURL + endpoint, {
@@ -102,4 +111,47 @@ export async function complete({ profile, prompt, page, project, browserAgent = 
     throw new Error('Provider returned no text. Try a larger output limit or a different model.');
   }
   return { text, usage: data.usage ?? null, provider: profile.provider, model: profile.model };
+}
+
+// Claude chats and browser-agent steps. Each request reserves its largest possible cost in the
+// monthly ledger before it is sent; without a ledger nothing is sent.
+async function completeClaude({ profile, instructions, context, prompt, outputLimit, baseURL, key, fetchImpl, claudeLedger }) {
+  if (!claudeLedger) throw new Error('Claude needs the monthly spending ledger on the companion. Restart the companion.');
+  const model = profile.model.trim();
+  const rate = CLAUDE_RATES[model];
+  const body = {
+    model, max_tokens: outputLimit, system: instructions,
+    messages: [{ role: 'user', content: `Reference data: ${context}\n\nUser request: ${prompt}` }]
+  };
+  if (['low', 'medium', 'high'].includes(profile.reasoning)) body.output_config = { effort: profile.reasoning };
+  const headers = { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': ANTHROPIC_VERSION };
+  // If Claude declines, let the API retry once on a model it picks for that kind of request.
+  if (rate?.fallbacks) {
+    body.fallbacks = 'default';
+    headers['anthropic-beta'] = 'server-side-fallback-2026-07-01';
+  }
+  const payload = JSON.stringify(body);
+  const reservation = reservationFor({ model, requestBytes: Buffer.byteLength(payload), maxOutputTokens: outputLimit });
+  return claudeLedger.spend(reservation.total, async () => {
+    const response = await fetchImpl(`${baseURL}/messages`, {
+      method: 'POST', headers, body: payload, redirect: 'error', signal: AbortSignal.timeout(120000)
+    });
+    if (!response.ok) {
+      const error = new Error(`Claude returned HTTP ${response.status}. Check the model ID, the API key and your Anthropic Console limit.`);
+      error.providerStatus = response.status;
+      throw error;
+    }
+    const data = await response.json();
+    // A reply from another model means a fallback ran; both runs may be billed, so keep the full reservation.
+    const fellBack = typeof data.model === 'string' && data.model !== model;
+    const cost = fellBack ? null : usageCost(model, data.usage);
+    const status = data.stop_reason === 'refusal' ? 'refused' : 'ok';
+    const text = status === 'ok' && Array.isArray(data.content)
+      ? data.content.filter(item => item?.type === 'text').map(item => item.text).join('\n') : '';
+    return { result: { text, usage: data.usage ?? null, provider: 'anthropic', model: data.model || model, status }, cost };
+  }).then(({ status, ...result }) => {
+    if (status === 'refused') throw new Error('Claude declined this request.');
+    if (!result.text.trim()) throw new Error('Claude returned no text. Raise the output limit or choose Low reasoning, then retry.');
+    return result;
+  });
 }

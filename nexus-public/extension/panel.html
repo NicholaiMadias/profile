@@ -15,8 +15,8 @@
       <label>Bridge token<input id="token" type="password" autocomplete="off" placeholder="From your running companion"></label>
       <button id="connect" type="button">Connect bridge</button><button id="lock" type="button">Lock</button>
       <form id="provider-key-form">
-        <label>Temporary API token for Gemini or DeepSeek<input id="provider-key" type="password" autocomplete="off" maxlength="4096" required></label>
-        <p class="hint">Choose Gemini or DeepSeek in Project profiles and save it. Chrome keeps the token in extension session memory and sends it through your local companion to the selected provider. Lock clears it. Ollama needs no token.</p>
+        <label>Temporary API token for Gemini, DeepSeek or Claude<input id="provider-key" type="password" autocomplete="off" maxlength="4096" required></label>
+        <p class="hint">Choose Gemini, DeepSeek or Claude in Project profiles and save it. Chrome keeps the token in extension session memory and sends it through your local companion to the selected provider. Lock clears it. Ollama needs no token.</p>
         <button type="submit">Set API token for saved provider</button>
       </form>
       <p id="connection" role="status">Start the companion on port 8787 with this extension ID.</p>

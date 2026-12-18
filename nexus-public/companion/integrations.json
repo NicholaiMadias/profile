@@ -12,6 +12,12 @@
     "description": "DeepSeek cloud inference using the host API key."
   },
   {
+    "id": "anthropic",
+    "name": "Claude API",
+    "env": "ANTHROPIC_API_KEY",
+    "description": "Claude cloud inference using the host API key. Held to the $10 monthly Claude cap on this computer."
+  },
+  {
     "id": "ollama",
     "name": "Ollama API",
     "env": "OLLAMA_API_KEY",
