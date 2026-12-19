@@ -77,7 +77,11 @@ function onDriveItemsSelected(event) {
             .setParameters({ id: item.id }))))
       .build();
   }
-  var url = ScriptApp.getService().getUrl() + '?fileId=' + encodeURIComponent(item.id);
+  var deployedUrl = ScriptApp.getService().getUrl();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(deployedUrl || '')) {
+    return messageCard('Signer is not available', 'The signer web app needs a published deployment before it can open PDFs.');
+  }
+  var url = deployedUrl + '?fileId=' + encodeURIComponent(item.id);
   return CardService.newCardBuilder()
     .setHeader(CardService.newCardHeader().setTitle('Sign ' + item.title))
     .addSection(CardService.newCardSection()
@@ -124,6 +128,18 @@ function driveRequest_(url, options) {
   options.muteHttpExceptions = true;
   var response = UrlFetchApp.fetch(url, options);
   var code = response.getResponseCode();
+  if (options.method === 'post' && (code < 200 || code >= 300)) {
+    var reason;
+    try {
+      var detail = JSON.parse(response.getContentText()).error;
+      reason = detail && detail.errors && detail.errors[0] && detail.errors[0].reason;
+    } catch (ignored) {}
+    var writeError = new Error('Google Drive refused the save (HTTP ' + code + ').');
+    writeError.folderUnavailable = (code === 403 && reason === 'insufficientFilePermissions') ||
+      (code === 404 && reason === 'notFound');
+    writeError.definitiveFailure = code >= 400 && code < 500 && code !== 408;
+    throw writeError;
+  }
   if (code === 404 || code === 403) {
     throw new Error('The signer cannot open this file. Select it in Drive and choose Allow access first.');
   }
@@ -154,9 +170,8 @@ function saveSigned(fileId, base64Pdf) {
   try {
     return upload_(parent ? Object.assign({ parents: [parent] }, metadata) : metadata, base64Pdf, true);
   } catch (error) {
-    // With drive.file the add-on may not be allowed to write into the original's folder.
-    // Save to My Drive instead and say so.
-    if (!parent) throw error;
+    // Only fall back after Drive explicitly refuses the parent. A timeout can follow a successful write.
+    if (!parent || !error.folderUnavailable) throw error;
     var saved = upload_(metadata, base64Pdf, false);
     saved.note = 'Saved in My Drive because the signer cannot write to the original folder.';
     return saved;
@@ -165,11 +180,18 @@ function saveSigned(fileId, base64Pdf) {
 
 function upload_(metadata, base64Pdf, sameFolder) {
   var boundary = 'opendoors-' + Utilities.getUuid();
-  var created = JSON.parse(driveRequest_(
+  var created;
+  try {
+    created = JSON.parse(driveRequest_(
     'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id,name,webViewLink', {
       method: 'post',
       contentType: 'multipart/related; boundary=' + boundary,
       payload: multipartBody(boundary, metadata, base64Pdf)
     }).getContentText());
+    if (!created || !isDriveId(created.id)) throw new Error('Missing saved file ID.');
+  } catch (error) {
+    if (error.definitiveFailure) throw error;
+    throw new Error('Drive did not confirm the save. Check the original folder and My Drive for a signed copy before trying again.');
+  }
   return { name: created.name, url: created.webViewLink, sameFolder: sameFolder };
 }
