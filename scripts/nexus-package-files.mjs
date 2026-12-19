@@ -6,7 +6,7 @@ import { VAULT_FILES, storeManifest, storePanelHtml } from './nexus-store-build.
 // Keep this list in sync with the extension and companion entry points.
 const extension = [
   'background.js', 'browser-agent.js', 'host-panel.css', 'host-panel.html',
-  'host-panel.js', 'manifest.json', 'panel.css', 'panel.html', 'panel.js',
+  'host-panel.js', 'manifest.json', 'panel.css', 'panel.html', 'panel.js', 'tabs.js',
   'profiles.js', 'signature-layout.js', 'signature.css', 'signature.html',
   'signature.js', 'workspace.js',
   'icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png',
