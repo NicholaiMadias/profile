@@ -220,12 +220,12 @@ export function ProfilePage() {
       <section className={`${styles.wrap} ${styles.credentials}`} id="education" aria-labelledby="education-heading">
         <h2 id="education-heading">Education</h2>
         <div>
-          <h3>B.S. Business Studies · Computer Information Technology</h3>
-          <p>Southern New Hampshire University · January 2014</p>
+          <h3>B.S. Business Studies</h3>
+          <p>Computer Information Technology · Southern New Hampshire University · January 2014</p>
         </div>
         <div>
-          <h3>A.S. Computer Information Sciences and Support Services</h3>
-          <p>Everest University · 2008</p>
+          <h3>A.S. Computer Information Sciences</h3>
+          <p>Support Services · Everest University · 2008</p>
         </div>
       </section>
 
@@ -249,7 +249,7 @@ export function ProfilePage() {
       </section>
 
       <section className={styles.contact} id="contact" aria-labelledby="contact-heading">
-        <div className={`${styles.wrap} ${styles.contactInner}`}><p className={styles.eyebrow}>Let’s connect</p><h2 id="contact-heading">Contact Nicholai</h2><p>For platform engineering roles, endpoint projects, or Google Workspace migrations, reach me by email or LinkedIn.</p><div className={styles.actions}><a className={styles.primary} href="mailto:nicholaimadias@gmail.com">Email Nicholai</a><a className={styles.secondary} href="https://www.linkedin.com/in/nicholaimadias/" target="_blank" rel="noreferrer">LinkedIn</a><a className={styles.secondary} href="tel:+17276213516">(727) 621-3516</a></div></div>
+        <div className={`${styles.wrap} ${styles.contactInner}`}><p className={styles.eyebrow}>Let’s connect</p><h2 id="contact-heading">Contact Nicholai</h2><p>For platform engineering roles, endpoint projects, or Google Workspace migrations, reach me by email or LinkedIn.</p><div className={styles.actions}><a className={styles.primary} href="mailto:nicholaimadias@gmail.com">Email Nicholai</a><a className={styles.secondary} href="https://www.linkedin.com/in/nicholaimadias/" target="_blank" rel="noreferrer">LinkedIn</a></div></div>
       </section>
     </div>
   );
