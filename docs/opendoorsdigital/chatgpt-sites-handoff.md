@@ -29,7 +29,7 @@ not deployed from GitHub. The draft files are on the main branch:
    and the companion links (setup, integrations and vault, learning). It adds
    Open Doors Unzip (coming soon) and the Meeting Bridge preview.
 4. **New logo (header, hero and favicon):** the "OD" badge in the header becomes
-   the "OPEN" doors-and-key icon (`public/opendoorsdigital-preview/brand/mark-green.png`),
+   the doors-and-key icon with no text (`public/opendoorsdigital-preview/brand/mark-green.png`),
    the full "Open Doors Digital" logo appears beside the home hero, and the
    colours change to match it (black, chrome silver, lime green),
    with "Open Doors Digital" beside it in a light weight. The browser tab icon
