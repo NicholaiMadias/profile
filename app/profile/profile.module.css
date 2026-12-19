@@ -160,3 +160,6 @@
   .work h2 { font-size: 1.25rem; }
   .actions { margin-top: 22px; }
 }
+
+/* Keep the role and credential titles on one line at narrow widths. */
+.role h3, .credentials h3, .credentialList h3 { font-size: clamp(.74rem, 3.8vw, 1rem); line-height: 1.35; white-space: nowrap; }
