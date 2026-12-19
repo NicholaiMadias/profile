@@ -6,7 +6,7 @@ const pdf = "/Nicholai-Madias-Resume.pdf";
 export const metadata = pageMetadata("/resume", {
   title: "Résumé | Nicholai Maro Madias",
   description:
-    "View or download the résumé of Nicholai Maro Madias, Registered Agent and System Administrator (Senior Platform Engineer).",
+    "View or download the résumé of Nicholai Maro Madias, Senior Enterprise AI Platform Administrator.",
 });
 
 export default function ResumePage() {
@@ -15,7 +15,7 @@ export default function ResumePage() {
       <p className="eyebrow">NICHOLAI MARO MADIAS</p>
       <h1>Résumé</h1>
       <p className="lede">
-        Registered Agent and System Administrator (Senior Platform Engineer). Palm Harbor, Florida.
+        Senior Enterprise AI Platform Administrator. Palm Harbor, Florida.
       </p>
       <div className="actions">
         <a className="button-link" href={pdf}>
