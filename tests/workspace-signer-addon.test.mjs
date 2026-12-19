@@ -73,3 +73,7 @@ test('item selection cards: wrong selection, access request, and open link', () 
   context.onDriveItemsSelected({ drive: { selectedItems: [pdf], activeCursorItem: { ...pdf, addonHasFileScopePermission: true } } });
   assert.ok(calls.some(([name, value]) => name === 'setUrl' && value === 'https://script.google.com/macros/s/ID/exec?fileId=file1234567890'));
 });
+
+test('Drive add-on points to its own privacy policy, not the extension policy', () => {
+  assert.equal(loadCode().PRIVACY_URL, 'https://opendoorsdigital.org/pdf-signer/privacy/');
+});
