@@ -39,8 +39,8 @@ in a folder you don't own (the copy then goes to My Drive, and the page says so)
    (Project Settings > Google Cloud Platform project), and enable the
    Google Workspace Marketplace SDK and Google Drive API.
 2. Configure the OAuth consent screen (External), with the app name, support
-   email, logo, home page `https://opendoorsdigital.org/tools/`, privacy policy
-   and terms links, and the three scopes above. `drive.file` is a
+   email, logo, home page `https://opendoorsdigital.org/pdf-signer/`, the
+   [Drive add-on privacy policy](https://opendoorsdigital.org/pdf-signer/privacy/), and [terms](https://opendoorsdigital.org/pdf-signer/terms/), and the three scopes above. `drive.file` is a
    non-sensitive scope, so a full security assessment should not be needed;
    Google still verifies the brand and domain.
 3. Create a versioned deployment of the script and enter its deployment ID in
