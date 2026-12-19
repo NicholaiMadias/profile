@@ -9,7 +9,7 @@ import { SiteNavigation } from '../components/SiteNavigation';
 export const metadata: Metadata = {
   title: 'Nicholai Maro Madias | Open Doors Digital',
   description: 'Open Doors Digital portfolio for Nicholai Maro Madias, featuring platform engineering, Google Workspace, endpoint management, and automation.',
-  metadataBase: new URL('https://nicholai.online'),
+  metadataBase: new URL('https://opendoorsdigital.org'),
   verification: {
     google: 'c1JTxDKqR2ueEiGZGCEMioU6Km8hzu1jXyMCh6HNHp8',
   },
