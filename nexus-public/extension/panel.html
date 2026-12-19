@@ -7,130 +7,148 @@
   <link rel="stylesheet" href="panel.css">
 </head>
 <body>
-  <header><span class="eyebrow">NEXUS / PRIVATE WORKSPACE</span><h1>Nexus AI</h1></header>
+  <header class="top">
+    <img class="mark" src="icons/icon48.png" width="40" height="40" alt="">
+    <div class="brand"><span class="eyebrow">OPEN DOORS DIGITAL / PRIVATE WORKSPACE</span><h1>Nexus AI</h1></div>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Nexus AI sections">
+    <button type="button" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="true">Chat</button>
+    <button type="button" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1">Tools</button>
+    <button type="button" role="tab" id="tab-agents" aria-controls="panel-agents" aria-selected="false" tabindex="-1">Agents</button>
+    <button type="button" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1">Setup</button>
+  </nav>
   <main>
-    <section aria-labelledby="tools-title">
-      <h2 id="tools-title">File tools</h2>
-      <div class="tool-links">
-        <a href="signature.html" target="_blank"><strong>Sign a PDF</strong><span>Add your signature and download a copy</span></a>
-        <a href="unzip/unzip.html" target="_blank"><strong>Unzip</strong><span>Open ZIP, RAR, 7z and TAR files</span></a>
-      </div>
-      <p class="hint">Both work without the companion. Your files stay on this device.</p>
-    </section>
-    <section aria-labelledby="connection-title">
-      <h2 id="connection-title">Connect your computer</h2><p>Extension ID <code id="extension-id"></code></p><p><a href="host-panel.html">Open Codex, model discovery &amp; PowerShell controls →</a></p><p><a href="vault.html">Open Nexus Vault password manager →</a></p>
-      <p><a href="https://nicholai.online/blog/nexus-assist-deployment" target="_blank" rel="noopener noreferrer">Deployment and token setup</a></p>
-      <label>Bridge token<input id="token" type="password" autocomplete="off" placeholder="From your running companion"></label>
-      <button id="connect" type="button">Connect bridge</button><button id="lock" type="button">Lock</button>
-      <form id="provider-key-form">
-        <label>Temporary API token for Gemini, DeepSeek or Claude<input id="provider-key" type="password" autocomplete="off" maxlength="4096" required></label>
-        <p class="hint">Choose Gemini, DeepSeek or Claude in Project profiles and save it. Chrome keeps the token in extension session memory and sends it through your local companion to the selected provider. Lock clears it. Ollama needs no token.</p>
-        <button type="submit">Set API token for saved provider</button>
-      </form>
-      <p id="connection" role="status">Start the companion on port 8787 with this extension ID.</p>
-    </section>
-    <section aria-labelledby="learning-title">
-      <h2 id="learning-title">Learning &amp; certifications</h2>
-      <p>Practice endpoint administration with the free Nexus LMS MD-102 learning path. All learners can start without an account.</p>
-      <p><a class="learning-link" href="https://nicholai.online/academy/md-102" target="_blank" rel="noopener noreferrer">Open MD-102 Endpoint Administrator course ↗</a></p>
-      <p><a href="https://nicholai.online/academy/md-102#sign-in" target="_blank" rel="noopener noreferrer">LMS account · Google or password ↗</a></p>
-      <p class="hint">Study and save progress on Nicholai.online. Sign-in is optional: use Google or email/password on the LMS website; local browser progress works without an account. The extension does not access LMS credentials or progress.</p>
-    </section>
-    <section aria-labelledby="toolbox-links-title">
-      <h2 id="toolbox-links-title">Toolbox &amp; learning</h2>
-      <p class="hint">Open your tools and learning progress in a browser tab.</p>
-      <p><a href="https://opendoorsdigital.org/toolkit/" target="_blank" rel="noopener noreferrer">Open Endpoint Toolkit</a></p>
-      <p><a href="https://amazing-grace-home-living.vercel.app/arcade/academy/" target="_blank" rel="noopener noreferrer">Open arcade player profile</a></p>
-      <p><a href="https://amazing-grace-home-living.vercel.app/lms/#progress-tools" target="_blank" rel="noopener noreferrer">Open learning passport</a></p>
-    </section>
-    <section aria-labelledby="profiles-title">
-      <h2 id="profiles-title">Project profiles</h2>
-      <div class="row"><label class="grow">Saved profile<select id="profiles"></select></label><button id="new" type="button">New</button><button id="delete" type="button">Delete</button></div>
-      <form id="profile-form">
-        <div class="grid">
-          <label>Profile name<input name="name" required maxlength="80"></label>
-          <label>Profile type<select name="type"><option value="personal">Personal portfolio</option><option value="ministry">Ministry / nonprofit</option><option value="rental">Rental / business</option><option value="nexus-lms">Nexus LMS</option></select></label>
-          <label>AI provider<select name="provider" id="provider"></select></label>
-          <label>Model ID<input name="model" list="local-models" required maxlength="160" aria-describedby="model-help"></label>
-          <label class="wide">API base URL<input name="baseURL" type="url" required aria-describedby="base-url-help"><span id="base-url-help" class="hint">Cloud providers use a fixed official endpoint. Local providers must use a loopback /v1 endpoint.</span></label>
-          <label>Reasoning<select name="reasoning"><option value="default">Provider default</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
-          <label>Context capacity<input name="contextLimit" type="number" min="4096" max="1050000"></label>
-          <label>Maximum output tokens<input name="maxOutputTokens" type="number" min="256" max="8192"></label>
-          <p id="credential" class="hint"></p>
-          <label class="wide">GitHub repository<input name="repository" type="url" placeholder="https://github.com/owner/repository"></label>
-          <label>Branch<input name="branch" maxlength="160"></label>
-          <label>Domain<input name="domain" placeholder="example.com"></label>
-          <label>Registrar<select name="registrar"><option>DreamHost</option><option>Custom</option></select></label>
-          <label>DNS provider<select name="dns"><option>DreamHost</option><option>Custom</option></select></label>
-          <label id="custom-registrar-field" hidden>Custom registrar<input name="customRegistrar" maxlength="100"></label><label id="custom-dns-field" hidden>Custom DNS provider<input name="customDns" maxlength="100"></label><label>Hosting provider<input name="hosting" maxlength="100" placeholder="Vercel, Firebase, DreamHost, or custom"></label>
-        </div>
-        <datalist id="local-models"></datalist>
-        <button id="discover-models" type="button">Refresh local models</button>
-        <p id="model-help" class="hint">Use the exact model ID available to this provider account or local server. Context capacity is saved as model metadata; it does not reserve tokens.</p>
-        <button type="submit">Save profile</button>
-      </form>
-    </section>
-    <section aria-labelledby="workspace-title">
-      <h2 id="workspace-title">Read, edit and save</h2>
-      <label>Open a text file<input id="draft-file" type="file" accept="text/*,.md,.json,.js,.ts,.csv,.xml,.yaml,.yml"></label>
-      <label>Draft name<input id="draft-name" maxlength="100" value="nexus-draft.txt"></label>
-      <label>Draft<textarea id="draft-text" rows="9" maxlength="100000"></textarea></label>
-      <button type="button" id="attach-draft">Add draft to chat request</button>
-      <button type="button" id="use-answer">Copy AI answer into draft</button>
-      <button type="button" id="save-draft">Save locally</button>
-      <button type="button" id="download-draft">Download file</button>
-      <details>
-        <summary>Back up to Drive or Firebase</summary>
-        <form id="backup-form">
-          <label>Destination<select id="backup-provider"><option value="drive">Google Drive</option><option value="firebase">Firebase Firestore</option></select></label>
-          <label id="backup-project-label" hidden>Firebase project ID<input id="backup-project" maxlength="64"></label>
-          <label>Short-lived access token<input id="backup-token" type="password" autocomplete="off" required></label>
-          <p class="hint">Use a Drive OAuth access token with drive.file scope or a Firebase Auth ID token for your project. The backup includes the draft name and text.</p>
-          <button type="submit">Create cloud backup</button>
+    <div class="tab-panel" role="tabpanel" id="panel-chat" aria-labelledby="tab-chat">
+      <section aria-labelledby="chat-title">
+        <h2 id="chat-title">Ask your assistant</h2>
+        <p id="destination"></p>
+        <button id="attach" type="button">Preview current page text</button>
+        <button id="remove-page" type="button" hidden>Remove page</button>
+        <details id="page-preview" hidden><summary id="page-title">Attached page</summary><pre id="page-text"></pre></details>
+        <form id="chat-form">
+          <label>Confirm provider for this request<select id="send-provider" required><option value="">Select a provider</option></select></label>
+          <label>Your request<textarea id="prompt" rows="4" maxlength="12000" required placeholder="What would you like help with?"></textarea></label>
+          <button id="send" type="submit">Send to selected provider</button>
         </form>
-      </details>
-      <p id="draft-status" role="status"></p>
-    </section>
-    <section aria-labelledby="cline-title">
-      <h2 id="cline-title">Cline coding task</h2>
-      <p class="hint">Cline runs on the companion's startup workspace with auto-approval. It can edit files, run commands, and access services without further confirmation. It uses its own configured credentials and provider, not the chat profile.</p>
-      <form id="cline-form">
-        <label>Cline provider ID<input id="cline-provider" required maxlength="80" placeholder="Provider configured in Cline"></label>
-        <label>Cline model ID<input id="cline-model" required maxlength="160" placeholder="Model configured in Cline"></label>
-        <label>Task<textarea id="cline-prompt" rows="4" maxlength="12000" required></textarea></label>
-        <button id="cline-run" type="submit">Run autonomous Cline task</button>
-        <button id="cline-stop" type="button">Request stop</button>
-      </form>
-      <p id="cline-status" role="status" aria-live="polite"></p>
-      <pre id="cline-output"></pre>
-    </section>
-    <section aria-labelledby="browser-title">
-      <h2 id="browser-title">Experimental browser agent</h2>
-      <p class="hint">Starting a task lets the selected model click and type automatically in the current tab, up to eight steps. Page headings and control labels are sent to that provider. Untrusted pages can mislead AI, and actions may submit forms or change accounts. Review the site and task carefully. Password and payment fields are blocked, but this is not a security guarantee.</p>
-      <form id="browser-form">
-        <label>Confirm provider <select id="browser-provider" required><option value="">Select a provider</option></select></label>
-        <label>Task <textarea id="browser-task" rows="3" maxlength="4000" required placeholder="Describe what to do on the current page"></textarea></label>
-        <button id="browser-run" type="submit">Start automatic task</button>
-        <button id="browser-stop" type="button">Stop</button>
-      </form>
-      <p id="browser-status" role="status" aria-live="polite"></p>
-      <pre id="browser-log"></pre>
-    </section>
-    <section aria-labelledby="chat-title">
-      <h2 id="chat-title">Ask your assistant</h2>
-      <p id="destination"></p>
-      <button id="attach" type="button">Preview current page text</button>
-      <button id="remove-page" type="button" hidden>Remove page</button>
-      <details id="page-preview" hidden><summary id="page-title">Attached page</summary><pre id="page-text"></pre></details>
-      <form id="chat-form">
-        <label>Confirm provider for this request<select id="send-provider" required><option value="">Select a provider</option></select></label>
-        <label>Your request<textarea id="prompt" rows="4" maxlength="12000" required placeholder="What would you like help with?"></textarea></label>
-        <button id="send" type="submit">Send to selected provider</button>
-      </form>
-      <p id="status" role="status" aria-live="polite"></p>
-      <pre id="answer" aria-live="polite"></pre>
-    </section>
+        <p id="status" role="status" aria-live="polite"></p>
+        <pre id="answer" aria-live="polite"></pre>
+      </section>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" hidden>
+      <section aria-labelledby="tools-title">
+        <h2 id="tools-title">File tools</h2>
+        <div class="tool-links">
+          <a href="signature.html" target="_blank"><strong>Sign a PDF</strong><span>Add your signature and download a copy</span></a>
+          <a href="unzip/unzip.html" target="_blank"><strong>Unzip</strong><span>Open ZIP, RAR, 7z and TAR files</span></a>
+        </div>
+        <p class="hint">Both work without the companion. Your files stay on this device.</p>
+      </section>
+      <section aria-labelledby="toolbox-links-title">
+        <h2 id="toolbox-links-title">Toolbox &amp; learning</h2>
+        <p class="hint">Open your tools and learning progress in a browser tab.</p>
+        <p><a href="https://opendoorsdigital.org/toolkit/" target="_blank" rel="noopener noreferrer">Open Endpoint Toolkit</a></p>
+        <p><a href="https://amazing-grace-home-living.vercel.app/arcade/academy/" target="_blank" rel="noopener noreferrer">Open arcade player profile</a></p>
+        <p><a href="https://amazing-grace-home-living.vercel.app/lms/#progress-tools" target="_blank" rel="noopener noreferrer">Open learning passport</a></p>
+      </section>
+      <section aria-labelledby="learning-title">
+        <h2 id="learning-title">Learning &amp; certifications</h2>
+        <p>Practice endpoint administration with the free Nexus LMS MD-102 learning path. All learners can start without an account.</p>
+        <p><a class="learning-link" href="https://nicholai.online/academy/md-102" target="_blank" rel="noopener noreferrer">Open MD-102 Endpoint Administrator course ↗</a></p>
+        <p><a href="https://nicholai.online/academy/md-102#sign-in" target="_blank" rel="noopener noreferrer">LMS account · Google or password ↗</a></p>
+        <p class="hint">Study and save progress on Nicholai.online. Sign-in is optional: use Google or email/password on the LMS website; local browser progress works without an account. The extension does not access LMS credentials or progress.</p>
+      </section>
+      <section aria-labelledby="workspace-title">
+        <h2 id="workspace-title">Read, edit and save</h2>
+        <label>Open a text file<input id="draft-file" type="file" accept="text/*,.md,.json,.js,.ts,.csv,.xml,.yaml,.yml"></label>
+        <label>Draft name<input id="draft-name" maxlength="100" value="nexus-draft.txt"></label>
+        <label>Draft<textarea id="draft-text" rows="9" maxlength="100000"></textarea></label>
+        <button type="button" id="attach-draft">Add draft to chat request</button>
+        <button type="button" id="use-answer">Copy AI answer into draft</button>
+        <button type="button" id="save-draft">Save locally</button>
+        <button type="button" id="download-draft">Download file</button>
+        <details>
+          <summary>Back up to Drive or Firebase</summary>
+          <form id="backup-form">
+            <label>Destination<select id="backup-provider"><option value="drive">Google Drive</option><option value="firebase">Firebase Firestore</option></select></label>
+            <label id="backup-project-label" hidden>Firebase project ID<input id="backup-project" maxlength="64"></label>
+            <label>Short-lived access token<input id="backup-token" type="password" autocomplete="off" required></label>
+            <p class="hint">Use a Drive OAuth access token with drive.file scope or a Firebase Auth ID token for your project. The backup includes the draft name and text.</p>
+            <button type="submit">Create cloud backup</button>
+          </form>
+        </details>
+        <p id="draft-status" role="status"></p>
+      </section>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="panel-agents" aria-labelledby="tab-agents" hidden>
+      <section aria-labelledby="browser-title">
+        <h2 id="browser-title">Experimental browser agent</h2>
+        <p class="hint">Starting a task lets the selected model click and type automatically in the current tab, up to eight steps. Page headings and control labels are sent to that provider. Untrusted pages can mislead AI, and actions may submit forms or change accounts. Review the site and task carefully. Password and payment fields are blocked, but this is not a security guarantee.</p>
+        <form id="browser-form">
+          <label>Confirm provider <select id="browser-provider" required><option value="">Select a provider</option></select></label>
+          <label>Task <textarea id="browser-task" rows="3" maxlength="4000" required placeholder="Describe what to do on the current page"></textarea></label>
+          <button id="browser-run" type="submit">Start automatic task</button>
+          <button id="browser-stop" type="button">Stop</button>
+        </form>
+        <p id="browser-status" role="status" aria-live="polite"></p>
+        <pre id="browser-log"></pre>
+      </section>
+      <section aria-labelledby="cline-title">
+        <h2 id="cline-title">Cline coding task</h2>
+        <p class="hint">Cline runs on the companion's startup workspace with auto-approval. It can edit files, run commands, and access services without further confirmation. It uses its own configured credentials and provider, not the chat profile.</p>
+        <form id="cline-form">
+          <label>Cline provider ID<input id="cline-provider" required maxlength="80" placeholder="Provider configured in Cline"></label>
+          <label>Cline model ID<input id="cline-model" required maxlength="160" placeholder="Model configured in Cline"></label>
+          <label>Task<textarea id="cline-prompt" rows="4" maxlength="12000" required></textarea></label>
+          <button id="cline-run" type="submit">Run autonomous Cline task</button>
+          <button id="cline-stop" type="button">Request stop</button>
+        </form>
+        <p id="cline-status" role="status" aria-live="polite"></p>
+        <pre id="cline-output"></pre>
+      </section>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" hidden>
+      <section aria-labelledby="connection-title">
+        <h2 id="connection-title">Connect your computer</h2><p>Extension ID <code id="extension-id"></code></p><p><a href="host-panel.html">Open Codex, model discovery &amp; PowerShell controls →</a></p><p><a href="vault.html">Open Nexus Vault password manager →</a></p>
+        <p><a href="https://nicholai.online/blog/nexus-assist-deployment" target="_blank" rel="noopener noreferrer">Deployment and token setup</a></p>
+        <label>Bridge token<input id="token" type="password" autocomplete="off" placeholder="From your running companion"></label>
+        <button id="connect" type="button">Connect bridge</button><button id="lock" type="button">Lock</button>
+        <form id="provider-key-form">
+          <label>Temporary API token for Gemini, DeepSeek or Claude<input id="provider-key" type="password" autocomplete="off" maxlength="4096" required></label>
+          <p class="hint">Choose Gemini, DeepSeek or Claude in Project profiles and save it. Chrome keeps the token in extension session memory and sends it through your local companion to the selected provider. Lock clears it. Ollama needs no token.</p>
+          <button type="submit">Set API token for saved provider</button>
+        </form>
+        <p id="connection" role="status">Start the companion on port 8787 with this extension ID.</p>
+      </section>
+      <section aria-labelledby="profiles-title">
+        <h2 id="profiles-title">Project profiles</h2>
+        <div class="row"><label class="grow">Saved profile<select id="profiles"></select></label><button id="new" type="button">New</button><button id="delete" type="button">Delete</button></div>
+        <form id="profile-form">
+          <div class="grid">
+            <label>Profile name<input name="name" required maxlength="80"></label>
+            <label>Profile type<select name="type"><option value="personal">Personal portfolio</option><option value="ministry">Ministry / nonprofit</option><option value="rental">Rental / business</option><option value="nexus-lms">Nexus LMS</option></select></label>
+            <label>AI provider<select name="provider" id="provider"></select></label>
+            <label>Model ID<input name="model" list="local-models" required maxlength="160" aria-describedby="model-help"></label>
+            <label class="wide">API base URL<input name="baseURL" type="url" required aria-describedby="base-url-help"><span id="base-url-help" class="hint">Cloud providers use a fixed official endpoint. Local providers must use a loopback /v1 endpoint.</span></label>
+            <label>Reasoning<select name="reasoning"><option value="default">Provider default</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+            <label>Context capacity<input name="contextLimit" type="number" min="4096" max="1050000"></label>
+            <label>Maximum output tokens<input name="maxOutputTokens" type="number" min="256" max="8192"></label>
+            <p id="credential" class="hint"></p>
+            <label class="wide">GitHub repository<input name="repository" type="url" placeholder="https://github.com/owner/repository"></label>
+            <label>Branch<input name="branch" maxlength="160"></label>
+            <label>Domain<input name="domain" placeholder="example.com"></label>
+            <label>Registrar<select name="registrar"><option>DreamHost</option><option>Custom</option></select></label>
+            <label>DNS provider<select name="dns"><option>DreamHost</option><option>Custom</option></select></label>
+            <label id="custom-registrar-field" hidden>Custom registrar<input name="customRegistrar" maxlength="100"></label><label id="custom-dns-field" hidden>Custom DNS provider<input name="customDns" maxlength="100"></label><label>Hosting provider<input name="hosting" maxlength="100" placeholder="Vercel, Firebase, DreamHost, or custom"></label>
+          </div>
+          <datalist id="local-models"></datalist>
+          <button id="discover-models" type="button">Refresh local models</button>
+          <p id="model-help" class="hint">Use the exact model ID available to this provider account or local server. Context capacity is saved as model metadata; it does not reserve tokens.</p>
+          <button type="submit">Save profile</button>
+        </form>
+      </section>
+    </div>
   </main>
+  <script src="tabs.js"></script>
   <script type="module" src="panel.js"></script>
 </body>
 </html>
