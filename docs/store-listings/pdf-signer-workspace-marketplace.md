@@ -13,18 +13,11 @@ Tests: `node --test tests/workspace-signer-addon.test.mjs`.
 
 ## Cloud project
 
-Create a new project named **Open Doors PDF Signer**, owned by Nicholai's own
-Google account (free; accepting Google Cloud's terms). Agreed plan, December 17:
+Inspect the existing standard Cloud project and the Apps Script project's current association before linking. Use the owner-designated Signer project only after confirming it is not already configured for Open Doors Unzip; do not overwrite an existing listing or OAuth brand. If there is a conflict, resolve ownership with the publisher before proceeding. Do not change the existing Amazing Grace Firebase project or sign-in.
 
-- `amazing-grace-hl` stays as it is, for Amazing Grace's Firebase and website
-  sign-in, so its sign-in screen is not part of any Marketplace review.
-- Open Doors Unzip goes in its own new project, **Open Doors Digital**
-  (`docs/open-doors-unzip/MARKETPLACE.md`). Each project holds one Marketplace
-  listing and one sign-in screen, so each app keeps its own name and review.
-- Use `opendoorsdigital.org` as the signer's authorized domain. Verify ownership in Search Console with an authorized project owner before publishing branding. This does not change the Unzip project's domain or the existing Firebase configuration.
+Use `opendoorsdigital.org` as the signer's authorized domain. Verify ownership in Search Console with an authorized project owner before publishing branding. This does not change Unzip's domain.
 
-The add-on needs no client ID or API key: link the Apps Script project to this
-project by its project number, shown on the project dashboard.
+The add-on needs no client ID or API key. Apps Script's Cloud association uses the project number. The Marketplace SDK uses the versioned **add-on deployment ID**; it is not the deployed signer web app's `/exec` URL. Verify that the installed Drive card opens the user-executing `/exec` web app, not the developer preview.
 
 ## OAuth consent screen
 
@@ -60,7 +53,7 @@ expected. Google still reviews the brand, the domain and the privacy policy.
 - Works with: Drive
 - OAuth scopes: the three above, exactly as in `appsscript.json`
 - Developer information: Open Doors Digital, https://opendoorsdigital.org/
-- Open Doors Unzip is listed separately, from the Open Doors Digital project.
+- Open Doors Unzip is a separate release. Confirm existing configuration before making any project or branding change.
 
 ## Marketplace SDK: Store listing
 
