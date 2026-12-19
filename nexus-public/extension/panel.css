@@ -1,18 +1,18 @@
-/* Nexus AI side panel. Open Doors Digital palette: chrome silver, glass blue, graphite. */
+/* Nexus AI side panel. Open Doors Digital palette: black, chrome silver, lime light. */
 * { box-sizing: border-box; }
 :root {
-  --bg: #0b1015; --surface: #111a21; --surface-2: #17222b; --line: #24323d; --field: #33454f;
-  --text: #eef2f4; --muted: #a3b1ba; --silver: #dce3e8; --accent: #8fd3df; --accent-strong: #bdeef5; --accent-dim: #12303a;
+  --bg: #000; --surface: #0a0f09; --surface-2: #111811; --line: #1f2b1b; --field: #34422f;
+  --text: #eef1ec; --muted: #a6b0a2; --silver: #d5dadd; --accent: #8be04e; --accent-strong: #c4f27a; --accent-dim: #172a0c;
   color-scheme: dark; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text);
 }
 body { margin: 0; width: min(740px, 100vw); min-width: 320px; }
-.top { display: flex; align-items: center; gap: 12px; padding: 16px 18px 12px; background: radial-gradient(120% 140% at 0 0, #13303a 0%, var(--bg) 60%); }
-.mark { border-radius: 9px; box-shadow: 0 0 18px rgba(143, 211, 223, .28); }
+.top { display: flex; align-items: center; gap: 12px; padding: 16px 18px 12px; background: radial-gradient(120% 140% at 0 0, #142a0b 0%, var(--bg) 60%); }
+.mark { border-radius: 9px; box-shadow: 0 0 18px rgba(139, 224, 78, .3); }
 .brand { display: flex; flex-direction: column; }
 h1 { font-size: 21px; margin: 0; font-weight: 650; letter-spacing: .01em; color: var(--silver); }
 h2 { font-size: 16px; font-weight: 600; margin: 0 0 10px; color: var(--silver); }
-.eyebrow { color: var(--accent); letter-spacing: .14em; font-size: 10px; font-weight: 600; }
-.tabs { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 12px; background: rgba(11, 16, 21, .94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.eyebrow { color: #d4f26a; letter-spacing: .14em; font-size: 10px; font-weight: 600; }
+.tabs { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 12px; background: rgba(0, 0, 0, .94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
 .tabs [role="tab"] { margin: 0; padding: 8px 6px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--muted); font-weight: 600; }
 .tabs [role="tab"]:hover { background: var(--surface-2); color: var(--text); }
 .tabs [role="tab"][aria-selected="true"] { background: var(--accent-dim); border-color: var(--accent); color: var(--accent-strong); }
@@ -24,7 +24,7 @@ input, select, textarea { width: 100%; }
 textarea { resize: vertical; }
 button { cursor: pointer; margin: 10px 6px 0 0; border-color: var(--field); }
 button:hover { border-color: var(--accent); }
-button[type="submit"] { background: var(--accent); border-color: var(--accent); color: #0b1a20; font-weight: 650; }
+button[type="submit"] { background: var(--accent); border-color: var(--accent); color: #071004; font-weight: 650; }
 button[type="submit"]:hover { background: var(--accent-strong); }
 button:disabled { opacity: .5; cursor: wait; }
 :focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
