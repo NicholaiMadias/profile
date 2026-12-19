@@ -12,8 +12,8 @@ not deployed from GitHub. The draft files are on the main branch:
 1. **Home page hero:** the main button becomes **Toolbox** and links to `/tools/`.
    (Tonight the live button already reads "Software" and links to `/tools/`; it only
    needs the new label.) "Open command center" stays.
-2. **Former white Services section:** black background, neon green text
-   (`#39ff14`, lighter `#b9ffa8` for body text), and it now shows the three
+2. **Former white Services section:** near-black background with glass-blue
+   accents to match the logo, and it now shows the three
    downloadable apps instead of the three services:
    - **Open Doors PDF Signer** (Available now): Sign a PDF `/signature/`,
      Download extension `/pdf-signer-extension.zip`.
@@ -28,8 +28,11 @@ not deployed from GitHub. The draft files are on the main branch:
    screen recorder, Endpoint Toolkit, AI Workbench, the combined extension,
    and the companion links (setup, integrations and vault, learning). It adds
    Open Doors Unzip (coming soon) and the Meeting Bridge preview.
-4. **New logo (header and favicon):** the "OD" badge in the header becomes the
-   overlapping-D mini logo (`public/opendoorsdigital-preview/brand/mark.svg`),
+4. **New logo (header, hero and favicon):** the "OD" badge in the header becomes
+   the chrome overlapping-D mark cut from Nicholai's Dec 19 artwork
+   (`public/opendoorsdigital-preview/brand/mark-chrome.png`), the full stacked
+   logo appears beside the home hero, and the colours change to match it
+   (graphite, chrome silver, glass blue),
    with "Open Doors Digital" beside it in a light weight. The browser tab icon
    becomes `brand/favicon.svg`, with `favicon-32.png`, `favicon-16.png` and
    `apple-touch-icon.png` as fallbacks. Upload these files to the site.
@@ -53,8 +56,9 @@ Keep the About page as it is; a separate update for it is waiting on review.
 > 1. Home page: change the hero button that now reads "Software" to read
 >    "Toolbox", still linking to /tools/. Keep "Open command center".
 > 2. Home page: restyle the section that currently has a white background
->    (the Services section) with a black background and neon green text
->    (#39ff14 for headings and buttons, #b9ffa8 for body text). Replace its
+>    (the Services section) as the dark "Download our apps" band from the
+>    draft: near-black background (#070b0e), white headings, light silver body
+>    text (#c9d4da) and glass-blue buttons and labels (#8fd3df). Replace its
 >    three service cards with the three app cards from the draft index.html
 >    (Open Doors PDF Signer, Nexus Assist, Open Doors Unzip), with the same
 >    text, status labels and links. Move the three service descriptions into
@@ -63,12 +67,16 @@ Keep the About page as it is; a separate update for it is waiting on review.
 >    tools/index.html, titled "Toolbox | Open Doors Digital". Keep the site's
 >    existing header, navigation, fonts and footer where they already exist,
 >    and add "Toolbox" to the main navigation.
-> 4. Logo: upload the files in public/opendoorsdigital-preview/brand/ to the
->    site. On every page, replace the "OD" badge in the header with
->    brand/mark.svg (44 x 44 px, empty alt text, "Open Doors Digital" stays as
->    text beside it in a light weight), and set the favicon to
+> 4. Logo and colours: upload the files in public/opendoorsdigital-preview/brand/
+>    to the site. On every page, replace the "OD" badge in the header with
+>    brand/mark-chrome.png (48 x 48 px, empty alt text, "Open Doors Digital"
+>    stays as text beside it in a light weight), and set the favicon to
 >    brand/favicon.svg with favicon-32.png, favicon-16.png and
->    apple-touch-icon.png as fallbacks, as in the draft index.html head.
+>    apple-touch-icon.png as fallbacks, as in the draft index.html head. On the
+>    home page, show brand/logo-stacked-chrome.webp (PNG fallback) beside the
+>    hero text, as in the draft. Use the draft site.css colours site-wide:
+>    graphite background (#0e151b), chrome-gradient headline, glass-blue
+>    accent (#8fd3df) in place of the old lime and neon green.
 > 5. Apart from the header logo and favicon, do not change the About page or
 >    any other page. Keep all existing
 >    download files and URLs working. Check colour contrast and keyboard focus,
