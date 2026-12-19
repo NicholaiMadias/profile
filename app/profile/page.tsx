@@ -3,9 +3,9 @@ import { caseStudies } from "../../lib/case-studies";
 import { certifications } from "../../lib/certifications";
 import styles from "./profile.module.css";
 
-const headline = "Registered Agent and System Administrator (Senior Platform Engineer)";
+const headline = "Senior Platform Engineer";
 const title = `Nicholai Maro Madias | ${headline}`;
-const description = "Registered Agent and System Administrator (Senior Platform Engineer) focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.";
+const description = "Registered agent and system administrator focused on enterprise platforms, endpoint engineering, identity, Google Workspace, and automation.";
 const preview = {
   url: "/portfolio-preview.png",
   width: 1200,
@@ -77,7 +77,7 @@ const selectedWork = caseStudies.map((study) => ({
 const experience = [
   {
     company: "Amazing Grace Home Living",
-    role: headline,
+    role: "Registered Agent & System Administrator",
     dates: "Apr 2026 – Present",
     summary: "Administer Microsoft 365 and Google Workspace and build administrative tools with Google Apps Script, Excel VBA, PowerShell, Python, JavaScript, and REST APIs. Use Gemini to assist with scripting, browser extension development, documentation, and communications. Develop digital resources for housing, education, and community outreach.",
   },
@@ -143,25 +143,16 @@ export function ProfilePage() {
       <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="profile-heading">
         <div>
           <p className={styles.eyebrow}>Nicholai Maro Madias</p>
-          <h1 id="profile-heading">Registered Agent and System Administrator <em>(Senior Platform Engineer)</em></h1>
+          <h1 id="profile-heading">Registered Agent &amp; System Administrator</h1>
+          <p className={styles.roleLine}>Senior Platform Engineer</p>
           <p className={styles.intro}>I support enterprise endpoints and identity with Intune, Workspace ONE, and Entra ID. I also configure Google Workspace migrations and automate provisioning, diagnostics, and reporting with PowerShell and Python.</p>
           <div className={styles.actions}>
-            <a className={styles.secondary} href="#experience">View experience</a>
-            <a className={styles.primary} href="/resume">View résumé</a>
-            <a className={styles.secondary} href="/Nicholai-Madias-Resume.pdf" download>Download résumé</a>
-            <a className={styles.secondary} href="mailto:nicholaimadias@gmail.com">Email Nicholai</a>
+            <a className={styles.primary} href="/Nicholai-Madias-Resume.pdf" download>Download résumé</a>
           </div>
           <p className={styles.availability}><span aria-hidden="true" /><span>Palm Harbor, Florida · Open to opportunities</span></p>
-          <nav className={styles.sectionNav} aria-label="Profile sections">
-            <a href="#expertise">Expertise</a>
-            <a href="#approach">Approach</a>
-            <a href="#community">Community</a>
-            <a href="#certifications">Certifications</a>
-            <a href="#contact">Contact</a>
-          </nav>
         </div>
         <section className={styles.work} id="work" aria-labelledby="work-heading">
-          <h2 id="work-heading">Selected engineering work</h2>
+          <h2 id="work-heading">Selected work</h2>
           <ul>
             {selectedWork.map(project => (
               <li key={project.href}>
@@ -188,7 +179,7 @@ export function ProfilePage() {
       </div>
 
       <section className={`${styles.wrap} ${styles.section}`} id="expertise" aria-labelledby="expertise-heading">
-        <div className={styles.sectionHead}><p className={styles.eyebrow}>Expertise</p><div><h2 id="expertise-heading">Endpoint, identity, and cloud engineering</h2><p>I manage device enrollment, directory access, mail routing, and security baselines, and document how to verify changes in production.</p></div></div>
+        <div className={styles.sectionHead}><p className={styles.eyebrow}>Expertise</p><div><h2 id="expertise-heading">Platform expertise</h2><p>I manage device enrollment, directory access, mail routing, and security baselines, and document how to verify changes in production.</p></div></div>
         <div className={styles.capabilities}>
           {capabilities.map(cap => <article className={styles.capability} key={cap.label}><div className={styles.capNumber}>{cap.label}</div><h3>{cap.title}</h3><p>{cap.description}</p><div className={styles.tags}>{cap.tools}</div></article>)}
         </div>
@@ -196,13 +187,13 @@ export function ProfilePage() {
 
       <section className={styles.approach} id="approach" aria-labelledby="approach-heading">
         <div className={`${styles.wrap} ${styles.approachGrid}`}>
-          <div><p className={styles.eyebrow}>Approach</p><h2 id="approach-heading">Reliable systems start with useful detail.</h2><p>Good infrastructure work makes the next action clear: what changed, where to look, and how to verify that it worked. I bring that discipline to security, support, and automation.</p></div>
+          <div><p className={styles.eyebrow}>Approach</p><h2 id="approach-heading">Reliable, supportable systems</h2><p>Good infrastructure work makes the next action clear: what changed, where to look, and how to verify that it worked. I bring that discipline to security, support, and automation.</p></div>
           <ol className={styles.principles}>{principles.map(([title, description], i) => <li key={title}><span aria-hidden="true">0{i + 1}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
         </div>
       </section>
 
       <section className={`${styles.wrap} ${styles.section} ${styles.career}`} id="experience" aria-labelledby="experience-heading">
-        <div><p className={styles.eyebrow}>Experience</p><h2 id="experience-heading">Professional experience</h2><p className={styles.careerIntro}>A career spanning platform operations, enterprise support, software development, network administration, and security.</p></div>
+        <div><p className={styles.eyebrow}>Experience</p><h2 id="experience-heading">Experience</h2><p className={styles.careerIntro}>A career spanning platform operations, enterprise support, software development, network administration, and security.</p></div>
         <div className={styles.timeline}>{experience.map(job => <article className={styles.role} key={job.company + job.dates}><p className={styles.dates}>{job.dates}</p><div><h3>{job.role}</h3><p className={styles.organization}>{job.company}</p><p>{job.summary}</p></div></article>)}</div>
       </section>
 
@@ -222,7 +213,7 @@ export function ProfilePage() {
           <p className={styles.eyebrow}>Community</p>
           <h2 id="community-heading">Community outreach</h2>
           <p>Alongside platform engineering, my work with Amazing Grace Home Living includes building digital resources for housing, education, and community outreach.</p>
-          <div className={styles.actions}><a className={styles.primary} href="https://voiceofjesusministry.net" target="_blank" rel="noopener">Support the fundraiser at Voice of Jesus Ministry</a></div>
+          <div className={styles.actions}><a className={styles.primary} href="https://voiceofjesusministry.net" target="_blank" rel="noopener">Voice of Jesus fundraiser</a></div>
         </div>
       </section>
 
