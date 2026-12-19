@@ -1,4 +1,4 @@
-# Nexus Assist: Chrome Web Store listing
+# Nexus AI: Chrome Web Store listing
 
 Draft fields for the Chrome Web Store Developer Dashboard. Review them before
 you paste. This build leaves out the Nexus Vault password manager, which stays
@@ -7,22 +7,22 @@ testing.
 
 ## Package
 
-- Build: `npm run package:nexus-store` writes `dist/nexus-assist-store-1.1.0.zip`
-  (21 files, `manifest.json` at the root). The build removes the vault files,
+- Build: `npm run package:nexus-store` writes `dist/nexus-assist-store-1.2.0.zip`
+  (41 files, `manifest.json` at the root). The build removes the vault files,
   the vault link, the `identity` permission, the breach-check host and the
   optional all-sites permission, and fails if any vault reference is left.
 - Tests: `node --test tests/nexus-store-build.test.mjs`.
 
 ## Store listing tab
 
-**Name:** Nexus Assist
+**Name:** Nexus AI
 
 **Summary (132 characters max):**
-Side panel for your own local AI models and coding companion, plus a private on-device PDF signer.
+Side panel for your own local AI models and coding companion, plus a private PDF signer and archive opener.
 
 **Description:**
 
-Nexus Assist puts AI models and a coding companion that run on your own
+Nexus AI puts AI models and a coding companion that run on your own
 computer into Chrome's side panel. It is free, open source and local-first:
 there is no Nexus account and no Nexus server.
 
@@ -38,6 +38,8 @@ What you can do:
 - Sign PDFs on your device: draw or type a signature, add your printed name and
   the date, choose pages and position, and download the signed copy. Rotated
   and cropped pages are supported. The PDF never leaves your computer.
+- Open ZIP, RAR, 7z and TAR files on your device: look inside, preview files and
+  save only the ones you want.
 - Keep a text draft and back it up to your Google Drive or Firebase when you
   choose.
 
@@ -45,7 +47,7 @@ The AI features need the free Nexus companion running on your computer (Node.js
 22.9 or later). Setup steps and source code:
 https://github.com/NicholaiMadias/profile/tree/main/nexus-public
 
-The PDF signer works on its own, with no companion.
+The PDF signer and Unzip work on their own, with no companion.
 
 **Category:** Developer Tools (Productivity is the alternative)
 
@@ -67,9 +69,9 @@ The PDF signer works on its own, with no companion.
 ## Privacy practices tab
 
 **Single purpose:**
-Nexus Assist is a side panel that connects Chrome to AI models and a coding
+Nexus AI is a side panel that connects Chrome to AI models and a coding
 companion running on the user's own computer, so the user can ask for help with
-their work, including preparing and signing documents, without a hosted
+their work, including opening, preparing and signing documents, without a hosted
 service.
 
 Reviewers may read the PDF signer as a second purpose. If the review raises it,
@@ -84,7 +86,7 @@ the signer as its own small extension.
 | `storage` | Saves the user's project profiles, a text draft and, only if the user opts in, their signature, on their device. Session storage holds the companion token until the user locks the extension. |
 | `activeTab` | When the user clicks Attach page or starts a browser task, gives one-time access to the tab they are looking at. No standing access to any site. |
 | `scripting` | Reads the text of that tab, after the user clicks, so they can review it and attach it to a request; and performs the click or typing steps of a browser task the user started on that same site. |
-| `sidePanel` | Shows Nexus Assist in Chrome's side panel. |
+| `sidePanel` | Shows Nexus AI in Chrome's side panel. |
 | Host `http://127.0.0.1/*` | Talks to the Nexus companion the user runs on their own computer. Nothing is sent to a remote Nexus server. |
 | Host `https://www.googleapis.com/*` | Lets the user back up a text draft to their own Google Drive when they choose. |
 | Host `https://firestore.googleapis.com/*` | Lets the user back up a text draft to their own Firebase project when they choose. |
@@ -126,7 +128,7 @@ in the README linked above. No test account is needed.
 ## Before you submit
 
 - [ ] The privacy policy page is live at the URL above (after the merge).
-- [ ] Load `dist/nexus-assist-store-1.1.0.zip` unpacked once (extract it, then
+- [ ] Load `dist/nexus-assist-store-1.2.0.zip` unpacked once (extract it, then
       Load unpacked in `chrome://extensions`) and check the side panel, the PDF
       signer and a companion connection.
 - [ ] Take the screenshots.

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 
-test('Nexus Assist links to public MD-102 LMS without requesting credentials', () => {
+test('Nexus AI links to public MD-102 LMS without requesting credentials', () => {
   const popup = read('../nexus-public/extension/panel.html');
   const host = read('../nexus-public/extension/host-panel.html');
   const manifest = JSON.parse(read('../nexus-public/extension/manifest.json'));
