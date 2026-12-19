@@ -10,7 +10,7 @@
 
 var MAX_BYTES = 25 * 1024 * 1024;
 var PDF_MIME = 'application/pdf';
-var PRIVACY_URL = 'https://opendoorsdigital.org/signature-privacy/';
+var PRIVACY_URL = 'https://opendoorsdigital.org/pdf-signer/privacy/';
 
 // ---- Pure helpers (also exercised by the repository's Node tests) --------
 
