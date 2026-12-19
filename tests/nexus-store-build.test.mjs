@@ -17,7 +17,7 @@ test('store manifest drops vault-only permissions and keeps the rest', async () 
   assert.equal(store.optional_host_permissions, undefined);
   assert.ok(!store.host_permissions.some(host => host.includes('pwnedpasswords')));
   assert.doesNotMatch(store.content_security_policy.extension_pages, /pwnedpasswords/);
-  assert.match(store.content_security_policy.extension_pages, /^script-src 'self'; object-src 'none'; connect-src /);
+  assert.match(store.content_security_policy.extension_pages, /^script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src /);
   assert.doesNotMatch(store.description, /vault|password/i);
   assert.ok(store.description.length <= 132, 'Chrome Web Store summary limit');
   assert.deepEqual(store.permissions, ['storage', 'activeTab', 'scripting', 'sidePanel']);
