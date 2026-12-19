@@ -1,14 +1,17 @@
-# Open Doors Digital logo (chrome, Dec 19 2026)
+# Open Doors Digital logo (Dec 19 2026)
 
-Nicholai's chrome and glass-blue overlapping-D artwork is the official logo.
-It replaces the green concepts in `docs/brand/README.md`.
+Nicholai chose the green doors-and-key artwork. It replaces the earlier
+overlapping-D vector logo (`mark.svg`, `logo-*.svg` here are kept for reference only).
 
 | File | Use |
 | --- | --- |
-| `png/logo-stacked-chrome-1200.png` | Full "Open Doors Digital" logo, transparent |
-| `png/mark-chrome-512.png` | The overlapping Ds alone, transparent |
-| `png/mark-chrome-tile-512.png`, `-192.png` | Ds on a graphite tile: app icons, social avatars |
-| `mark.svg`, `favicon.svg` | Vector redraw of the same Ds, tuned to read at 16 px |
+| `png/logo-stacked-green.png` | The logo: "OPEN", doors with silver key, "DOORS DIGITAL" |
+| `png/mark-green-512.png` | Favicon / app icon: "OPEN" and the doors with the gold key |
+| `png/mark-green-tile-192.png` | Same icon with rounded corners |
 
-Site colours: graphite `#0e151b`, near-black `#070b0e`, chrome silver `#dce3e8`,
-glass blue `#8fd3df` (light `#bdeef5`), deep teal `#3c8f9f`.
+A horizontal banner version ("Open Doors Digital" across) is not made yet.
+Both images have a black background; on dark pages use `mix-blend-mode: lighten`
+so the black blends into the page.
+
+Site colours: black `#000`, chrome silver `#d5dadd`, lime `#8be04e`,
+yellow-green "Digital" `#d4f26a`.
