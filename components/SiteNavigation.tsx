@@ -3,14 +3,17 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-const tools = [
-  ["/tools", "All tools"],
-  ["/tools#json-workbench", "JSON Workbench"],
+const navigation = [
+  ["/#work", "Work"],
+  ["/#experience", "Experience"],
+  ["/blog", "Writing"],
+  ["/arcade", "Arcade"],
+  ["/tools", "Tools"],
   ["/agent", "Agent Nexus"],
-  ["/xl2gws/", "Excel to Google Workspace"],
+  ["/xl2gws/", "Excel to Workspace"],
   ["/tools#nexus-assistant", "Nexus Assistant"],
-  ["/tools/enterprise-endpoint", "Endpoint Automation Toolkit"],
-  ["/academy", "Certification Academy"],
+  ["/tools/enterprise-endpoint", "Endpoint Toolkit"],
+  ["/academy", "Academy"],
 ] as const;
 
 export function SiteNavigation() {
@@ -29,19 +32,15 @@ export function SiteNavigation() {
 
   return (
     <nav className="nav-links" aria-label="Main navigation">
-      <Link href="/#work">Work</Link>
-      <Link href="/#experience">Experience</Link>
-      <Link href="/blog" prefetch={false}>Writing</Link>
-      <Link href="/arcade" prefetch={false}>Arcade</Link>
-      <details ref={menu} className="tools-dropdown" onKeyDown={(event) => {
+      <details ref={menu} className="site-menu" onKeyDown={(event) => {
         if (event.key !== "Escape" || !event.currentTarget.open) return;
         event.preventDefault();
         event.currentTarget.open = false;
         toggle.current?.focus();
       }}>
-        <summary ref={toggle}>Tools</summary>
+        <summary ref={toggle}>Menu</summary>
         <ul>
-          {tools.map(([href, label]) => (
+          {navigation.map(([href, label]) => (
             <li key={href}><Link href={href} prefetch={false} onNavigate={() => {
               if (menu.current) menu.current.open = false;
             }}>{label}</Link></li>
