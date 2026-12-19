@@ -14,7 +14,7 @@ export const STORE_EXTENSION_FILES = [
   'host-panel.js', 'manifest.json', 'panel.css', 'panel.html', 'panel.js', 'tabs.js',
   'profiles.js', 'signature-layout.js', 'signature.css', 'signature.html',
   'signature.js', 'workspace.js',
-  'icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png',
+  'icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png', 'icons/header-mark.png',
   'unzip/app.css',
   'unzip/icons/icon.svg',
   'unzip/js/app.js',
