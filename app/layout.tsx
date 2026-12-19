@@ -7,8 +7,8 @@ import { ProgressProvider } from '../components/ProgressProvider';
 import { SiteNavigation } from '../components/SiteNavigation';
 
 export const metadata: Metadata = {
-  title: 'Nicholai Maro Madias | Registered Agent and System Administrator (Senior Platform Engineer)',
-  description: 'Registered Agent and System Administrator (Senior Platform Engineer) focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.',
+  title: 'Nicholai Maro Madias | Open Doors Digital',
+  description: 'Open Doors Digital portfolio for Nicholai Maro Madias, featuring platform engineering, Google Workspace, endpoint management, and automation.',
   metadataBase: new URL('https://nicholai.online'),
   verification: {
     google: 'c1JTxDKqR2ueEiGZGCEMioU6Km8hzu1jXyMCh6HNHp8',
@@ -21,14 +21,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    siteName: 'Nicholai.online',
-    title: 'Nicholai Maro Madias | Registered Agent and System Administrator (Senior Platform Engineer)',
-    description: 'Registered Agent and System Administrator (Senior Platform Engineer) focused on enterprise systems operations, endpoint management, identity, hybrid cloud security, and PowerShell and Python automation.',
+    siteName: 'Open Doors Digital',
+    title: 'Nicholai Maro Madias | Open Doors Digital',
+    description: 'Open Doors Digital portfolio for Nicholai Maro Madias, featuring platform engineering, Google Workspace, endpoint management, and automation.',
     images: [{
       url: '/portfolio-preview.png',
       width: 1200,
       height: 630,
-      alt: 'Nicholai Maro Madias, Registered Agent and System Administrator (Senior Platform Engineer)',
+      alt: 'Open Doors Digital portfolio',
     }],
   },
   twitter: {
@@ -49,8 +49,9 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
         <ProgressProvider>
           <header className="site-header">
             <div className="header-inner">
-              <Link className="nav-brand" href="/" aria-label="Nicholai.Online home">
-                <Image src="/nicholai-online-logo.webp" alt="" width={560} height={76} loading="eager" unoptimized />
+              <Link className="nav-brand" href="/" aria-label="Open Doors Digital home">
+                <Image src="/opendoorsdigital-preview/brand/mark.svg" alt="" width={44} height={44} priority unoptimized />
+                <span>Open Doors Digital</span>
               </Link>
               <SiteNavigation />
             </div>
