@@ -72,4 +72,66 @@ test('item selection cards: wrong selection, access request, and open link', () 
   calls.length = 0;
   context.onDriveItemsSelected({ drive: { selectedItems: [pdf], activeCursorItem: { ...pdf, addonHasFileScopePermission: true } } });
   assert.ok(calls.some(([name, value]) => name === 'setUrl' && value === 'https://script.google.com/macros/s/ID/exec?fileId=file1234567890'));
+  for (const badUrl of [null, 'https://script.google.com/macros/s/ID/dev']) {
+    calls.length = 0;
+    context.ScriptApp.getService = () => ({getUrl: () => badUrl});
+    context.onDriveItemsSelected({ drive: { selectedItems: [{ ...pdf, addonHasFileScopePermission: true }] } });
+    assert.ok(calls.some(([, value]) => value === 'Signer is not available'));
+    assert.ok(!calls.some(([name]) => name === 'setOpenLink'));
+  }
+});
+
+test('Drive add-on points to its own privacy policy, not the extension policy', () => {
+  assert.equal(loadCode().PRIVACY_URL, 'https://opendoorsdigital.org/pdf-signer/privacy/');
+});
+
+function mockDrive(firstResponse) {
+  const posts = [];
+  const response = (code, body) => ({ getResponseCode: () => code, getContentText: () => body });
+  const context = {
+    ScriptApp: {getOAuthToken: () => 'test-token'},
+    Utilities: {getUuid: () => 'test-id'},
+    UrlFetchApp: {fetch: (_url, options) => {
+      if (options.method !== 'post') return response(200, JSON.stringify({name:'Test.pdf',parents:['parent1234']}));
+      posts.push(options.payload);
+      if (posts.length === 1) return firstResponse(response);
+      return response(200, JSON.stringify({name:'Test-signed.pdf',id:'created1234'}));
+    }},
+  };
+  vm.runInNewContext(code, context);
+  return {save: () => context.saveSigned('file1234567890', 'QUJD'), posts};
+}
+
+test('explicit folder permission refusal falls back to My Drive once', () => {
+  for (const [status, reason] of [[403,'insufficientFilePermissions'], [404,'notFound']]) {
+    const {save, posts} = mockDrive(response => response(status, JSON.stringify({error:{errors:[{reason}]}})));
+    const copy = save();
+    assert.equal(copy.sameFolder,false);
+    assert.match(copy.note,/Saved in My Drive/);
+    assert.equal(posts.length,2);
+    assert.match(posts[0], /"parents":/);
+    assert.doesNotMatch(posts[1], /"parents":/);
+  }
+});
+
+test('ambiguous write outcomes never trigger a second create', () => {
+  for (const first of [
+    () => { throw new Error('transport timed out'); },
+    response => response(408, '{}'),
+    response => response(503, '{}'),
+    response => response(200, 'not JSON'),
+    response => response(200, '{}'),
+  ]) {
+    const {save, posts} = mockDrive(first);
+    assert.throws(save, /Drive did not confirm the save.*before trying again/);
+    assert.equal(posts.length,1);
+  }
+});
+
+test('unrelated Drive refusals never switch folders', () => {
+  for (const [status, reason] of [[403,'rateLimitExceeded'], [403,'storageQuotaExceeded'], [404,'other'], [429,'rateLimitExceeded']]) {
+    const {save, posts} = mockDrive(response => response(status, JSON.stringify({error:{errors:[{reason}]}})));
+    assert.throws(save, /Drive refused the save/);
+    assert.equal(posts.length,1);
+  }
 });
