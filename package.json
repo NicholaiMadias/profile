@@ -24,7 +24,7 @@
     "@vercel/analytics": "^2.0.1",
     "@zip.js/zip.js": "^2.27.0",
     "fflate": "^0.8.4",
-    "firebase": "^13.5.0",
+    "firebase": "^13.5.1",
     "firebase-admin": "^14.5.1",
     "firebase-functions": "^7.4.0",
     "framer-motion": "^15.0.2",
