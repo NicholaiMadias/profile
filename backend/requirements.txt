@@ -1,6 +1,6 @@
 # Pin tested candidates; validate application behavior in staging before deploy.
 fastapi==0.167.0
-uvicorn==0.56.0
+uvicorn==0.58.0
 sqlalchemy==2.1.10
 firebase-admin==7.8.0
 pydantic==2.14.4
