@@ -6,7 +6,7 @@
     "redirects": [
       {
         "source": "/tools/nexus-os.html",
-        "destination": "/nexus-preview/nexus-os.html",
+        "destination": "/nexus-preview/nexus-os",
         "type": 302
       },
       {

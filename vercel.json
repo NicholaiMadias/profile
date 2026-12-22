@@ -30,7 +30,17 @@
     },
     {
       "source": "/tools/nexus-os.html",
-      "destination": "/nexus-preview/nexus-os.html",
+      "destination": "/nexus-preview/nexus-os",
+      "permanent": false
+    },
+    {
+      "source": "/nexus-preview/nexus-os.html",
+      "destination": "/nexus-preview/nexus-os",
+      "permanent": false
+    },
+    {
+      "source": "/studio-league.html",
+      "destination": "/studio-league",
       "permanent": false
     },
     {
