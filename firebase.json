@@ -118,6 +118,16 @@
         "source": "/Apps/academy/vim-defense/index.html",
         "destination": "/arcade/relay-protocol",
         "type": 302
+      },
+      {
+        "source": "/Apps/tools{,/**}",
+        "destination": "/tools",
+        "type": 302
+      },
+      {
+        "source": "/tools/excel-vba-to-google-workspace{,/**}",
+        "destination": "/xl2gws/",
+        "type": 302
       }
     ],
     "headers": [

@@ -17,19 +17,17 @@ test("the sitemap lists public routes once and skips private entry points", asyn
     "/bible-study",
     "/journal",
     "/gallery",
-    "/toolbox",
     "/academy/arf",
     "/academy/rcfe",
     "/tools/career-agent",
     "/seven-stars",
     "/xl2gws",
-    "/resume",
     "/work",
     "/work/enterprise-endpoint-automation",
   ]) {
     assert.ok(paths.includes(path), `missing ${path}`);
   }
-  for (const path of ["/admin", "/development/enterprise-endpoint", "/account", "/profile", "/nexus/founding-beta"]) {
+  for (const path of ["/admin", "/development/enterprise-endpoint", "/account", "/profile", "/nexus/founding-beta", "/toolbox", "/resume", "/"]) {
     assert.equal(paths.includes(path), false, `unexpected ${path}`);
   }
 

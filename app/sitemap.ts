@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { articles } from "../lib/blog-index.js";
 import { caseStudies } from "../lib/case-studies.ts";
+import { readFileSync } from "node:fs";
 
 // Required for Next.js static HTML export.
 export const dynamic = "force-static";
@@ -65,8 +66,14 @@ const publicRoutes = [
   "/privacy",
 ];
 
+// Search engines should be given final URLs, not ones the host redirects.
+const hostConfig = JSON.parse(readFileSync("vercel.json", "utf8")) as {
+  redirects: { source: string }[];
+};
+const redirected = new Set(hostConfig.redirects.map(({ source }) => source));
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return publicRoutes.map((path) => ({
+  return publicRoutes.filter((path) => !redirected.has(path)).map((path) => ({
     url: new URL(path, baseUrl).toString(),
     changeFrequency: "monthly" as const,
     priority: path === "/" ? 1 : 0.7,

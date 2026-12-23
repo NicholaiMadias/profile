@@ -1,5 +1,5 @@
-import { readFile, stat } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { readdir, readFile, stat } from "node:fs/promises";
+import { join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const pages = [
@@ -74,6 +74,40 @@ const files = [
   "arcade/grovehold-game/LICENSE",
   "arcade/grovehold-game/NOTICE",
 ];
+
+const { redirects: hostRedirects } = JSON.parse(
+  await readFile(join(import.meta.dirname, "..", "vercel.json"), "utf8"),
+);
+
+// Follow every same-site href/src/poster in the exported HTML. Links written by
+// scripts at runtime are not covered.
+export async function findBrokenLinks(directory, redirects = hostRedirects) {
+  const files = (await readdir(directory, { recursive: true, withFileTypes: true }))
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative(directory, join(entry.parentPath, entry.name)).split(sep).join("/"));
+  const served = new Set(files.map((file) => `/${file}`));
+  const redirected = new Set(redirects.map(({ source }) => source));
+  const resolves = (path) => {
+    const bare = path.replace(/\/$/, "");
+    return bare === "" || redirected.has(bare) || served.has(path) ||
+      served.has(`${bare}.html`) || served.has(`${bare}/index.html`);
+  };
+  const broken = new Set();
+  for (const file of files.filter((name) => name.endsWith(".html"))) {
+    const html = (await readFile(join(directory, file), "utf8"))
+      .replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, "$1");
+    const base = new URL(encodeURI(`/${file}`), "http://site.invalid");
+    for (const [, raw] of html.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)) {
+      const value = raw.replaceAll("&amp;", "&");
+      if (value.startsWith("#") || value.includes("${") || !URL.canParse(value, base)) continue;
+      const url = new URL(value, base);
+      if (url.origin !== base.origin) continue;
+      const path = decodeURIComponent(url.pathname);
+      if (!resolves(path)) broken.add(`${path} (linked from /${file})`);
+    }
+  }
+  return [...broken].sort();
+}
 
 export async function checkStaticExport(directory) {
   const entries = [
@@ -190,6 +224,7 @@ export async function checkStaticExport(directory) {
       }
     }
   }
+  missing.push(...(await findBrokenLinks(directory)));
   return { checked: entries.length, missing };
 }
 

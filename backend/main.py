@@ -125,6 +125,7 @@ def sync_progress(
         progress = models.UserProgress(
             user_id=req.user_id,
             total_xp=req.added_xp,
+            level=(req.added_xp // 500) + 1,
             signal_bonus_credits=req.added_credits,
             game_state_passport=req.game_state_passport,
         )
@@ -195,7 +196,7 @@ def record_lesson_completion(
     # Ensure user record exists (creates a dummy User if missing)
     user = db.query(models.User).filter(models.User.id == req.user_id).first()
     if not user:
-        user = models.User(id=req.user_id, email="unknown")
+        user = models.User(id=req.user_id, email=current_user.get("email") if current_user.get("uid") == req.user_id else None)
         db.add(user)
         db.commit()
         db.refresh(user)

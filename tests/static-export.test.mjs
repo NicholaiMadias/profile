@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 import test from "node:test";
-import { checkStaticExport } from "../scripts/check-static-export.mjs";
+import { checkStaticExport, findBrokenLinks } from "../scripts/check-static-export.mjs";
 
 test("static export check catches absent and empty routes and broken Nexus asset references", async (t) => {
   const root = await mkdtemp(join(tmpdir(), "profile-export-test-"));
@@ -22,4 +22,22 @@ test("static export check catches absent and empty routes and broken Nexus asset
   assert.ok(missing.includes("/nexus-preview/nexus-os.html link to style.css"));
   assert.ok(!missing.includes("/nexus-preview/nexus-os.html link to client.js"));
   assert.ok(!missing.includes("/profile"));
+});
+
+test("link check reports only same-site links that nothing serves or redirects", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "profile-links-test-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, "docs"));
+  await writeFile(join(root, "about.html"), "ok");
+  await writeFile(join(root, "a & b.png"), "ok");
+  await writeFile(
+    join(root, "docs", "index.html"),
+    `<a href="/about">1</a><a href="../about#x">2</a><a href="/old">3</a><a href="https://example.com/x">4</a>
+     <a href="mailto:a@example.com">5</a><img src="/a%20&amp;%20b.png"><script>const x = '<a href="/scripted">';</script>
+     <a href="/gone?q=1">6</a><script src="missing.js"></script>`,
+  );
+  assert.deepEqual(await findBrokenLinks(root, [{ source: "/old" }]), [
+    "/docs/missing.js (linked from /docs/index.html)",
+    "/gone (linked from /docs/index.html)",
+  ]);
 });
