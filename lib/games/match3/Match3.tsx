@@ -3,7 +3,7 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 
 import { gridFocusIndex } from '../grid-navigation';
-import { createInitialGrid, findMatches, findHintPair, resolveCascades, GEMS, GRID_SIZE, type Grid } from './engine';
+import { createInitialGrid, findMatches, findHintPair, resolveCascades, specialForSwap, activateSpecial, GEMS, GRID_SIZE, type Grid, type SpecialKind } from './engine';
 import {
   BLITZ_SECONDS,
   BLITZ_TARGET,
@@ -39,6 +39,7 @@ export default function Match3() {
   const [finished, setFinished] = useState(false);
   const [status, setStatus] = useState('Swap two neighboring tiles to match 3 or more.');
   const [hint, setHint] = useState<Set<string>>(new Set());
+  const [charges, setCharges] = useState<Record<SpecialKind, number>>({ beam: 0, spire: 0, nova: 0 });
   const mission = missionFor(missionIndex, GEMS);
   scoreRef.current = score;
 
@@ -73,6 +74,7 @@ export default function Match3() {
     setBlitzLive(false);
     setFinished(false);
     setHint(new Set());
+    setCharges({ beam: 0, spire: 0, nova: 0 });
     setStatus(nextMode === 'blitz'
       ? `Signal Blitz: ${BLITZ_SECONDS} seconds and unlimited swaps. Reach ${BLITZ_TARGET} points.`
       : nextMode === 'mission'
@@ -134,6 +136,8 @@ export default function Match3() {
       return;
     }
 
+    const earned = specialForSwap(swapped, [[sr, sc], [r, c]]);
+    if (earned) setCharges(current => ({ ...current, [earned]: current[earned] + 1 }));
     const { grid: settled, points, refreshed, cleared } = resolveCascades(swapped);
     const nextScore = score + points;
     const nextMoves = mode === 'blitz' ? moves : moves - 1;
@@ -171,6 +175,26 @@ export default function Match3() {
       setStatus(`Target reached (${nextScore} pts)! Keep playing or start a new board.`);
     } else {
       setStatus(`+${points} pts!${refreshed ? ' Board refreshed to keep a legal move available.' : ''}`);
+    }
+  };
+
+  const useSpecial = (kind: SpecialKind) => {
+    if (boardLocked || !selected || charges[kind] < 1) return;
+    const outcome = activateSpecial(grid, selected[0], selected[1], kind);
+    const nextScore = score + outcome.points;
+    const nextCollected = collected + (outcome.cleared[mission.id as keyof typeof outcome.cleared] ?? 0);
+    setGrid(outcome.grid);
+    setScore(nextScore);
+    setSelected(null);
+    setHint(new Set());
+    setCharges(current => ({ ...current, [kind]: current[kind] - 1 }));
+    if (mode === 'mission') {
+      const result = missionResult({ cleared: nextCollected, needed: mission.clears, movesLeft: moves, name: mission.name });
+      setCollected(nextCollected);
+      setFinished(result.done);
+      setStatus(result.done ? result.message : `${kind} cleared ${outcome.activated} tiles. ${result.message}`);
+    } else {
+      setStatus(`${kind} cleared ${outcome.activated} tiles. +${outcome.points} points.${outcome.refreshed ? ' Board refreshed.' : ''}`);
     }
   };
 
@@ -255,6 +279,14 @@ export default function Match3() {
         </div>
       </div>
 
+      <p>Match four in a row or column to charge a Beam or Spire; match five to charge a Nova. Select a tile, then activate a charge.</p>
+      <div role="group" aria-label="Special abilities" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+        {(['beam', 'spire', 'nova'] as const).map(kind => (
+          <button key={kind} type="button" style={actionStyle(false)} disabled={boardLocked || !selected || charges[kind] === 0} onClick={() => useSpecial(kind)}>
+            {kind === 'beam' ? 'Beam · row' : kind === 'spire' ? 'Spire · column' : 'Nova · 3×3'} ({charges[kind]})
+          </button>
+        ))}
+      </div>
       <p id="match3-keyboard">Use arrow keys to move between tiles; Enter or Space selects. Home and End move to the row edges. Tab leaves the board.</p>
       <div
         aria-describedby="match3-keyboard"
