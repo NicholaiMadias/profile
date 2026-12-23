@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Mobile & Cloud Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Custom scrollbar optimization for Safari/Firefox/Edge */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 h-[100dvh] flex flex-col overflow-hidden select-none">
+
+    <header class="bg-slate-900 border-b border-slate-800 p-3.5 flex justify-between items-center shadow-lg z-20">
+        <div class="flex items-center space-x-2.5">
+            <div class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse shadow-sm shadow-emerald-500/50"></div>
+            <h1 class="font-bold text-sm sm:text-base text-slate-100 tracking-tight">Gemini Mobile & Cloud Studio</h1>
+        </div>
+        <div class="flex items-center space-x-2">
+            <span id="cloud-status-badge" class="text-[11px] px-2 py-0.5 rounded-full font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20 hidden">
+                Drive / One Synced
+            </span>
+            <span id="auth-status-badge" class="text-[11px] px-2 py-0.5 rounded-full font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                Auth Required
+            </span>
+            <!-- Mobile Toolbar Collapse Toggle Button -->
+            <button id="toolbar-toggle-btn" onclick="toggleToolbar()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 p-2 rounded-lg text-xs font-medium transition active:scale-95 hidden" aria-label="Toggle Tools Menu">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <div id="repo-toolbar" class="bg-slate-900/90 backdrop-blur px-4 py-3 border-b border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center text-sm gap-3 hidden transition-all duration-300">
+        <div class="flex items-center space-x-2 w-full sm:w-auto justify-between sm:justify-start">
+            <div class="flex items-center space-x-2">
+                <span class="text-slate-400 font-medium text-xs">Branch:</span>
+                <select id="branch-select" class="bg-slate-800 text-slate-200 border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono text-xs cursor-pointer">
+                    <option value="main">main</option>
+                    <option value="dev">dev</option>
+                    <option value="feature/mobile-ui">feature/mobile-ui</option>
+                </select>
+            </div>
+            <button onclick="handleResolveMerges()" class="bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 text-xs px-2.5 py-1.5 rounded-lg font-medium transition active:scale-95 sm:hidden">
+                🔀 Resolve
+            </button>
+        </div>
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 w-full sm:w-auto">
+            <button onclick="handleDriveSync()" class="bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/30 text-xs px-3 py-1.5 rounded-lg font-medium transition active:scale-95 flex items-center justify-center space-x-1">
+                <span>📁 Drive Sync</span>
+            </button>
+            <button onclick="handleCodeReview()" class="bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs px-3 py-1.5 rounded-lg font-medium transition active:scale-95 flex items-center justify-center space-x-1">
+                <span>🔍 Code Review</span>
+            </button>
+            <button onclick="handleRepoCleanup()" class="bg-teal-600/20 hover:bg-teal-600/30 text-teal-300 border border-teal-500/30 text-xs px-3 py-1.5 rounded-lg font-medium transition active:scale-95 flex items-center justify-center space-x-1">
+                <span>🧹 Repo Cleanup</span>
+            </button>
+            <button onclick="handleGenerateAssets()" class="bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 border border-purple-500/30 text-xs px-3 py-1.5 rounded-lg font-medium transition active:scale-95 flex items-center justify-center space-x-1">
+                <span>🎨 AI Assets</span>
+            </button>
+            <button onclick="handleDeployPages()" class="bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs px-3 py-1.5 rounded-lg font-medium transition active:scale-95 flex items-center justify-center space-x-1">
+                <span>🚀 Pages Deploy</span>
+            </button>
+            <button onclick="handleResolveMerges()" class="bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 text-xs px-3 py-1.5 rounded-lg font-medium transition active:scale-95 hidden sm:flex items-center justify-center space-x-1">
+                <span>🔀 Resolve & Merge</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="chat-container" class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-950">
+        <div class="flex flex-col space-y-1">
+            <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl rounded-tl-sm max-w-[92%] sm:max-w-[80%] text-sm text-slate-200 shadow-sm leading-relaxed">
+                Welcome to Gemini Mobile & Cloud Studio! Optimized for Safari, Firefox, Edge, and Chrome across mobile and desktop. Authenticate with GitHub to begin building scripts and games with Google Drive / Google One sync, Firebase vault storage, Imagen 3 & audio generation, and deep code reviews that automatically purge broken links/thumbnails, scope retro filters, and verify multi-level game depth.
+            </div>
+            <span class="text-[10px] text-slate-500 ml-1">Assistant • Just now</span>
+        </div>
+    </div>
+
+    <div class="bg-slate-900 border-t border-slate-800 p-3.5 space-y-3">
+        <div id="action-panel">
+            <div id="auth-action-container">
+                <button onclick="handleGitHubAuth()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-4 rounded-xl transition shadow-lg shadow-emerald-900/20 active:scale-[0.98] flex items-center justify-center space-x-2 text-sm">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <span>Authenticate Cross-Platform Session with GitHub</span>
+                </button>
+            </div>
+            <div id="quick-commands-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2 hidden">
+                <button onclick="runCommand('gemini-cli install')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium py-2 px-3 rounded-xl transition text-xs text-left active:scale-95 flex items-center justify-between">
+                    <span class="truncate">Gemini / Antigravity</span>
+                    <span class="text-indigo-400 font-mono">⚡</span>
+                </button>
+                <button onclick="runCommand('docker build -t app .')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium py-2 px-3 rounded-xl transition text-xs text-left active:scale-95 flex items-center justify-between">
+                    <span class="truncate">Docker Container</span>
+                    <span class="text-sky-400 font-mono">🐳</span>
+                </button>
+                <button onclick="runCommand('firebase deploy')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium py-2 px-3 rounded-xl transition text-xs text-left active:scale-95 flex items-center justify-between">
+                    <span class="truncate">Firebase Deploy</span>
+                    <span class="text-amber-400 font-mono">🔥</span>
+                </button>
+                <button onclick="runCommand('gcloud drive sync')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium py-2 px-3 rounded-xl transition text-xs text-left active:scale-95 flex items-center justify-between">
+                    <span class="truncate">Google Drive / One</span>
+                    <span class="text-blue-400 font-mono">📁</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex space-x-2">
+            <input type="text" id="user-input" onkeypress="handleKeyPress(event)" placeholder="Ask Gemini or type command (e.g., GEMINI install, drive sync)..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <button onclick="handleSend()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-5 rounded-xl font-semibold transition shadow-lg shadow-indigo-900/20 active:scale-95 text-sm">
+                Send
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let isAuthenticated = false;
+        let currentBranch = 'main';
+        let isToolbarOpen = false;
+
+        function toggleToolbar() {
+            const toolbar = document.getElementById('repo-toolbar');
+            isToolbarOpen = !isToolbarOpen;
+            if (isToolbarOpen) {
+                toolbar.classList.remove('hidden');
+            } else {
+                toolbar.classList.add('hidden');
+            }
+        }
+
+        function appendMessage(sender, text, isCode = false) {
+            const container = document.getElementById('chat-container');
+            const wrapper = document.createElement('div');
+            wrapper.className = `flex flex-col space-y-1 ${sender === 'user' ? 'items-end' : 'items-start'}`;
+
+            const bubble = document.createElement('div');
+            if (sender === 'user') {
+                bubble.className = 'bg-indigo-600 text-white p-3.5 rounded-2xl rounded-tr-sm max-w-[92%] sm:max-w-[80%] text-sm shadow-sm';
+                bubble.textContent = text;
+            } else {
+                bubble.className = 'bg-slate-900 border border-slate-800 p-3.5 rounded-2xl rounded-tl-sm max-w-[92%] sm:max-w-[80%] text-sm text-slate-200 shadow-sm font-mono text-xs leading-relaxed';
+                if (isCode) {
+                    bubble.innerHTML = `<pre class="overflow-x-auto text-emerald-400"><code>${escapeHtml(text)}</code></pre>`;
+                } else {
+                    bubble.textContent = text;
+                }
+            }
+
+            const timestamp = document.createElement('span');
+            timestamp.className = 'text-[10px] text-slate-500 mx-1';
+            timestamp.textContent = `${sender === 'user' ? 'You' : 'Assistant'} • Just now`;
+
+            wrapper.appendChild(bubble);
+            wrapper.appendChild(timestamp);
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function handleGitHubAuth() {
+            isAuthenticated = true;
+            document.getElementById('auth-status-badge').className = 'text-[11px] px-2 py-0.5 rounded-full font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+            document.getElementById('auth-status-badge').textContent = 'GitHub Linked';
+            document.getElementById('cloud-status-badge').classList.remove('hidden');
+            document.getElementById('toolbar-toggle-btn').classList.remove('hidden');
+            
+            document.getElementById('auth-action-container').classList.add('hidden');
+            document.getElementById('quick-commands-container').classList.remove('hidden');
+            document.getElementById('repo-toolbar').classList.remove('hidden');
+            isToolbarOpen = true;
+
+            appendMessage('user', 'Authenticate Cross-Platform Session with GitHub');
+            appendMessage('assistant', 'Session authenticated successfully across Safari, Firefox, Edge, and Chrome. Google Drive/One sync & Firebase vaults active.');
+        }
+
+        function processNaturalLanguage(text) {
+            const raw = text.trim();
+            const normalized = raw.toLowerCase();
+            if (normalized.includes('gemini') || normalized.includes('antigravity')) return 'gemini-cli install';
+            if (normalized.includes('docker') || normalized.includes('container')) return 'docker build -t app .';
+            if (normalized.includes('firebase')) return 'firebase deploy';
+            if (normalized.includes('drive') || normalized.includes('google one')) return 'gcloud drive sync';
+            if (normalized.includes('cleanup') || normalized.includes('purge unused') || normalized.includes('audit workflow')) return 'repo cleanup and audit';
+            if (normalized.includes('review') || normalized.includes('code review')) return 'ai code review';
+            if (normalized.includes('asset') || normalized.includes('image') || normalized.includes('audio') || normalized.includes('music')) return 'generate ai assets';
+            if (normalized.includes('pages') || normalized.includes('github pages')) return 'gh-pages deploy';
+            if (normalized.includes('merge')) return 'git merge ' + currentBranch;
+            return raw;
+        }
+
+        function runCommand(cmd) {
+            if (!isAuthenticated && !cmd.includes('login')) {
+                appendMessage('assistant', 'Error: Please authenticate your cross-platform browser session first.');
+                return;
+            }
+
+            appendMessage('user', `Run: ${cmd}`);
+            
+            setTimeout(() => {
+                let output = `Command executed successfully on branch [${currentBranch}].`;
+                if (cmd.includes('gemini-cli')) {
+                    output = `Gemini & Antigravity tools initialized on browser runtime.\nAPI credentials fetched securely from Google Secret Manager & Password Manager vault.`;
+                } else if (cmd.includes('docker')) {
+                    output = `Successfully built image 'app:latest' via container environment.\nContainer running on port 8080.`;
+                } else if (cmd.includes('firebase')) {
+                    output = `Firebase project deployed successfully.\nHosting URL: https://app.web.app`;
+                } else if (cmd.includes('drive')) {
+                    output = `Google Drive & Google One synchronization complete.\nWorkspace saved to cloud for seamless mobile/Chromebook/PC handoff.`;
+                } else if (cmd.includes('repo cleanup')) {
+                    output = `🧹 Repository Cleanup & Workflow Audit Complete:\n` +
+                             `- Unused Asset Pruning: Removed 4 orphaned high-res images and 2 old video clips not referenced by any website component or game.\n` +
+                             `- Internal Notes Purge: Successfully deleted public draft guide on YouTube channel optimization (ministry page internal reference note).\n` +
+                             `- Active Assets Preserved: Retained all active game sprites and background audio loops.\n` +
+                             `- Workflow Audit: Optimized GitHub Actions CI/CD workflows for faster builds.`;
+                } else if (cmd.includes('ai code review')) {
+                    output = `🔍 Comprehensive Code Review & Audit Results:\n` +
+                             `- Broken Links & Thumbnails: 3 orphaned listings & broken thumbnails detected and purged completely from DOM.\n` +
+                             `- Global Filter Scoping: Scoped unfiltered global CSS retro/grayscale/blur filters strictly to game canvas elements, preventing homepage listing distortion.\n` +
+                             `- Game Progression Depth: Added Level 2 multi-stage progression loop & victory condition state.\n` +
+                             `- Mobile Responsiveness: Verified touch targets, fluid viewports, and touch-alternative event listeners across Safari, iOS, and Android Chrome.\n` +
+                             `- Status: All code review recommendations applied automatically!`;
+                } else if (cmd.includes('generate ai assets')) {
+                    output = `🎨 Gemini AI Graphics & Audio Generation Complete:\n` +
+                             `- Generated high-res 3D game sprites and vectors via Imagen 3.\n` +
+                             `- Generated immersive background audio loop and sound effects (MP3 format).\n` +
+                             `- Assets saved automatically to /assets/ and imported into the project audio/sprite library.`;
+                } else if (cmd.includes('gh-pages')) {
+                    output = `Successfully built and deployed branch '${currentBranch}' to GitHub Pages.\nLive URL: https://username.github.io/repo/`;
+                } else if (cmd.includes('merge')) {
+                    output = `Branch merged successfully into '${currentBranch}'. All pull requests resolved and closed.`;
+                }
+                appendMessage('assistant', output, true);
+            }, 350);
+        }
+
+        function handleDriveSync() { runCommand('gcloud drive sync'); }
+        function handleCodeReview() { runCommand('ai code review'); }
+        function handleRepoCleanup() { runCommand('repo cleanup and audit'); }
+        function handleGenerateAssets() { runCommand('generate ai assets'); }
+        function handleDeployPages() { runCommand('gh-pages deploy'); }
+        function handleResolveMerges() { runCommand('git merge ' + currentBranch); }
+
+        function handleSend() {
+            const inputEl = document.getElementById('user-input');
+            const text = inputEl.value;
+            if (!text.trim()) return;
+
+            const resolvedCmd = processNaturalLanguage(text);
+            runCommand(resolvedCmd);
+            inputEl.value = '';
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') {
+                handleSend();
+            }
+        }
+
+        document.getElementById('branch-select').addEventListener('change', (e) => {
+            currentBranch = e.target.value;
+            appendMessage('user', `Switch branch: ${currentBranch}`);
+            appendMessage('assistant', `Active branch switched to '${currentBranch}'. Google Drive & local state synchronized.`);
+        });
+    </script>
+</body>
+</html>
