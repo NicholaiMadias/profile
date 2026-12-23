@@ -21,3 +21,15 @@ updates:
     directory: /enterprise-endpoint-toolkit/python
     schedule:
       interval: weekly
+  - package-ecosystem: pip
+    directory: /portfolio_agent
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /examples/llm-agent
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /browser-agent/xl2gws
+    schedule:
+      interval: weekly

@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gemini Mobile & Cloud Studio</title>
+    <title>Gemini Mobile &amp; Cloud Studio (interface demo)</title>
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Interface mockup with scripted responses. It does not connect to any account or service.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -24,10 +26,10 @@
         </div>
         <div class="flex items-center space-x-2">
             <span id="cloud-status-badge" class="text-[11px] px-2 py-0.5 rounded-full font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20 hidden">
-                Drive / One Synced
+                Drive: simulated
             </span>
             <span id="auth-status-badge" class="text-[11px] px-2 py-0.5 rounded-full font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                Auth Required
+                Demo not started
             </span>
             <!-- Mobile Toolbar Collapse Toggle Button -->
             <button id="toolbar-toggle-btn" onclick="toggleToolbar()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 p-2 rounded-lg text-xs font-medium transition active:scale-95 hidden" aria-label="Toggle Tools Menu">
@@ -35,6 +37,8 @@
             </button>
         </div>
     </header>
+
+    <p role="note" class="bg-amber-500/10 text-amber-200 border-b border-amber-500/30 px-4 py-2 text-xs">Interface demo. Every response is scripted: nothing here signs in, runs commands, or changes a repository or cloud account.</p>
 
     <div id="repo-toolbar" class="bg-slate-900/90 backdrop-blur px-4 py-3 border-b border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center text-sm gap-3 hidden transition-all duration-300">
         <div class="flex items-center space-x-2 w-full sm:w-auto justify-between sm:justify-start">
@@ -75,7 +79,7 @@
     <div id="chat-container" class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-950">
         <div class="flex flex-col space-y-1">
             <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl rounded-tl-sm max-w-[92%] sm:max-w-[80%] text-sm text-slate-200 shadow-sm leading-relaxed">
-                Welcome to Gemini Mobile & Cloud Studio! Optimized for Safari, Firefox, Edge, and Chrome across mobile and desktop. Authenticate with GitHub to begin building scripts and games with Google Drive / Google One sync, Firebase vault storage, Imagen 3 & audio generation, and deep code reviews that automatically purge broken links/thumbnails, scope retro filters, and verify multi-level game depth.
+                This is a mockup of a mobile development console. Start the demo to see scripted examples of Drive sync, deploys, asset generation and code review. No account is connected.
             </div>
             <span class="text-[10px] text-slate-500 ml-1">Assistant • Just now</span>
         </div>
@@ -86,7 +90,7 @@
             <div id="auth-action-container">
                 <button onclick="handleGitHubAuth()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-4 rounded-xl transition shadow-lg shadow-emerald-900/20 active:scale-[0.98] flex items-center justify-center space-x-2 text-sm">
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    <span>Authenticate Cross-Platform Session with GitHub</span>
+                    <span>Start the demo (no sign-in)</span>
                 </button>
             </div>
             <div id="quick-commands-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2 hidden">
@@ -167,7 +171,7 @@
         function handleGitHubAuth() {
             isAuthenticated = true;
             document.getElementById('auth-status-badge').className = 'text-[11px] px-2 py-0.5 rounded-full font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
-            document.getElementById('auth-status-badge').textContent = 'GitHub Linked';
+            document.getElementById('auth-status-badge').textContent = 'Demo mode';
             document.getElementById('cloud-status-badge').classList.remove('hidden');
             document.getElementById('toolbar-toggle-btn').classList.remove('hidden');
             
@@ -176,8 +180,8 @@
             document.getElementById('repo-toolbar').classList.remove('hidden');
             isToolbarOpen = true;
 
-            appendMessage('user', 'Authenticate Cross-Platform Session with GitHub');
-            appendMessage('assistant', 'Session authenticated successfully across Safari, Firefox, Edge, and Chrome. Google Drive/One sync & Firebase vaults active.');
+            appendMessage('user', 'Start the demo');
+            appendMessage('assistant', 'Demo started. Responses below are scripted examples.');
         }
 
         function processNaturalLanguage(text) {
@@ -197,7 +201,7 @@
 
         function runCommand(cmd) {
             if (!isAuthenticated && !cmd.includes('login')) {
-                appendMessage('assistant', 'Error: Please authenticate your cross-platform browser session first.');
+                appendMessage('assistant', 'Start the demo first.');
                 return;
             }
 
@@ -236,7 +240,7 @@
                 } else if (cmd.includes('merge')) {
                     output = `Branch merged successfully into '${currentBranch}'. All pull requests resolved and closed.`;
                 }
-                appendMessage('assistant', output, true);
+                appendMessage('assistant', `[Simulated: nothing was run]\n${output}`, true);
             }, 350);
         }
 
@@ -266,7 +270,7 @@
         document.getElementById('branch-select').addEventListener('change', (e) => {
             currentBranch = e.target.value;
             appendMessage('user', `Switch branch: ${currentBranch}`);
-            appendMessage('assistant', `Active branch switched to '${currentBranch}'. Google Drive & local state synchronized.`);
+            appendMessage('assistant', `Active branch switched to '${currentBranch}'. Simulated: no repository was changed.`);
         });
     </script>
 </body>

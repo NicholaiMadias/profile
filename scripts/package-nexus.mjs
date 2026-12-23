@@ -3,6 +3,9 @@ import path from 'node:path';
 import { zipSync } from 'fflate';
 import { collectNexusAssistFiles } from './nexus-package-files.mjs';
 
+// A fixed timestamp keeps unchanged downloads byte-identical between builds.
+const zipOptions = { level: 9, mtime: new Date(2000, 0, 1) };
+
 const projectRoot = path.resolve(import.meta.dirname, '..');
 const outputZip = path.join(
   projectRoot,
@@ -30,7 +33,7 @@ async function packageNexusOs() {
   }
   await fs.writeFile(
     path.join(path.dirname(outputZip), 'nexus-os-preview.zip'),
-    Buffer.from(zipSync(entries, { level: 9 }))
+    Buffer.from(zipSync(entries, zipOptions))
   );
 
   // Keep generated files outside the tracked legacy Tools directory,
@@ -52,7 +55,7 @@ async function packageNexusOs() {
 async function run() {
   const zipEntries = await collectNexusAssistFiles(projectRoot);
 
-  const zipped = zipSync(zipEntries, { level: 9 });
+  const zipped = zipSync(zipEntries, zipOptions);
   await fs.mkdir(path.dirname(outputZip), { recursive: true });
   await fs.writeFile(outputZip, Buffer.from(zipped));
   await packageNexusOs();
