@@ -1460,3 +1460,22 @@ a.tools-button.secondary {
 @media (max-width: 640px) {
   .field-kit .text-study-stats { grid-template-columns: 1fr 1fr; }
 }
+
+/* Career Execution Lab: stack each field under its label, as in the Field Kit. */
+.career-workspace label { display: flex; flex-direction: column; gap: 6px; margin: 0 0 14px; max-width: 42rem; color: var(--muted); }
+.career-workspace input:not([type="checkbox"]),
+.career-workspace select {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #101914;
+  color: var(--ink);
+  font: inherit;
+}
+.career-workspace label:has(input[type="checkbox"]) { flex-direction: row; align-items: flex-start; gap: 10px; color: var(--ink); }
+.career-workspace input[type="checkbox"] { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; flex: none; }
+.career-workspace form .tools-button { margin-top: 4px; }
+.career-workspace > h2 { margin-top: 32px; }

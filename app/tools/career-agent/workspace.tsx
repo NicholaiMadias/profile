@@ -28,7 +28,7 @@ export default function CareerWorkspace(){
  function add(){if(!draft.employer.trim()||!draft.title.trim()||!validUrl(draft.url)){setError("Enter employer, title and a valid HTTPS application link.");return;}if(jobs.some(j=>j.url===draft.url||(j.employer.toLowerCase()===draft.employer.toLowerCase()&&j.title.toLowerCase()===draft.title.toLowerCase()))){setError("Possible duplicate. Review the existing record.");return;}setJobs(old=>[...old,{...draft,id:crypto.randomUUID(),status:"pending",receipt:""}]);setDraft(empty);setError("");}
  function change(id:string,patch:Partial<Job>){setJobs(old=>old.map(j=>j.id===id?{...j,...patch}:j));}
  function exportQueue(){const u=URL.createObjectURL(new Blob([JSON.stringify(jobs,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="nexus-career-queue.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
- return <section className="tools-section">
+ return <section className="tools-section career-workspace">
  <p className="eyebrow">BROWSER-LOCAL / MANUAL EXECUTION</p>
  <div className="card-grid three"><article className="feature-card"><h2>{jobs.length}</h2><p>Queue records</p></article><article className="feature-card"><h2>{jobs.filter(j=>j.status==="reviewed").length}</h2><p>Human-reviewed receipts</p></article><article className="feature-card"><h2>{jobs.filter(j=>j.status==="blocked").length}</h2><p>Blocked records</p></article></div>
  <h2>New opportunity</h2>
