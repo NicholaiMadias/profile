@@ -94,14 +94,14 @@
     "id": "arf-008",
     "topic": "Licensing and administration",
     "reference": "CDSS Administrator Certification Exam FAQ: https://www.cdss.ca.gov/inforesources/cdss-programs/community-care-licensing/administrator-certification/administrator-information/exams/exam-faq",
-    "question": "An applicant passes the state administrator exam. By when must the certification application be submitted?",
-    "correct": "Within 30 days after passing the exam.",
+    "question": "An applicant takes the state administrator exam and receives the passing notice later. Which event starts the 30-day initial certification application period?",
+    "correct": "Receipt of the passing notice.",
     "wrong": [
-      "Within 30 days after starting training.",
-      "Within 60 days after passing the exam.",
-      "Only when a facility offers an administrator job."
+      "The date the initial training begins.",
+      "The exam date, even if notification is later.",
+      "The date a facility offers an administrator job."
     ],
-    "explanation": "CDSS instructs applicants to submit the application within 30 days of passing. Check current CDSS instructions for the submission process."
+    "explanation": "The filing period begins when the applicant receives the passing notice, not when training starts or the exam is taken. Submit the initial certification application within 30 days of notification. Follow current CDSS instructions for filing."
   },
   {
     "id": "arf-009",
