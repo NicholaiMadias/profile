@@ -8,7 +8,7 @@ import {
   previewKind,
   ERRORS,
 } from './archive.js';
-import { createDriveClient, readDriveState, driveFolderUrl, DriveError } from './drive.js';
+import { createDriveClient, readDriveState, driveFolderUrl, DriveError, WRITE_OUTCOME_UNKNOWN } from './drive.js';
 import { GOOGLE_CONFIG } from './config.js';
 import {
   OVERWRITE_CHOICES,
@@ -413,9 +413,20 @@ function showResult(nodes, tone = 'ok') {
 }
 
 function failureList(allFailed) {
-  const failed = allFailed.filter((f) => !isSkippedFileError(f.error));
+  const isUnconfirmed = ({ error }) =>
+    error.reason === WRITE_OUTCOME_UNKNOWN || error.cause?.reason === WRITE_OUTCOME_UNKNOWN;
+  const unconfirmed = allFailed.filter(isUnconfirmed);
+  const failed = allFailed.filter((f) => !isSkippedFileError(f.error) && !isUnconfirmed(f));
   const skipped = allFailed.filter((f) => isSkippedFileError(f.error));
   const nodes = [];
+  if (unconfirmed.length) {
+    const p = document.createElement('p');
+    p.textContent = `Drive could not confirm ${unconfirmed.length} ${unconfirmed.length === 1 ? 'file' : 'files'}: ` +
+      unconfirmed.slice(0, 5).map((f) => f.entry.path).join('; ') +
+      (unconfirmed.length > 5 ? '…' : '') +
+      '. Inspect the destination for existing or partial output before retrying.';
+    nodes.push(p);
+  }
   if (failed.length) {
     const p = document.createElement('p');
     p.textContent = `${failed.length} ${failed.length === 1 ? 'file was' : 'files were'} skipped: ` +
@@ -643,6 +654,13 @@ async function extractToDrive() {
       link.target = '_blank';
       link.rel = 'noopener';
       link.textContent = 'See what was saved before it stopped';
+      nodes.push(link);
+    } else if (error.reason === WRITE_OUTCOME_UNKNOWN) {
+      const link = document.createElement('a');
+      link.href = targetParent === 'root' ? 'https://drive.google.com/drive/my-drive' : driveFolderUrl(targetParent);
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Check the selected Drive destination';
       nodes.push(link);
     }
     showResult(nodes, error.code === ERRORS.CANCELLED ? 'warn' : 'error');

@@ -73,6 +73,15 @@ export class DriveError extends Error {
   }
 }
 
+// An interrupted write can have succeeded in Drive even when the response
+// never reached this browser. Never blindly replay a create or upload.
+export const WRITE_OUTCOME_UNKNOWN = 'writeOutcomeUnknown';
+function unconfirmedWrite(status = 0) {
+  return new DriveError(status,
+    'Google Drive did not confirm this write. It may already exist. Check the destination in Drive before trying again.',
+    WRITE_OUTCOME_UNKNOWN);
+}
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function createDriveClient(config) {
@@ -124,12 +133,38 @@ export function createDriveClient(config) {
   }
 
   async function request(url, init = {}, { retries = 4, raw = false } = {}) {
+    const method = (init.method || 'GET').toUpperCase();
+    const readOnly = method === 'GET' || method === 'HEAD';
     for (let attempt = 0; ; attempt += 1) {
-      const response = await fetch(url, {
-        ...init,
-        headers: { ...(init.headers || {}), Authorization: `Bearer ${token}` },
-      });
-      if (response.ok) return raw ? response : response.status === 204 ? null : response.json();
+      let response;
+      try {
+        response = await fetch(url, {
+          ...init,
+          headers: { ...(init.headers || {}), Authorization: `Bearer ${token}` },
+        });
+      } catch (error) {
+        if (!readOnly) throw unconfirmedWrite();
+        throw error;
+      }
+      if (response.ok) {
+        if (raw) return response;
+        if (readOnly) return response.status === 204 ? null : response.json();
+        // The file/folder creation and upload completion endpoints all request
+        // the new file ID. A malformed or empty response is not confirmation.
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          throw unconfirmedWrite(response.status);
+        }
+        if (typeof result?.id !== 'string' || !result.id.trim()) {
+          throw unconfirmedWrite(response.status);
+        }
+        return result;
+      }
+      if (!readOnly && (response.status >= 500 || response.status === 408 || response.status === 308)) {
+        throw unconfirmedWrite(response.status);
+      }
       let reason = '';
       let message = `Google Drive answered ${response.status}.`;
       try {
@@ -142,7 +177,7 @@ export function createDriveClient(config) {
       const retryable =
         response.status === 429 || response.status >= 500 ||
         (response.status === 403 && /rateLimitExceeded|userRateLimitExceeded/.test(reason));
-      if (retryable && attempt < retries) {
+      if (readOnly && retryable && attempt < retries) {
         await sleep(Math.min(16_000, 500 * 2 ** attempt + Math.random() * 400));
         continue;
       }
@@ -225,7 +260,7 @@ export function createDriveClient(config) {
       { raw: true }
     );
     const session = start.headers.get('Location');
-    if (!session) throw new DriveError(0, 'Google Drive did not start the upload.');
+    if (!session) throw unconfirmedWrite(start.status);
     return request(session, { method: 'PUT', body: blob });
   }
 

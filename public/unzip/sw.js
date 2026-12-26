@@ -2,7 +2,7 @@
 // Caches only this app's own files. Google sign-in and Drive requests
 // are never cached or touched.
 // The host serves the app at /unzip (no trailing slash), so every path is absolute.
-const CACHE = 'open-doors-unzip-v2';
+const CACHE = 'open-doors-unzip-v3';
 const SHELL = [
   '/unzip',
   '/unzip/styles.css',
