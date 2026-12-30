@@ -433,7 +433,7 @@ export default function Level3SovereignConscience({ onBack, onVictory, sectorId 
                             {waveActive ? 'DEFENDING...' : 'START WAVE'}
                         </button>
                     </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem', width: '100%' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.5rem', width: '100%' }}>
                         {Object.entries(TOWER_DEFS).map(([key, def]: any) => (
                             <button key={key} onClick={() => { setSelectedTower(key); setSelectedTowerId(null); if (engineRef.current) engineRef.current.selectedTowerId = null; setUpgradeNotice(''); }} aria-pressed={selectedTower === key} style={{ background: selectedTower === key ? 'rgba(0, 242, 255, 0.1)' : 'rgba(30, 41, 59, 0.4)', color: '#fff', padding: '0.5rem', border: selectedTower === key ? '1px solid ' + def.color : '1px solid #334155', cursor: 'pointer', borderRadius: '4px', textAlign: 'left' }}>
                                 <div style={{ color: def.color, fontWeight: 'bold' }}>{def.label} - {directive === 'martyrdom' ? Math.floor(def.cost * 1.15) : def.cost}</div>
@@ -455,7 +455,7 @@ export default function Level3SovereignConscience({ onBack, onVictory, sectorId 
                         {selectedPlacedTower && <button onClick={() => { setSelectedTowerId(null); if (engineRef.current) engineRef.current.selectedTowerId = null; setUpgradeNotice(''); }} style={{ background: 'transparent', color: '#cbd5e1', border: '1px solid #475569', borderRadius: '6px', padding: '0.65rem 0.9rem', minHeight: '44px', cursor: 'pointer' }}>Clear selection</button>}
                     </section>
                     <div style={{ position: 'relative', border: '2px solid #1e293b', borderRadius: '8px', overflow: 'hidden', width: '100%', maxWidth: '600px', aspectRatio: '600/400' }}>
-                        <canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} onClick={handleCanvasClick} style={{ background: '#0a0f1d', display: 'block', width: '100%', height: '100%' }} />
+                        <canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} onClick={handleCanvasClick} aria-label="Act IV defense grid. Click an empty cell to build the selected tower, or click a placed tower to select it for upgrades." style={{ background: '#0a0f1d', display: 'block', width: '100%', height: '100%', touchAction: 'manipulation' }} />
                     </div>
                 </div>
             )}
