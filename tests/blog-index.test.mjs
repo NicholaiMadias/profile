@@ -15,6 +15,13 @@ test("the December 2026 consolidation essay is discoverable under cloud tools", 
   );
 });
 
+test("the December 30 requirements ceilings article is discoverable under cloud tools", () => {
+  assert.deepEqual(
+    findArticles("ceilings requirements", "Cloud & developer tools").map(a => a.slug),
+    ["ceilings-in-requirements-txt"],
+  );
+});
+
 test("article search combines case-insensitive words with topic filters", () => {
   assert.deepEqual(findArticles("  intune  hardening ", "Security & privacy").map(a => a.slug), ["windows-11-intune-cis-powershell-hardening"]);
   assert.deepEqual(findArticles("Intune", "Research & stories"), []);
