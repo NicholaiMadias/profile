@@ -114,7 +114,7 @@ const experience = [
   {
     company: "Nielsen Media Research · Oldsmar, FL",
     role: "EVS Encoder Support Specialist",
-    dates: "Mar 2011 – Oct 2016",
+    dates: "Apr 2011 – Jun 2011",
     summary: "Supported EVS infrastructure on Windows Server, Linux, UNIX, and VMware. Managed network firewalls, monitored availability with SolarWinds, and documented troubleshooting procedures in BMC Remedy.",
   },
 ];
@@ -179,7 +179,6 @@ export function ProfilePage() {
 
       <div className={styles.strip}>
         <dl className={`${styles.wrap} ${styles.metrics}`}>
-          <div><dt>Experience</dt><dd>15 years in tech roles</dd></div>
           <div><dt>HCLTech · Verizon</dt><dd>~70,000 employees supported</dd></div>
           <div><dt>Infosys · Google</dt><dd>~400,000 migration accounts</dd></div>
           <div><dt>Automation</dt><dd>PowerShell · Python · APIs</dd></div>
