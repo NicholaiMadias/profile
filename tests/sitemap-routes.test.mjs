@@ -9,6 +9,7 @@ test("the sitemap lists public routes once and skips private entry points", asyn
   const paths = urls.map(url => new URL(url).pathname);
   for (const path of [
     "/nexus",
+    "/nexus/pdf-reader",
     "/agent-lab",
     "/agent/app",
     "/privacy",

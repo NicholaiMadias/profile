@@ -1,6 +1,11 @@
 import { PROVIDERS, newProfile, validateProfile } from './profiles.js';
 import { setupWorkspace } from './workspace.js';
 import { runBrowserAgent } from './browser-agent.js';
+import { looksLikePdfUrl } from './pdf-extract.js';
+import {
+  extractPdfBytes, fetchPdfBytes, readPdfFromActiveTab, listPdfLinksOnActiveTab,
+  inspectActiveForm, applyApprovedFill, proposeFormFill,
+} from './pdf-reader.js';
 
 const $ = id => document.getElementById(id);
 const form = $('profile-form');
@@ -8,6 +13,8 @@ $('extension-id').textContent = chrome.runtime.id;
 let profiles = [];
 let selectedId;
 let page = null;
+let pdfExtraction = null;
+let pendingFill = null;
 let busy = false;
 let pendingRequest = null;
 let clineTimer;
@@ -195,22 +202,58 @@ form.addEventListener('submit', async event => {
     $('status').textContent = 'Profile saved on this device.';
   } catch (error) { $('status').textContent = error.message; }
 });
+function showAttachedPage(next) {
+  page = next;
+  $('page-title').textContent = `${page.title} · ${page.url}`;
+  $('page-text').textContent = page.text;
+  $('page-preview').hidden = false;
+  $('page-preview').open = true;
+  $('remove-page').hidden = false;
+}
+
+function showPdfExtraction(extraction, source) {
+  pdfExtraction = extraction;
+  const preview = extraction.markdown || extraction.warning || '';
+  if ($('pdf-extract')) {
+    $('pdf-extract').hidden = false;
+    $('pdf-extract').textContent = preview;
+  }
+  if ($('attach-pdf')) $('attach-pdf').hidden = false;
+  if ($('pdf-status')) $('pdf-status').textContent = extraction.scanned
+    ? extraction.warning
+    : `Read ${extraction.pagesRead} of ${extraction.pageCount} pages from ${source}. Review the text before attaching it.`;
+}
+
+async function readPdfFile(file) {
+  if (!file) throw new Error('Choose a PDF file.');
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  return extractPdfBytes(bytes);
+}
+
 $('attach').addEventListener('click', async () => {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab?.id || !/^https?:\/\//.test(tab.url ?? '')) {
       throw new Error('Open an HTTP website and use the toolbar popup to capture that page.');
     }
+    if (looksLikePdfUrl(tab.url)) {
+      const extracted = await readPdfFromActiveTab();
+      showPdfExtraction(extracted.extraction, extracted.url);
+      showAttachedPage({
+        title: extracted.title,
+        url: extracted.url,
+        text: extracted.extraction.markdown.slice(0, 12000),
+      });
+      $('status').textContent = extracted.extraction.scanned
+        ? extracted.extraction.warning
+        : 'Review this PDF text. It will accompany your next request to the saved provider.';
+      return;
+    }
     const [capture] = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
       func: () => ({ title: document.title, url: location.origin + location.pathname, text: document.body.innerText.slice(0, 12000) })
     });
-    page = capture.result;
-    $('page-title').textContent = `${page.title} · ${page.url}`;
-    $('page-text').textContent = page.text;
-    $('page-preview').hidden = false;
-    $('page-preview').open = true;
-    $('remove-page').hidden = false;
+    showAttachedPage(capture.result);
     $('status').textContent = 'Review this text. It will accompany your next request to the saved provider.';
   } catch (error) { $('status').textContent = error.message; }
 });
@@ -219,6 +262,104 @@ $('remove-page').addEventListener('click', () => {
   $('page-preview').hidden = true;
   $('page-text').textContent = '';
   $('remove-page').hidden = true;
+});
+
+async function readCurrentPdfTab(statusId) {
+  const extracted = await readPdfFromActiveTab();
+  showPdfExtraction(extracted.extraction, extracted.url);
+  return extracted;
+}
+
+$('read-pdf-tab').addEventListener('click', async () => {
+  try {
+    const extracted = await readCurrentPdfTab('status');
+    showAttachedPage({ title: extracted.title, url: extracted.url, text: extracted.extraction.markdown.slice(0, 12000) });
+    $('status').textContent = extracted.extraction.scanned ? extracted.extraction.warning : 'PDF text is ready to review.';
+  } catch (error) { $('status').textContent = error.message; }
+});
+$('pdf-file').addEventListener('change', async event => {
+  try {
+    const file = event.target.files?.[0];
+    const extraction = await readPdfFile(file);
+    showPdfExtraction(extraction, file.name);
+    showAttachedPage({ title: file.name, url: 'local-pdf', text: extraction.markdown.slice(0, 12000) });
+    $('status').textContent = extraction.scanned ? extraction.warning : 'PDF text is ready to review.';
+  } catch (error) { $('status').textContent = error.message; }
+});
+$('tools-read-pdf-tab')?.addEventListener('click', async () => {
+  try { await readCurrentPdfTab('pdf-status'); }
+  catch (error) { $('pdf-status').textContent = error.message; }
+});
+$('tools-pdf-file')?.addEventListener('change', async event => {
+  try {
+    const file = event.target.files?.[0];
+    showPdfExtraction(await readPdfFile(file), file.name);
+  } catch (error) { $('pdf-status').textContent = error.message; }
+});
+$('tools-read-pdf-links')?.addEventListener('click', async () => {
+  try {
+    const links = await listPdfLinksOnActiveTab();
+    const list = $('pdf-links');
+    list.replaceChildren();
+    if (!links.length) {
+      list.hidden = true;
+      $('pdf-status').textContent = 'No PDF links were found on this page.';
+      return;
+    }
+    for (const link of links) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = link.text || link.href;
+      button.addEventListener('click', async () => {
+        try {
+          const extraction = await extractPdfBytes(await fetchPdfBytes(link.href));
+          showPdfExtraction(extraction, link.href);
+        } catch (error) { $('pdf-status').textContent = error.message; }
+      });
+      item.append(button);
+      list.append(item);
+    }
+    list.hidden = false;
+    $('pdf-status').textContent = 'Choose a PDF link to read it on this device.';
+  } catch (error) { $('pdf-status').textContent = error.message; }
+});
+$('attach-pdf')?.addEventListener('click', () => {
+  if (!pdfExtraction) return;
+  showAttachedPage({ title: 'Extracted PDF', url: 'local-pdf', text: pdfExtraction.markdown.slice(0, 12000) });
+  $('status').textContent = 'Review this PDF text. It will accompany your next request to the saved provider.';
+});
+$('propose-pdf-fill')?.addEventListener('click', async () => {
+  try {
+    if (!pdfExtraction || pdfExtraction.scanned) throw new Error('Read a text PDF before proposing form fills.');
+    const form = await inspectActiveForm();
+    const proposals = proposeFormFill(pdfExtraction, form.fields);
+    pendingFill = { tabId: form.tabId, proposals };
+    const list = $('pdf-fill-list');
+    list.replaceChildren(...proposals.map(proposal => {
+      const item = document.createElement('li');
+      item.textContent = `${proposal.label}: ${proposal.value} (from ${proposal.source})`;
+      return item;
+    }));
+    $('pdf-fill-review').hidden = proposals.length === 0;
+    $('pdf-fill-status').textContent = proposals.length
+      ? 'Review every value. Nothing has been filled or submitted.'
+      : 'No matching form fields were found for the extracted PDF values.';
+  } catch (error) { $('pdf-fill-status').textContent = error.message; }
+});
+$('approve-pdf-fill')?.addEventListener('click', async () => {
+  try {
+    if (!pendingFill?.proposals.length) throw new Error('Propose fills and review them first.');
+    const result = await applyApprovedFill(pendingFill.tabId, pendingFill.proposals);
+    $('pdf-fill-review').hidden = true;
+    $('pdf-fill-status').textContent = `Filled ${result.filled.length} fields. Review the form and submit it yourself.`;
+    pendingFill = null;
+  } catch (error) { $('pdf-fill-status').textContent = error.message; }
+});
+$('cancel-pdf-fill')?.addEventListener('click', () => {
+  pendingFill = null;
+  $('pdf-fill-review').hidden = true;
+  $('pdf-fill-status').textContent = 'Fill cancelled. The form was not changed.';
 });
 async function refreshCline() {
   const generation = clineGeneration;
@@ -268,8 +409,9 @@ $('browser-form').addEventListener('submit', async event => {
     $('browser-log').textContent = '';
     $('browser-status').textContent = 'Running. Actions may change the page.';
     const { nexusProviderKeys = {} } = await chrome.storage.session.get('nexusProviderKeys');
-    await runBrowserAgent({ apiKey: nexusProviderKeys[profile.provider], tabId: tab.id, profile, task: $('browser-task').value, token: bridgeToken,
+    await runBrowserAgent({ apiKey: nexusProviderKeys[profile.provider], tabId: tab.id, tabUrl: tab.url, profile, task: $('browser-task').value, token: bridgeToken,
       extensionId: chrome.runtime.id, signal: controller.signal,
+      readPdf: async url => extractPdfBytes(await fetchPdfBytes(url)),
       log: message => { $('browser-log').textContent += `${message}\n`; } });
     $('browser-status').textContent = 'Task finished. Review the page.';
   } catch (error) { $('browser-status').textContent = controller.signal.aborted ? 'Task stopped. Previous actions cannot be undone.' : error.message; }

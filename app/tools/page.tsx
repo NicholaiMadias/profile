@@ -17,8 +17,9 @@ const capabilities = [
   ["Chat with your own models", "LM Studio, Ollama, OpenAI, Gemini, or DeepSeek, routed through a companion on your computer."],
   ["Coding tasks", "Use your installed Codex, or opt in to Cline. PowerShell stays off unless you start the companion with --terminal."],
   ["Markdown Review Studio", "Open Markdown plans for inline annotation and export feedback summaries with a pinned local review tool."],
+  ["PDF reading", "Extract text, fields and tables from a form, invoice, lease or other PDF on your device, then summarize it or review proposed form fills."],
   ["PDF marks", "Draw or type a visible mark and place it on a page. Works without the companion; the file never leaves your device."],
-  ["Experimental browser agent", "Clicks and types in the active tab after you start a task, up to eight actions, stopping on cross-origin navigation."],
+  ["Experimental browser agent", "Clicks and types in the active tab after you start a task, up to eight actions, stopping on cross-origin navigation and before any form submit."],
 ];
 
 const steps = [
@@ -46,7 +47,8 @@ export default function ToolsPage() {
           <Link href="/agent">Agent Nexus</Link>
           <a href="/nexus-browser">Browser Team Lab</a>
           <Link href="/academy">Certification Academy</Link>
-          <a href="#nexus-assistant">Nexus AI 1.2.0</a>
+          <a href="#nexus-assistant">Nexus AI 1.3.0</a>
+          <Link href="/nexus/pdf-reader">PDF reader demo</Link>
           <a href="/nexus-preview/nexus-os">Nexus OS Preview</a>
           <a href="#review-studio">Review Studio</a>
           <a href="#install">Install</a>
@@ -206,15 +208,18 @@ npm start -- --extension-id YOUR_EXTENSION_ID --cwd "C:\\path\\to\\your\\workspa
 
       <section id="nexus-assistant" className="tools-feature" aria-labelledby="nexus-title">
         <div>
-          <p className="eyebrow">CHROME & BRAVE / VERSION 1.0.1</p>
-          <h2 id="nexus-title">Nexus AI 1.2.0</h2>
+          <p className="eyebrow">CHROME & BRAVE / VERSION 1.3.0</p>
+          <h2 id="nexus-title">Nexus AI 1.3.0</h2>
           <p>
-            Start with LM Studio on your computer. Refresh local models in the extension, choose a Model ID, and save your profile. Ollama and cloud providers are optional. Read the active tab or open a file, then review and save an AI draft.
+            Start with LM Studio on your computer. Refresh local models in the extension, choose a Model ID, and save your profile. Ollama and cloud providers are optional. Read the active tab, a PDF, or open a file, then review and save an AI draft.
           </p>
           <div className="tools-actions">
             <a className="tools-button" href="/downloads/nexus-assistant-preview.zip" download>
-              Download Nexus AI 1.2.0 (.zip)
+              Download Nexus AI 1.3.0 (.zip)
             </a>
+            <Link className="tools-button secondary" href="/nexus/pdf-reader">
+              Try the PDF reader demo
+            </Link>
             <Link className="tools-button secondary" href="/blog/nexus-assist-deployment">
               Deploy the agent
             </Link>
@@ -288,9 +293,9 @@ npm start -- --extension-id YOUR_EXTENSION_ID --cwd "C:\\path\\to\\your\\workspa
             </p>
           </div>
           <div className="feature-card">
-            <h3>PDF marks</h3>
+            <h3>PDF reading and marks</h3>
             <p>
-              The mark is visible only. It is not a cryptographic signature or identity verification, and it may invalidate an existing digital signature. Check the output.
+              PDF reading stays on your device. Scanned image-only files cannot be read. Filling a form from a PDF shows every proposed value and waits for your approval; the form is never submitted automatically. A signature mark is visible only. It is not a cryptographic signature or identity verification, and it may invalidate an existing digital signature. Check the output.
             </p>
           </div>
           <div className="feature-card">

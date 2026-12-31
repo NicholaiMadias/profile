@@ -37,6 +37,7 @@ const publicRoutes = [
   "/agent/app",
   "/agent-lab",
   "/nexus",
+  "/nexus/pdf-reader",
   "/arcade",
   "/arcade/nation-builder",
   "/arcade/grovehold",

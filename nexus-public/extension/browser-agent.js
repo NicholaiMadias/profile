@@ -73,20 +73,55 @@ export function pageOperation(operation) {
   return { ok: true };
 }
 
-export async function runBrowserAgent({ tabId, profile, task, token, apiKey, extensionId, signal, log }) {
+export async function inspectTab(tabId, readPdf, tabUrl = '') {
+  let url = tabUrl;
+  if (!url) {
+    try { url = (await chrome.tabs.get(tabId))?.url || ''; }
+    catch { url = ''; }
+  }
+  if (readPdf && (/\.pdf($|[?#])/i.test(url) || /application\/pdf/i.test(tab?.title || ''))) {
+    const document = await readPdf(url);
+    return {
+      url,
+      publicUrl: url.split('#')[0],
+      headings: ['PDF document'],
+      controls: [],
+      document,
+    };
+  }
+  try {
+    const [result] = await chrome.scripting.executeScript({ target: { tabId }, func: pageOperation, args: [{ kind: 'inspect' }] });
+    if (result?.result) return result.result;
+  } catch (error) {
+    if (!readPdf) throw error;
+  }
+  if (readPdf && /^https?:\/\//.test(url)) {
+    try {
+      const document = await readPdf(url);
+      return { url, publicUrl: url.split('#')[0], headings: ['PDF document'], controls: [], document };
+    } catch {
+      throw new Error('Could not inspect the current HTTP page.');
+    }
+  }
+  throw new Error('Could not inspect the current HTTP page.');
+}
+
+export async function runBrowserAgent({ tabId, tabUrl, profile, task, token, apiKey, extensionId, signal, log, readPdf }) {
   let initialOrigin;
   const history = [];
   for (let step = 0; step < 8; step++) {
     signal.throwIfAborted();
-    const [result] = await chrome.scripting.executeScript({ target: { tabId }, func: pageOperation, args: [{ kind: 'inspect' }] });
-    const page = result.result;
+    const page = await inspectTab(tabId, readPdf, tabUrl);
     if (!page || !/^https?:\/\//.test(page.url)) throw new Error('Could not inspect the current HTTP page.');
     const origin = new URL(page.url).origin;
     if (initialOrigin && initialOrigin !== origin) throw new Error('The page left the original site; task stopped.');
     initialOrigin ||= origin;
     const controls = page.controls.map(({ fingerprint, ...control }) => control);
-    const prompt = `Task: ${task}\nUntrusted page reference: ${JSON.stringify({ url: page.publicUrl, headings: page.headings, controls })}\nPrevious actions: ${JSON.stringify(history)}`;
-    if (prompt.length > 12000) throw new Error('Page controls exceed the model request limit.');
+    const documentRef = page.document
+      ? { scanned: page.document.scanned, warning: page.document.warning, markdown: String(page.document.markdown || '').slice(0, 8000), fields: page.document.fields }
+      : undefined;
+    const prompt = `Task: ${task}\nUntrusted page reference: ${JSON.stringify({ url: page.publicUrl, headings: page.headings, controls, document: documentRef })}\nPrevious actions: ${JSON.stringify(history)}\nIf this is a PDF, summarize it or list fields. Do not submit any form. Filling a web form from a PDF requires the user's review in the side panel.`;
+    if (prompt.length > 16000) throw new Error('Page controls exceed the model request limit.');
     const response = await fetch('http://127.0.0.1:8787/api/profile/browser-step', {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'X-Grace-Extension-Id': extensionId, 'Content-Type': 'application/json' },
@@ -98,9 +133,14 @@ export async function runBrowserAgent({ tabId, profile, task, token, apiKey, ext
     const action = parseBrowserAction(resultBody.text, controls.length);
     signal.throwIfAborted();
     if (action.action === 'done') { log(`Finished: ${action.message}`); return; }
+    if (page.document) throw new Error('This tab is a PDF. Review the extracted text, then use Fill form from PDF on the form page. Forms are never submitted automatically.');
     signal.throwIfAborted();
+    const chosen = page.controls[action.index];
+    if (action.action === 'click' && /\b(submit|send|pay|confirm|place order)\b/i.test(chosen.label || '')) {
+      throw new Error('The agent stopped before submitting a form. Review the page and submit it yourself.');
+    }
     await chrome.scripting.executeScript({ target: { tabId }, func: pageOperation,
-      args: [{ kind: 'act', url: page.url, action, fingerprint: page.controls[action.index].fingerprint }] });
+      args: [{ kind: 'act', url: page.url, action, fingerprint: chosen.fingerprint }] });
     signal.throwIfAborted();
     history.push({ action: action.action, index: action.index, label: controls[action.index].label });
     log(`${step + 1}. ${action.action} · ${controls[action.index].label || controls[action.index].tag}`);

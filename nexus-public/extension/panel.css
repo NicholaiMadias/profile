@@ -51,6 +51,10 @@ a { color: var(--accent-strong); }
 .tool-links a { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--field); border-radius: 8px; text-decoration: none; color: var(--text); }
 .tool-links a strong { color: var(--accent-strong); }
 .tool-links span { color: var(--muted); font-size: 12px; }
+.nested { margin-top: 14px; padding: 10px; border: 1px dashed var(--line); border-radius: 8px; }
+#pdf-extract, #page-text { max-height: 220px; overflow: auto; }
+#pdf-fill-list { padding-left: 18px; }
+#pdf-links { padding-left: 18px; }
 @media (max-width: 420px) { .grid, .tool-links { grid-template-columns: 1fr; } .tabs { padding: 6px 8px; } main { padding: 12px 8px 20px; } }
 @media (prefers-reduced-motion: no-preference) { .tab-panel:not([hidden]) { animation: rise .16s ease-out; } }
 @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
