@@ -1,12 +1,11 @@
-import Link from "next/link";
 import { pageMetadata } from "../../lib/page-metadata";
 
-const pdf = "/Nicholai-Madias-Resume.pdf";
+const experience = "https://opendoorsdigital.org/about#experience";
 
 export const metadata = pageMetadata("/resume", {
   title: "Résumé | Nicholai Maro Madias",
   description:
-    "View or download the résumé of Nicholai Maro Madias, Senior Enterprise AI Platform Administrator.",
+    "Work history of Nicholai Maro Madias, Senior Enterprise AI Platform Administrator.",
 });
 
 export default function ResumePage() {
@@ -18,21 +17,10 @@ export default function ResumePage() {
         Senior Enterprise AI Platform Administrator. Palm Harbor, Florida.
       </p>
       <div className="actions">
-        <a className="button-link" href={pdf}>
-          View PDF
+        <a className="button-link" href={experience}>
+          View work history
         </a>
-        <a className="button-link" href={pdf} download>
-          Download PDF
-        </a>
-        <Link className="text-link" href="/#experience">
-          Experience on this site
-        </Link>
       </div>
-      <iframe
-        className="resume-frame"
-        title="Nicholai Maro Madias résumé PDF"
-        src={pdf}
-      />
     </div>
   );
 }
