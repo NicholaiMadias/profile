@@ -12,7 +12,7 @@ const games = [
   {
     title: "LOCKDOWN: Signal Lost",
     type: "Cooperative Escape",
-    copy: "Trade resources with Terra, Luna and Nexus, rebuild a computer, restore power, and escape together.",
+    copy: "Trade resources with Terra, Luna and Nexus, rebuild a computer, restore power, and escape together across two levels.",
     href: "/arcade/lockdown",
   },
   {
