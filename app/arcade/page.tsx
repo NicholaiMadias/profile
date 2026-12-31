@@ -10,6 +10,12 @@ export const metadata = pageMetadata("/arcade", {
 
 const games = [
   {
+    title: "LOCKDOWN: Signal Lost",
+    type: "Cooperative Escape",
+    copy: "Trade resources with Terra, Luna and Nexus, rebuild a computer, restore power, and escape together.",
+    href: "/arcade/lockdown",
+  },
+  {
     title: "Grovehold",
     type: "Co-op Strategy",
     copy: "Build a settlement with AI teammates and raise towers against rival factions. Co-op projects or wave defense; no ads and no paid advantages.",
