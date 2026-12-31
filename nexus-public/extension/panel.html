@@ -23,8 +23,11 @@
         <h2 id="chat-title">Ask your assistant</h2>
         <p id="destination"></p>
         <button id="attach" type="button">Preview current page text</button>
+        <button id="read-pdf-tab" type="button">Read PDF in current tab</button>
+        <label>Or choose a PDF file<input id="pdf-file" type="file" accept=".pdf,application/pdf"></label>
         <button id="remove-page" type="button" hidden>Remove page</button>
         <details id="page-preview" hidden><summary id="page-title">Attached page</summary><pre id="page-text"></pre></details>
+        <p class="hint">PDF reading stays on this device. Extracted text is sent to your chosen model only if you attach it and send a request. Scanned image-only PDFs cannot be read.</p>
         <form id="chat-form">
           <label>Confirm provider for this request<select id="send-provider" required><option value="">Select a provider</option></select></label>
           <label>Your request<textarea id="prompt" rows="4" maxlength="12000" required placeholder="What would you like help with?"></textarea></label>
@@ -42,6 +45,17 @@
           <a href="unzip/unzip.html" target="_blank"><strong>Unzip</strong><span>Open ZIP, RAR, 7z and TAR files</span></a>
         </div>
         <p class="hint">Both work without the companion. Your files stay on this device.</p>
+      </section>
+      <section aria-labelledby="pdf-read-title">
+        <h2 id="pdf-read-title">Read a PDF</h2>
+        <p class="hint">Extract text, fields and tables from a form, invoice, lease or other PDF on this device. Then attach the result to chat, or review proposed form fills. Nothing is submitted for you.</p>
+        <button id="tools-read-pdf-tab" type="button">Read PDF in current tab</button>
+        <button id="tools-read-pdf-links" type="button">Find PDF links on this page</button>
+        <label>Choose a PDF file<input id="tools-pdf-file" type="file" accept=".pdf,application/pdf"></label>
+        <ul id="pdf-links" hidden></ul>
+        <pre id="pdf-extract" hidden></pre>
+        <button id="attach-pdf" type="button" hidden>Attach extracted PDF to chat</button>
+        <p id="pdf-status" role="status"></p>
       </section>
       <section aria-labelledby="toolbox-links-title">
         <h2 id="toolbox-links-title">Toolbox &amp; learning</h2>
@@ -82,7 +96,19 @@
     <div class="tab-panel" role="tabpanel" id="panel-agents" aria-labelledby="tab-agents" hidden>
       <section aria-labelledby="browser-title">
         <h2 id="browser-title">Experimental browser agent</h2>
-        <p class="hint">Starting a task lets the selected model click and type automatically in the current tab, up to eight steps. Page headings and control labels are sent to that provider. Untrusted pages can mislead AI, and actions may submit forms or change accounts. Review the site and task carefully. Password and payment fields are blocked, but this is not a security guarantee.</p>
+        <p class="hint">Starting a task lets the selected model click and type automatically in the current tab, up to eight steps. Page headings and control labels are sent to that provider. If the tab is a PDF, the agent reads extracted text instead of clicking. Untrusted pages can mislead AI. Review the site and task carefully. Password and payment fields are blocked, and the agent stops before submitting a form. This is not a security guarantee.</p>
+        <section class="nested" aria-labelledby="pdf-fill-title">
+          <h3 id="pdf-fill-title">Fill a form from a PDF</h3>
+          <p class="hint">Read a PDF first, open the web form, then review every proposed value. Filling happens only after you approve. The form is never submitted automatically.</p>
+          <button id="propose-pdf-fill" type="button">Propose fills from the last PDF</button>
+          <div id="pdf-fill-review" hidden>
+            <p>Review these values before anything is typed into the page.</p>
+            <ul id="pdf-fill-list"></ul>
+            <button id="approve-pdf-fill" type="button">Fill approved fields</button>
+            <button id="cancel-pdf-fill" type="button">Cancel</button>
+          </div>
+          <p id="pdf-fill-status" role="status"></p>
+        </section>
         <form id="browser-form">
           <label>Confirm provider <select id="browser-provider" required><option value="">Select a provider</option></select></label>
           <label>Task <textarea id="browser-task" rows="3" maxlength="4000" required placeholder="Describe what to do on the current page"></textarea></label>

@@ -52,7 +52,21 @@ async function packageNexusOs() {
   }
 }
 
+async function copyPdfJsForDemo() {
+  const destination = path.join(projectRoot, 'public', 'nexus-pdf-reader');
+  await fs.mkdir(destination, { recursive: true });
+  await fs.copyFile(
+    path.join(projectRoot, 'node_modules/pdfjs-dist/build/pdf.worker.min.mjs'),
+    path.join(destination, 'pdf.worker.min.mjs'),
+  );
+  await fs.copyFile(
+    path.join(projectRoot, 'node_modules/pdfjs-dist/LICENSE'),
+    path.join(destination, 'pdfjs.LICENSE'),
+  );
+}
+
 async function run() {
+  await copyPdfJsForDemo();
   const zipEntries = await collectNexusAssistFiles(projectRoot);
 
   const zipped = zipSync(zipEntries, zipOptions);

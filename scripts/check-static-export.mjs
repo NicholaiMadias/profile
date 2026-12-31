@@ -31,6 +31,8 @@ const pages = [
   "/arcade/classics/matrix-lore",
   "/arcade/classics/noah-and-norea",
   "/nexus-os/matrix-of-conscience",
+  "/nexus",
+  "/nexus/pdf-reader",
 ];
 
 const files = [
@@ -50,6 +52,7 @@ const files = [
   "nexus-preview/nexus-os-assets/style.css",
   "nexus-preview/nexus-os-assets/client.js",
   "downloads/nexus-assistant-preview.zip",
+  "nexus-pdf-reader/pdf.worker.min.mjs",
   "downloads/nexus-os-preview.zip",
   "workspace/index.html",
   "workspace/workspace.js",

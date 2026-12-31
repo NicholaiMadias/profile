@@ -1,4 +1,4 @@
-# Nexus AI 1.2.0
+# Nexus AI 1.3.0
 
 Previously released as Nexus Assist.
 
@@ -28,7 +28,16 @@ requests.
 
 The toolbar opens the side panel where supported and falls back to an extension tab if the side panel is unavailable.
 
-The PDF tool works without the companion. Choose a PDF, draw or type a
+## Read a PDF
+
+PDF reading works without the companion. Open a PDF tab, follow a PDF link, or
+choose a file. The extension extracts text, labeled fields and tables on your
+device with Mozilla pdf.js. You can attach that text to chat, or propose fills
+for the current web form. Review every value before you approve the fill. The
+form is never submitted automatically. Image-only scans report that text could
+not be extracted.
+
+The PDF signer also works without the companion. Choose a PDF, draw or type a
 signature, optionally add your printed name and today's date, choose the pages
 (for example `1, 3-4, last`) and placement, and download a copy. Rotated and
 cropped pages are supported. You can choose to remember the signature in this
@@ -152,8 +161,8 @@ Do not treat this experimental build as a substitute for a reviewed production
 signing or automation service.
 
 The package license is included in `LICENSE`. The companion includes
-BSD-3-Clause-licensed source; see `companion/LICENSE`. The PDF library's license
-is included in `extension/vendor`.
+BSD-3-Clause-licensed source; see `companion/LICENSE`. The PDF libraries'
+licenses are included in `extension/vendor` (pdf-lib MIT, pdf.js Apache-2.0).
 
 ## Nexus Lite in the sidebar
 

@@ -20,6 +20,8 @@
 .next/
 out/
 public/nexus-preview/
+public/nexus-pdf-reader/pdf.worker.min.mjs
+public/nexus-pdf-reader/pdfjs.LICENSE
 dist/
 node_modules/
 **/node_modules/

@@ -7,7 +7,8 @@ import { VAULT_FILES, storeManifest, storePanelHtml } from './nexus-store-build.
 const extension = [
   'background.js', 'browser-agent.js', 'host-panel.css', 'host-panel.html',
   'host-panel.js', 'manifest.json', 'panel.css', 'panel.html', 'panel.js', 'tabs.js',
-  'profiles.js', 'signature-layout.js', 'signature.css', 'signature.html',
+  'profiles.js', 'pdf-extract.js', 'pdf-reader.js', 'pdf-samples.js',
+  'signature-layout.js', 'signature.css', 'signature.html',
   'signature.js', 'workspace.js',
   'icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png', 'icons/header-mark.png',
   // Unzip tool. Generated from the Open Doors Unzip desktop project.
@@ -47,6 +48,9 @@ export const NEXUS_ASSIST_FILES = [
   ['LICENSE', 'LICENSE'],
   ['node_modules/pdf-lib/dist/pdf-lib.min.js', 'extension/vendor/pdf-lib.min.js'],
   ['node_modules/pdf-lib/LICENSE.md', 'extension/vendor/pdf-lib.LICENSE.md'],
+  ['node_modules/pdfjs-dist/build/pdf.min.mjs', 'extension/vendor/pdf.min.mjs'],
+  ['node_modules/pdfjs-dist/build/pdf.worker.min.mjs', 'extension/vendor/pdf.worker.min.mjs'],
+  ['node_modules/pdfjs-dist/LICENSE', 'extension/vendor/pdfjs.LICENSE'],
   ...extension.map(file => [`nexus-public/extension/${file}`, `extension/${file}`]),
   ...companion.map(file => [`nexus-public/companion/${file}`, `companion/${file}`]),
 ];

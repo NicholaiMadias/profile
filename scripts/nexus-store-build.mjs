@@ -12,7 +12,8 @@ export const VAULT_FILES = [
 export const STORE_EXTENSION_FILES = [
   'background.js', 'browser-agent.js', 'host-panel.css', 'host-panel.html',
   'host-panel.js', 'manifest.json', 'panel.css', 'panel.html', 'panel.js', 'tabs.js',
-  'profiles.js', 'signature-layout.js', 'signature.css', 'signature.html',
+  'profiles.js', 'pdf-extract.js', 'pdf-reader.js', 'pdf-samples.js',
+  'signature-layout.js', 'signature.css', 'signature.html',
   'signature.js', 'workspace.js',
   'icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png', 'icons/header-mark.png',
   'unzip/app.css',
@@ -40,12 +41,15 @@ export const STORE_EXTENSION_FILES = [
 const VENDOR_FILES = [
   ['node_modules/pdf-lib/dist/pdf-lib.min.js', 'vendor/pdf-lib.min.js'],
   ['node_modules/pdf-lib/LICENSE.md', 'vendor/pdf-lib.LICENSE.md'],
+  ['node_modules/pdfjs-dist/build/pdf.min.mjs', 'vendor/pdf.min.mjs'],
+  ['node_modules/pdfjs-dist/build/pdf.worker.min.mjs', 'vendor/pdf.worker.min.mjs'],
+  ['node_modules/pdfjs-dist/LICENSE', 'vendor/pdfjs.LICENSE'],
 ];
 
 const VAULT_LINK = '<p><a href="vault.html">Open Nexus Vault password manager →</a></p>';
 const VAULT_ONLY_HOSTS = ['https://api.pwnedpasswords.com/*'];
 export const STORE_DESCRIPTION =
-  'Side panel for your own local AI models and coding companion, plus a private PDF signer and archive opener.';
+  'Local AI side panel that reads PDFs, plus a private PDF signer and archive opener.';
 
 export function storeManifest(manifest) {
   const result = structuredClone(manifest);
@@ -58,6 +62,9 @@ export function storeManifest(manifest) {
   const csp = result.content_security_policy?.extension_pages;
   if (csp) {
     result.content_security_policy.extension_pages = csp.replace(/\s+https:\/\/api\.pwnedpasswords\.com/g, '');
+    if (!/worker-src 'self'/.test(result.content_security_policy.extension_pages)) {
+      throw new Error('The store build needs worker-src for on-device PDF reading.');
+    }
   }
   if (!result.icons?.['128']) throw new Error('The store build needs a 128 px icon in manifest.json.');
   return result;
