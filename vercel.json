@@ -29,6 +29,16 @@
       "permanent": false
     },
     {
+      "source": "/opendoorsdigital-preview",
+      "destination": "https://opendoorsdigital.org/",
+      "permanent": false
+    },
+    {
+      "source": "/opendoorsdigital-preview/tools",
+      "destination": "https://opendoorsdigital.org/tools/",
+      "permanent": false
+    },
+    {
       "source": "/tools/nexus-os.html",
       "destination": "/nexus-preview/nexus-os",
       "permanent": false
