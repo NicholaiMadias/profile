@@ -4,68 +4,64 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open Doors PDF Signer privacy policy | Open Doors Digital</title>
-  <meta name="description" content="How the Open Doors PDF Signer add-on for Google Drive handles your files.">
-  <style>
-* { box-sizing: border-box; }
-body { margin: 0; font: 17px/1.6 "Segoe UI", system-ui, sans-serif; background: #1d2f36; color: #f4f1e8; }
-a { color: inherit; }
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: 16px; top: 16px; background: #e4f26b; color: #111; padding: 8px 12px; }
-.wrap { width: min(860px, 92vw); margin: 0 auto; }
-.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; border-bottom: 1px solid #3b5660; }
-.brand { display: flex; align-items: center; gap: 12px; font-weight: 300; letter-spacing: .01em; text-decoration: none; font-size: 21px; }
-.brand-mark { display: block; width: 44px; height: 44px; flex: none; }
-.site-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
-.site-nav a { text-decoration: none; }
-.section { padding: 50px 0 70px; }
-.eyebrow { color: #e4f26b; font-weight: 700; letter-spacing: .12em; font-size: 14px; text-transform: uppercase; }
-h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 10px 0 12px; }
-h2 { font-size: 24px; margin: 32px 0 8px; }
-.lede { color: #cfdbd6; }
-code { background: #15242a; padding: 1px 5px; border-radius: 4px; }
-footer { padding: 30px 0 50px; color: #a9bbb5; font-size: 14px; border-top: 1px solid #3b5660; }
-  </style>
+  <meta name="description" content="How Open Doors PDF Signer handles files, signing requests, Google and Microsoft access.">
+  <link rel="canonical" href="https://nicholai.online/pdf-signer/privacy">
+  <link rel="icon" href="/pdf-signer/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="/pdf-signer/styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="site-header">
-      <a class="brand" href="https://opendoorsdigital.org/"><img class="brand-mark" src="/opendoorsdigital-preview/brand/mark.svg" alt="" width="44" height="44">Open Doors Digital</a>
+      <a class="brand" href="/pdf-signer"><img src="/pdf-signer/icon-128.png" alt="" width="36" height="36">Open Doors PDF Signer</a>
       <nav class="site-nav" aria-label="Main">
-        <a href="https://opendoorsdigital.org/about">About</a>
-        <a href="https://opendoorsdigital.org/#apps">Apps</a>
-        <a href="https://opendoorsdigital.org/tools/">Toolbox</a>
-        <a href="https://opendoorsdigital.org/#contact">Contact</a>
+        <a href="/pdf-signer">Home</a>
+        <a href="/pdf-signer/pricing">Pricing</a>
+        <a href="/pdf-signer/privacy">Privacy</a>
+        <a href="/pdf-signer/terms">Terms</a>
+        <a href="/pdf-signer/support">Support</a>
       </nav>
     </header>
   </div>
-  <main id="main">
-    <section class="section wrap" aria-labelledby="page-title">
-      <p class="eyebrow">Privacy</p>
-      <h1 id="page-title">Open Doors PDF Signer privacy policy</h1>
-      <p class="lede">Last updated December 17, 2026</p>
+  <main id="main" class="wrap">
+    <p class="eyebrow">Privacy</p>
+    <h1>Open Doors PDF Signer privacy policy</h1>
+    <p class="lede">Last updated January 1, 2027</p>
 
-      <p>Open Doors PDF Signer is a free Google Workspace add-on for Google Drive. It adds a visible signature, and optionally your printed name and the date, to a copy of a PDF you choose. This policy explains what it accesses and why.</p>
-      <h2>What the add-on accesses</h2>
-      <ul>
-        <li><strong>The PDF you choose.</strong> When you select a PDF in Google Drive and open the signer, the add-on reads that one file through the Google Drive API so your browser can show it.</li>
-        <li><strong>The signed copy it creates.</strong> The add-on saves a new file next to the original (or in My Drive if it cannot write to that folder). The original is never changed.</li>
-        <li><strong>Which file is selected in Drive.</strong> Drive tells the add-on which item you selected so it can offer to sign it.</li>
-      </ul>
-      <p>It uses these Google permissions: <code>drive.file</code> (only files you open with the add-on and files it creates, not the rest of your Drive), <code>drive.addons.metadata.readonly</code> (which item is selected), and <code>script.external_request</code> (to call the Google Drive API for that file).</p>
-      <h2>Where your data goes</h2>
-      <p>The signature is drawn or typed and added to the PDF in your own browser. The add-on runs as you, in your Google account. Open Doors Digital has no server for this add-on and does not receive, store, sell or share your documents, signatures or Google account data. There is no advertising, analytics or tracking. Google, which runs the add-on, and the web host for these pages may keep standard logs, as most services do.</p>
-      <p>The signing page loads the open source pdf-lib library from the jsDelivr content network, with a fixed integrity check. Your PDF is not sent to jsDelivr.</p>
-      <h2>Google API data</h2>
-      <p>Open Doors PDF Signer's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not sell this data, use it for advertising, or use it to train AI models.</p>
-      <h2>Your choices</h2>
-      <p>You can remove the add-on's access at any time in your Google Account under Security, Third-party apps and services. Signed copies stay in your Drive until you delete them.</p>
-      <h2>What the signature is</h2>
-      <p>The add-on adds a visible mark. It is not a certificate-based digital signature and does not verify anyone's identity. Adding it to a PDF that already has a digital signature may invalidate that signature.</p>
-      <h2>Questions</h2>
-      <p>Contact Open Doors Digital through the <a href="https://opendoorsdigital.org/#contact">contact form</a>.</p>
-    </section>
+    <p>Open Doors PDF Signer lets you sign a PDF on your own device, or collect signatures from other people. This policy covers the website at nicholai.online/pdf-signer and the Google Drive add-on.</p>
+
+    <h2>Signing on your own device</h2>
+    <p>If you upload a PDF and download a signed copy, the file stays in your browser. Open Doors Digital does not receive that file. Local upload and download work with no sign-in.</p>
+
+    <h2>Collecting signatures</h2>
+    <p>When you create a signing request, the PDF, the field positions, signer email addresses, and later the signatures and audit timestamps are stored so the other person can open a link on another device. That is the only document data the server holds. It is encrypted at rest with AES-256-GCM. Signing links contain a secret token; the server stores only a hash of each token.</p>
+    <p>Completed and unfinished requests are deleted automatically after a retention window. The default is 30 days after completion, or 30 days after creation if the request is never finished. The sender can delete a request sooner. After deletion, the signing links stop working.</p>
+    <p>The server does not store Google or Microsoft passwords, OAuth refresh tokens, Gmail or Outlook contents, or AI API keys. Optional paid storage of secrets is not offered in this version.</p>
+    <h2>Billing and donations</h2>
+    <p>Hosted signature requests are limited by the sender email: 3 free requests a month, or unlimited with Premium. The server stores that email, monthly request counts, Premium status, and any donor discount credit, encrypted at rest. Stripe processes product payments. Donations go to Voice of Jesus Ministry through a separate Stripe configuration. After a donation, the ministry emails a receipt that shows the donation, the good-faith value of any PDF Signer benefit, and the deductible amount. We do not store card numbers.</p>
+
+    <h2>Google permissions</h2>
+    <p>Google sign-in is optional. The website asks only when you use the matching feature:</p>
+    <ul>
+      <li><code>openid email profile</code> — show which Google account is signed in.</li>
+      <li><code>https://www.googleapis.com/auth/gmail.send</code> — send the signing request from your own Gmail, after you approve the message. The app cannot read your inbox.</li>
+      <li><code>https://www.googleapis.com/auth/drive.file</code> — open a PDF you pick in the Drive picker, and save the signed copy you choose to save. The app cannot browse the rest of your Drive.</li>
+    </ul>
+    <p>The Drive add-on separately uses <code>drive.file</code>, <code>drive.addons.metadata.readonly</code> and <code>script.external_request</code> so it can open the PDF you selected in Drive and save a signed copy. The add-on still has no document server of its own.</p>
+    <p>Open Doors PDF Signer's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including Limited Use. We do not sell this data, use it for advertising, or use it to train AI models.</p>
+
+    <h2>Microsoft permissions</h2>
+    <p>Microsoft sign-in is optional. When it is set up, the website asks for <code>User.Read</code> (to show the signed-in account) and <code>Mail.Send</code> (to send the signing request from your own Outlook account after you approve the message). The app cannot read your mailbox.</p>
+
+    <h2>What the signature is</h2>
+    <p>The tool adds a visible mark and an audit page with timestamps and signer emails. It is not a certificate-based digital signature and does not verify identity. Adding a mark to a PDF that already has a digital signature may invalidate that signature.</p>
+
+    <h2>Your choices</h2>
+    <p>You can copy a signing link instead of sending email. You can remove Google access at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> and Microsoft access at <a href="https://account.microsoft.com/">account.microsoft.com</a>. Signed copies you download or save to Drive stay where you put them until you delete them.</p>
+
+    <h2>Questions</h2>
+    <p>Email <a href="mailto:Nicholai@opendoorsdigital.org">Nicholai@opendoorsdigital.org</a> or use the <a href="/pdf-signer/support">support page</a>.</p>
   </main>
-  <footer><div class="wrap">© Open Doors Digital · Source code GPL-3.0 on <a href="https://github.com/NicholaiMadias/profile">GitHub</a></div></footer>
+  <footer class="wrap">© Open Doors Digital · <a href="/pdf-signer">Home</a> · <a href="/pdf-signer/terms">Terms</a> · <a href="/pdf-signer/support">Support</a></footer>
 </body>
 </html>

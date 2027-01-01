@@ -3,62 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Open Doors PDF Signer for Google Drive | Open Doors Digital</title>
-  <meta name="description" content="Free PDF signer for Google Drive. Your file is signed in your browser.">
-  <style>
-* { box-sizing: border-box; }
-body { margin: 0; font: 17px/1.6 "Segoe UI", system-ui, sans-serif; background: #1d2f36; color: #f4f1e8; }
-a { color: inherit; }
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: 16px; top: 16px; background: #e4f26b; color: #111; padding: 8px 12px; }
-.wrap { width: min(860px, 92vw); margin: 0 auto; }
-.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; border-bottom: 1px solid #3b5660; }
-.brand { display: flex; align-items: center; gap: 12px; font-weight: 300; letter-spacing: .01em; text-decoration: none; font-size: 21px; }
-.brand-mark { display: block; width: 44px; height: 44px; flex: none; }
-.site-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
-.site-nav a { text-decoration: none; }
-.section { padding: 50px 0 70px; }
-.eyebrow { color: #e4f26b; font-weight: 700; letter-spacing: .12em; font-size: 14px; text-transform: uppercase; }
-h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 10px 0 12px; }
-h2 { font-size: 24px; margin: 32px 0 8px; }
-.lede { color: #cfdbd6; }
-code { background: #15242a; padding: 1px 5px; border-radius: 4px; }
-footer { padding: 30px 0 50px; color: #a9bbb5; font-size: 14px; border-top: 1px solid #3b5660; }
-  </style>
+  <title>Open Doors PDF Signer | Open Doors Digital</title>
+  <meta name="description" content="Sign a PDF yourself, or collect other people's signatures with a link. Local upload works with no account.">
+  <link rel="canonical" href="https://nicholai.online/pdf-signer">
+  <link rel="icon" href="/pdf-signer/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="/pdf-signer/styles.css">
+  <script src="/pdf-signer/vendor/pdf-lib.min.js"></script>
+  <script type="module" src="/pdf-signer/app.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="site-header">
-      <a class="brand" href="https://opendoorsdigital.org/"><img class="brand-mark" src="/opendoorsdigital-preview/brand/mark.svg" alt="" width="44" height="44">Open Doors Digital</a>
+      <a class="brand" href="/pdf-signer"><img src="/pdf-signer/icon-128.png" alt="" width="36" height="36">Open Doors PDF Signer</a>
       <nav class="site-nav" aria-label="Main">
-        <a href="https://opendoorsdigital.org/about">About</a>
-        <a href="https://opendoorsdigital.org/#apps">Apps</a>
-        <a href="https://opendoorsdigital.org/tools/">Toolbox</a>
-        <a href="https://opendoorsdigital.org/#contact">Contact</a>
+        <a href="/pdf-signer/pricing">Pricing</a>
+        <a href="/pdf-signer/privacy">Privacy</a>
+        <a href="/pdf-signer/terms">Terms</a>
+        <a href="/pdf-signer/support">Support</a>
       </nav>
     </header>
   </div>
-  <main id="main">
-    <section class="section wrap" aria-labelledby="page-title">
-      <p class="eyebrow">Google Workspace add-on</p>
-      <h1 id="page-title">Open Doors PDF Signer</h1>
-      <p class="lede">Free PDF signing for Google Drive.</p>
+  <main id="main" class="wrap">
+    <p class="lede">Collect signatures from other people, or sign a PDF on this device. Local upload and download work with no sign-in. Hosted requests are free for 3 per month. <a href="/pdf-signer/pricing">See pricing</a>.</p>
+    <label>Your email for hosted requests <input id="sender-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <h1>Request signatures</h1>
+    <p id="account" class="muted" hidden></p>
+    <div class="row">
+      <button type="button" id="google-signin" hidden>Sign in with Google</button>
+      <button type="button" id="microsoft-signin" hidden>Sign in with Microsoft</button>
+    </div>
 
-      <p>Sign PDFs in Google Drive for free. Select a PDF in Drive, open Open Doors PDF Signer from the side panel, draw or type your signature, add your printed name and the date if you like, choose the pages and the position, and save. A signed copy appears next to the original, which is never changed.</p>
-      <h2>Private by design</h2>
-      <p>The signature is added in your own browser. The add-on can open only the PDFs you choose and the copies it creates, not the rest of your Drive. Open Doors Digital has no server for it and keeps no copy of your files. No ads, no tracking and no account to create.</p>
-      <h2>What the signature is</h2>
-      <p>The add-on adds a visible signature mark. It is not a certificate-based digital signature and does not verify identity.</p>
-      <h2>Links</h2>
-      <ul>
-        <li><a href="/pdf-signer/privacy">Privacy policy</a></li>
-        <li><a href="/pdf-signer/terms">Terms of use</a></li>
-        <li><a href="https://github.com/NicholaiMadias/profile/tree/main/workspace-addons/pdf-signer">Source code (GPL-3.0)</a></li>
-        <li><a href="https://opendoorsdigital.org/#contact">Contact and support</a></li>
-      </ul>
+    <section class="panel">
+      <h2>1. Choose a PDF</h2>
+      <div class="drop">
+        <label>Upload from this device
+          <input id="file" type="file" accept=".pdf,application/pdf">
+        </label>
+        <p class="muted">Maximum 3 MB for a signing request, so the file can be stored for the other signer.</p>
+        <button type="button" id="pick-drive" hidden>Choose a PDF from Google Drive</button>
+      </div>
+      <p id="file-name" class="muted"></p>
     </section>
+
+    <div id="workspace" hidden>
+      <div class="grid two">
+        <section>
+          <h2>2. Place fields</h2>
+          <div class="toolbar" role="toolbar" aria-label="Field type">
+            <button type="button" data-tool="signature" aria-pressed="true">Signature</button>
+            <button type="button" data-tool="initials" aria-pressed="false">Initials</button>
+            <button type="button" data-tool="date" aria-pressed="false">Date</button>
+            <button type="button" data-tool="text" aria-pressed="false">Text</button>
+          </div>
+          <div id="pages" class="pages"></div>
+        </section>
+        <aside>
+          <section class="panel">
+            <h2>3. Signers</h2>
+            <div id="signers"></div>
+            <button type="button" id="add-signer">Add another signer</button>
+            <p><button type="button" class="primary" id="create">Create signing request</button></p>
+            <div id="links" hidden></div>
+          </section>
+          <section class="panel" id="status-panel" hidden>
+            <h2>Signing request</h2>
+            <p id="status-text">Waiting for signers.</p>
+            <div class="row">
+              <button type="button" id="refresh">Refresh status</button>
+              <button type="button" class="primary" id="download-complete" hidden>Download signed PDF</button>
+              <button type="button" id="save-drive" hidden>Save signed PDF to Drive</button>
+              <button type="button" id="delete-envelope">Delete request</button>
+            </div>
+          </section>
+          <section class="panel">
+            <h2>Or sign it yourself</h2>
+            <p class="muted">This stays in your browser. No signing request is created.</p>
+            <canvas id="self-draw" class="draw" width="600" height="160" aria-label="Your signature"></canvas>
+            <label>Or type your name <input id="self-name" maxlength="80"></label>
+            <label class="check"><input id="self-date" type="checkbox"> Add today's date</label>
+            <button type="button" id="self-sign">Download signed copy</button>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+    <p class="muted">A signature here is a visible mark, not a certificate-based digital signature. The Google Drive add-on is still available from Drive for signing a file you already have there.</p>
   </main>
-  <footer><div class="wrap">© Open Doors Digital · Source code GPL-3.0 on <a href="https://github.com/NicholaiMadias/profile">GitHub</a></div></footer>
+  <footer class="wrap">© Open Doors Digital · <a href="/pdf-signer/privacy">Privacy</a> · <a href="/pdf-signer/terms">Terms</a> · <a href="/pdf-signer/support">Support</a></footer>
 </body>
 </html>

@@ -2,7 +2,11 @@
 
 Draft fields for the Google Cloud console (OAuth consent screen and Google
 Workspace Marketplace SDK). Review them before you paste. Source:
-`workspace-addons/pdf-signer/`.
+`workspace-addons/pdf-signer/`. Owner steps that need a Google sign-in are in
+[pdf-signer-submit-checklist.md](pdf-signer-submit-checklist.md).
+
+The listing uses **nicholai.online**, the domain already verified in Search
+Console. The site serves these pages with no trailing slash.
 
 ## Package
 
@@ -15,7 +19,10 @@ Tests: `node --test tests/workspace-signer-addon.test.mjs`.
 
 Inspect the existing standard Cloud project and the Apps Script project's current association before linking. Use the owner-designated Signer project only after confirming it is not already configured for Open Doors Unzip; do not overwrite an existing listing or OAuth brand. If there is a conflict, resolve ownership with the publisher before proceeding. Do not change the existing Amazing Grace Firebase project or sign-in.
 
-Use `opendoorsdigital.org` as the signer's authorized domain. Verify ownership in Search Console with an authorized project owner before publishing branding. This does not change Unzip's domain.
+Use `nicholai.online` as the signer's authorized domain. It is already verified
+in Search Console. Make the Cloud project owner's account an owner of that
+Search Console property before publishing branding. This does not change
+Unzip's domain.
 
 The add-on needs no client ID or API key. Apps Script's Cloud association uses the project number. The Marketplace SDK uses the versioned **add-on deployment ID**; it is not the deployed signer web app's `/exec` URL. Verify that the installed Drive card opens the user-executing `/exec` web app, not the developer preview.
 
@@ -27,11 +34,14 @@ The add-on needs no client ID or API key. Apps Script's Cloud association uses t
   account)
 - App logo: `workspace-addons/pdf-signer/listing/icon-128.png` (uploading a logo
   adds a brand check by Google, which is normal)
-- App home page: https://opendoorsdigital.org/pdf-signer/
-- Privacy policy: https://opendoorsdigital.org/pdf-signer/privacy/
-- Terms of service: https://opendoorsdigital.org/pdf-signer/terms/
-- Authorized domain: opendoorsdigital.org (verify before submission)
+- App home page: https://nicholai.online/pdf-signer
+- Privacy policy: https://nicholai.online/pdf-signer/privacy
+- Terms of service: https://nicholai.online/pdf-signer/terms
+- Authorized domain: nicholai.online (already verified in Search Console)
 - Developer contact: your address
+
+The listing name must match this OAuth consent screen app name exactly:
+**Open Doors PDF Signer**.
 
 ### Scopes and justifications
 
@@ -41,8 +51,24 @@ The add-on needs no client ID or API key. Apps Script's Cloud association uses t
 | `https://www.googleapis.com/auth/drive.addons.metadata.readonly` | Non-sensitive | Know which item is selected in Drive so the add-on can offer to sign it. |
 | `https://www.googleapis.com/auth/script.external_request` | Non-sensitive | Call the Google Drive REST API (upload and download) for that one file. Requests go only to googleapis.com, enforced by `urlFetchWhitelist`. |
 
-None of these is a sensitive or restricted scope, so no security assessment is
-expected. Google still reviews the brand, the domain and the privacy policy.
+None of these add-on scopes is sensitive or restricted, so no security
+assessment is expected for the Drive add-on. Google still reviews the brand,
+the domain and the privacy policy.
+
+### Website scopes (nicholai.online/pdf-signer)
+
+The website is a separate OAuth client from the Drive add-on. Ask for each
+scope only when the matching feature is used.
+
+| Scope | Type | Justification |
+| --- | --- | --- |
+| `openid email profile` | Non-sensitive | Show which Google account is signed in. |
+| `https://www.googleapis.com/auth/drive.file` | Non-sensitive | Open a PDF the user picks with the Drive picker and save the signed copy they choose to save. |
+| `https://www.googleapis.com/auth/gmail.send` | **Sensitive** | Send the signing-request email from the sender's own Gmail after they approve the text. This scope requires Google OAuth verification before the app can be used by the public. |
+
+Microsoft Outlook send needs an **Entra app registration** (SPA) with
+delegated `User.Read` and `Mail.Send`. That is not part of the Google
+Marketplace listing.
 
 ## Marketplace SDK: App configuration
 
@@ -52,7 +78,7 @@ expected. Google still reviews the brand, the domain and the privacy policy.
   of a **versioned** deployment (Deploy > New deployment, type Add-on)
 - Works with: Drive
 - OAuth scopes: the three above, exactly as in `appsscript.json`
-- Developer information: Open Doors Digital, https://opendoorsdigital.org/
+- Developer information: Open Doors Digital, https://nicholai.online/pdf-signer
 - Open Doors Unzip is a separate release. Confirm existing configuration before making any project or branding change.
 
 ## Marketplace SDK: Store listing
@@ -86,14 +112,15 @@ signature and does not verify identity.
 
 **Category:** Productivity (Office applications if offered)
 
-**Pricing:** Free
+**Pricing:** The Drive add-on remains free. The website at https://nicholai.online/pdf-signer/pricing offers free hosted requests (3 per month) and Premium plans.
 
 **Languages:** English
 
 **Graphics:**
 - Application icons: `workspace-addons/pdf-signer/listing/icon-32.png`,
-  `icon-48.png`, `icon-96.png`, `icon-128.png`
+  `icon-48.png`, `icon-96.png`, `icon-128.png` (32, 48, 96 and 128 pixels)
 - Card banner 220x140: `workspace-addons/pdf-signer/listing/card-banner-220x140.png`
+- Hosted add-on logo: https://nicholai.online/pdf-signer/icon-128.png
 - Screenshots: at least one actual Drive integration screenshot, up to 10; 1280x800 recommended. Not made yet, because they need the add-on
   installed in Drive. Suggested shots:
   1. Drive with a PDF selected and the add-on card in the side panel.
@@ -101,12 +128,6 @@ signature and does not verify identity.
   3. Drive showing the signed copy next to the original.
 
 **Support links:**
-- Terms of service: https://opendoorsdigital.org/pdf-signer/terms/
-- Privacy policy: https://opendoorsdigital.org/pdf-signer/privacy/
-- Support: https://opendoorsdigital.org/#contact
-
-## Optional before submitting
-
-`appsscript.json` uses a Google Material icon as `logoUrl`. Once
-`icon-96.png` is hosted on opendoorsdigital.org, point `logoUrl` at it so the Drive side
-panel shows the same logo as the listing.
+- Terms of service: https://nicholai.online/pdf-signer/terms
+- Privacy policy: https://nicholai.online/pdf-signer/privacy
+- Support: https://nicholai.online/pdf-signer/support

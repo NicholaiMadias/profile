@@ -64,6 +64,15 @@ export default function BlogPage() {
       </nav>
     </header>
       <ArticleIndex />
+    <article className="blog-article blog-featured-card" aria-labelledby="ceilings-requirements-title">
+      <header>
+        <p className="blog-meta"><time dateTime="2026-12-30">December 30, 2026</time> · Cloud &amp; developer tools</p>
+        <h2 id="ceilings-requirements-title">Ceilings in requirements.txt: How a Major Version Bump Became a Reviewable Diff</h2>
+        <p className="blog-deck">A version range in requirements.txt is a small policy statement. The floor says what the code needs. The ceiling says what hasn&apos;t been checked yet.</p>
+      </header>
+      <p><Link className="button-link" href="/blog/ceilings-in-requirements-txt">Read the article &rarr;</Link></p>
+    </article>
+
     <article className="blog-article blog-featured-card" aria-labelledby="consolidation-title">
       <header>
         <p className="blog-meta"><time dateTime="2026-12-11">December 11, 2026</time> · AI Engineering</p>

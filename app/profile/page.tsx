@@ -88,10 +88,10 @@ const experience = [
     summary: "Supported endpoint, identity, and browser-security platforms in an environment serving approximately 70,000 Verizon employees. Investigated deployment, authentication, access, and compliance escalations. Supported the transition from Citrix to Chrome Enterprise Premium and Prisma Access Browser, and built PowerShell workflows and API diagnostics for repeatable troubleshooting.",
   },
   {
-    company: "Freelance Consulting · Palm Harbor, FL",
-    role: "Web Developer and Network Administrator",
-    dates: "Oct 2023 – Jan 2025",
-    summary: "Developed and supported the Amazing Grace Home Living website and network infrastructure. Managed Active Directory and Google Workspace permissions, enforced Windows configuration standards through Group Policy, and automated recurring administration with PowerShell and Python.",
+    company: "Amazing Grace Home Living · Palm Harbor, FL",
+    role: "Network Administrator",
+    dates: "Aug 2023 – Jan 2025",
+    summary: "Developed and supported the website and network infrastructure. Managed Active Directory and Google Workspace permissions, enforced Windows configuration standards through Group Policy, and automated recurring administration with PowerShell and Python.",
   },
   {
     company: "Tandym Group LLC · Client: Pansophic Learning",
@@ -108,7 +108,7 @@ const experience = [
   {
     company: "Allied Universal and predecessor companies",
     role: "Security Professional",
-    dates: "Oct 2016 – Feb 2021",
+    dates: "Oct 2016 – Dec 2021",
     summary: "Supported security operations and the U.S. Security Associates transition to Allied Universal, including CCTV and access control.",
   },
   {
@@ -148,7 +148,6 @@ export function ProfilePage() {
           <div className={styles.actions}>
             <a className={styles.secondary} href="#experience">View experience</a>
             <a className={styles.primary} href="/resume">View résumé</a>
-            <a className={styles.secondary} href="/Nicholai-Madias-Resume.pdf" download>Download résumé</a>
             <a className={styles.secondary} href="mailto:nicholai@opendoorsdigital.org">Email Nicholai</a>
           </div>
           <p className={styles.availability}><span aria-hidden="true" /><span>Palm Harbor, Florida · Open to opportunities</span></p>

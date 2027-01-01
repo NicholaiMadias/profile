@@ -10,7 +10,9 @@
 
 var MAX_BYTES = 25 * 1024 * 1024;
 var PDF_MIME = 'application/pdf';
-var PRIVACY_URL = 'https://opendoorsdigital.org/pdf-signer/privacy/';
+var PRIVACY_URL = 'https://nicholai.online/pdf-signer/privacy';
+var SUPPORT_URL = 'https://nicholai.online/pdf-signer/support';
+var TERMS_URL = 'https://nicholai.online/pdf-signer/terms';
 
 // ---- Pure helpers (also exercised by the repository's Node tests) --------
 
@@ -55,7 +57,11 @@ function onHomepage() {
       .addWidget(CardService.newTextParagraph().setText(
         'This adds a visible signature mark. It is not a certificate-based digital signature and does not verify identity.'))
       .addWidget(CardService.newTextButton().setText('Privacy')
-        .setOpenLink(CardService.newOpenLink().setUrl(PRIVACY_URL))))
+        .setOpenLink(CardService.newOpenLink().setUrl(PRIVACY_URL)))
+      .addWidget(CardService.newTextButton().setText('Terms')
+        .setOpenLink(CardService.newOpenLink().setUrl(TERMS_URL)))
+      .addWidget(CardService.newTextButton().setText('Support')
+        .setOpenLink(CardService.newOpenLink().setUrl(SUPPORT_URL))))
     .build();
 }
 

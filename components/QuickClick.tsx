@@ -4,6 +4,7 @@ import {
   defaultTargetLifetimeMs,
   nextSpawnDelayMs,
 } from "../lib/games/quick-click";
+import { reportArcadePoints } from "./ArcadePoints";
 import { useProgress } from "./ProgressProvider";
 
 const DURATION = 20_000;
@@ -34,6 +35,7 @@ export function QuickClick() {
     setTarget(null);
     setRemaining(0);
     complete("quick-click", run.current.score, run.current.attempt);
+    reportArcadePoints("quick-click", run.current.score, 20_000);
     requestAnimationFrame(() => result.current?.focus());
   }, [complete]);
   useEffect(() => {

@@ -16,10 +16,15 @@
 *.pfx
 *.key
 
+# Local PDF Signer envelope store (development only)
+.pdf-signer-data/
+
 # Generated builds, test artifacts, and local state
 .next/
 out/
 public/nexus-preview/
+public/nexus-pdf-reader/pdf.worker.min.mjs
+public/nexus-pdf-reader/pdfjs.LICENSE
 dist/
 node_modules/
 **/node_modules/

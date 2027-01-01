@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { questions, type Question } from "../lib/games/questions";
+import { reportArcadePoints } from "./ArcadePoints";
 import { useProgress } from "./ProgressProvider";
 
 export function BibleQuiz() {
@@ -13,6 +14,7 @@ export function BibleQuiz() {
   const lock = useRef(false);
   const attemptId = useRef("");
   const heading = useRef<HTMLHeadingElement>(null);
+  const startedAt = useRef(Date.now());
   const { complete, ready } = useProgress();
   const start = () => {
     const shuffled = [...questions];
@@ -21,6 +23,7 @@ export function BibleQuiz() {
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
     attemptId.current = crypto.randomUUID();
+    startedAt.current = Date.now();
     lock.current = false;
     setIndex(0);
     setCorrect(0);
@@ -39,6 +42,7 @@ export function BibleQuiz() {
     if (answer === null) return;
     if (index === round.length - 1) {
       complete("bible-quiz", Math.round((correct / round.length) * 10), attemptId.current);
+      reportArcadePoints("bible-quiz", correct, Math.max(8_000, Date.now() - startedAt.current));
       setDone(true);
     } else {
       setIndex((n) => n + 1);

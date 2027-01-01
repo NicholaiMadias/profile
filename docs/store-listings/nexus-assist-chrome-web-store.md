@@ -7,8 +7,8 @@ testing.
 
 ## Package
 
-- Build: `npm run package:nexus-store` writes `dist/nexus-assist-store-1.2.0.zip`
-  (41 files, `manifest.json` at the root). The build removes the vault files,
+- Build: `npm run package:nexus-store` writes `dist/nexus-assist-store-1.3.0.zip`
+  (`manifest.json` at the root). The build removes the vault files,
   the vault link, the `identity` permission, the breach-check host and the
   optional all-sites permission, and fails if any vault reference is left.
 - Tests: `node --test tests/nexus-store-build.test.mjs`.
@@ -18,7 +18,7 @@ testing.
 **Name:** Nexus AI
 
 **Summary (132 characters max):**
-Side panel for your own local AI models and coding companion, plus a private PDF signer and archive opener.
+Local AI side panel that reads PDFs, plus a private PDF signer and archive opener.
 
 **Description:**
 
@@ -35,6 +35,10 @@ What you can do:
   it before it is sent.
 - Run short, same-site browser tasks that click and type for you, with a
   hard stop at password and payment fields and after eight steps.
+- Read PDFs on your device, including forms, invoices and leases. The extension
+  extracts text, fields and tables so you can summarize the document or review
+  proposed form fills. Image-only scans say that text could not be extracted.
+  Filling a form waits for your approval and never submits it.
 - Sign PDFs on your device: draw or type a signature, add your printed name and
   the date, choose pages and position, and download the signed copy. Rotated
   and cropped pages are supported. The PDF never leaves your computer.
@@ -92,7 +96,8 @@ the signer as its own small extension.
 | Host `https://firestore.googleapis.com/*` | Lets the user back up a text draft to their own Firebase project when they choose. |
 
 **Remote code:** No. All scripts are in the package, including pdf-lib 1.17.1
-(MIT) in `vendor/`. The content security policy is `script-src 'self'`.
+(MIT) and pdf.js (Apache-2.0) in `vendor/`. The content security policy is
+`script-src 'self'` with a local worker for PDF reading.
 
 **Data usage (tick these):**
 - Website content: yes. Page text and the labels of page controls, only when
@@ -128,7 +133,7 @@ in the README linked above. No test account is needed.
 ## Before you submit
 
 - [ ] The privacy policy page is live at the URL above (after the merge).
-- [ ] Load `dist/nexus-assist-store-1.2.0.zip` unpacked once (extract it, then
+- [ ] Load `dist/nexus-assist-store-1.3.0.zip` unpacked once (extract it, then
       Load unpacked in `chrome://extensions`) and check the side panel, the PDF
       signer and a companion connection.
 - [ ] Take the screenshots.

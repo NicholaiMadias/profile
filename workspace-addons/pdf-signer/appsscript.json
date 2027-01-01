@@ -18,12 +18,12 @@
   "addOns": {
     "common": {
       "name": "Open Doors PDF Signer",
-      "logoUrl": "https://www.gstatic.com/images/icons/material/system/2x/draw_black_48dp.png",
+      "logoUrl": "https://nicholai.online/pdf-signer/icon-128.png",
       "layoutProperties": { "primaryColor": "#141414", "secondaryColor": "#39ff14" },
       "homepageTrigger": { "runFunction": "onHomepage" },
       "openLinkUrlPrefixes": [
         "https://script.google.com/macros/s/",
-        "https://opendoorsdigital.org/"
+        "https://nicholai.online/"
       ]
     },
     "drive": {

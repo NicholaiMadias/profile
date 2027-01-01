@@ -29,6 +29,16 @@
       "permanent": false
     },
     {
+      "source": "/opendoorsdigital-preview",
+      "destination": "https://opendoorsdigital.org/",
+      "permanent": false
+    },
+    {
+      "source": "/opendoorsdigital-preview/tools",
+      "destination": "https://opendoorsdigital.org/tools/",
+      "permanent": false
+    },
+    {
       "source": "/tools/nexus-os.html",
       "destination": "/nexus-preview/nexus-os",
       "permanent": false
@@ -146,6 +156,12 @@
     {
       "source": "/google1afd64b671da5fb1.html",
       "destination": "/google1afd64b671da5fb1.txt"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/pdf-signer/cleanup",
+      "schedule": "0 4 * * *"
     }
   ]
 }

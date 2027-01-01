@@ -18,7 +18,8 @@ not deployed from GitHub. The draft files are on the main branch:
    - **Open Doors PDF Signer** (Available now): Sign a PDF `/signature/`,
      Download extension `/pdf-signer-extension.zip`.
    - **Nexus Assist** (Preview): Download preview `/nexus-browser-team.zip`,
-     Setup guide `/tools/#nexus-assist`.
+     Setup guide `/tools/#nexus-assist`. Mention on-device PDF reading for
+     forms, invoices and leases.
    - **Open Doors Unzip** (Coming soon): Learn more `/tools/#unzip`.
    The three service descriptions move into the contact section's text, so
    nothing about the consulting work is lost.

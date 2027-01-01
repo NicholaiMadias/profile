@@ -10,6 +10,12 @@ export const metadata = pageMetadata("/arcade", {
 
 const games = [
   {
+    title: "LOCKDOWN: Signal Lost",
+    type: "Cooperative Escape",
+    copy: "Trade resources with Terra, Luna and Nexus, rebuild a computer, restore power, and escape together across two levels.",
+    href: "/arcade/lockdown",
+  },
+  {
     title: "Grovehold",
     type: "Co-op Strategy",
     copy: "Build a settlement with AI teammates and raise towers against rival factions. Co-op projects or wave defense; no ads and no paid advantages.",
@@ -64,6 +70,13 @@ export default function ArcadePage() {
     <section className={styles.arcade}>
       <h1>Arcade</h1>
       <p>Choose a game and play—all stages unlocked with no quiz gates.</p>
+      <p>
+        <Link href="/arcade/store" className={styles.gameLink}>
+          Arcade store
+        </Link>
+        {" · "}
+        Points are earned by playing and cannot be bought.
+      </p>
       <ul className={styles.games}>
         {games.map((game) => (
           <li key={game.title}>

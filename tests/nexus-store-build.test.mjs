@@ -17,7 +17,7 @@ test('store manifest drops vault-only permissions and keeps the rest', async () 
   assert.equal(store.optional_host_permissions, undefined);
   assert.ok(!store.host_permissions.some(host => host.includes('pwnedpasswords')));
   assert.doesNotMatch(store.content_security_policy.extension_pages, /pwnedpasswords/);
-  assert.match(store.content_security_policy.extension_pages, /^script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src /);
+  assert.match(store.content_security_policy.extension_pages, /^script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; object-src 'none'; connect-src /);
   assert.doesNotMatch(store.description, /vault|password/i);
   assert.ok(store.description.length <= 132, 'Chrome Web Store summary limit');
   assert.deepEqual(store.permissions, ['storage', 'activeTab', 'scripting', 'sidePanel']);
@@ -61,9 +61,15 @@ test('store build contains only listed files and no vault', async () => {
       await fs.mkdir(path.dirname(target), { recursive: true });
       await fs.writeFile(target, `fixture ${file}`);
     }
+    for (const file of ['pdf.min.mjs', 'pdf.worker.min.mjs', 'LICENSE']) {
+      const target = path.join(fixture, 'node_modules/pdfjs-dist', file === 'LICENSE' ? file : `build/${file}`);
+      await fs.mkdir(path.dirname(target), { recursive: true });
+      await fs.writeFile(target, `fixture ${file}`);
+    }
     const entries = await collectStoreFiles(fixture);
     assert.deepEqual(Object.keys(entries).sort(), [
       ...STORE_EXTENSION_FILES, 'vendor/pdf-lib.LICENSE.md', 'vendor/pdf-lib.min.js',
+      'vendor/pdf.min.mjs', 'vendor/pdf.worker.min.mjs', 'vendor/pdfjs.LICENSE',
     ].sort());
     for (const name of Object.keys(entries)) assert.doesNotMatch(name, /vault/);
     const manifest = JSON.parse(Buffer.from(entries['manifest.json']).toString());

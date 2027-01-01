@@ -12,8 +12,8 @@ const listeners = new Set();
 const nativeReplace = history.replaceState.bind(history);
 window.chrome = { runtime: { onMessage: { addListener(fn) { listeners.add(fn); }, removeListener(fn) { listeners.delete(fn); } } } };
 </script>
-<script src="content-main.js"></script><script src="spa-router.js"></script>
-<script src="test-bench.js" defer></script>
+<script src="/admin-router/content-main.js"></script><script src="/admin-router/spa-router.js"></script>
+<script src="/admin-router/test-bench.js" defer></script>
 </head>
 <body>
 <h1>SPA router test bench</h1>
@@ -27,5 +27,5 @@ window.chrome = { runtime: { onMessage: { addListener(fn) { listeners.add(fn); }
 <h2>Emitted events</h2><button id="clear">Clear log</button><ol id="log" aria-label="Navigation events"></ol>
 <h2>Extension test files</h2>
 <p>Download these five files into one folder and load that folder using Chrome’s “Load unpacked” extension control. Open Drive or Docs and inspect the content script console.</p>
-<ul class="files"><li><a href="manifest.json" download>manifest.json</a></li><li><a href="background.js" download>background.js</a></li><li><a href="content-main.js" download>content-main.js</a></li><li><a href="spa-router.js" download>spa-router.js</a></li><li><a href="example.js" download>example.js</a></li></ul>
+<ul class="files"><li><a href="/admin-router/manifest.json" download>manifest.json</a></li><li><a href="/admin-router/background.js" download>background.js</a></li><li><a href="/admin-router/content-main.js" download>content-main.js</a></li><li><a href="/admin-router/spa-router.js" download>spa-router.js</a></li><li><a href="/admin-router/example.js" download>example.js</a></li></ul>
 </body></html>

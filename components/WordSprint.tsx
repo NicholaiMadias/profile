@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { reportArcadePoints } from "./ArcadePoints";
 import { accuracyPercent, nextWord, SIGNAL_BANK, WORD_BANK } from "../lib/games/word-sprint.js";
 
 const ROUND_SECONDS = 30;
@@ -41,8 +42,11 @@ export function WordSprint() {
 
   useEffect(() => {
     if (status === "playing") inputRef.current?.focus();
-    if (status === "ended") resultHeading.current?.focus();
-  }, [status]);
+    if (status === "ended") {
+      resultHeading.current?.focus();
+      reportArcadePoints("word-sprint", correct, MODE_COPY[mode].seconds * 1000 || 10_000);
+    }
+  }, [status, correct, mode]);
 
   function startRound(nextMode: Mode) {
     const settings = MODE_COPY[nextMode];
