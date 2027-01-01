@@ -47,6 +47,8 @@ const publicRoutes = [
   "/arcade/tower-defense",
   "/arcade/bible-quiz",
   "/arcade/cert-arena",
+  "/arcade/store",
+  "/arcade/hidden-signal",
   "/arcade/classics/multiverse",
   "/arcade/classics/matrix-lore",
   "/arcade/classics/noah-and-norea",
@@ -65,6 +67,7 @@ const publicRoutes = [
   "/nexus-os/matrix-of-conscience",
   "/nexus-os/stories",
   "/privacy",
+  "/terms",
 ];
 
 // Search engines should be given final URLs, not ones the host redirects.

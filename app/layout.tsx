@@ -69,6 +69,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
               </a>
               <a href="https://limitlessnexus.com">Limitless Nexus</a>
               <Link href="/privacy">Privacy</Link>
+              <Link href="/terms">Terms</Link>
             </div>
           </footer>
         </ProgressProvider>

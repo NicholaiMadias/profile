@@ -65,13 +65,14 @@ test('receipt math includes percent discount and extra request value', () => {
     donatedAt: '2027-01-15T12:00:00.000Z',
     requestValueCents: 100,
   });
-  assert.equal(small.goodsValueCents, 100);
-  assert.equal(small.deductibleCents, 1);
+  assert.equal(small.goodsValueCents, 200);
+  assert.equal(small.deductibleCents, 0);
   assert.match(small.text, /Voice of Jesus Ministry/);
   assert.match(small.text, /501\(c\)\(3\)/);
   assert.match(small.text, /Date: 2027-01-15/);
   assert.match(small.text, /Donation amount: \$1.01/);
-  assert.match(small.text, /Tax-deductible amount: \$0.01/);
+  assert.match(small.text, /Tax-deductible amount: \$0.00/);
+  assert.match(small.text, /Arcade store unlock credit/);
   assert.match(small.text, /excess of your contribution over the value of goods or services/);
   assert.match(small.text, /does not claim that the full donation is tax-deductible/);
 
@@ -81,8 +82,8 @@ test('receipt math includes percent discount and extra request value', () => {
     donatedAt: '2027-01-15T12:00:00.000Z',
     requestValueCents: 100,
   });
-  assert.equal(hundred.goodsValueCents, 5100);
-  assert.equal(hundred.deductibleCents, 4900);
+  assert.equal(hundred.goodsValueCents, 5200);
+  assert.equal(hundred.deductibleCents, 4800);
   assert.match(hundred.text, /\$50.00/);
   assert.match(hundred.text, /\$1.00/);
 
@@ -92,8 +93,8 @@ test('receipt math includes percent discount and extra request value', () => {
     donatedAt: '2027-01-15T12:00:00.000Z',
     requestValueCents: 150,
   });
-  assert.equal(donationGoodsValue(15000, 150).goodsValueCents, 7650);
-  assert.equal(larger.deductibleCents, 7350);
+  assert.equal(donationGoodsValue(15000, 150, 100).goodsValueCents, 7750);
+  assert.equal(larger.deductibleCents, 7250);
 });
 
 test('donation free requests stack in the donation month and reset next month', async () => {
@@ -132,7 +133,7 @@ test('donation webhook stores credit, emails a receipt, and ignores other events
     data: { object: { id: 'cs_donate', amount_total: 10000, metadata: { email: 'Donor@Example.com' } } },
   });
   assert.equal(result.email, 'donor@example.com');
-  assert.equal(result.receipt.deductibleCents, 4900);
+  assert.equal(result.receipt.deductibleCents, 4800);
   assert.equal(ctx.sent.length, 1);
   assert.match(ctx.sent[0].text, /Voice of Jesus Ministry/);
   const status = await ctx.service.entitlement('donor@example.com');
@@ -177,7 +178,7 @@ test('signed Stripe webhooks are accepted and bad signatures are rejected', asyn
   }), runtime);
   assert.equal(good.status, 200);
   const body = await good.json();
-  assert.equal(body.receipt.goodsValueCents, 7600);
+  assert.equal(body.receipt.goodsValueCents, 7700);
   const bad = await handlePdfSignerRequest(new Request('http://local/api/pdf-signer/donations/webhook', {
     method: 'POST',
     headers: { 'stripe-signature': signStripePayload(payload, 'wrong') },

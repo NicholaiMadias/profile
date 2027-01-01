@@ -2,6 +2,7 @@
 
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 
+import { reportArcadePoints } from '../../../components/ArcadePoints';
 import { gridFocusIndex } from '../grid-navigation';
 import { createInitialGrid, findMatches, findHintPair, resolveCascades, specialForSwap, activateSpecial, GEMS, GRID_SIZE, type Grid, type SpecialKind } from './engine';
 import {
@@ -28,6 +29,8 @@ export default function Match3() {
   const result = useRef<HTMLParagraphElement>(null);
   const cells = useRef<Array<HTMLButtonElement | null>>([]);
   const scoreRef = useRef(0);
+  const startedAt = useRef(Date.now());
+  const reported = useRef(false);
   const endTime = useRef(0);
   const [activeCell, setActiveCell] = useState(0);
   const [selected, setSelected] = useState<[number, number] | null>(null);
@@ -52,6 +55,10 @@ export default function Match3() {
         setBlitzLive(false);
         setFinished(true);
         setStatus(blitzResult(scoreRef.current).message);
+        if (!reported.current) {
+          reported.current = true;
+          reportArcadePoints('match3', scoreRef.current, Date.now() - startedAt.current);
+        }
         result.current?.focus();
       }
     }, 200);
@@ -68,6 +75,8 @@ export default function Match3() {
     setActiveCell(0);
     setSelected(null);
     setScore(0);
+    startedAt.current = Date.now();
+    reported.current = false;
     setMoves(nextMode === 'mission' ? MISSION_MOVES : CLASSIC_MOVES);
     setCollected(0);
     setSecondsLeft(BLITZ_SECONDS);
@@ -171,6 +180,10 @@ export default function Match3() {
     if (nextMoves === 0) {
       setFinished(true);
       setStatus(`Round complete! Final score: ${nextScore}.${nextScore >= CLASSIC_TARGET ? ' Target reached!' : ''} Start a new board to play again.`);
+      if (!reported.current) {
+        reported.current = true;
+        reportArcadePoints('match3', nextScore, Date.now() - startedAt.current);
+      }
     } else if (nextScore >= CLASSIC_TARGET) {
       setStatus(`Target reached (${nextScore} pts)! Keep playing or start a new board.`);
     } else {

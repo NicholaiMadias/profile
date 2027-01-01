@@ -18,3 +18,5 @@
 .sideGame button:global(.button.secondary):hover { background: #182635; }
 .quizzes { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
 .quizzes a { text-decoration: underline; }
+.arcade :global(.store-card) { padding: 1rem; border: 1px solid #425568; border-radius: 0.75rem; margin: 0.75rem 0; }
+.arcade :global(.store-card) button { margin: 0.35rem 0.35rem 0 0; }
