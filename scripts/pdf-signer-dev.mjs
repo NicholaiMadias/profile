@@ -7,6 +7,8 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateEncryptionKey } from '../lib/pdf-signer/crypto.mjs';
+import { handleArcadeRequest } from '../lib/arcade/handler.mjs';
+import { createArcadeRuntime } from '../lib/arcade/runtime.mjs';
 import { handlePdfSignerRequest } from '../lib/pdf-signer/handler.mjs';
 import { createRuntime } from '../lib/pdf-signer/runtime.mjs';
 
@@ -22,6 +24,7 @@ process.env.PDF_SIGNER_DATA_DIR ||= join(root, '.pdf-signer-data');
 process.env.PDF_SIGNER_CRON_SECRET ||= 'local-dev-cleanup';
 
 const runtime = createRuntime(process.env);
+const arcadeRuntime = createArcadeRuntime(process.env);
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -70,7 +73,7 @@ async function serveStatic(req, res) {
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://127.0.0.1:${port}`);
-    if (url.pathname === '/api/pdf-signer' || url.pathname.startsWith('/api/pdf-signer/')) {
+    if (url.pathname === '/api/arcade' || url.pathname.startsWith('/api/arcade/') || url.pathname === '/api/pdf-signer' || url.pathname.startsWith('/api/pdf-signer/')) {
       const chunks = [];
       for await (const chunk of req) chunks.push(chunk);
       const body = Buffer.concat(chunks);
@@ -83,7 +86,9 @@ const server = createServer(async (req, res) => {
         headers,
         body: ['GET', 'HEAD'].includes(req.method) ? undefined : body,
       });
-      const response = await handlePdfSignerRequest(request, runtime);
+      const response = url.pathname.startsWith('/api/arcade')
+        ? await handleArcadeRequest(request, arcadeRuntime)
+        : await handlePdfSignerRequest(request, runtime);
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(Buffer.from(await response.arrayBuffer()));
       return;

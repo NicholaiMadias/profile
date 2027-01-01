@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { reportArcadePoints } from '../../../components/ArcadePoints';
 import { ConscienceProvider } from '../../../lib/games/matrix-of-conscience/ConscienceProvider';
 import Level1NexusDefense from '../../../lib/games/matrix-of-conscience/Level1NexusDefense';
 import Level2SyndicateSiege from '../../../lib/games/matrix-of-conscience/Level2SyndicateSiege';
@@ -90,6 +91,7 @@ export default function TowerDefensePage() {
               onBack={() => setStage(1)}
               onVictory={() => {
                 setBanner('Stage 1 cleared! Advancing to Stage 2: Syndicate Siege.');
+                reportArcadePoints('tower-defense', 100, 20_000);
                 setStage(2);
               }}
             />
@@ -100,6 +102,7 @@ export default function TowerDefensePage() {
               onBack={() => setStage(1)}
               onVictory={() => {
                 setBanner('Stage 2 cleared! Advancing to Stage 3: Sovereign Conscience.');
+                reportArcadePoints('tower-defense', 200, 20_000);
                 setStage(3);
               }}
             />
@@ -110,6 +113,7 @@ export default function TowerDefensePage() {
               onBack={() => setStage(2)}
               onVictory={() => {
                 setBanner('All 3 Tower Defense stages cleared!');
+                reportArcadePoints('tower-defense', 300, 20_000);
               }}
             />
           )}

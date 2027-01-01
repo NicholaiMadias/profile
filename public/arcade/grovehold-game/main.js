@@ -563,6 +563,9 @@ function syncHud() {
         : "The hearth is dark. A tighter lane, or one more tower, changes the next try.";
     show(outcomeEl, true);
     audio.setRunning(false);
+    if (game.outcome === "victory" && window.NicholaiArcade) {
+      window.NicholaiArcade.report({ game: "grovehold", score: 1, durationMs: 25000 });
+    }
   }
 }
 

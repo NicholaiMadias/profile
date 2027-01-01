@@ -70,6 +70,13 @@ export default function ArcadePage() {
     <section className={styles.arcade}>
       <h1>Arcade</h1>
       <p>Choose a game and play—all stages unlocked with no quiz gates.</p>
+      <p>
+        <Link href="/arcade/store" className={styles.gameLink}>
+          Arcade store
+        </Link>
+        {" · "}
+        Points are earned by playing and cannot be bought.
+      </p>
       <ul className={styles.games}>
         {games.map((game) => (
           <li key={game.title}>

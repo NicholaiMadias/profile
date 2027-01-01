@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { reportArcadePoints } from '../../../components/ArcadePoints';
 import styles from './vault-game.module.css';
 
 const questions = [
@@ -58,6 +59,10 @@ export default function VaultGame() {
   const selected = index >= 0 && index < questions.length ? answers[index] : undefined;
   const done = index === questions.length;
   const score = answers.reduce((total, answer, i) => total + Number(answer === questions[i].correct), 0);
+  const startedAt = useRef(Date.now());
+  useEffect(() => {
+    if (done) reportArcadePoints('vault', score, Math.max(12_000, Date.now() - startedAt.current));
+  }, [done, score]);
   let streak = 0;
   let best = 0;
   answers.forEach((answer, i) => { streak = answer === questions[i].correct ? streak + 1 : 0; best = Math.max(best, streak); });

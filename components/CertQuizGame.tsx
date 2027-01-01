@@ -7,6 +7,7 @@ import {
   type CertQuestion,
   type CertCategory,
 } from "../lib/games/certQuestions";
+import { reportArcadePoints } from "./ArcadePoints";
 import { useProgress } from "./ProgressProvider";
 
 export function CertQuizGame() {
@@ -19,6 +20,7 @@ export function CertQuizGame() {
   const lock = useRef(false);
   const attemptId = useRef("");
   const heading = useRef<HTMLHeadingElement>(null);
+  const startedAt = useRef(Date.now());
   const { complete, ready } = useProgress();
 
   const start = (cat: CertCategory = selectedCategory) => {
@@ -47,6 +49,7 @@ export function CertQuizGame() {
     if (answer === null) return;
     if (index === round.length - 1) {
       complete("cert-quiz", Math.round((correct / round.length) * 10), attemptId.current);
+      reportArcadePoints("cert-arena", correct, Math.max(8_000, Date.now() - startedAt.current));
       setDone(true);
     } else {
       setIndex((n) => n + 1);

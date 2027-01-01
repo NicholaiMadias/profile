@@ -92,7 +92,9 @@ matching secret key or price ID is empty.
    `https://nicholai.online/api/pdf-signer/donations/webhook` for
    `checkout.session.completed`.
 4. Optional: `DONATION_MIN_AMOUNT` (default `1.01`) and
-   `DONOR_FREE_REQUEST_VALUE` (default `1`, in dollars).
+   `DONOR_FREE_REQUEST_VALUE` (default `1`, in dollars) and
+   `DONOR_STORE_CREDIT_VALUE` (default `1`, in dollars) for the arcade store
+   unlock credit added to the same receipt.
 5. To email donation receipts, set `RESEND_API_KEY` and
    `DONATION_RECEIPT_FROM`. Optional: `MINISTRY_EIN`.
 6. The vault add-on price can be created later as

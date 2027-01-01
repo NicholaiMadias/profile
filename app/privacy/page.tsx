@@ -31,6 +31,15 @@ export default function Privacy() {
       </p>
       <h2>Visitor analytics</h2>
       <p>We use Vercel Web Analytics for aggregate page views and referrals without analytics cookies. Query strings and URL fragments are removed before page-view events are sent. We do not send workspace notes, quiz answers, uploaded documents, or account details as analytics events.</p>
+      <h2>Arcade accounts and posts</h2>
+      <p>
+        The arcade store keeps an email, a session token, points, unlocks, and
+        recent play awards on the server so scores cannot be edited in this
+        browser. Donor credit uses the same email record as PDF Signer. If chat,
+        blogging, or clans are turned on, posts, reports, and blocks are stored
+        for moderation. An admin can remove a chat message or blog post. Points
+        are not sold.
+      </p>
       <h2>Shared devices</h2>
       <p>
         Local storage is not a private vault. People using the same browser
