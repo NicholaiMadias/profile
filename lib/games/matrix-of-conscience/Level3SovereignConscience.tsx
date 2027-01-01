@@ -18,6 +18,7 @@ const COLS = 15;
 const ROWS = 10;
 const CANVAS_WIDTH = 600;
 const CANVAS_HEIGHT = 400;
+const MAX_TOWER_LEVEL = 5;
 
 // Dual pathways
 const pathA = [
@@ -42,6 +43,8 @@ export default function Level3SovereignConscience({ onBack, onVictory, sectorId 
     const [wave, setWave] = useState(10);
     const [score, setScore] = useState(0);
     const [selectedTower, setSelectedTower] = useState('basic');
+    const [selectedTowerId, setSelectedTowerId] = useState<number | null>(null);
+    const [upgradeNotice, setUpgradeNotice] = useState('');
     const [gameActive, setGameActive] = useState(false);
     const [waveActive, setWaveActive] = useState(false);
     const [isLevelWon, setIsLevelWon] = useState(false);
@@ -58,6 +61,8 @@ export default function Level3SovereignConscience({ onBack, onVictory, sectorId 
             setMoney(startMoney);
             setHealth(startHealth);
             setWave(10);
+            setSelectedTowerId(null);
+            setUpgradeNotice('');
 
             engineRef.current = {
                 money: startMoney,
@@ -66,6 +71,8 @@ export default function Level3SovereignConscience({ onBack, onVictory, sectorId 
                 score: 0,
                 enemies: [] as any[],
                 towers: [] as any[],
+                nextTowerId: 1,
+                selectedTowerId: null as number | null,
                 projectiles: [] as any[],
                 particles: [] as any[],
                 animationId: 0,
@@ -216,8 +223,9 @@ export default function Level3SovereignConscience({ onBack, onVictory, sectorId 
 
         engine.towers.forEach((t: any) => {
             const isSurge = engine.surgeTiles.some((tile: any) => tile.col === t.col && tile.row === t.row);
-            const isAegis = engine.towers.some((other: any) => other.type === 'aegis' && Math.hypot(other.col - t.col, other.row - t.row) <= 1.5);
-            let disabled = isSurge && isBlackout && !isAegis;
+            const aegisTower = engine.towers.find((other: any) => other.type === 'aegis' && Math.hypot(other.col - t.col, other.row - t.row) <= other.range / CELL_SIZE);
+            const aegisBoost = aegisTower ? 1.15 + Math.min(MAX_TOWER_LEVEL - 1, (aegisTower.level || 1) - 1) * 0.05 : 1;
+            let disabled = isSurge && isBlackout && !aegisTower;
 
             if (t.cooldownTimer > 0 && !disabled) {
                 let speed = 1;
@@ -241,7 +249,7 @@ export default function Level3SovereignConscience({ onBack, onVictory, sectorId 
                             const dot = ex * dx + ey * dy;
                             const distSq = ex*ex + ey*ey - dot*dot;
                             if (dot > 0 && dot <= t.range && distSq < 400) {
-                                e.hp -= t.damage * (isAegis ? 1.15 : 1);
+                                e.hp -= t.damage * aegisBoost;
                             }
                         });
                         ctx.strokeStyle = t.color; ctx.lineWidth = 4;
@@ -249,7 +257,7 @@ export default function Level3SovereignConscience({ onBack, onVictory, sectorId 
                     } else {
                         engine.projectiles.push({
                             x: t.x, y: t.y, target: closest, speed: t.type === 'sniper' ? 30 : 10,
-                            damage: t.damage * (isAegis ? 1.15 : 1) * (directive === 'diplomacy' && (t.effect === 'splash' || t.effect === 'chain') ? 0.9 : 1),
+                            damage: t.damage * aegisBoost * (directive === 'diplomacy' && (t.effect === 'splash' || t.effect === 'chain') ? 0.9 : 1),
                             color: t.color, effect: t.effect, sourceTower: t.type, hasChained: false
                         });
                     }
@@ -261,6 +269,14 @@ export default function Level3SovereignConscience({ onBack, onVictory, sectorId 
             ctx.fillStyle = t.color; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI*2); ctx.fill();
             ctx.fillStyle = '#0f172a'; ctx.fillRect(0, -4, 16, 8);
             ctx.restore();
+            if ((t.level || 1) > 1) {
+                const levelRadius = 17 + Math.min(MAX_TOWER_LEVEL - 1, t.level - 1) * 2;
+                ctx.strokeStyle = t.color; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(t.x, t.y, levelRadius, 0, Math.PI * 2); ctx.stroke();
+                ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center'; ctx.fillText(`L${t.level}`, t.x, t.y + levelRadius + 10);
+            }
+            if (engine.selectedTowerId === t.id) {
+                ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(t.x, t.y, 23, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+            }
 
             if (t.type === 'aegis') {
                 ctx.strokeStyle = 'rgba(147, 197, 253, 0.4)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(t.x, t.y, t.range, 0, Math.PI*2); ctx.stroke();
@@ -323,21 +339,50 @@ export default function Level3SovereignConscience({ onBack, onVictory, sectorId 
 
         let isPath = false;
         PATHS.forEach(path => path.forEach(pt => { if(pt.x === col && pt.y === row) isPath = true; }));
-        const occupied = engineRef.current.towers.some((t: any) => t.col === col && t.row === row);
-
-        if (!isPath && !occupied) {
+        const engine = engineRef.current;
+        const existingTower = engine.towers.find((t: any) => t.col === col && t.row === row);
+        if (existingTower) {
+            setSelectedTowerId(existingTower.id);
+            engine.selectedTowerId = existingTower.id;
+            setUpgradeNotice(`${TOWER_DEFS[existingTower.type].label} selected. Choose an upgrade below.`);
+            return;
+        }
+        if (!isPath) {
+            setSelectedTowerId(null);
+            engine.selectedTowerId = null;
+            setUpgradeNotice('');
             const def = TOWER_DEFS[selectedTower];
             let cost = def.cost;
             if (directive === 'martyrdom') cost = Math.floor(cost * 1.15);
             if (engineRef.current.money >= cost) {
-                engineRef.current.money -= cost;
-                setMoney(engineRef.current.money);
-                engineRef.current.towers.push({
+                engine.money -= cost;
+                setMoney(engine.money);
+                engine.towers.push({
+                    id: engine.nextTowerId++,
                     x: col * CELL_SIZE + CELL_SIZE/2, y: row * CELL_SIZE + CELL_SIZE/2, col, row,
                     type: selectedTower, ...def, cooldownTimer: 0, angle: 0, level: 1
                 });
             }
         }
+    };
+
+    const selectedPlacedTower = engineRef.current?.towers.find((t: any) => t.id === selectedTowerId);
+    const selectedUpgradeCost = selectedPlacedTower ? Math.ceil(TOWER_DEFS[selectedPlacedTower.type].cost * 0.6 * selectedPlacedTower.level) : 0;
+    const upgradeSelectedTower = () => {
+        const engine = engineRef.current;
+        const tower = engine?.towers.find((t: any) => t.id === selectedTowerId);
+        if (!engine || !tower) { setUpgradeNotice('Select one of your placed towers first.'); return; }
+        if (tower.level >= MAX_TOWER_LEVEL) { setUpgradeNotice(`This tower is already at max level ${MAX_TOWER_LEVEL}.`); return; }
+        const cost = Math.ceil(TOWER_DEFS[tower.type].cost * 0.6 * tower.level);
+        if (engine.money < cost) { setUpgradeNotice(`Need ${cost} C to upgrade this tower.`); return; }
+        engine.money -= cost;
+        tower.level += 1;
+        tower.damage = Math.floor(tower.damage * 1.35);
+        tower.range = Math.floor(tower.range * 1.1);
+        tower.cooldown = Math.max(5, Math.floor(tower.cooldown * 0.9));
+        engine.particles.push({ x: tower.x, y: tower.y, vx: 0, vy: 0, life: 1, decay: 0.025, color: tower.color, size: 6 });
+        setMoney(engine.money);
+        setUpgradeNotice(`${TOWER_DEFS[tower.type].label} upgraded to level ${tower.level}: damage +35%, range +10%, fire rate +10%.`);
     };
 
     return (
@@ -390,16 +435,29 @@ export default function Level3SovereignConscience({ onBack, onVictory, sectorId 
                             {waveActive ? 'DEFENDING...' : 'START WAVE'}
                         </button>
                     </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem', width: '100%' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.5rem', width: '100%' }}>
                         {Object.entries(TOWER_DEFS).map(([key, def]: any) => (
-                            <button key={key} onClick={() => setSelectedTower(key)} style={{ background: selectedTower === key ? 'rgba(0, 242, 255, 0.1)' : 'rgba(30, 41, 59, 0.4)', color: '#fff', padding: '0.5rem', border: selectedTower === key ? '1px solid ' + def.color : '1px solid #334155', cursor: 'pointer', borderRadius: '4px', textAlign: 'left' }}>
+                            <button key={key} onClick={() => { setSelectedTower(key); setSelectedTowerId(null); if (engineRef.current) engineRef.current.selectedTowerId = null; setUpgradeNotice(''); }} aria-pressed={selectedTower === key} style={{ background: selectedTower === key ? 'rgba(0, 242, 255, 0.1)' : 'rgba(30, 41, 59, 0.4)', color: '#fff', padding: '0.5rem', border: selectedTower === key ? '1px solid ' + def.color : '1px solid #334155', cursor: 'pointer', borderRadius: '4px', textAlign: 'left' }}>
                                 <div style={{ color: def.color, fontWeight: 'bold' }}>{def.label} - {directive === 'martyrdom' ? Math.floor(def.cost * 1.15) : def.cost}</div>
                                 <div style={{ fontSize: '0.7rem', color: '#94a3b8', marginTop: '0.2rem' }}>{def.desc || (key.charAt(0).toUpperCase() + key.slice(1))}</div>
                             </button>
                         ))}
                     </div>
+                    <section aria-label="Tower upgrade controls" style={{ width: '100%', border: '1px solid #334155', borderRadius: '8px', background: 'rgba(15, 23, 42, 0.72)', padding: '0.8rem 1rem', display: 'flex', flexWrap: 'wrap', gap: '0.6rem 1rem', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <div style={{ minWidth: '220px', flex: '1 1 240px' }}>
+                            <strong style={{ color: '#a7f3d0' }}>{selectedPlacedTower ? `${TOWER_DEFS[selectedPlacedTower.type].label} TOWER · LEVEL ${selectedPlacedTower.level}/${MAX_TOWER_LEVEL}` : 'TOWER UPGRADES'}</strong>
+                            <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginTop: '0.25rem' }}>
+                                {selectedPlacedTower ? 'Next level: +35% damage, +10% range, and 10% faster firing. Aegis also expands its support radius.' : 'Select a placed tower on the grid to inspect and upgrade it.'}
+                            </div>
+                            <p role="status" aria-live="polite" style={{ color: '#93c5fd', margin: '0.4rem 0 0', minHeight: '1.2em' }}>{upgradeNotice}</p>
+                        </div>
+                        {selectedPlacedTower && <button onClick={upgradeSelectedTower} disabled={selectedPlacedTower.level >= MAX_TOWER_LEVEL || money < selectedUpgradeCost} style={{ background: selectedPlacedTower.level >= MAX_TOWER_LEVEL || money < selectedUpgradeCost ? '#1e293b' : 'linear-gradient(90deg, #a7f3d0, #38bdf8)', color: selectedPlacedTower.level >= MAX_TOWER_LEVEL || money < selectedUpgradeCost ? '#94a3b8' : '#07111b', border: 'none', borderRadius: '6px', padding: '0.7rem 1rem', minHeight: '44px', cursor: selectedPlacedTower.level >= MAX_TOWER_LEVEL || money < selectedUpgradeCost ? 'not-allowed' : 'pointer', fontWeight: 'bold' }}>
+                            {selectedPlacedTower.level >= MAX_TOWER_LEVEL ? 'MAX LEVEL' : `UPGRADE TO LV ${selectedPlacedTower.level + 1} · ${selectedUpgradeCost} C`}
+                        </button>}
+                        {selectedPlacedTower && <button onClick={() => { setSelectedTowerId(null); if (engineRef.current) engineRef.current.selectedTowerId = null; setUpgradeNotice(''); }} style={{ background: 'transparent', color: '#cbd5e1', border: '1px solid #475569', borderRadius: '6px', padding: '0.65rem 0.9rem', minHeight: '44px', cursor: 'pointer' }}>Clear selection</button>}
+                    </section>
                     <div style={{ position: 'relative', border: '2px solid #1e293b', borderRadius: '8px', overflow: 'hidden', width: '100%', maxWidth: '600px', aspectRatio: '600/400' }}>
-                        <canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} onClick={handleCanvasClick} style={{ background: '#0a0f1d', display: 'block', width: '100%', height: '100%' }} />
+                        <canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} onClick={handleCanvasClick} aria-label="Act IV defense grid. Click an empty cell to build the selected tower, or click a placed tower to select it for upgrades." style={{ background: '#0a0f1d', display: 'block', width: '100%', height: '100%', touchAction: 'manipulation' }} />
                     </div>
                 </div>
             )}
