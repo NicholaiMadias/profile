@@ -156,6 +156,10 @@
     {
       "source": "/google1afd64b671da5fb1.html",
       "destination": "/google1afd64b671da5fb1.txt"
+    },
+    {
+      "source": "/arcade/certificates/:code",
+      "destination": "/arcade/certificates"
     }
   ],
   "crons": [

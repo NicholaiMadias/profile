@@ -9,6 +9,7 @@ import UniverseMap, { SECTORS } from './UniverseMap';
 import SectorCampaignMission from './SectorCampaignMission';
 import { isCampaignMissionLevel } from './campaignMissionData';
 import { useConscience } from './ConscienceProvider';
+import { reportArcadePoints } from '../../../components/ArcadePoints';
 import { freshMatrixProgress, isAfterlightUnlocked, parseMatrixProgress, recordAfterlightVictory, recordMatrixVictory, serializeMatrixProgress } from './progress';
 import type { MatrixCampaignProgress } from './progress';
 import './cosmic-strategy.css';
@@ -76,6 +77,10 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
     setUserLevel(Math.min(next.completedLevels.length + 1, SECTORS.length));
     setSelectedSector(next.checkpointLevel);
     setLevel(0);
+    reportArcadePoints('matrix', next.completedLevels.length, 12_000, {
+      progress: next.completedLevels.length,
+      eventId: `matrix:sector:${completedLevel}`,
+    });
   };
 
   // Level selector / Galaxy Map UI
@@ -218,7 +223,10 @@ function CampaignScreen({ initialLevel, level, setLevel }: { initialLevel: numbe
     return (
       <AfterlightMission
         onBack={() => setLevel(0)}
-        onVictory={(ending: AfterlightEnding) => saveProgress(recordAfterlightVictory(progress, ending, SECTORS.length))}
+        onVictory={(ending: AfterlightEnding) => {
+          saveProgress(recordAfterlightVictory(progress, ending, SECTORS.length));
+          reportArcadePoints('matrix', 11, 12_000, { progress: 10, detail: 'afterlight', eventId: 'matrix:afterlight' });
+        }}
       />
     );
   }

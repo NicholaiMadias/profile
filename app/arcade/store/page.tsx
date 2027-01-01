@@ -21,7 +21,10 @@ export default function ArcadeStorePage() {
         Points come only from playing. They cannot be bought or gifted for
         money. Cash and ministry donor discounts apply only to non-competitive
         unlocks: cosmetics, the assistant, tools, beta access, blogging, chat,
-        and clans. Hidden levels have no gameplay power.
+        and clans. Hidden levels have no gameplay power. There are no ads, no
+        paid advantages, and no premium currency. Games use original audio only.
+        Certificates are earned by play and can never be bought, including with
+        donor discounts.
       </p>
       <p>
         Donate on the{" "}
@@ -38,6 +41,19 @@ export default function ArcadeStorePage() {
       <p id="store-status" role="status">
         Loading the store…
       </p>
+      <form id="store-profile">
+        <label htmlFor="store-display-name">Display name on certificates</label>{" "}
+        <input id="store-display-name" name="displayName" maxLength={40} autoComplete="nickname" />{" "}
+        <button type="submit">Save display name</button>
+      </form>
+      <section id="store-certificates" aria-labelledby="my-certificates-title">
+        <h2 id="my-certificates-title">My certificates</h2>
+        <p>
+          Sign in to see certificates earned by play.{" "}
+          <Link href="/arcade/certificates">Look up a verification code</Link>.
+        </p>
+        <div id="store-certificate-list" />
+      </section>
       <div id="store-catalog" className={styles.games} />
       <section id="store-social" aria-label="Social feature flags" />
       <p>

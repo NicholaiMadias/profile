@@ -564,7 +564,12 @@ function syncHud() {
     show(outcomeEl, true);
     audio.setRunning(false);
     if (game.outcome === "victory" && window.NicholaiArcade) {
-      window.NicholaiArcade.report({ game: "grovehold", score: 1, durationMs: 25000 });
+      window.NicholaiArcade.report({
+        game: "grovehold",
+        score: 1,
+        durationMs: 25000,
+        detail: game.mode === "coop" ? "coop" : "defense",
+      });
     }
   }
 }

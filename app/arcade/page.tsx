@@ -75,7 +75,8 @@ export default function ArcadePage() {
           Arcade store
         </Link>
         {" · "}
-        Points are earned by playing and cannot be bought.
+        Points are earned by playing and cannot be bought. Certificates are
+        play-only and listed on the store.
       </p>
       <ul className={styles.games}>
         {games.map((game) => (
