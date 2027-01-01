@@ -82,7 +82,75 @@ test('item selection cards: wrong selection, access request, and open link', () 
 });
 
 test('Drive add-on points to its own privacy policy, not the extension policy', () => {
-  assert.equal(loadCode().PRIVACY_URL, 'https://opendoorsdigital.org/pdf-signer/privacy/');
+  const loaded = loadCode();
+  assert.equal(loaded.PRIVACY_URL, 'https://nicholai.online/pdf-signer/privacy');
+  assert.equal(loaded.TERMS_URL, 'https://nicholai.online/pdf-signer/terms');
+  assert.equal(loaded.SUPPORT_URL, 'https://nicholai.online/pdf-signer/support');
+});
+
+test('manifest uses the listing name and a hosted nicholai.online logo', () => {
+  assert.equal(manifest.addOns.common.name, 'Open Doors PDF Signer');
+  assert.equal(manifest.addOns.common.logoUrl, 'https://nicholai.online/pdf-signer/icon-128.png');
+  assert.ok(manifest.addOns.common.openLinkUrlPrefixes.includes('https://nicholai.online/'));
+  assert.ok(!manifest.addOns.common.openLinkUrlPrefixes.includes('https://opendoorsdigital.org/'));
+});
+
+test('homepage card links privacy, terms and support on nicholai.online', () => {
+  const calls = [];
+  const builder = () => new Proxy({}, { get: (_target, name) => (name === 'build' ? () => ({ built: calls.slice() }) : (...args) => { calls.push([name, ...args]); return builder(); }) });
+  const context = {
+    CardService: new Proxy({}, { get: () => () => builder() }),
+  };
+  vm.runInNewContext(code, context);
+  context.onHomepage();
+  const urls = calls.filter(([name]) => name === 'setUrl').map(([, value]) => value);
+  assert.deepEqual(urls, [
+    'https://nicholai.online/pdf-signer/privacy',
+    'https://nicholai.online/pdf-signer/terms',
+    'https://nicholai.online/pdf-signer/support',
+  ]);
+});
+
+function pngSize(buffer) {
+  assert.equal(buffer.subarray(0, 8).toString('binary'), '\x89PNG\r\n\x1a\n');
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
+
+test('listing icons and banner match Marketplace pixel sizes', async () => {
+  const listing = new URL('../workspace-addons/pdf-signer/listing/', import.meta.url);
+  const expected = {
+    'icon-32.png': [32, 32],
+    'icon-48.png': [48, 48],
+    'icon-96.png': [96, 96],
+    'icon-128.png': [128, 128],
+    'card-banner-220x140.png': [220, 140],
+  };
+  for (const [name, [width, height]] of Object.entries(expected)) {
+    const size = pngSize(await readFile(new URL(name, listing)));
+    assert.deepEqual(size, { width, height }, name);
+  }
+  const hosted = pngSize(await readFile(new URL('../public/pdf-signer/icon-128.png', import.meta.url)));
+  assert.deepEqual(hosted, { width: 128, height: 128 });
+});
+
+test('public PDF Signer pages use the listing name and nicholai.online links', async () => {
+  const pages = {
+    'index.html': ['/pdf-signer/privacy', '/pdf-signer/terms', '/pdf-signer/support'],
+    'privacy.html': ['/pdf-signer', '/pdf-signer/support'],
+    'terms.html': ['/pdf-signer', '/pdf-signer/privacy', '/pdf-signer/support'],
+    'support.html': ['/pdf-signer', '/pdf-signer/privacy', '/pdf-signer/terms'],
+  };
+  for (const [page, links] of Object.entries(pages)) {
+    const html = await readFile(new URL(`../public/pdf-signer/${page}`, import.meta.url), 'utf8');
+    assert.match(html, /Open Doors PDF Signer/);
+    assert.doesNotMatch(html, /opendoorsdigital\.org\/pdf-signer/);
+    for (const href of links) assert.match(html, new RegExp(`href="${href}"`));
+  }
+  const listing = await readFile(new URL('../docs/store-listings/pdf-signer-workspace-marketplace.md', import.meta.url), 'utf8');
+  assert.match(listing, /App name: Open Doors PDF Signer/);
+  assert.match(listing, /https:\/\/nicholai\.online\/pdf-signer\/privacy/);
+  assert.match(listing, /https:\/\/nicholai\.online\/pdf-signer\/support/);
+  assert.doesNotMatch(listing, /https:\/\/opendoorsdigital\.org\/pdf-signer/);
 });
 
 function mockDrive(firstResponse) {

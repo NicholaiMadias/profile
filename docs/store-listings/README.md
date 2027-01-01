@@ -11,7 +11,7 @@ submitting. The steps below are the owner's, in order.
 Policy pages are served by this site on nicholai.online, the domain the Open
 Doors Unzip kit also uses, so nothing has to be pasted into ChatGPT Sites:
 
-- https://nicholai.online/pdf-signer (home), `/pdf-signer/privacy`, `/pdf-signer/terms`
+- https://nicholai.online/pdf-signer (home), `/pdf-signer/privacy`, `/pdf-signer/terms`, `/pdf-signer/support`
 - https://nicholai.online/nexus-assist/privacy
 
 Graphics: icons and banners are in `nexus-public/extension/icons/`,
@@ -35,9 +35,11 @@ Screenshots still need the apps running, so they are part of the test steps.
    into a new project at script.google.com. Link it to the Cloud project, deploy
    the web app, install the test deployment, try three PDFs (multi-page,
    rotated, in a shared folder) and take the screenshots.
-5. **Submit the PDF Signer**: make a versioned add-on deployment, fill in the
-   Marketplace SDK app configuration and store listing, accept the terms and
-   submit. Google reviews public apps before they appear.
+5. **Submit the PDF Signer**: follow
+   [pdf-signer-submit-checklist.md](pdf-signer-submit-checklist.md). Make a
+   versioned add-on deployment, fill in the Marketplace SDK app configuration
+   and store listing, accept the terms and submit. Google reviews public apps
+   before they appear.
 6. **Register as a Chrome Web Store developer**: a one-time US$5 fee and the
    developer agreement, at the Chrome Web Store Developer Dashboard.
 7. **Test and submit Nexus Assist**: extract the store ZIP, load it unpacked in
