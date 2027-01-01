@@ -37,7 +37,21 @@ test("link check reports only same-site links that nothing serves or redirects",
      <a href="/gone?q=1">6</a><script src="missing.js"></script>`,
   );
   assert.deepEqual(await findBrokenLinks(root, [{ source: "/old" }]), [
-    "/docs/missing.js (linked from /docs/index.html)",
     "/gone (linked from /docs/index.html)",
+    "/missing.js (linked from /docs/index.html)",
+  ]);
+});
+
+test("link check resolves folder index pages at the no-slash URL the host serves", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "profile-index-links-test-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, "admin-router"));
+  await writeFile(join(root, "admin-router", "content-main.js"), "ok");
+  await writeFile(
+    join(root, "admin-router", "index.html"),
+    '<script src="content-main.js"></script><script src="/admin-router/content-main.js"></script>',
+  );
+  assert.deepEqual(await findBrokenLinks(root, []), [
+    "/content-main.js (linked from /admin-router/index.html)",
   ]);
 });
