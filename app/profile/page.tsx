@@ -112,9 +112,21 @@ const experience = [
     summary: "Supported security operations and the U.S. Security Associates transition to Allied Universal, including CCTV and access control.",
   },
   {
+    company: "Weiser Security Services · Tampa, FL",
+    role: "Technical Support Analyst",
+    dates: "Jun 2014 – Mar 2015",
+    summary: "Provided technical support and call center training on access control and troubleshooting.",
+  },
+  {
+    company: "Invest Florida Realty · Palm Harbor, FL",
+    role: "Technical Support Engineer",
+    dates: "Mar 2006 – Feb 2014",
+    summary: "Provided application, desktop, and network support and administered local network servers.",
+  },
+  {
     company: "Nielsen Media Research · Oldsmar, FL",
     role: "EVS Encoder Support Specialist",
-    dates: "Mar 2011 – Oct 2016",
+    dates: "Apr 2011 – Jun 2011",
     summary: "Supported EVS infrastructure on Windows Server, Linux, UNIX, and VMware. Managed network firewalls, monitored availability with SolarWinds, and documented troubleshooting procedures in BMC Remedy.",
   },
 ];
@@ -179,7 +191,6 @@ export function ProfilePage() {
 
       <div className={styles.strip}>
         <dl className={`${styles.wrap} ${styles.metrics}`}>
-          <div><dt>Experience</dt><dd>15 years in tech roles</dd></div>
           <div><dt>HCLTech · Verizon</dt><dd>~70,000 employees supported</dd></div>
           <div><dt>Infosys · Google</dt><dd>~400,000 migration accounts</dd></div>
           <div><dt>Automation</dt><dd>PowerShell · Python · APIs</dd></div>

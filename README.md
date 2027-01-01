@@ -2,7 +2,7 @@
 
 [Live portfolio](https://opendoorsdigital.org/about) · [GitHub profile](https://github.com/NicholaiMadias) · [Security policy](SECURITY.md)
 
-Nicholai Maro Madias is a Registered Agent and System Administrator (Senior Platform Engineer) and infrastructure architect with 15+ years in enterprise IT. His work includes endpoint and identity administration for HCLTech’s Verizon assignment and Microsoft 365 migrations to Google Workspace for Infosys’s Google assignment. The portfolio’s [professional experience](https://opendoorsdigital.org/about#experience) lists roles, clients, dates, and education.
+Nicholai Maro Madias is a Registered Agent and System Administrator (Senior Platform Engineer) and infrastructure architect with experience in enterprise IT. His work includes endpoint and identity administration for HCLTech’s Verizon assignment and Microsoft 365 migrations to Google Workspace for Infosys’s Google assignment. The portfolio’s [professional experience](https://opendoorsdigital.org/about#experience) lists roles, clients, dates, and education.
 
 The public portfolio has moved to Open Doors Digital. Start with the [engineering case studies](https://opendoorsdigital.org/case-studies/) or try the [endpoint automation toolkit](https://opendoorsdigital.org/toolkit/). This repository still contains the separate certification, arcade, and Nexus projects.
 
