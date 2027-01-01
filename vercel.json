@@ -157,5 +157,11 @@
       "source": "/google1afd64b671da5fb1.html",
       "destination": "/google1afd64b671da5fb1.txt"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/pdf-signer/cleanup",
+      "schedule": "0 4 * * *"
+    }
   ]
 }
