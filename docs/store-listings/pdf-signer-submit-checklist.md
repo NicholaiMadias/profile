@@ -37,6 +37,7 @@ and the Marketplace listing must both be **Open Doors PDF Signer**.
 - [ ] Add your support email and developer contact email.
 - [ ] Upload `workspace-addons/pdf-signer/listing/icon-128.png` as the logo.
 - [ ] Home page: `https://nicholai.online/pdf-signer`
+- [ ] Pricing page, if mentioned: `https://nicholai.online/pdf-signer/pricing`
 - [ ] Privacy policy: `https://nicholai.online/pdf-signer/privacy`
 - [ ] Terms of service: `https://nicholai.online/pdf-signer/terms`
 - [ ] Authorized domain: `nicholai.online`

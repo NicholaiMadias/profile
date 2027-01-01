@@ -163,6 +163,7 @@ test('HTTP handler covers health, create, sign, complete, expire and delete', as
     body: JSON.stringify({
       filename: 'http.pdf',
       pdfBase64: pdf.toString('base64'),
+      senderEmail: 'sender@example.com',
       signers: [{ id: 's1', email: 'http@example.com' }],
       fields,
     }),

@@ -16,6 +16,7 @@
       <a class="brand" href="/pdf-signer"><img src="/pdf-signer/icon-128.png" alt="" width="36" height="36">Open Doors PDF Signer</a>
       <nav class="site-nav" aria-label="Main">
         <a href="/pdf-signer">Home</a>
+        <a href="/pdf-signer/pricing">Pricing</a>
         <a href="/pdf-signer/privacy">Privacy</a>
         <a href="/pdf-signer/terms">Terms</a>
         <a href="/pdf-signer/support">Support</a>
@@ -36,6 +37,8 @@
     <p>When you create a signing request, the PDF, the field positions, signer email addresses, and later the signatures and audit timestamps are stored so the other person can open a link on another device. That is the only document data the server holds. It is encrypted at rest with AES-256-GCM. Signing links contain a secret token; the server stores only a hash of each token.</p>
     <p>Completed and unfinished requests are deleted automatically after a retention window. The default is 30 days after completion, or 30 days after creation if the request is never finished. The sender can delete a request sooner. After deletion, the signing links stop working.</p>
     <p>The server does not store Google or Microsoft passwords, OAuth refresh tokens, Gmail or Outlook contents, or AI API keys. Optional paid storage of secrets is not offered in this version.</p>
+    <h2>Billing and donations</h2>
+    <p>Hosted signature requests are limited by the sender email: 3 free requests a month, or unlimited with Premium. The server stores that email, monthly request counts, Premium status, and any donor discount credit, encrypted at rest. Stripe processes product payments. Donations go to Voice of Jesus Ministry through a separate Stripe configuration. After a donation, the ministry emails a receipt that shows the donation, the good-faith value of any PDF Signer benefit, and the deductible amount. We do not store card numbers.</p>
 
     <h2>Google permissions</h2>
     <p>Google sign-in is optional. The website asks only when you use the matching feature:</p>

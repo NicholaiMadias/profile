@@ -130,7 +130,7 @@ async function createRequest() {
     body: JSON.stringify({
       filename: state.file.name,
       pdfBase64,
-      senderEmail: google.email || microsoft.email || undefined,
+      senderEmail: $('sender-email').value.trim() || google.email || microsoft.email || undefined,
       signers,
       fields: state.fields,
     }),

@@ -112,7 +112,7 @@ signature and does not verify identity.
 
 **Category:** Productivity (Office applications if offered)
 
-**Pricing:** Free
+**Pricing:** The Drive add-on remains free. The website at https://nicholai.online/pdf-signer/pricing offers free hosted requests (3 per month) and Premium plans.
 
 **Languages:** English
 
