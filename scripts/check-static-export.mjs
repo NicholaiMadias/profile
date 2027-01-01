@@ -82,7 +82,15 @@ const { redirects: hostRedirects } = JSON.parse(
   await readFile(join(import.meta.dirname, "..", "vercel.json"), "utf8"),
 );
 
-// Follow every same-site href/src/poster in the exported HTML. Links written by
+// Vercel serves folder index pages at the directory path without a trailing slash,
+// so /admin-router is the document URL rather than /admin-router/index.html.
+function exportedPageUrl(file) {
+  if (file === "index.html") return "/";
+  if (file.endsWith("/index.html")) return `/${file.slice(0, -"/index.html".length)}`;
+  return `/${file}`;
+}
+
+// Follow every same-site href/src/poster/srcset in the exported HTML. Links written by
 // scripts at runtime are not covered.
 export async function findBrokenLinks(directory, redirects = hostRedirects) {
   const files = (await readdir(directory, { recursive: true, withFileTypes: true }))
@@ -99,8 +107,8 @@ export async function findBrokenLinks(directory, redirects = hostRedirects) {
   for (const file of files.filter((name) => name.endsWith(".html"))) {
     const html = (await readFile(join(directory, file), "utf8"))
       .replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, "$1");
-    const base = new URL(encodeURI(`/${file}`), "http://site.invalid");
-    for (const [, raw] of html.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)) {
+    const base = new URL(encodeURI(exportedPageUrl(file)), "http://site.invalid");
+    for (const [, raw] of html.matchAll(/\s(?:href|src|poster|srcset)="([^"]+)"/g)) {
       const value = raw.replaceAll("&amp;", "&");
       if (value.startsWith("#") || value.includes("${") || !URL.canParse(value, base)) continue;
       const url = new URL(value, base);
