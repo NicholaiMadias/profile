@@ -45,6 +45,26 @@ and the Marketplace listing must both be **Open Doors PDF Signer**.
       `script.external_request`.
 - [ ] Add your own Google account as a test user while the app is in Testing.
 
+## Website OAuth (separate from the Drive add-on)
+
+The website at `/pdf-signer` can collect signatures with a copied link and
+no Google setup. Turn on account features only after the envelope service
+is configured (`docs/pdf-signer/SETUP.md`).
+
+- [ ] Create a **Web** OAuth client for the website. Authorized JavaScript
+      origin: `https://nicholai.online`.
+- [ ] Enable the Gmail API, Google Drive API and Google Picker API.
+- [ ] Add website scopes: `openid email profile`, `drive.file`, and
+      `gmail.send`. **`gmail.send` is a sensitive scope** and requires
+      Google OAuth verification before public use.
+- [ ] Put the public client ID, Picker API key and project number in
+      `public/pdf-signer/config.js`. These are not secrets.
+- [ ] If Outlook send should appear, create a Microsoft **Entra app
+      registration** (SPA), redirect URI
+      `https://nicholai.online/pdf-signer`, delegated `User.Read` and
+      `Mail.Send`, and put the public client ID in
+      `public/pdf-signer/config.js`.
+
 ## Apps Script project
 
 - [ ] Install clasp if needed: `npm install -g @google/clasp`, then

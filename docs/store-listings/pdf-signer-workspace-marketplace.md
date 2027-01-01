@@ -51,8 +51,24 @@ The listing name must match this OAuth consent screen app name exactly:
 | `https://www.googleapis.com/auth/drive.addons.metadata.readonly` | Non-sensitive | Know which item is selected in Drive so the add-on can offer to sign it. |
 | `https://www.googleapis.com/auth/script.external_request` | Non-sensitive | Call the Google Drive REST API (upload and download) for that one file. Requests go only to googleapis.com, enforced by `urlFetchWhitelist`. |
 
-None of these is a sensitive or restricted scope, so no security assessment is
-expected. Google still reviews the brand, the domain and the privacy policy.
+None of these add-on scopes is sensitive or restricted, so no security
+assessment is expected for the Drive add-on. Google still reviews the brand,
+the domain and the privacy policy.
+
+### Website scopes (nicholai.online/pdf-signer)
+
+The website is a separate OAuth client from the Drive add-on. Ask for each
+scope only when the matching feature is used.
+
+| Scope | Type | Justification |
+| --- | --- | --- |
+| `openid email profile` | Non-sensitive | Show which Google account is signed in. |
+| `https://www.googleapis.com/auth/drive.file` | Non-sensitive | Open a PDF the user picks with the Drive picker and save the signed copy they choose to save. |
+| `https://www.googleapis.com/auth/gmail.send` | **Sensitive** | Send the signing-request email from the sender's own Gmail after they approve the text. This scope requires Google OAuth verification before the app can be used by the public. |
+
+Microsoft Outlook send needs an **Entra app registration** (SPA) with
+delegated `User.Read` and `Mail.Send`. That is not part of the Google
+Marketplace listing.
 
 ## Marketplace SDK: App configuration
 

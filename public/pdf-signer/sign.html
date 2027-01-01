@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign a document | Open Doors PDF Signer</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/pdf-signer/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="/pdf-signer/styles.css">
+  <script type="module" src="/pdf-signer/sign.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/pdf-signer"><img src="/pdf-signer/icon-128.png" alt="" width="36" height="36">Open Doors PDF Signer</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/pdf-signer/privacy">Privacy</a>
+        <a href="/pdf-signer/terms">Terms</a>
+        <a href="/pdf-signer/support">Support</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main" class="wrap">
+    <h1>Sign this document</h1>
+    <p id="who" class="lede">No account is needed. Your signing link is unique to you.</p>
+    <section class="panel">
+      <h2>Your mark</h2>
+      <canvas id="drawing" class="draw" width="600" height="160" aria-label="Signature drawing area"></canvas>
+      <div class="row">
+        <button type="button" id="clear">Clear drawing</button>
+      </div>
+      <label>Or type your name <input id="typed" maxlength="80" autocomplete="name"></label>
+    </section>
+    <div id="pages" class="pages"></div>
+    <div id="fields"></div>
+    <p><button type="button" class="primary" id="submit">Submit signature</button></p>
+    <p id="notice" class="notice" role="status" hidden></p>
+  </main>
+</body>
+</html>

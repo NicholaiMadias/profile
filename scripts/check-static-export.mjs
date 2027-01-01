@@ -33,6 +33,11 @@ const pages = [
   "/nexus-os/matrix-of-conscience",
   "/nexus",
   "/nexus/pdf-reader",
+  "/pdf-signer",
+  "/pdf-signer/privacy",
+  "/pdf-signer/terms",
+  "/pdf-signer/support",
+  "/pdf-signer/sign",
 ];
 
 const files = [
@@ -76,6 +81,17 @@ const files = [
   "arcade/grovehold-game/audio.js",
   "arcade/grovehold-game/LICENSE",
   "arcade/grovehold-game/NOTICE",
+  "pdf-signer/index.html",
+  "pdf-signer/sign.html",
+  "pdf-signer/privacy.html",
+  "pdf-signer/terms.html",
+  "pdf-signer/support.html",
+  "pdf-signer/app.js",
+  "pdf-signer/sign.js",
+  "pdf-signer/config.js",
+  "pdf-signer/vendor/pdf-lib.min.js",
+  "pdf-signer/vendor/pdf.min.mjs",
+  "pdf-signer/vendor/pdf.worker.min.mjs",
 ];
 
 const { redirects: hostRedirects } = JSON.parse(

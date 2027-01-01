@@ -16,6 +16,9 @@
 *.pfx
 *.key
 
+# Local PDF Signer envelope store (development only)
+.pdf-signer-data/
+
 # Generated builds, test artifacts, and local state
 .next/
 out/

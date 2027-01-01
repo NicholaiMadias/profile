@@ -39,7 +39,9 @@ Screenshots still need the apps running, so they are part of the test steps.
    [pdf-signer-submit-checklist.md](pdf-signer-submit-checklist.md). Make a
    versioned add-on deployment, fill in the Marketplace SDK app configuration
    and store listing, accept the terms and submit. Google reviews public apps
-   before they appear.
+   before they appear. The website signer also needs the envelope store and,
+   if Gmail send is enabled, Google verification for the sensitive
+   `gmail.send` scope. Outlook send needs an Entra app registration.
 6. **Register as a Chrome Web Store developer**: a one-time US$5 fee and the
    developer agreement, at the Chrome Web Store Developer Dashboard.
 7. **Test and submit Nexus Assist**: extract the store ZIP, load it unpacked in
