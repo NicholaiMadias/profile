@@ -48,6 +48,7 @@ const publicRoutes = [
   "/arcade/bible-quiz",
   "/arcade/cert-arena",
   "/arcade/store",
+  "/arcade/certificates",
   "/arcade/hidden-signal",
   "/arcade/classics/multiverse",
   "/arcade/classics/matrix-lore",

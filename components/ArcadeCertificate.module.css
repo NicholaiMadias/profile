@@ -1,0 +1,68 @@
+.wrap {
+  margin-top: 1.5rem;
+}
+
+.certificate {
+  margin: 1rem 0;
+  padding: 1.5rem;
+  border: 3px solid #48e0ad;
+  border-radius: 12px;
+  background: #111111;
+  text-align: center;
+}
+
+.certificate h2,
+.name {
+  margin: 0.4rem 0;
+  font-family: Georgia, serif;
+}
+
+.kicker,
+.name,
+.code {
+  color: #48e0ad;
+}
+
+.name {
+  font-size: 1.6rem;
+}
+
+.note {
+  color: #c6c0b2;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media print {
+  :global(body.printing-certificate *) {
+    visibility: hidden;
+  }
+
+  :global(body.printing-certificate) .certificate,
+  :global(body.printing-certificate) .certificate * {
+    visibility: visible;
+  }
+
+  :global(body.printing-certificate) .certificate {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border-color: #1f6b52;
+    background: white;
+    color: #102018;
+  }
+
+  @page {
+    size: landscape;
+    margin: 0.5in;
+  }
+}

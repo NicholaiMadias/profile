@@ -1,8 +1,22 @@
 (function () {
   const SESSION_KEY = "nicholai.arcade.session";
+
+  function boot() {
   const status = document.getElementById("store-status");
   const catalog = document.getElementById("store-catalog");
   const social = document.getElementById("store-social");
+  const certificateList = document.getElementById("store-certificate-list");
+  const displayNameInput = document.getElementById("store-display-name");
+  const certificateHelp = document.getElementById("store-certificate-help");
+  const signinForm = document.getElementById("store-signin");
+  const profileForm = document.getElementById("store-profile");
+  if (!status || !catalog || !social || !signinForm || !profileForm) return;
+  if (signinForm.dataset.bound === "1") {
+    refresh();
+    return;
+  }
+  signinForm.dataset.bound = "1";
+  profileForm.dataset.bound = "1";
 
   function session() {
     try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); }
@@ -33,6 +47,7 @@
     catalog.replaceChildren();
     if (!auth) {
       setStatus("Sign in with the email you use for donor credit. Points stay on the server.");
+      renderCertificates(null);
     } else {
       const me = await api("/me");
       const credit = me.credit && me.credit.percentOff
@@ -40,6 +55,8 @@
         : "no donor discount yet";
       setStatus(me.email + " · " + me.points + " points · " + money(me.storeCreditCents || 0) + " store credit this month · " + credit);
       window.__arcadeMe = me;
+      if (displayNameInput && me.displayName) displayNameInput.value = me.displayName;
+      renderCertificates(me.certificates || []);
     }
     data.items.forEach(function (item) {
       const card = document.createElement("article");
@@ -112,6 +129,48 @@
     renderSocial(data.flags);
   }
 
+  function renderCertificates(certificates) {
+    if (!certificateList) return;
+    certificateList.replaceChildren();
+    if (certificateHelp) {
+      certificateHelp.replaceChildren();
+      if (!certificates) {
+        certificateHelp.append("Sign in to see certificates earned by play. ");
+      } else {
+        certificateHelp.append("These certificates come from server-side play records. ");
+      }
+      const lookup = document.createElement("a");
+      lookup.href = "/arcade/certificates";
+      lookup.textContent = "Look up a verification code";
+      certificateHelp.append(lookup, ".");
+    }
+    if (!certificates) {
+      const note = document.createElement("p");
+      note.textContent = "Sign in to load certificates stored on the server.";
+      certificateList.append(note);
+      return;
+    }
+    if (!certificates.length) {
+      const note = document.createElement("p");
+      note.textContent = "No certificates yet. Play a game after signing in to earn one.";
+      certificateList.append(note);
+      return;
+    }
+    certificates.forEach(function (certificate) {
+      const card = document.createElement("article");
+      card.className = "store-card";
+      const title = document.createElement("h3");
+      title.textContent = certificate.achievement;
+      const copy = document.createElement("p");
+      copy.textContent = certificate.gameName + " · " + certificate.displayName + " · " + certificate.code;
+      const link = document.createElement("a");
+      link.href = "/arcade/certificates/" + encodeURIComponent(certificate.code);
+      link.textContent = "Open certificate";
+      card.append(title, copy, link);
+      certificateList.append(card);
+    });
+  }
+
   function renderSocial(flags) {
     social.replaceChildren();
     const note = document.createElement("p");
@@ -125,7 +184,14 @@
     });
   }
 
-  document.getElementById("store-signin").addEventListener("submit", function (event) {
+  profileForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    api("/profile", { method: "POST", body: JSON.stringify({ displayName: displayNameInput.value }) })
+      .then(refresh)
+      .catch(function (error) { setStatus(error.message); });
+  });
+
+  signinForm.addEventListener("submit", function (event) {
     event.preventDefault();
     const email = document.getElementById("store-email").value;
     api("/session", { method: "POST", body: JSON.stringify({ email: email }) })
@@ -137,4 +203,8 @@
   });
 
   refresh().catch(function (error) { setStatus(error.message); });
+  }
+
+  window.initArcadeStore = boot;
+  boot();
 })();

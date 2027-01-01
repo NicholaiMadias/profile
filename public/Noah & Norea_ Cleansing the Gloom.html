@@ -1116,6 +1116,15 @@
             document.getElementById('endScore').textContent = essenceScore;
 
             modal.classList.remove('hidden');
+            if (isVictory && window.NicholaiArcade) {
+                window.NicholaiArcade.report({
+                    game: 'noah-norea',
+                    score: Math.max(1, essenceScore),
+                    durationMs: 15000,
+                    detail: 'won',
+                    eventId: 'noah-norea:won:' + Date.now(),
+                });
+            }
         }
 
         const joystickInput = { active: false, x: 0, y: 0 };
@@ -1211,5 +1220,7 @@
             }
         });
     </script>
+<script src="/arcade/points.js"></script>
+<script src="/arcade/classic-hooks.js"></script>
 </body>
 </html>

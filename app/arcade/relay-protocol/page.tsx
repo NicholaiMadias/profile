@@ -3,7 +3,7 @@ import { QuickClick } from '../../../components/QuickClick';
 import { pageMetadata } from '../../../lib/page-metadata';
 import styles from '../arcade.module.css';
 
-const relayPatrolUrl = 'https://www.amazinggracehl.org/arcade/relay-patrol/';
+const relayPatrolUrl = '/arcade/relay-patrol/';
 
 export const metadata = pageMetadata('/arcade/relay-protocol', {
   title: 'Relay Protocol | Nicholai.online',
@@ -19,7 +19,7 @@ export default function RelayProtocolPage() {
       <section aria-labelledby="relay-patrol">
         <h2 id="relay-patrol">Relay Patrol</h2>
         <a className={styles.gameLink} href={relayPatrolUrl}>
-          Open Relay Patrol on Amazing Grace
+          Open Relay Patrol
         </a>
         <iframe className={styles.gameFrame} src={relayPatrolUrl} title="Relay Patrol arcade shooter" loading="lazy" />
       </section>

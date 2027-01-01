@@ -1131,6 +1131,15 @@
             }
 
             savePersonalBest();
+            if (window.NicholaiArcade) {
+                window.NicholaiArcade.report({
+                    game: 'multiverse',
+                    score: Math.max(score, 1),
+                    durationMs: 8000,
+                    progress: currentLevel,
+                    eventId: 'multiverse:level:' + currentLevel + ':' + Date.now(),
+                });
+            }
         }
 
         function advanceNextLevel() {
@@ -1305,5 +1314,7 @@
         resizeCanvas();
         requestAnimationFrame(gameLoop);
     </script>
+<script src="/arcade/points.js"></script>
+<script src="/arcade/classic-hooks.js"></script>
 </body>
 </html>

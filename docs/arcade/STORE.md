@@ -17,6 +17,9 @@ premium currency.
   75% off up to $75. Each donation over $1 also adds store unlock credit for
   that month, valued on the same donation receipt.
 - Hidden level Signal Chamber, with no score or power.
+- Play-earned certificates with a verification code. Lookup is
+  `/arcade/certificates/<code>` and reads the server record. Certificates
+  cannot be bought, including with donor discounts.
 
 ## Flagged off
 
@@ -42,10 +45,18 @@ When chat or blogging is on, players can report and block. Admin removal uses
 4. Optional: `DONOR_STORE_CREDIT_VALUE` (default `1`, in dollars).
 5. Optional: `ARCADE_ADMIN_SECRET` before turning chat or blogging on.
 
+## Certificates
+
+Each arcade game has one to three milestones based on real play. After a
+plausible score is saved, the server issues a certificate for any newly earned
+milestone. The printable certificate shows the display name, game, achievement,
+date, and verification code. Forged or edited codes are rejected.
+
+Standing rules: no ads, no paid advantages, no premium currency, and original
+audio only.
+
 ## Follow-ups
 
-- Nation Builder, Relay Patrol, Multiverse Arcade, and Matrix of Conscience
-  still need deeper score hooks. Nation Builder is a packaged build.
 - Google or Microsoft sign-in for the arcade session. This release uses the
   same email session pattern as PDF Signer billing.
 - A real-time multiplayer match, beyond the flagged lobby list.
