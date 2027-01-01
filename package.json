@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "@zip.js/zip.js": "^2.27.0",
+    "@zip.js/zip.js": "^2.28.2",
     "fflate": "^0.8.4",
     "firebase": "^13.5.1",
     "firebase-admin": "^14.7.0",
