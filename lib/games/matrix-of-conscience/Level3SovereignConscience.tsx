@@ -61,6 +61,8 @@ export default function Level3SovereignConscience({ onBack, onVictory, sectorId 
             setMoney(startMoney);
             setHealth(startHealth);
             setWave(10);
+            setSelectedTowerId(null);
+            setUpgradeNotice('');
 
             engineRef.current = {
                 money: startMoney,
@@ -223,7 +225,7 @@ export default function Level3SovereignConscience({ onBack, onVictory, sectorId 
             const isSurge = engine.surgeTiles.some((tile: any) => tile.col === t.col && tile.row === t.row);
             const aegisTower = engine.towers.find((other: any) => other.type === 'aegis' && Math.hypot(other.col - t.col, other.row - t.row) <= other.range / CELL_SIZE);
             const aegisBoost = aegisTower ? 1.15 + Math.min(MAX_TOWER_LEVEL - 1, (aegisTower.level || 1) - 1) * 0.05 : 1;
-            let disabled = isSurge && isBlackout && !isAegis;
+            let disabled = isSurge && isBlackout && !aegisTower;
 
             if (t.cooldownTimer > 0 && !disabled) {
                 let speed = 1;
