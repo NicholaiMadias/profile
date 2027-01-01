@@ -37,6 +37,11 @@
   gap: 0.5rem;
 }
 
+.actions a {
+  display: inline-flex;
+  align-items: center;
+}
+
 @media print {
   :global(body.printing-certificate *) {
     visibility: hidden;

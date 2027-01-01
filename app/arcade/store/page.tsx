@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArcadeStoreLoader } from "../../../components/ArcadeStoreLoader";
 import { pageMetadata } from "../../../lib/page-metadata";
 import styles from "../arcade.module.css";
 
@@ -48,7 +49,7 @@ export default function ArcadeStorePage() {
       </form>
       <section id="store-certificates" aria-labelledby="my-certificates-title">
         <h2 id="my-certificates-title">My certificates</h2>
-        <p>
+        <p id="store-certificate-help">
           Sign in to see certificates earned by play.{" "}
           <Link href="/arcade/certificates">Look up a verification code</Link>.
         </p>
@@ -61,7 +62,7 @@ export default function ArcadeStorePage() {
         {" · "}
         <Link href="/privacy">Privacy</Link>
       </p>
-      <script src="/arcade/store.js" defer />
+      <ArcadeStoreLoader />
     </section>
   );
 }
