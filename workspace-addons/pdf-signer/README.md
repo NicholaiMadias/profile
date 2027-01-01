@@ -38,17 +38,24 @@ in a folder you don't own (the copy then goes to My Drive, and the page says so)
 1. Create a Google Cloud project, link it to the Apps Script project
    (Project Settings > Google Cloud Platform project), and enable the
    Google Workspace Marketplace SDK and Google Drive API.
-2. Configure the OAuth consent screen (External), with the app name, support
-   email, logo, home page `https://opendoorsdigital.org/pdf-signer/`, the
-   [Drive add-on privacy policy](https://opendoorsdigital.org/pdf-signer/privacy/), and [terms](https://opendoorsdigital.org/pdf-signer/terms/), and the three scopes above. `drive.file` is a
-   non-sensitive scope, so a full security assessment should not be needed;
-   Google still verifies the brand and domain.
+2. Configure the OAuth consent screen (External), with the app name
+   **Open Doors PDF Signer**, support email, logo, home page
+   `https://nicholai.online/pdf-signer`, the
+   [Drive add-on privacy policy](https://nicholai.online/pdf-signer/privacy),
+   [terms](https://nicholai.online/pdf-signer/terms), and the three scopes
+   above. `drive.file` is a non-sensitive scope, so a full security assessment
+   should not be needed; Google still verifies the brand and domain.
 3. Create a versioned deployment of the script and enter its deployment ID in
    the Marketplace SDK **App configuration** (Google Workspace add-on, Drive).
 4. Fill in the **Store listing**: name, short and full description,
    screenshots (1280x800), 128 px and 32 px icons, category (Productivity),
-   pricing Free, support and privacy links. Set visibility to Public.
+   pricing Free, and the privacy, terms and
+   [support](https://nicholai.online/pdf-signer/support) links. Set visibility
+   to Public.
 5. Submit for review. Google reviews public apps before they appear.
+
+The owner checklist is in
+[docs/store-listings/pdf-signer-submit-checklist.md](../../docs/store-listings/pdf-signer-submit-checklist.md).
 
 The Marketplace itself charges no listing fee. Publishing stays a manual step
 for the owner.
