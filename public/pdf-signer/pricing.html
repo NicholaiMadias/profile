@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Doors PDF Signer pricing | Open Doors Digital</title>
+  <meta name="description" content="Free and Premium pricing for Open Doors PDF Signer, with optional ministry donor discounts.">
+  <link rel="canonical" href="https://nicholai.online/pdf-signer/pricing">
+  <link rel="icon" href="/pdf-signer/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="/pdf-signer/styles.css">
+  <script type="module" src="/pdf-signer/pricing.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/pdf-signer"><img src="/pdf-signer/icon-128.png" alt="" width="36" height="36">Open Doors PDF Signer</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/pdf-signer">Signer</a>
+        <a href="/pdf-signer/pricing">Pricing</a>
+        <a href="/pdf-signer/privacy">Privacy</a>
+        <a href="/pdf-signer/terms">Terms</a>
+        <a href="/pdf-signer/support">Support</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main" class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h1>Simple pricing, cancel anytime</h1>
+    <p class="lede">No ads. Local self-sign stays free and unlimited. Hosted signature collection is free for 3 requests a month.</p>
+
+    <label>Your email <input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <p id="entitlement" class="muted"></p>
+
+    <div class="grid two">
+      <section class="panel">
+        <h2>Free</h2>
+        <p><strong>$0</strong></p>
+        <ul>
+          <li>Unlimited local self-sign and download</li>
+          <li>3 hosted signature requests per month</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h2>Premium</h2>
+        <p>Unlimited signature collection.</p>
+        <div class="row">
+          <button type="button" data-product="premium_monthly" disabled>$5/month</button>
+          <button type="button" data-product="premium_yearly" disabled>$25/year</button>
+          <button type="button" data-product="premium_lifetime" disabled>$50 lifetime</button>
+        </div>
+        <p id="lifetime-left" class="muted">Lifetime is limited to the first 100 members.</p>
+        <p><button type="button" id="portal" disabled>Manage or cancel subscription</button></p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Secure vault add-on</h2>
+      <p>$10/month, optional and opt-in, only if you want us to hold passwords and API keys. This add-on is <strong>coming soon</strong>. Secrets are never stored without that opt-in.</p>
+      <button type="button" disabled>Vault coming soon</button>
+    </section>
+
+    <section class="panel">
+      <h2>Donate to Voice of Jesus Ministry</h2>
+      <p>Donations go to Voice of Jesus Ministry, a registered 501(c)(3). Donation money is kept separate from PDF Signer sales.</p>
+      <p>Donate $100+ and get 50% off up to $50 of savings, or $150+ for 75% off up to $75. Your deductible amount is your donation minus the discount's value, and your receipt shows it.</p>
+      <p>Every donation over $1 also adds one extra free hosted signature request in the month it was made. Extra requests stack. The receipt values each extra request at about $1, or the configured good-faith amount, and subtracts that value plus any percentage-discount value from the donation to show the deductible amount.</p>
+      <label>Donation amount (USD) <input id="donation" type="number" min="1.01" step="0.01" value="1.01"></label>
+      <p id="donation-min" class="muted">Minimum donation: $1.01.</p>
+      <button type="button" id="donate" disabled>Donate</button>
+    </section>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+  </main>
+  <footer class="wrap"><a href="/pdf-signer">Back to the signer</a></footer>
+</body>
+</html>

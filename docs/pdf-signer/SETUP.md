@@ -70,6 +70,35 @@ Upload a PDF, place a signature field, add a signer email, create the
 request, copy the signing link, sign in another tab, then download the
 completed PDF from the sender page.
 
+## Stripe pricing, donations, and receipts
+
+Keep product sales and ministry donations on separate Stripe configurations.
+Never put secret keys in client code. Checkout buttons stay disabled while the
+matching secret key or price ID is empty.
+
+1. Create a Stripe account for **PDF Signer sales**. Add products/prices:
+   Premium monthly $5, yearly $25, lifetime $50. Put the secret key in
+   `STRIPE_SECRET_KEY` and the price IDs in `STRIPE_PRICE_PREMIUM_MONTHLY`,
+   `STRIPE_PRICE_PREMIUM_YEARLY`, and `STRIPE_PRICE_PREMIUM_LIFETIME`.
+2. Add a webhook endpoint for
+   `https://nicholai.online/api/pdf-signer/billing/webhook` and store the
+   signing secret in `STRIPE_WEBHOOK_SECRET`. Enable
+   `checkout.session.completed`, `customer.subscription.updated`, and
+   `customer.subscription.deleted`. Turn on the Customer Portal so people
+   can cancel anytime.
+3. Create a **separate** Stripe account or restricted keys for **Voice of
+   Jesus Ministry donations**. Put those in `DONATION_STRIPE_SECRET_KEY` and
+   `DONATION_STRIPE_WEBHOOK_SECRET`. Point the donation webhook at
+   `https://nicholai.online/api/pdf-signer/donations/webhook` for
+   `checkout.session.completed`.
+4. Optional: `DONATION_MIN_AMOUNT` (default `1.01`) and
+   `DONOR_FREE_REQUEST_VALUE` (default `1`, in dollars).
+5. To email donation receipts, set `RESEND_API_KEY` and
+   `DONATION_RECEIPT_FROM`. Optional: `MINISTRY_EIN`.
+6. The vault add-on price can be created later as
+   `STRIPE_PRICE_VAULT_MONTHLY`. Checkout for it stays blocked while the
+   vault is marked coming soon.
+
 ## Follow-ups not in this release
 
 - OneDrive / Microsoft Graph file picker
@@ -77,4 +106,4 @@ completed PDF from the sender page.
 - Proton Drive / Proton Pass (see the pull request: no usable public
   third-party web API yet)
 - Optional AI field detection and email drafting with the user's own key
-- Opt-in paid server-side storage of user secrets
+- The secure vault itself, after the coming-soon entitlement hook

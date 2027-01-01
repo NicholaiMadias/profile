@@ -38,6 +38,7 @@ const pages = [
   "/pdf-signer/terms",
   "/pdf-signer/support",
   "/pdf-signer/sign",
+  "/pdf-signer/pricing",
 ];
 
 const files = [
@@ -86,6 +87,8 @@ const files = [
   "pdf-signer/privacy.html",
   "pdf-signer/terms.html",
   "pdf-signer/support.html",
+  "pdf-signer/pricing.html",
+  "pdf-signer/pricing.js",
   "pdf-signer/app.js",
   "pdf-signer/sign.js",
   "pdf-signer/config.js",
