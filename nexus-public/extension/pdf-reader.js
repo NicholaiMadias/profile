@@ -13,6 +13,29 @@ export async function loadPdfJs() {
   return pdfjs;
 }
 
+// Render one bounded page using the same local PDF.js engine as extraction.
+export async function renderPdfPage(pdfjs, bytes, pageNumber, canvas) {
+  if (!Number.isInteger(pageNumber) || pageNumber < 1) throw new Error('Choose a valid preview page.');
+  const task = pdfjs.getDocument({ data: new Uint8Array(bytes).slice() });
+  try {
+    const pdf = await task.promise;
+    if (pageNumber > pdf.numPages) throw new Error('Choose a page in this document.');
+    const page = await pdf.getPage(pageNumber);
+    const base = page.getViewport({ scale: 1 });
+    if (![base.width, base.height].every(value => Number.isFinite(value) && value > 0)) {
+      throw new Error('This PDF page has an invalid size.');
+    }
+    const scale = Math.min(2, 1400 / Math.max(base.width, base.height));
+    const viewport = page.getViewport({ scale });
+    canvas.width = Math.max(1, Math.ceil(viewport.width));
+    canvas.height = Math.max(1, Math.ceil(viewport.height));
+    await page.render({ canvas, canvasContext: canvas.getContext('2d'), viewport }).promise;
+    return { width: viewport.width, height: viewport.height, pageCount: pdf.numPages };
+  } finally {
+    await task.destroy();
+  }
+}
+
 export async function extractPdfBytes(bytes) {
   const pdfjs = await loadPdfJs();
   return extractPdfDocument(pdfjs, bytes);

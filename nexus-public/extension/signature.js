@@ -1,3 +1,4 @@
+import { loadPdfJs, renderPdfPage } from './pdf-reader.js';
 import { placementOnPage, parsePageList, signingDate } from './signature-layout.js';
 
 const $ = id => document.getElementById(id);
@@ -13,6 +14,8 @@ let drawingActive = false;
 let pdf = null;
 let loadedFile = null;
 let savedImage = null;
+let previewGeneration = 0;
+let previewSize = null;
 
 const storage = globalThis.chrome?.storage?.local;
 
@@ -130,6 +133,13 @@ $('forget').addEventListener('click', async () => {
 $('pdf').addEventListener('change', async () => {
   pdf = null;
   loadedFile = null;
+  ++previewGeneration;
+  previewSize = null;
+  $('document-preview').hidden = true;
+  $('document-canvas').replaceChildren();
+  $('preview-page').disabled = true;
+  $('render-page').disabled = true;
+  $('preview-status').textContent = 'Choose a PDF to enable page preview.';
   const file = $('pdf').files[0];
   if (!file) return;
   if (file.size > 25 * 1024 * 1024) { $('file-info').textContent = 'File exceeds the 25 MB limit.'; return; }
@@ -139,9 +149,45 @@ $('pdf').addEventListener('change', async () => {
     if ($('pdf').files[0] !== file) return;
     pdf = loaded;
     loadedFile = file;
+    $('preview-page').max = pdf.getPageCount();
+    $('preview-page').value = '1';
+    $('preview-page').disabled = false;
+    $('render-page').disabled = false;
+    $('preview-status').textContent = 'Preview any page before signing.';
     $('file-info').textContent = `${pdf.getPageCount()} page(s) loaded locally.`;
   } catch {
     $('file-info').textContent = 'Unable to open this PDF. It may be invalid or encrypted.';
+  }
+});
+
+// Render to a detached canvas so stale responses cannot replace a newer file.
+$('render-page').addEventListener('click', async () => {
+  const file = loadedFile;
+  const generation = ++previewGeneration;
+  const pageNumber = Number($('preview-page').value);
+  if (!file) return;
+  $('render-page').disabled = true;
+  $('preview-page').disabled = true;
+  $('document-preview').hidden = true;
+  previewSize = null;
+  $('preview-status').textContent = 'Rendering locally…';
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-label', 'PDF page preview');
+    const size = await renderPdfPage(await loadPdfJs(), await file.arrayBuffer(), pageNumber, canvas);
+    if (generation !== previewGeneration || file !== loadedFile) return;
+    $('document-canvas').replaceChildren(canvas);
+    previewSize = size;
+    $('document-preview').hidden = false;
+    $('preview-status').textContent = 'Page ' + pageNumber + ' of ' + size.pageCount + '. Dashed box shows the proposed signature area.';
+    updateGuide();
+  } catch (error) {
+    if (generation === previewGeneration) $('preview-status').textContent = error.message || 'Could not preview this PDF.';
+  } finally {
+    if (generation === previewGeneration && file === loadedFile) {
+      $('render-page').disabled = false;
+      $('preview-page').disabled = false;
+    }
   }
 });
 
@@ -152,6 +198,16 @@ function updateGuide() {
   guide.style.bottom = `${bottom}%`;
   guide.style.width = `${width}%`;
   guide.style.height = `${width * preview.height / preview.width * 8.5 / 11}%`;
+  if (previewSize) {
+    const marker = $('document-mark');
+    const height = width * preview.height / preview.width * previewSize.width / previewSize.height;
+    const fits = [left, bottom, width, height].every(Number.isFinite) && left >= 0 && bottom >= 0 && width > 0 && left + width <= 100 && bottom + height <= 100;
+    marker.hidden = !fits;
+    marker.style.left = left + '%';
+    marker.style.bottom = bottom + '%';
+    marker.style.width = width + '%';
+    marker.style.height = height + '%';
+  }
 }
 for (const id of ['left', 'bottom', 'width']) $(id).addEventListener('input', updateGuide);
 

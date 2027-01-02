@@ -4,3 +4,7 @@ canvas { display: block; width: min(100%, 600px); height: auto; border: 1px soli
 canvas#signature-preview { background: #fff; }
 .page-guide { position: relative; margin-top: 20px; width: min(220px, 70%); aspect-ratio: 8.5 / 11; border: 1px solid #ddd; background: #fff; overflow: hidden; }
 #position-guide { position: absolute; color: #242424; background: #dfc48e; font-size: 9px; text-align: center; overflow: hidden; }
+
+#document-preview { position: relative; width: 100%; overflow: hidden; margin: 12px 0; }
+#document-canvas canvas { width: 100%; height: auto; border: 0; touch-action: auto; }
+#document-mark { position: absolute; pointer-events: none; border: 2px dashed #a16b0d; background: #f5c35c44; box-sizing: border-box; }
