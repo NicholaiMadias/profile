@@ -18,7 +18,8 @@
     "package:nexus": "node scripts/package-nexus.mjs",
     "package:nexus-store": "node scripts/package-nexus-store.mjs",
     "text:stats": "node scripts/text-stats.mjs",
-    "security:audit": "node scripts/security-audit.js"
+    "security:audit": "node scripts/security-audit.js",
+    "verify:nexus": "node scripts/verify-nexus-release.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
