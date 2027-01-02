@@ -92,3 +92,7 @@ Keep the About page as it is; a separate update for it is waiting on review.
   ships only after an independent security review
   (docs/nexus-vault/SECURITY-REVIEW.md).
 - Open Doors Unzip: Coming soon (pull request #167).
+
+## 2027-01-02 release audit follow-up
+
+The live canonical Nexus AI 1.3.0 ZIP at `https://nicholai.online/downloads/nexus-assistant-preview.zip` was verified byte-for-byte against the repository artifact. The Open Doors Digital site still links `nexus-browser-team.zip` (Nexus Browser Team 0.4.2), a separate legacy preview. The draft home and Toolbox pages now link the verified canonical download as the primary Nexus AI link, replacing the superseded Browser Team download link. The owner clarified that superseded versions should not be offered as separate products; keep separate tools only for distinct user workflows (such as standalone and Nexus-integrated PDF signing or conversion). Preserve PDF Signer 1.0.1 as a separate download until the unified extension passes real-browser testing. Do not claim Chrome Web Store or Workspace Marketplace approval. Sites source checkout failed on a certificate-chain error; apply these changes to the existing live site only through the authenticated Sites workflow after repairing that connection.

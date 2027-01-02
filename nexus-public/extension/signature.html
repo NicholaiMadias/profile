@@ -37,13 +37,19 @@
       </section>
       <section>
         <h2>3. Position the mark</h2>
-        <p>Positions are percentages of the page as you see it, measured from its left and bottom edges. Rotated and cropped pages are supported. Open the PDF separately to choose a blank area; the guide below does not display document content.</p>
+        <p>Positions are percentages of the page as you see it, measured from its left and bottom edges. Rotated and cropped pages are supported. Preview a page below to choose a blank area. The placement applies to each selected page; check every page before downloading.</p>
         <div class="grid">
           <label>Pages to sign <input id="pages" value="1" required placeholder="1, 3-4, last" autocomplete="off"></label>
           <label>Left edge (%) <input id="left" type="number" min="0" max="99" value="10" required></label>
           <label>Bottom edge (%) <input id="bottom" type="number" min="0" max="99" value="10" required></label>
           <label>Signature width (%) <input id="width" type="number" min="1" max="100" value="30" required></label>
         </div>
+        <div class="grid">
+          <label>Preview page <input id="preview-page" type="number" min="1" value="1" disabled></label>
+          <button id="render-page" type="button" disabled>Preview PDF page</button>
+        </div>
+        <p id="preview-status" role="status" aria-live="polite">Choose a PDF to enable page preview.</p>
+        <div id="document-preview" hidden><div id="document-canvas"></div><div id="document-mark" aria-hidden="true"></div></div>
         <div class="page-guide" aria-label="Approximate position guide"><div id="position-guide">Signature</div></div>
       </section>
       <button id="save" type="submit">Download signed copy</button>

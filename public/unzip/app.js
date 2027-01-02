@@ -703,6 +703,9 @@ function wire() {
   });
 
   $('pick-drive').hidden = !(drive.configured() && GOOGLE_CONFIG.apiKey && GOOGLE_CONFIG.appId);
+  const driveStatus = $('drive-setup-status');
+  driveStatus.hidden = !$('pick-drive').hidden;
+  driveStatus.textContent = drive.configured() ? 'The Google Drive chooser needs publisher configuration. Local extraction is available.' : 'Google Drive preview and extraction are not configured for this deployment. You can still open and extract local ZIP files.';
   $('pick-drive').addEventListener('click', async () => {
     try {
       const picked = await drive.pick('zip');

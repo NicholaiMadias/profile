@@ -3,8 +3,7 @@ import path from 'node:path';
 import { zipSync } from 'fflate';
 import { collectNexusAssistFiles } from './nexus-package-files.mjs';
 
-// A fixed timestamp keeps unchanged downloads byte-identical between builds.
-const zipOptions = { level: 9, mtime: new Date(2000, 0, 1) };
+import { zipOptions } from './verify-nexus-release.mjs';
 
 const projectRoot = path.resolve(import.meta.dirname, '..');
 const outputZip = path.join(
